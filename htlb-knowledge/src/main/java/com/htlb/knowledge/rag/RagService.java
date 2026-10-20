@@ -19,7 +19,7 @@ import org.springframework.web.client.RestTemplate;
  * RAG 检索薄代理：把 Java 侧请求转发到本地回环的 Python {@code rag_server}。
  *
  * <p>本服务不持有任何检索逻辑，也不直接读 SQLite；RAG 库
- * （{@code datasets/rag/htlb_rag.sqlite}，1203 chunk / A·B·C·D 四模块）
+ * （{@code datasets/rag/htlb_rag.sqlite}，A–G 多模块 + BGE 向量索引）
  * 由 Python 侧独占，索引由 {@code tools/rag_build.py} 构建。
  *
  * <p>调用失败时一律降级，绝不让上游异常泄漏成无意义 500：
@@ -52,7 +52,9 @@ public class RagService
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(connectTimeoutMs);
         factory.setReadTimeout(readTimeoutMs);
-        RestTemplate rt = new RestTemplate(factory);
+        // Framework 6.1+ 默认流式发送请求体（无 Content-Length），Python 侧 HTTP 服务只按
+        // Content-Length 读 body，会拿到空对象；用 BufferingClientHttpRequestFactory 强制缓冲。
+        RestTemplate rt = new RestTemplate(new org.springframework.http.client.BufferingClientHttpRequestFactory(factory));
         final String t = this.token.trim();
         if (!t.isEmpty())
         {
@@ -68,16 +70,18 @@ public class RagService
      * RAG 检索。
      *
      * @param query  查询词（必填）
-     * @param module 模块过滤 A/B/C/D，逗号分隔；空表示全部
+     * @param module 模块过滤 A/B/C/D/E/F/G/H/I/J/K，逗号分隔；空表示默认 A+C
      * @param kind   类型过滤
      * @param grade  证据等级 A/B/C（仅模块 A）
      * @param scope  口径（仅模块 A）
      * @param topK   返回条数
      * @param context 是否附带可喂 LLM 的上下文块
+     * @param mode   检索通道：keyword（默认，FTS5 词面）/ vector（BGE 向量）/
+     *               hybrid（两者 RRF 融合）；非法值回落 keyword
      */
     @SuppressWarnings("unchecked")
     public Map<String, Object> search(String query, String module, String kind,
-            String grade, String scope, Integer topK, boolean context)
+            String grade, String scope, Integer topK, boolean context, String mode)
     {
         if (!enabled)
         {
@@ -90,6 +94,7 @@ public class RagService
 
         Map<String, Object> payload = new HashMap<>();
         payload.put("query", query.trim());
+        payload.put("mode", normalizeMode(mode));
         if (module != null && !module.trim().isEmpty())
         {
             payload.put("module", module.trim());
@@ -161,7 +166,44 @@ public class RagService
         }
     }
 
+    /**
+     * 健康检查的完整载荷：除在线状态外，还含 Python 侧的向量通道状态
+     * （模型文件是否在位、向量条数是否与 chunk 数对齐）。
+     *
+     * <p>向量通道退化时检索不会报错，只会静默退回纯关键词——所以状态
+     * 必须单独暴露出来，前端才好提示「当前结果不含语义检索」。
+     *
+     * @return 健康载荷；服务离线时返回 {@code null}
+     */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> health()
+    {
+        if (!enabled)
+        {
+            return null;
+        }
+        try
+        {
+            return rest.getForObject(baseUrl + "/v1/health", Map.class);
+        }
+        catch (RestClientException e)
+        {
+            return null;
+        }
+    }
+
     // ---------------------------------------------------------- 私有
+
+    /**
+     * 归一化检索通道：只接受 keyword / vector / hybrid，其余一律回落 keyword，
+     * 使前端拼错参数时退化为传统检索而不是报错。
+     */
+    private static String normalizeMode(String mode)
+    {
+        String m = (mode == null) ? "" : mode.trim().toLowerCase();
+        return ("vector".equals(m) || "hybrid".equals(m)) ? m : "keyword";
+    }
+
     @SuppressWarnings("unchecked")
     private String extractMessage(String body)
     {

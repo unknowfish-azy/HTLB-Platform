@@ -10,7 +10,9 @@ HTTP JSON 服务，供后端（htlb-knowledge 的 HtlbRagController）薄代理�
 只转发请求；RAG 库由 Python 侧独占。
 
 设计要点：
-  * 仅标准库 + rag_search；
+  * 关键词通道仅标准库 + rag_search；
+  * ``mode=vector/hybrid`` 走向量通道，需 numpy + onnxruntime +
+    .tmp/bge-model 模型文件；模型缺失时自动退化为纯关键词，不报错；
   * 仅回环绑定，杜绝把本地运行时暴露到公网；
   * 请求体上限 64KB，兼容 Content-Length 与 chunked 两种传输编码
     （Java RestTemplate 默认 chunked）；
@@ -118,7 +120,8 @@ class Handler(BaseHTTPRequestHandler):
             path = self.path.split("?", 1)[0]
             if path == "/v1/health":
                 self._send(200, {"ok": True, "service": "rag",
-                                 "db": os.path.basename(R.DB_PATH)})
+                                 "db": os.path.basename(R.DB_PATH),
+                                 "vector": R.vector_status()})
             elif path == "/v1/stats":
                 self._send(200, {"ok": True, "stats": R.stats()})
             elif path.startswith("/v1/chunk/"):
@@ -151,21 +154,54 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(400, {"error": "bad_request", "message": "缺参数 query"})
                 return
 
-            # 同义词扩展（问「换工作」命中「跳槽/离职」）
-            q = data.get("expanded") == False and query or R.expand_query(query)
+            mode = (data.get("mode") or "keyword").lower()
+            top_k = int(data.get("top_k") or 5)
+            mods = data.get("module")
+            do_expand = data.get("expanded") is not False
+            expanded = query
 
-            hits = R.search(
-                q,
-                module=data.get("module"),
-                kind=data.get("kind"),
-                grade=data.get("grade"),
-                scope=data.get("scope"),
-                top_k=int(data.get("top_k") or 5),
-                full=bool(data.get("full")),
-            )
+            if mode == "vector":
+                hits = R.search_vector(
+                    query,
+                    module=mods,
+                    top_k=top_k,
+                )
+            elif mode == "hybrid":
+                # 关键词通道走内部同义词扩展（search 默认 expand=True），
+                # 向量通道始终用原始 query —— 语义匹配不需要词表同义词。
+                hits = R.search_hybrid(
+                    query,
+                    module=mods,
+                    kind=data.get("kind"),
+                    grade=data.get("grade"),
+                    scope=data.get("scope"),
+                    top_k=top_k,
+                )
+            else:
+                # 同义词扩展统一在 search() 内部完成（含按模块选表），
+                # 这里只额外算一次给响应用，避免服务端和检索端各扩各的。
+                hits = R.search(
+                    query,
+                    module=mods,
+                    kind=data.get("kind"),
+                    grade=data.get("grade"),
+                    scope=data.get("scope"),
+                    top_k=top_k,
+                    full=bool(data.get("full")),
+                    expand=do_expand,
+                )
+                expanded = R.expand_query(query, mods) if do_expand else query
 
-            resp = {"ok": True, "query": query, "expanded": q,
+            resp = {"ok": True, "query": query, "mode": mode,
+                    "expanded": expanded,
                     "count": len(hits), "hits": hits}
+            if mode in ("vector", "hybrid"):
+                # 向量通道没起来时（模型缺失 / 索引重建未重算向量），
+                # 结果实际来自关键词通道，这里如实标注而不是假装是语义检索
+                vs = R.vector_status()
+                resp["vector"] = vs
+                if not vs["ready"]:
+                    resp["degraded"] = "vector unavailable; keyword channel only"
             if data.get("context"):
                 resp["context"] = R.build_context(hits)
             self._send(200, resp)

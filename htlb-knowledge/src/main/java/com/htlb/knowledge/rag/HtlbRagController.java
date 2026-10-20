@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.controller.BaseController;
 import com.htlb.common.core.domain.AjaxResult;
 
@@ -19,17 +18,18 @@ import com.htlb.common.core.domain.AjaxResult;
  * RAG 检索 API。
  *
  * <p>本控制器只是薄代理：所有检索在本地 Python 服务 {@code rag_server} 完成
- * （SQLite FTS5 + 中文 bigram + BM25，1203 chunk / A·B·C·D 四模块）。
+ * （SQLite FTS5 + 中文 bigram + BM25，A–G 多模块；{@code mode=vector/hybrid}
+ * 时另走 BGE-small-zh-v1.5 向量通道，两者以 RRF 融合）。
  *
  * <p>典型用法：
  * <pre>
  * GET  /api/htlb/rag/search?q=乾卦&amp;module=D&amp;topK=5
+ * GET  /api/htlb/rag/search?q=感情总是重复踩坑&amp;mode=hybrid
  * POST /api/htlb/rag/search   {"query":"乾卦","module":"D","topK":5,"context":true}
  * </pre>
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb/rag")
 public class HtlbRagController extends BaseController
@@ -46,10 +46,12 @@ public class HtlbRagController extends BaseController
             @RequestParam(required = false) String grade,
             @RequestParam(required = false) String scope,
             @RequestParam(required = false) Integer topK,
-            @RequestParam(required = false, defaultValue = "false") boolean context)
+            @RequestParam(required = false, defaultValue = "false") boolean context,
+            @RequestParam(required = false) String mode)
     {
         String qq = (q != null && !q.isEmpty()) ? q : query;
-        return success(service.search(qq, module, kind, grade, scope, topK, context));
+        return success(service.search(qq, module, kind, grade, scope, topK,
+                context, mode));
     }
 
     /** RAG 检索（POST，参数在 body） */
@@ -66,7 +68,8 @@ public class HtlbRagController extends BaseController
         return success(service.search(query,
                 str(body.get("module")), str(body.get("kind")),
                 str(body.get("grade")), str(body.get("scope")),
-                topK, Boolean.TRUE.equals(context)));
+                topK, Boolean.TRUE.equals(context),
+                str(body.get("mode"))));
     }
 
     /** 本地 RAG 服务是否在线 */
@@ -74,6 +77,18 @@ public class HtlbRagController extends BaseController
     public AjaxResult status()
     {
         return success(service.available() ? "online" : "offline");
+    }
+
+    /**
+     * 本地 RAG 服务完整健康载荷（含向量通道状态）。离线时 data 为 null。
+     *
+     * <p>前端用它判断当前检索结果**是否真的经过语义通道**——向量索引缺失时
+     * 服务会自动降级成纯关键词，不报错但召回变差，这个差别要让用户看得见。
+     */
+    @GetMapping("/health")
+    public AjaxResult health()
+    {
+        return success(service.health());
     }
 
     // ---------------------------------------------------------- 小工具

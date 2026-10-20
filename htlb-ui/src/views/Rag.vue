@@ -3,9 +3,13 @@
     <div class="page-head">
       <div>
         <h1>RAG 检索</h1>
-        <p>本地 FTS5 索引，1203 条 chunk，覆盖 A 人生指南 / B 人格测试 / C 八字 / D 五行卦象。</p>
+        <p>本地 FTS5 + BGE 向量索引，2502 条 chunk，覆盖 A 人生指南 / B 人格测试 / C 八字 / D 五行卦象 / E 奇门 / F 星座 / G 日历。</p>
       </div>
       <span :class="['sync-tag', online ? 'on' : 'off']">{{ online ? 'RAG 服务在线' : 'RAG 服务离线' }}</span>
+      <span v-if="vectorInfo" :class="['sync-tag', vectorReady ? 'on' : 'off']"
+            :title="vectorReady ? '词面 + 语义双通道可用' : '向量索引缺失，检索自动降级为纯关键词'">
+        {{ vectorReady ? '向量通道就绪' : '向量通道降级' }}
+      </span>
     </div>
 
     <div class="panel">
@@ -16,11 +20,24 @@
       <div class="rag-form">
         <input v-model="query" class="rag-input" placeholder="输入查询，如：乾卦 / 跳槽 / 喜用神 / 贵人" @keyup.enter="run" />
         <select v-model="module">
-          <option value="">全部模块</option>
+          <option value="">默认（A+C 人生命题）</option>
+          <option value="A,B,C,D,E,F,G,H,I,J,K">全库 A–K</option>
           <option value="A">A 人生指南</option>
           <option value="B">B 人格测试</option>
           <option value="C">C 八字</option>
           <option value="D">D 五行卦象</option>
+          <option value="E">E 奇门遁甲</option>
+          <option value="F">F 星座</option>
+          <option value="G">G 日历</option>
+          <option value="H">H 易经</option>
+          <option value="I">I 道德经</option>
+          <option value="J">J 孙子兵法</option>
+          <option value="K">K 战国策</option>
+        </select>
+        <select v-model="mode" title="检索通道">
+          <option value="hybrid">混合（词面 + 向量）</option>
+          <option value="keyword">关键词（FTS5）</option>
+          <option value="vector">向量（语义）</option>
         </select>
         <select v-model="kind">
           <option value="">全部类型</option>
@@ -54,12 +71,17 @@
         没有命中条目——如实告知用户没查到，不要编造。
       </div>
 
+      <div v-if="result.degraded" class="notice">
+        向量索引未就绪（{{ result.vector ? result.vector.vectors + '/' + result.vector.chunks : '索引缺失' }}），
+        本次结果仅来自关键词通道，语义检索暂不可用。重跑 <code>tools/embed_build.py</code> 可恢复。
+      </div>
+
       <div v-for="h in (result.hits || [])" :key="h.chunk_id" class="rag-hit">
         <div class="rag-hit-head">
           <span class="rag-rank">#{{ h.rank }}</span>
           <span class="rag-title">{{ h.title }}</span>
           <span :class="['rag-mod', 'mod-' + h.module]">{{ h.module }}/{{ h.kind }}</span>
-          <span class="rag-score">{{ h.score }}</span>
+          <span class="rag-score">{{ h.rrf != null ? 'RRF ' + h.rrf : 'score ' + h.score }}</span>
         </div>
         <p class="rag-body">{{ h.body }}</p>
         <div class="rag-meta">
@@ -89,10 +111,13 @@ import { api } from '../api.js'
 const query = ref('')
 const module = ref('')
 const kind = ref('')
+const mode = ref('hybrid')
 const result = ref(null)
 const loading = ref(false)
 const err = ref('')
 const online = ref(true)
+const vectorInfo = ref(null)
+const vectorReady = ref(true)
 
 async function run() {
   if (!query.value.trim()) return
@@ -103,6 +128,7 @@ async function run() {
       q: query.value.trim(),
       module: module.value,
       kind: kind.value,
+      mode: mode.value,
       topK: 8,
       context: true,
     })
@@ -120,6 +146,15 @@ onMounted(async () => {
     online.value = s === 'online'
   } catch (e) {
     online.value = false
+  }
+  if (!online.value) return
+  try {
+    const h = await api('/api/htlb/rag/health')
+    vectorInfo.value = (h && h.vector) || null
+    vectorReady.value = !!(h && h.vector && h.vector.ready)
+  } catch (e) {
+    vectorInfo.value = null
+    vectorReady.value = false
   }
 })
 </script>
