@@ -1,0 +1,20 @@
+===== RESULT =====
+PASS 悬浮球可见
+PASS 菜单项数量=6
+PASS 按钮总数=7
+PASS 智能问答标签
+PASS 决策记录标签
+PASS 问答抽屉打开
+PASS 状态徽标-在线
+PASS 模型名展示
+PASS 用户消息上屏
+PASS 智能体回复上屏
+PASS 引用来源渲染
+PASS 工具徽章渲染
+PASS 耗时展示
+PASS Esc关闭抽屉
+PASS 悬浮球回归
+PASS SPA路由到/decisions
+PASS 路由后悬浮球仍在
+
+----- exit=0 -----

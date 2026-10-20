@@ -59,7 +59,7 @@ export default function Decisions() {
     setListErr('')
     try {
       const r = (await requestApi('/api/htlb/decisions', { headers: anonHeaders(), params: { limit: 50 } })) || []
-      setRows(r)
+      setRows(Array.isArray(r) ? r : [])
     } catch (x) {
       setListErr('加载失败：' + (x as Error).message)
     } finally {

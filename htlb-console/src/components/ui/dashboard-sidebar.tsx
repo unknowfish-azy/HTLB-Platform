@@ -54,7 +54,7 @@ export const htlbNavGroups: NavGroupData[] = [
   {
     heading: '知识库',
     items: [
-      { id: 'bazi', title: '八字排盘', icon: Compass },
+      { id: 'qimen', title: '奇门排盘', icon: Compass },
       { id: 'rag', title: 'RAG 检索', icon: Database },
     ],
   },

@@ -8,13 +8,14 @@ import {
   SidebarOpenIcon,
   defaultBrand,
 } from './components/ui/dashboard-sidebar'
+import AgentFab from './components/agent-fab'
 
 // 路由 path → 侧栏导航 id（用于高亮与面包屑）
 function routeToNavId(pathname: string): string {
   if (pathname.startsWith('/decisions')) return 'decisions'
   if (pathname.startsWith('/calc')) return 'calculators'
   if (pathname.startsWith('/radar')) return 'radar'
-  if (pathname.startsWith('/bazi')) return 'bazi'
+  if (pathname.startsWith('/qimen')) return 'qimen'
   if (pathname.startsWith('/rag')) return 'rag'
   return 'home'
 }
@@ -35,7 +36,7 @@ export default function AppLayout() {
       decisions: '/decisions',
       calculators: '/calc',
       radar: '/radar',
-      bazi: '/bazi',
+      qimen: '/qimen',
       rag: '/rag',
     }
     if (map[id]) {
@@ -129,6 +130,8 @@ export default function AppLayout() {
           navigate(q ? `/?q=${encodeURIComponent(q)}` : '/')
         }}
       />
+
+      <AgentFab />
     </div>
   )
 }
