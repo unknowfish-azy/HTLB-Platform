@@ -382,6 +382,55 @@ manifest["modules"]["C"] = {
 }
 
 # ==========================================================
+# D 模块：五行卦象（倪海厦天纪体系）
+# 由 tools/normalize_nihaixia.py 产出；此处只登记进 MANIFEST
+# ==========================================================
+pD = os.path.join(NORM, "D_wuxing_gua.json")
+if os.path.exists(pD):
+    D = json.load(open(pD, encoding="utf-8"))
+    manifest["sources"].append({
+        "module": "D", "name": D["name"], "upstream": D["upstream"]["repo"],
+        "license": D["upstream"]["license"],
+        "commit": D["upstream"]["commit"], "commit_time": D["upstream"]["commit_time"],
+        "records": D["stats"]["total_records"], "files": os.path.relpath(pD, ROOT),
+    })
+    manifest["modules"]["D"] = {
+        "file": "normalized/D_wuxing_gua.json",
+        "records": "%d 主星 / %d 宫位 / %d 卦 / %d 地理要" % (
+            D["stats"]["stars"], D["stats"]["palaces"],
+            D["stats"]["hexagrams"], D["stats"]["geomancy"]),
+        "用途": "五行层：五行配星、六十四卦人事应用、阳宅地理",
+    }
+else:
+    log("  [WARN] 未找到 D_wuxing_gua.json，跳过 D 模块登记")
+    log("         如需 D 模块：python tools/normalize_nihaixia.py")
+
+# ==========================================================
+# Q 模块：奇门遁甲上游仓库落地（非归一化语料，仅登记来源）
+# 奇门排盘是确定性计算，已落地为 Java 薄代理 + Python 引擎，
+# 不进入 RAG 检索语料；此处只登记上游仓库与校验证据。
+# ==========================================================
+pQ = os.path.join(ROOT, "datasets", "UPSTREAM_QIMEN.json")
+if os.path.exists(pQ):
+    Q = json.load(open(pQ, encoding="utf-8"))
+    manifest["sources"].append({
+        "module": "Q", "name": Q["name"],
+        "upstream": [r["url"] for r in Q["repos"].values()],
+        "license": "qfdk/qimen=MIT, oceanjustinlin/qimen=MIT, dglijin-oss/qimen-dunjia=MIT, 其余未声明",
+        "commit": {k: v["commit"] for k, v in Q["repos"].items()},
+        "records": 0,
+        "files": "datasets/raw/{5 个奇门遁甲上游仓库}",
+        "note": "奇门为确定性计算模块，不进 RAG；见 docs/qimen-module.md",
+    })
+    manifest["modules"]["Q"] = {
+        "file": "raw/ (5 个奇门遁甲上游仓库整仓保留) + UPSTREAM_QIMEN.json",
+        "records": "5 仓库（1 个已实跑校验通过，4 个仅落地）",
+        "用途": "奇门层：排盘引擎上游来源（计算走 Java+Python，非检索）",
+    }
+else:
+    log("  [WARN] 未找到 datasets/UPSTREAM_QIMEN.json，跳过 Q 模块登记")
+
+# ==========================================================
 # MANIFEST
 # ==========================================================
 manifest["fusion_ready"] = {

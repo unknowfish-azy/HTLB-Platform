@@ -285,6 +285,91 @@ def build_C(data):
     return chunks
 
 
+def build_D(data):
+    """五行卦象（倪海厦天纪体系）：十四主星 / 十二宫位 / 六十四卦 / 地理五要。
+
+    粒度：一星/一宫/一卦/一要 一个 chunk，保证检索粒度细、可单条引用。
+    """
+    chunks = []
+    src = "nihaixia (jangviktor-web)"
+    lic = "MulanPSL-2.0（README 声明；仓库内无 LICENSE 文件，需核实）"
+
+    # 能力清单
+    caps = data.get("capabilities", {})
+    if caps:
+        body = "\n".join(f"{k}：{clean(v)}" for k, v in caps.items())
+        chunks.append({
+            "chunk_id": "D:CAP:001", "module": "D", "kind": "capability",
+            "source": src, "license": lic,
+            "title": "五行卦象能力清单（五行配星 / 六十四卦 / 阳宅 / 地理五要）",
+            "body": body,
+            "meta": {"upstream": data["upstream"]["repo"],
+                     "commit": data["upstream"]["commit"]},
+        })
+
+    # 十四主星
+    stars = (data.get("tables") or {}).get("十四主星", {})
+    for i, (name, v) in enumerate(stars.items(), 1):
+        chunks.append({
+            "chunk_id": "D:STAR:%02d" % i, "module": "D", "kind": "wuxing_star",
+            "source": src, "license": lic,
+            "title": "十四主星 · %s（五行：%s）" % (name, v.get("五行", "")),
+            "body": "紫微斗数十四主星：%s。五行属%s。特性：%s。" % (
+                name, v.get("五行", ""), v.get("特性", "")),
+            "meta": {"name": name, "wuxing": v.get("五行", ""),
+                     "feature": v.get("特性", "")},
+        })
+
+    # 十二宫位
+    palaces = (data.get("tables") or {}).get("十二宫位", {})
+    for i, (name, v) in enumerate(palaces.items(), 1):
+        chunks.append({
+            "chunk_id": "D:PALACE:%02d" % i, "module": "D", "kind": "palace",
+            "source": src, "license": lic,
+            "title": "十二宫位 · %s" % name,
+            "body": "紫微斗数十二宫位：%s。主管：%s。" % (name, v.get("主管", "")),
+            "meta": {"name": name, "governs": v.get("主管", "")},
+        })
+
+    # 六十四卦
+    for h in data.get("hexagrams", []):
+        no = int(h.get("no", 0))
+        chunks.append({
+            "chunk_id": "D:GUA:%02d" % no, "module": "D", "kind": "hexagram",
+            "source": src, "license": lic,
+            "title": "第%d卦 %s（%s）" % (no, h.get("name", ""), h.get("symbol", "")),
+            "body": "易经第%d卦 %s，卦象 %s。倪师人间道人事应用：%s。" % (
+                no, h.get("name", ""), h.get("symbol", ""), h.get("usage", "")),
+            "meta": {"no": no, "name": h.get("name", ""), "symbol": h.get("symbol", ""),
+                     "usage": h.get("usage", "")},
+        })
+
+    # 地理五要
+    geomancy = (data.get("tables") or {}).get("地理五要", {})
+    for i, (name, v) in enumerate(geomancy.items(), 1):
+        chunks.append({
+            "chunk_id": "D:GEO:%02d" % i, "module": "D", "kind": "geomancy",
+            "source": src, "license": lic,
+            "title": "地理五要 · %s" % name,
+            "body": "天纪·地脉道地理五要：%s——%s。" % (name, v),
+            "meta": {"name": name, "desc": v},
+        })
+
+    # 专题段落
+    for i, (title, body) in enumerate((data.get("notes") or {}).items(), 1):
+        b = clean(body)
+        if not b:
+            continue
+        chunks.append({
+            "chunk_id": "D:NOTE:%02d" % i, "module": "D", "kind": "note",
+            "source": src, "license": lic,
+            "title": title,
+            "body": b,
+            "meta": {"topic": title},
+        })
+    return chunks
+
+
 # ---------------------------------------------------------------- 建库
 
 SCHEMA = """
@@ -333,6 +418,7 @@ def main():
         ("A", "A_lifeguide.json", build_A, "人生哲学 / 高性价比人生指南"),
         ("B", "B_sbti.json", build_B, "SBTI 赛博人格测试"),
         ("C", "C_bazi.json", build_C, "八字命理常量表"),
+        ("D", "D_wuxing_gua.json", build_D, "五行卦象（倪海厦天纪体系）"),
     ]
 
     all_chunks = []

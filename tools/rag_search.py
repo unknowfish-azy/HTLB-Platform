@@ -5,7 +5,7 @@ HTLB RAG 检索接口
 关键词通道（FTS5 + 中文 bigram + BM25）。零第三方依赖，可被智能体直接 import。
 
 命令行:
-    python tools/rag_search.py "查询词" [-k 5] [--module A] [--kind entry] [--grade A]
+    python tools/rag_search.py "查询词" [-k 5] [--module A]  # 模块可选 A/B/C/D [--kind entry] [--grade A]
     python tools/rag_search.py "查询词" --json
     python tools/rag_search.py --stats
 
@@ -260,7 +260,7 @@ def main():
     ap = argparse.ArgumentParser(description="HTLB RAG 检索")
     ap.add_argument("query", nargs="?", help="查询词")
     ap.add_argument("-k", "--top-k", type=int, default=5)
-    ap.add_argument("--module", help="模块过滤 A/B/C，逗号分隔支持多个")
+    ap.add_argument("--module", help="模块过滤 A/B/C/D，逗号分隔支持多个")
     ap.add_argument("--kind", help="类型过滤，如 entry / duanyu / personality_type")
     ap.add_argument("--grade", help="证据等级 A/B/C（仅模块 A）")
     ap.add_argument("--scope", help="口径：死亡率/时间/金钱/自由（仅模块 A）")

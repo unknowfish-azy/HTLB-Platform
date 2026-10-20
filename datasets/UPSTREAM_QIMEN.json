@@ -1,0 +1,66 @@
+{
+  "module": "Q",
+  "name": "奇门遁甲上游仓库（空间概率分布溯源落地）",
+  "purpose": "候选上游仓库整仓落地，用于替代缺陷实现 chinese-metaphysics-skills/qimen-pan-skill",
+  "source_report": "88-奇门遁甲-逆向溯源报告.md §2.2 / §6",
+  "source_report_path": "E:\\Projects\\HTLB-Platform\\88-奇门遁甲-逆向溯源报告.md",
+  "verification_report": "tools/_qimen_upstream_verify.log",
+  "repos": {
+    "qfdk-qimen": {
+      "url": "https://github.com/qfdk/qimen",
+      "full_name": "qfdk/qimen",
+      "license": "MIT",
+      "commit": "1d0d1c5b39755e67525a11e68bab9b73baae1937",
+      "commit_time": "2026-09-27T09:06:49+02:00",
+      "files": 57,
+      "role": "报告推荐落地方案（转盘排法），qimen_api.py 的算法来源"
+    },
+    "kentang2017-kinqimen": {
+      "url": "https://github.com/kentang2017/kinqimen",
+      "full_name": "kentang2017/kinqimen",
+      "license": "未声明",
+      "commit": "44eff63fd18e5f42b558de5c674e853fb5da6618",
+      "commit_time": "2026-10-14T10:33:51+08:00",
+      "files": 40,
+      "role": "日家/拆补置闰时家/刻家，算法覆盖最全，已实跑校验"
+    },
+    "FANzR-arch-Numerologist_skills": {
+      "url": "https://github.com/FANzR-arch/Numerologist_skills",
+      "full_name": "FANzR-arch/Numerologist_skills",
+      "license": "未声明",
+      "commit": "53ab46e7856e8e07a8de8ea96a2d93ed6694bedf",
+      "commit_time": "2026-10-16T20:01:11+08:00",
+      "files": 52,
+      "role": "防 LLM 幻觉框架（含奇门/紫微），仅落地未实跑"
+    },
+    "oceanjustinlin-qimen": {
+      "url": "https://github.com/oceanjustinlin/qimen",
+      "full_name": "oceanjustinlin/qimen",
+      "license": "MIT",
+      "commit": "366899f7f27d5d2ef697aa4c8fb25abf28a138c9",
+      "commit_time": "2026-09-11T15:05:53+08:00",
+      "files": 473,
+      "role": "AI 起局+局势分析+可视化，仅落地未实跑；含 bazi 子模块"
+    },
+    "dglijin-oss-qimen-dunjia": {
+      "url": "https://github.com/dglijin-oss/qimen-dunjia",
+      "full_name": "dglijin-oss/qimen-dunjia",
+      "license": "MIT",
+      "commit": "ccd8b1a39abc1700f248de5e5811f3b988439c20",
+      "commit_time": "2026-06-02T15:18:12+08:00",
+      "files": 34,
+      "role": "与 chinese-metaphysics-skills/qimen-pan-skill 三个脚本 SHA256 完全相同，即同一份缺陷实现"
+    }
+  },
+  "submodule": {
+    "path": "datasets/raw/oceanjustinlin-qimen/bazi",
+    "url": "https://github.com/china-testing/bazi",
+    "commit": "7150d5b6fba5e563dd0751b957dc990bb84ab6f0"
+  },
+  "verification": {
+    "qfdk_qimen_vs_lunar_python": "10 盘 × 69 项 = 690 项比对，0 项不一致",
+    "kinqimen_vs_lunar_python": "四柱/节气/阴遁6局 三方一致",
+    "local_defect_reproduced": "chinese-metaphysics-skills/qimen-pan-skill 的 5 项缺陷全部复现"
+  },
+  "note": "奇门排盘为确定性计算，已落地为 Java 薄代理 + Python 引擎（见 docs/qimen-module.md）。本清单仅登记上游仓库来源，不作为 RAG 检索语料。"
+}

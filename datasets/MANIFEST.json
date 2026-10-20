@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-20 17:05:00",
+  "generated_at": "2026-10-20 18:48:17",
   "root": "E:\\Projects\\HTLB-Platform",
   "sources": [
     {
@@ -39,8 +39,17 @@
     },
     {
       "module": "D",
+      "name": "五行卦象（倪海厦《天纪》体系）",
+      "upstream": "https://github.com/jangviktor-web/nihaixia",
+      "license": "MulanPSL-2.0（README 声明；仓库内未见 LICENSE 文件，商用前需自行核实）",
+      "commit": "2c0b95b42d583eb1146bd9ca5cdfbfb1b07d14b5",
+      "commit_time": "2026-10-15T08:02:47+08:00",
+      "records": 97,
+      "files": "datasets\\normalized\\D_wuxing_gua.json"
+    },
+    {
+      "module": "Q",
       "name": "奇门遁甲上游仓库（空间概率分布溯源落地）",
-      "source_report": "88-奇门遁甲-逆向溯源报告.md §2.2 (仓库根目录)",
       "upstream": [
         "https://github.com/qfdk/qimen",
         "https://github.com/kentang2017/kinqimen",
@@ -48,7 +57,7 @@
         "https://github.com/oceanjustinlin/qimen",
         "https://github.com/dglijin-oss/qimen-dunjia"
       ],
-      "license": "qfdk/qimen=MIT, oceanjustinlin/qimen=MIT, dglijin-oss/qimen-dunjia=MIT, kentang2017/kinqimen=未声明, FANzR-arch/Numerologist_skills=未声明",
+      "license": "qfdk/qimen=MIT, oceanjustinlin/qimen=MIT, dglijin-oss/qimen-dunjia=MIT, 其余未声明",
       "commit": {
         "qfdk-qimen": "1d0d1c5b39755e67525a11e68bab9b73baae1937",
         "kentang2017-kinqimen": "44eff63fd18e5f42b558de5c674e853fb5da6618",
@@ -57,8 +66,8 @@
         "dglijin-oss-qimen-dunjia": "ccd8b1a39abc1700f248de5e5811f3b988439c20"
       },
       "records": 0,
-      "files": "datasets\\raw\\{qfdk-qimen,kentang2017-kinqimen,FANzR-arch-Numerologist_skills,oceanjustinlin-qimen,dglijin-oss-qimen-dunjia}",
-      "note": "候选上游落地，未归一化；用于替代缺陷实现 chinese-metaphysics-skills/qimen-pan-skill（报告 §4 实测节气/干支错误）。子模块 oceanjustinlin-qimen/bazi@7150d5b6fba5e563dd0751b957dc990bb84ab6f0 已 init"
+      "files": "datasets/raw/{5 个奇门遁甲上游仓库}",
+      "note": "奇门为确定性计算模块，不进 RAG；见 docs/qimen-module.md"
     }
   ],
   "modules": {
@@ -78,9 +87,14 @@
       "用途": "先天层：五行、喜用神、先天天赋与短板、大运流年"
     },
     "D": {
-      "file": "raw/ (5 个奇门遁甲上游仓库整仓保留)",
-      "records": "5 仓库 / 492 文件 / 约 19.9 MB",
-      "用途": "奇门层：排盘实现源头（优先 qfdk/qimen 与 kentang2017/kinqimen）"
+      "file": "normalized/D_wuxing_gua.json",
+      "records": "14 主星 / 12 宫位 / 64 卦 / 5 地理要",
+      "用途": "五行层：五行配星、六十四卦人事应用、阳宅地理"
+    },
+    "Q": {
+      "file": "raw/ (5 个奇门遁甲上游仓库整仓保留) + UPSTREAM_QIMEN.json",
+      "records": "5 仓库（1 个已实跑校验通过，4 个仅落地）",
+      "用途": "奇门层：排盘引擎上游来源（计算走 Java+Python，非检索）"
     }
   },
   "fusion_ready": {

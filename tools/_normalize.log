@@ -2,10 +2,10 @@
 [A] 高性价比人生指南
 ========================================================================
   entries=765  sections=34
-  entry keys: ['entry_no', 'title', 'cost_label', 'cost_money', 'cost_time', 'cost_will', 'ratio', 'scope', 'cost_text', 'plain', 'gain', 'grade', 'sources', 'note', 'is_dispute', 'extra_fields', 'section_no', 'section_title', 'entry_key', 'commit_hash', 'synced_at']
+  entry keys: ['entry_no', 'title', 'cost_label', 'cost_money', 'cost_time', 'cost_will', 'ratio', 'scope', 'audience', 'cost_text', 'plain', 'gain', 'grade', 'sources', 'note', 'is_dispute', 'extra_fields', 'section_no', 'section_title', 'entry_key', 'commit_hash', 'synced_at', 'cost_score', 'value_tier', 'urls', 'xrefs', 'todo']
   section keys: ['section_no', 'title', 'intro', 'file_name', 'entry_count', 'commit_hash', 'synced_at']
   section_no field in entry: section_no
-  [OK] E:\Projects\HTLB-Platform\datasets\normalized\A_lifeguide.json  (2.51 MB)
+  [OK] E:\Projects\HTLB-Platform\datasets\normalized\A_lifeguide.json  (2.73 MB)
   grades={'A': 495, 'B': 218, 'C': 52}
 
 ========================================================================
