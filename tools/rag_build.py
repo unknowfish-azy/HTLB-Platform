@@ -334,14 +334,16 @@ def build_D(data):
     # 六十四卦
     for h in data.get("hexagrams", []):
         no = int(h.get("no", 0))
+        name = h.get("name", "")
+        alias = h.get("alias", "")
         chunks.append({
             "chunk_id": "D:GUA:%02d" % no, "module": "D", "kind": "hexagram",
             "source": src, "license": lic,
-            "title": "第%d卦 %s（%s）" % (no, h.get("name", ""), h.get("symbol", "")),
-            "body": "易经第%d卦 %s，卦象 %s。倪师人间道人事应用：%s。" % (
-                no, h.get("name", ""), h.get("symbol", ""), h.get("usage", "")),
-            "meta": {"no": no, "name": h.get("name", ""), "symbol": h.get("symbol", ""),
-                     "usage": h.get("usage", "")},
+            "title": "第%d卦 %s（%s）" % (no, name, alias),
+            "body": "易经第%d卦 %s，卦象 %s，又称 %s。倪师人间道人事应用：%s。" % (
+                no, name, h.get("symbol", ""), alias, h.get("usage", "")),
+            "meta": {"no": no, "name": name, "alias": alias,
+                     "symbol": h.get("symbol", ""), "usage": h.get("usage", "")},
         })
 
     # 地理五要

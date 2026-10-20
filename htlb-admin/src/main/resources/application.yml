@@ -31,6 +31,13 @@ htlb:
     token: ${HTLB_QIMEN_TOKEN:}
     connect-timeout-ms: ${HTLB_QIMEN_CONNECT_TIMEOUT:2000}
     read-timeout-ms: ${HTLB_QIMEN_READ_TIMEOUT:15000}
+  # RAG 检索薄代理（检索在本地 Python 服务 tools/rag_server.py 完成）
+  rag:
+    enabled: ${HTLB_RAG_ENABLED:true}
+    url: ${HTLB_RAG_URL:http://127.0.0.1:5101}
+    token: ${HTLB_RAG_TOKEN:}
+    connect-timeout-ms: ${HTLB_RAG_CONNECT_TIMEOUT:2000}
+    read-timeout-ms: ${HTLB_RAG_READ_TIMEOUT:30000}
 
 # 开发环境配置
 server:

@@ -127,6 +127,11 @@ def build_match(query: str, max_tokens: int = 60) -> str:
 
     用 OR 而非 AND：bigram 序列天然重叠，AND 会因漏掉一个 bigram 而零召回，
     OR 则靠 BM25 排序让命中更多词条的 chunk 自然靠前。
+
+    除 bigram 外，对连续中文段额外补**单字** token：
+    正文常把词拆开（如「第1卦 乾为天」里「乾」「卦」被数字隔断），
+    只靠 bigram 会零召回（实测查「乾卦」命中 0）。补单字后靠 BM25 排序，
+    含完整词的 chunk 仍排在前面。
     """
     toks = []
     for t in bigram(query).split():
@@ -137,6 +142,11 @@ def build_match(query: str, max_tokens: int = 60) -> str:
         if len(t) == 2 and t[0] in _STOP and t[1] in _STOP:
             continue
         toks.append(t)
+    # 补单字：对连续中文段逐字加入（去重、去停用词）
+    for seg in re.findall(r"[\u4e00-\u9fff]{2,}", query):
+        for ch in seg:
+            if ch not in _STOP and ch not in toks:
+                toks.append(ch)
     if not toks:
         return None
     toks = toks[:max_tokens]

@@ -83,7 +83,7 @@ def _duanyu_queries(r: dict):
 
 def build_agent_context(birth, gender="male", lng=None, city=None,
                         question=None, topk_dy=4, topk_life=5,
-                        grade=None, lang="zh"):
+                        topk_gua=3, grade=None, lang="zh"):
     """装配完整上下文。返回 (命盘文本, 上下文字符串)。"""
     r = paipan(birth, gender=gender, longitude=lng, city=city)
     pan_text = to_text(r, verbose=True)
@@ -145,7 +145,24 @@ def build_agent_context(birth, gender="male", lng=None, city=None,
                     lines.append(f"    出处：{str(m['sources'])[:120]}")
             blocks.extend(lines)
 
-    blocks.extend(["", "## 四、请回答", "",
+    # ---- 五行卦象参照（D 模块，倪师《天纪》观点）
+    if question:
+        dq = clean_query(question)
+        gua, seen_g = [], set()
+        for h in search(dq, module="D", top_k=topk_gua):
+            if h["chunk_id"] in seen_g:
+                continue
+            seen_g.add(h["chunk_id"])
+            gua.append(h)
+        if gua:
+            lines = ["", "## 四、五行卦象参照（倪师《天纪》观点，非客观事实）", "",
+                     "以下为传统术数的人事参照，仅供文化对照，不得当作事实或决策依据：", ""]
+            for h in gua[:topk_gua]:
+                lines.append(f"- [{h['chunk_id']}] {h['title']}")
+                lines.append(f"    {h['body'][:200]}")
+            blocks.extend(lines)
+
+    blocks.extend(["", "## 五、请回答", "",
                    f"用户问题：{question or '（未提出具体问题，请给出命盘解读）'}", "",
                    "要求：先复述命盘关键结论，再结合断语与人生策略作答；"
                    "每一条判断都要能追溯到上面的编号。"])

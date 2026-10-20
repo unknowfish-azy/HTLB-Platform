@@ -77,6 +77,17 @@ def section(text, start_pat, end_pat):
     return text[a.start():a.end()] + (rest[:b.start()] if b else rest)
 
 
+def _gua_alias(name: str) -> str:
+    """卦名 → 口语简称。
+
+    八纯卦（卦名含「为」，如 乾为天/坤为地）取**首字**：乾卦、坤卦…
+    其余六十四卦取**末字**：地天泰→泰卦、水雷屯→屯卦、火水未济→济卦。
+    """
+    if "为" in name:
+        return name[0] + "卦"
+    return name[-1] + "卦"
+
+
 def parse_table_rows(seg):
     """解析 markdown 表格数据行（跳过表头与分隔行）"""
     rows = []
@@ -144,6 +155,9 @@ def main():
             "name": cells[1].replace("*", "").strip(),
             "symbol": cells[2].strip(),
             "usage": cells[3].strip(),
+            # 卦名口语简称：八纯卦（含「为」）取首字，其余取末字
+            #   乾为天→乾卦 / 坤为地→坤卦 / 地天泰→泰卦 / 水雷屯→屯卦
+            "alias": _gua_alias(cells[1].replace("*", "").strip()),
         })
     w("[3] 六十四卦：%d 条" % len(hexagrams))
 
