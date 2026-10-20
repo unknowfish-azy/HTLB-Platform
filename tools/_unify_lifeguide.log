@@ -1,5 +1,5 @@
 ==========================================================================
-人生指南数据统一 —— 写入模式
+人生指南数据统一 —— 校验模式
 ==========================================================================
 
 [1] 从上游重建规范源
@@ -13,24 +13,4 @@
   库中缺失 0 个；字段不一致 0 个
   → 字段一致
 
-[4] 写规范源 data/
-  [OK] E:\Projects\HTLB-Platform\data\htlb_entries.json  (2.76 MB)
-  [OK] E:\Projects\HTLB-Platform\data\htlb_sections.json
-  [OK] E:\Projects\HTLB-Platform\data\sync_meta.json
-
-[5] 写派生视图 datasets/normalized/
-  [OK] E:\Projects\HTLB-Platform\datasets\normalized\A_lifeguide.json  (2.73 MB)
-       grades={'A': 495, 'B': 218, 'C': 52}
-       ratio(收益档)={'大': 401, '中': 314, '小': 50}
-       value_tier(性价比档)={'极高': 122, '高': 344, '一般': 299}
-
-[6] 写派生视图 HTLB-Lab/out/
-  [OK] E:\Projects\HTLB-Lab\out\entries.json  (2.61 MB)
-  [OK] E:\Projects\HTLB-Lab\out\entries.csv  (2.30 MB)
-
-[7] 重生成 data/htlb_import.sql
-  [OK] E:\Projects\HTLB-Platform\data\htlb_import.sql  (2.51 MB)
-
-==========================================================================
-统一完成
-==========================================================================
+[CHECK] 未写盘

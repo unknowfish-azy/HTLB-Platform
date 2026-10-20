@@ -238,7 +238,7 @@ def main():
         w("\n[CHECK] 未写盘")
         io.open(os.path.join(ROOT, "tools", "_unify_lifeguide.log"), "w",
                 encoding="utf-8").write("\n".join(LOG))
-        return
+        return 1 if problems else 0
 
     w("\n[4] 写规范源 data/")
     write_canonical(sections, entries, meta)
@@ -257,6 +257,7 @@ def main():
     w("=" * 74)
     io.open(os.path.join(ROOT, "tools", "_unify_lifeguide.log"), "w",
             encoding="utf-8").write("\n".join(LOG))
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
