@@ -8,6 +8,7 @@ import Radar from './views/Radar.vue'
 import Mini from './views/Mini.vue'
 import Qimen from './views/Qimen.vue'
 import Rag from './views/Rag.vue'
+import Wuxing from './views/Wuxing.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -21,5 +22,6 @@ export default createRouter({
     { path: '/mini', name: 'mini', component: Mini },
     { path: '/qimen', name: 'qimen', component: Qimen },
     { path: '/rag', name: 'rag', component: Rag },
+    { path: '/wuxing', name: 'wuxing', component: Wuxing },
   ],
 })

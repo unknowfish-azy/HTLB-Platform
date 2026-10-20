@@ -12,6 +12,7 @@
         <router-link to="/mini">Mini</router-link>
         <router-link to="/qimen">奇门</router-link>
         <router-link to="/rag">RAG 检索</router-link>
+        <router-link to="/wuxing">五行人格</router-link>
         <a href="https://github.com/eternity4719/HowToLiveBetter" target="_blank" rel="noreferrer">上游仓库 ↗</a>
         <span class="sync-tag" v-if="stats">{{ stats.sections }} 节 · {{ stats.entries }} 条 · 同步 {{ syncDate }}</span>
       </nav>

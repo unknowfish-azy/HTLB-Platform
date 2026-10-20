@@ -38,6 +38,13 @@ htlb:
     token: ${HTLB_RAG_TOKEN:}
     connect-timeout-ms: ${HTLB_RAG_CONNECT_TIMEOUT:2000}
     read-timeout-ms: ${HTLB_RAG_READ_TIMEOUT:30000}
+  # 五行人格薄代理（推导在本地 Python 服务 tools/wuxing_server.py 完成）
+  wuxing:
+    enabled: ${HTLB_WUXING_ENABLED:true}
+    url: ${HTLB_WUXING_URL:http://127.0.0.1:5102}
+    token: ${HTLB_WUXING_TOKEN:}
+    connect-timeout-ms: ${HTLB_WUXING_CONNECT_TIMEOUT:2000}
+    read-timeout-ms: ${HTLB_WUXING_READ_TIMEOUT:30000}
 
 # 开发环境配置
 server:
