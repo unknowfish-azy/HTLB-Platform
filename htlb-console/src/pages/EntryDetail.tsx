@@ -14,6 +14,7 @@ type Entry = {
   isDispute?: boolean | number
   sectionNo?: string
   sectionTitle?: string
+  entryNo?: string
   plain?: string
   gain?: string
   costText?: string

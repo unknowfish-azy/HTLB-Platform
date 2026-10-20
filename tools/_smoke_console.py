@@ -1,20 +1,12 @@
-import urllib.request, time
-
-for i in range(20):
-    try:
-        r = urllib.request.urlopen("http://127.0.0.1:5177/", timeout=3)
-        body = r.read().decode("utf-8", "replace")
-        print("HTTP", r.status, "len", len(body))
-        print(body[:400])
-        break
-    except Exception as e:
-        print("wait", i, repr(e)[:120])
-        time.sleep(1.5)
-else:
-    print("NOT UP")
-
+import urllib.request, sys
+url = "http://localhost:5177/"
 try:
-    c = urllib.request.urlopen("http://127.0.0.1:5177/src/main.tsx", timeout=5)
-    print("main.tsx HTTP", c.status, "len", len(c.read()))
+    with urllib.request.urlopen(url, timeout=5) as r:
+        body = r.read().decode("utf-8", "replace")
+        print("HTTP", r.status)
+        print("has #root div:", 'id="root"' in body)
+        print("has main.tsx script:", 'src/main.tsx' in body or '/src/main.tsx' in body)
 except Exception as e:
-    print("main.tsx ERR", repr(e)[:200])
+    print("SMOKE FAILED:", e)
+    sys.exit(1)
+sys.exit(0)

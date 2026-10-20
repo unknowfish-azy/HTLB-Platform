@@ -11,8 +11,8 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.52 0.13 156);
+  --primary-foreground: oklch(0.985 0.01 156);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -115,4 +115,48 @@
       ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Microsoft YaHei",
       "PingFang SC", "Hiragino Sans GB", sans-serif;
   }
+}
+
+/* ===== HTLB 品牌组件类（纸张/绿墨） ===== */
+@layer components {
+  .ht-card { @apply bg-card border border-border/60 rounded-xl shadow-sm; }
+  .ht-btn { @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-[13px] font-medium transition-colors cursor-pointer; }
+  .ht-btn-primary { @apply bg-primary text-primary-foreground hover:opacity-90; }
+  .ht-btn-ghost { @apply text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5; }
+  .ht-btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .ht-btn:disabled { @apply opacity-50 cursor-not-allowed; }
+  .ht-input { @apply w-full rounded-md border border-input bg-background px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-ring/40; }
+  .ht-muted { @apply text-[13px] text-muted-foreground; }
+
+  .ht-grade { @apply inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[10px] font-semibold rounded; }
+  .ht-grade-a { @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300; }
+  .ht-grade-b { @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300; }
+  .ht-grade-c { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-500/20 dark:text-zinc-300; }
+
+  .ht-tag { @apply inline-flex items-center h-5 px-1.5 text-[10px] rounded bg-black/5 dark:bg-white/10 text-muted-foreground; }
+  .ht-tag-cost { @apply bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300; }
+
+  .ht-verify { @apply inline-flex items-center h-5 px-1.5 text-[10px] rounded font-medium; }
+  .ht-verify-verified { @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300; }
+  .ht-verify-reachable { @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300; }
+  .ht-verify-unverified { @apply bg-zinc-100 text-zinc-500 dark:bg-zinc-500/20 dark:text-zinc-300; }
+  .ht-verify-broken { @apply bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-300; }
+
+  .ht-status { @apply inline-flex items-center h-5 px-1.5 text-[10px] rounded font-medium; }
+  .ht-status-reviewed { @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300; }
+  .ht-status-pending { @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300; }
+
+  .ht-severity { @apply inline-flex items-center h-5 px-1.5 text-[10px] rounded font-medium; }
+  .ht-severity-high { @apply bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300; }
+  .ht-severity-medium { @apply bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300; }
+  .ht-severity-low { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-500/20 dark:text-zinc-300; }
+
+  .ht-kv { @apply flex flex-col gap-0.5 rounded-lg border border-border/60 bg-black/[0.02] dark:bg-white/[0.02] p-3; }
+  .ht-kv span { @apply text-[11px] text-muted-foreground; }
+  .ht-kv strong { @apply text-[14px] font-semibold; }
+
+  .ht-trace { @apply text-[12px] text-muted-foreground; }
+  .ht-trace li { @apply py-1 border-b border-border/40 last:border-0; }
+
+  .ht-link { @apply text-primary hover:underline; }
 }

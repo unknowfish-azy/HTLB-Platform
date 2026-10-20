@@ -35,7 +35,7 @@ const OUTCOMES: Record<string, string> = {
 }
 
 function money(v: number | null | undefined) {
-  if (v === null || v === undefined || v === '') return '—'
+  if (v === null || v === undefined) return '—'
   return Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 }
 

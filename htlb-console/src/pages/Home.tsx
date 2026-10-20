@@ -37,7 +37,6 @@ export default function Home() {
   const runSearch = async () => {
     setLoading(true)
     setErr('')
-    const qs = q ? { q } : {}
     if (q) setParams({ q }, { replace: true })
     else if (params.get('q')) setParams({}, { replace: true })
     try {
