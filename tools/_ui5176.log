@@ -1,15 +1,8 @@
 
-> htlb-ui@0.1.0 dev
-> vite
-
-
-  [32m[1mVITE[22m v6.4.4[39m  [2mready in [0m[1m5736[22m[2m[0m ms[22m
+  [32m[1mVITE[22m v6.4.4[39m  [2mready in [0m[1m540[22m[2m[0m ms[22m
 
   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5176[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5176[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.73.1:[1m5176[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.44.1:[1m5176[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.233.94:[1m5176[22m/[39m
-[2m16:53:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/router.js[22m
-[2m16:53:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.vue[22m
-[2m17:02:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/views/Mini.vue[22m

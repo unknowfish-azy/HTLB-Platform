@@ -40,6 +40,7 @@ datasets/raw/
 # ---------- 一次性取证/沙箱残留 ----------
 .tmp/
 *.log.bak
+*.err
 
 # ---------- 本地配置与密钥 ----------
 application-local.yml

@@ -6,6 +6,7 @@ import DecisionDetail from './views/DecisionDetail.vue'
 import Calculators from './views/Calculators.vue'
 import Radar from './views/Radar.vue'
 import Mini from './views/Mini.vue'
+import Qimen from './views/Qimen.vue'
 
 export default createRouter({
   history: createWebHistory(),
@@ -17,5 +18,6 @@ export default createRouter({
     { path: '/calc', name: 'calc', component: Calculators },
     { path: '/radar', name: 'radar', component: Radar },
     { path: '/mini', name: 'mini', component: Mini },
+    { path: '/qimen', name: 'qimen', component: Qimen },
   ],
 })

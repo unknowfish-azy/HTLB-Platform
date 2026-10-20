@@ -24,6 +24,13 @@ htlb:
     model: ${HTLB_MINI_MODEL:qwen3:1.7b}
     connect-timeout-ms: ${HTLB_MINI_CONNECT_TIMEOUT:2000}
     read-timeout-ms: ${HTLB_MINI_READ_TIMEOUT:120000}
+  # 奇门遁甲排盘薄代理（计算在本地 Python 服务 tools/qimen_server.py 完成）
+  qimen:
+    enabled: ${HTLB_QIMEN_ENABLED:true}
+    url: ${HTLB_QIMEN_URL:http://127.0.0.1:5100}
+    token: ${HTLB_QIMEN_TOKEN:}
+    connect-timeout-ms: ${HTLB_QIMEN_CONNECT_TIMEOUT:2000}
+    read-timeout-ms: ${HTLB_QIMEN_READ_TIMEOUT:15000}
 
 # 开发环境配置
 server:
