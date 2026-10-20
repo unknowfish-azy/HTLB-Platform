@@ -53,22 +53,27 @@ def main():
     print("== 3) _gather 上下文装配 ==")
     engine = M.MiniEngine()
     profile = {"birth": "1990-05-15 14:30", "gender": "male", "longitude": 116.4}
-    pan_text, chart, ev = engine._gather("今年适合换工作吗", profile)
+    pan_text, chart, ev, wx = engine._gather("今年适合换工作吗", profile)
     check("给了出生信息则产出命盘文本", bool(pan_text), "len=%d" % len(pan_text or ""))
     check("产出命盘摘要 chart", isinstance(chart, dict))
+    check("产出五行人格 wuxing", isinstance(wx, dict) and wx.get("day_master_wuxing"),
+          "日主五行=%s" % ((wx or {}).get("day_master_wuxing")))
     check("检索产出引用", len(ev) > 0, "%d 条" % len(ev))
     need = {"id", "rank", "module", "title", "source", "license", "cite", "snippet"}
     check("引用字段完整", all(need <= set(c.keys()) for c in ev))
     check("引用模块在 A/B/C 内", all(c["module"] in ("A", "B", "C") for c in ev))
 
-    # 不给出生信息：不应有命盘，但人生策略检索仍在
-    pan2, chart2, ev2 = engine._gather("财运怎么样", None)
+    # 不给出生信息：不应有命盘与五行人格，但人生策略检索仍在
+    pan2, chart2, ev2, wx2 = engine._gather("财运怎么样", None)
     check("无出生信息则无命盘", not pan2 and chart2 is None)
+    check("无出生信息则无五行人格", wx2 is None)
     check("无出生信息仍有 A 模块引用", any(c["module"] == "A" for c in ev2))
 
     print("== 4) _compose 预算守卫 ==")
-    msgs, kept = engine._compose("今年适合换工作吗", [], pan_text, ev)
+    msgs, kept = engine._compose("今年适合换工作吗", [], pan_text, ev, wuxing=wx)
     check("至少含 system + 资料 + 提问", len(msgs) >= 3)
+    ctx = "\n".join(m["content"] for m in msgs)
+    check("上下文含五行人格段", "五行人格" in ctx)
     total = sum(len(m["content"]) for m in msgs)
     check("总字符数在预算内 (<=6200)", total <= 6200, "total=%d" % total)
     check("引用被截断到预算内", len(kept) <= len(ev))

@@ -255,6 +255,17 @@ SYSTEM_PROMPT = """你是「HTLB Mini」，一个本地微型命理与生活策�
 """
 
 
+def system_prompt(role_name=None):
+    """按聊天角色替换自称；未提供角色时回退默认「HTLB Mini」。
+
+    角色名只改人设自称，不改动数据边界与引用规则。
+    """
+    name = (role_name or "").strip()
+    if not name:
+        return SYSTEM_PROMPT
+    return SYSTEM_PROMPT.replace("「HTLB Mini」", "「%s」" % name, 1)
+
+
 # ------------------------------------------------------------------ 检索装配
 def clean_question(q):
     """洗掉问句里的口语噪声，避免低区分度 bigram 冲淡强特征词。"""
@@ -465,7 +476,7 @@ class MiniEngine(object):
         引用列表在这里就已经转成对外结构，后续所有环节只读它 ——
         模型返回的任何 citation 都不会被采纳。
         """
-        hits, pan_text, chart = [], None, None
+        hits, pan_text, chart, wuxing = [], None, None, None
 
         # 1) 排盘（确定性计算，只有给了出生时间才做）
         birth = (profile or {}).get("birth")
@@ -479,6 +490,12 @@ class MiniEngine(object):
             pan_text = pan["text"]
             raw = pan["raw"]
             chart = self._chart_summary(raw)
+            # 1.5) 五行人格（日主五行 -> 十四主星，复用已排好的命盘）
+            try:
+                import wuxing_persona as _WX
+                wuxing = _WX.persona_from_paipan(raw)
+            except Exception:
+                wuxing = None
             # 2) 用命盘结论反查断语（C 模块）
             duanyu = []
             for q in _duanyu_queries(raw):
@@ -507,7 +524,7 @@ class MiniEngine(object):
 
         # 4) 联网位：启用了才回填，未启用就返回 disabled，不进引用
         picked = _dedup(hits, MAX_CITATIONS)
-        return pan_text, chart, [_to_evidence(h, i + 1) for i, h in enumerate(picked)]
+        return pan_text, chart, [_to_evidence(h, i + 1) for i, h in enumerate(picked)], wuxing
 
     def _chart_summary(self, raw):
         """给前端用的命盘摘要，只取 UI 需要的字段。"""
@@ -527,13 +544,40 @@ class MiniEngine(object):
             },
         }
 
-    def _compose(self, message, history, pan_text, evidence):
+    def _compose(self, message, history, pan_text, evidence, wuxing=None, role_name=None):
         """在预算内拼出 messages。证据逐条贪心加入，超预算就停。"""
-        messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-        used = len(SYSTEM_PROMPT)
+        prompt = system_prompt(role_name)
+        messages = [{"role": "system", "content": prompt}]
+        used = len(prompt)
 
         if pan_text:
             block = "## 命盘（程序计算，不可篡改）\n\n" + _prefix(pan_text, 2_000)
+            used += len(block)
+            messages.append({"role": "user", "content": block})
+
+        if wuxing and wuxing.get("day_master_wuxing"):
+            ys = wuxing.get("yongshen") or {}
+            block = (
+                "## 五行人格（日主五行推导，属传统术数文化参照，不可作事实或诊断依据）\n\n"
+                "- 日主：%s（五行：%s）｜强弱：%s\n"
+                "- 喜用神：用 %s　喜 %s　忌 %s\n"
+                "- 五行分布：%s%s\n"
+                "- 对应主星（五行属 %s）：%s\n"
+                "- 意象：%s\n"
+                "- 建议：%s\n"
+            ) % (
+                wuxing["day_master"], wuxing["day_master_wuxing"],
+                wuxing.get("strength_label"),
+                ys.get("yong"), ys.get("xi"), ys.get("ji"),
+                " ".join("%s%d" % (w, (wuxing.get("wuxing_count") or {}).get(w, 0))
+                         for w in ("木", "火", "土", "金", "水")),
+                ("｜缺 " + "、".join(wuxing["missing_wuxing"]))
+                if wuxing.get("missing_wuxing") else "",
+                wuxing["day_master_wuxing"],
+                "；".join("%s——%s" % (s["name"], s["feature"])
+                          for s in (wuxing.get("matched_stars") or [])),
+                wuxing.get("image"), wuxing.get("hint"),
+            )
             used += len(block)
             messages.append({"role": "user", "content": block})
 
@@ -577,7 +621,7 @@ class MiniEngine(object):
         return out
 
     # -------------------------------------------------------------- 主流程
-    def chat(self, message, history=None, profile=None):
+    def chat(self, message, history=None, profile=None, role_name=None):
         started = time.time()
         if message is None or not str(message).strip():
             raise MiniError(400, "问题不能为空")
@@ -594,8 +638,9 @@ class MiniEngine(object):
             if not runtime["available"]:
                 raise MiniError(503, runtime["detail"])
 
-            pan_text, chart, evidence = self._gather(message, profile)
-            messages, evidence = self._compose(message, clean_history, pan_text, evidence)
+            pan_text, chart, evidence, wuxing = self._gather(message, profile)
+            messages, evidence = self._compose(message, clean_history, pan_text, evidence,
+                                               wuxing=wuxing, role_name=role_name)
 
             payload = {
                 "model": self.model,
@@ -619,6 +664,7 @@ class MiniEngine(object):
                 "provider": "mini",
                 "readOnly": True,
                 "chart": chart,
+                "wuxing": wuxing,
                 "citations": evidence,
                 "tools": [s["name"] for s in list_tools() if s.get("enabled")],
                 "usage": self._usage(raw),

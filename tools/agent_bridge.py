@@ -25,6 +25,7 @@ import argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fortune_api import paipan, to_text          # noqa: E402
 from rag_search import search, expand_query      # noqa: E402
+import wuxing_persona as WX                        # noqa: E402
 
 # 口语问句里的时间词 / 疑问语气词会生成大量低区分度 bigram，
 # 把「换工作」这类强特征词的 BM25 权重冲淡，导致召回跑偏。
@@ -162,9 +163,35 @@ def build_agent_context(birth, gender="male", lng=None, city=None,
                 lines.append(f"    {h['body'][:200]}")
             blocks.extend(lines)
 
-    blocks.extend(["", "## 五、请回答", "",
+    # ---- 五行人格（日主五行 -> 十四主星，复用已排好的命盘）
+    try:
+        wx = WX.persona_from_paipan(r)
+        if wx.get("day_master_wuxing"):
+            lines = ["", "## 五、五行人格（日主五行推导，非心理测评）", "",
+                     "以下由日主五行推导，属传统术数文化参照，不可作诊断依据：", ""]
+            lines.append("- 日主：%s（五行：%s）｜强弱：%s" % (
+                wx["day_master"], wx["day_master_wuxing"], wx["strength_label"]))
+            ys = wx["yongshen"]
+            lines.append("- 喜用神：用 %s　喜 %s　忌 %s（%s）" % (
+                ys.get("yong"), ys.get("xi"), ys.get("ji"), ys.get("method")))
+            lines.append("- 五行分布：%s%s" % (
+                " ".join("%s%d" % (w, wx["wuxing_count"][w])
+                         for w in ("木", "火", "土", "金", "水")),
+                ("｜缺 " + "、".join(wx["missing_wuxing"])) if wx["missing_wuxing"] else ""))
+            lines.append("- 对应主星（五行属 %s）：%s" % (
+                wx["day_master_wuxing"],
+                "；".join("%s——%s" % (s["name"], s["feature"]) for s in wx["matched_stars"])))
+            lines.append("- 意象：%s" % wx["image"])
+            lines.append("- 建议：%s" % wx["hint"])
+            blocks.extend(lines)
+    except Exception:
+        # 五行人格推导失败不影响其他段落
+        pass
+
+    blocks.extend(["", "## 六、请回答", "",
                    f"用户问题：{question or '（未提出具体问题，请给出命盘解读）'}", "",
-                   "要求：先复述命盘关键结论，再结合断语与人生策略作答；"
+                   "要求：先复述命盘关键结论，再结合断语、五行人格与人生策略作答；"
+                   "五行卦象与五行人格属传统术数文化参照，须明确标注、不得当作事实；"
                    "每一条判断都要能追溯到上面的编号。"])
     return pan_text, "\n".join(blocks)
 

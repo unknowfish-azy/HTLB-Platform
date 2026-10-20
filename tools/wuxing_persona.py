@@ -87,22 +87,11 @@ def _wuxing_count(si_zhu: dict) -> dict:
     return cnt
 
 
-def wuxing_persona(birth, gender="male", lng=None, city=None) -> dict:
-    """五行人格分析。
+def persona_from_paipan(r: dict) -> dict:
+    """从**已排好的命盘结果**推导五行人格。
 
-    参数
-    ----
-    birth   : 出生时间（str/datetime）
-    gender  : male/female
-    lng     : 经度（真太阳时修正）
-    city    : 城市名（查经度）
-
-    返回
-    ----
-    dict：日主、五行、主星特质、五行分布、生克、文化意象与建议
+    供 agent_bridge 复用（同一出生时间只排一次盘），避免重复计算。
     """
-    r = F.paipan(birth, gender=gender, longitude=lng, city=city)
-
     si_zhu = r.get("pillars") or {}
     day_master = r.get("day_master") or ""
     dm_wuxing = GAN_WUXING.get(day_master, "")
@@ -151,6 +140,24 @@ def wuxing_persona(birth, gender="male", lng=None, city=None) -> dict:
         },
         "caveat": "五行人格为传统术数的文化参照，非客观心理测评，不可作诊断依据",
     }
+
+
+def wuxing_persona(birth, gender="male", lng=None, city=None) -> dict:
+    """五行人格分析（独立入口）。
+
+    参数
+    ----
+    birth   : 出生时间（str/datetime）
+    gender  : male/female
+    lng     : 经度（真太阳时修正）
+    city    : 城市名（查经度）
+
+    返回
+    ----
+    dict：日主、五行、主星特质、五行分布、生克、文化意象与建议
+    """
+    r = F.paipan(birth, gender=gender, longitude=lng, city=city)
+    return persona_from_paipan(r)
 
 
 # --------------------------------------------------------------------------
