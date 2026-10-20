@@ -106,7 +106,7 @@ def parse_entry_block(lines):
                 fields[last] = fields[last] + joiner + line.strip()
 
     cost_label = label_raw
-    cost_money = cost_time = cost_will = ratio = scope = ""
+    cost_money = cost_time = cost_will = ratio = scope = audience = ""
     if label_raw:
         for kv in label_raw.split():
             if "=" in kv:
@@ -121,6 +121,8 @@ def parse_entry_block(lines):
                     ratio = v
                 elif k == "口径":
                     scope = v
+                elif k == "人群":
+                    audience = v
 
     unknown = {k: fields[k] for k in order if k not in KNOWN_FIELDS}
 
@@ -137,6 +139,7 @@ def parse_entry_block(lines):
         "cost_will": cost_will,
         "ratio": ratio,
         "scope": scope,
+        "audience": audience,
         "cost_text": fields.get("成本", ""),
         "plain": fields.get("说人话", ""),
         "gain": fields.get("收益", ""),
@@ -249,17 +252,17 @@ def gen_sql(sections, entries):
     for e in entries:
         out.append(
             "insert into htlb_entry (section_no, section_title, entry_no, entry_key, title, cost_label, "
-            "cost_money, cost_time, cost_will, ratio, scope, cost_text, plain, gain, grade, sources, note, "
+            "cost_money, cost_time, cost_will, ratio, scope, audience, cost_text, plain, gain, grade, sources, note, "
             "is_dispute, extra_fields, commit_hash, synced_at) values (\n"
             "  %d, '%s', %d, '%s', '%s', '%s',\n"
-            "  '%s', '%s', '%s', '%s', '%s',\n"
+            "  '%s', '%s', '%s', '%s', '%s', '%s',\n"
             "  '%s', '%s', '%s', '%s', '%s', '%s',\n"
             "  %d, '%s', '%s', now());"
             % (
                 e["section_no"], esc(e["section_title"]), e["entry_no"], e["entry_key"],
                 esc(e["title"]), esc(e["cost_label"]),
                 esc(e["cost_money"]), esc(e["cost_time"]), esc(e["cost_will"]),
-                esc(e["ratio"]), esc(e["scope"]),
+                esc(e["ratio"]), esc(e["scope"]), esc(e.get("audience", "")),
                 esc(e["cost_text"]), esc(e["plain"]), esc(e["gain"]), esc(e["grade"]),
                 esc(e["sources"]), esc(e["note"]),
                 e["is_dispute"],
@@ -297,6 +300,23 @@ def main():
 
     os.makedirs(DATA_DIR, exist_ok=True)
     sections, entries, meta = parse_book(args.repo if os.path.isdir(args.repo) else DEFAULT_REPO)
+
+    # 收敛到规范 schema（唯一收敛入口，与 tools/unify_lifeguide.py 共用）
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import lifeguide_schema as LS
+        entries = LS.enrich_entries(entries, sections,
+                                    commit_hash=meta.get("commit", ""),
+                                    synced_at=meta.get("synced_at", ""))
+        problems = LS.validate_entries(entries)
+        if problems:
+            print("规范校验未通过（%d 项），中止：" % len(problems), file=sys.stderr)
+            for p in problems[:10]:
+                print("  - " + p, file=sys.stderr)
+            return 1
+        print("规范校验通过：%d 条，entry_key 唯一 / 枚举合法" % len(entries))
+    except ImportError:
+        print("[WARN] 未找到 lifeguide_schema.py，写入原始条目（派生字段缺失）", file=sys.stderr)
 
     json.dump(sections, open(os.path.join(DATA_DIR, "htlb_sections.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)

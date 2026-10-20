@@ -21,6 +21,11 @@ dist/
 *.class
 *.jar
 *.war
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # ---------- 前端依赖 ----------
 node_modules/

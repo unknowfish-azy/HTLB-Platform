@@ -1,16 +1,9 @@
 
-> htlb-console@0.1.0 dev
-> vite --port 5177
-
-
-  [32m[1mVITE[22m v8.3.4[39m  [2mready in [0m[1m850[22m[2m[0m ms[22m
+  [32m[1mVITE[22m v8.3.4[39m  [2mready in [0m[1m607[22m[2m[0m ms[22m
 
   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5177[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5177[22m/[39m    [2m以太网 2[22m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.73.1:[1m5177[22m/[39m    [2mVMware Network Adap…[22m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.44.1:[1m5177[22m/[39m    [2mVMware Network Adap…[22m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.233.94:[1m5177[22m/[39m  [2mWLAN[22m
-[2m17:13:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/ui/dashboard-sidebar.tsx[22m
-[2m17:14:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/dashboard-demo.tsx, /src/index.css[22m
-[2m17:15:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.tsx[22m
-[2m17:15:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[2m17:31:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...

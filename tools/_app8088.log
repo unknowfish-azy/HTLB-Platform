@@ -317,3 +317,29 @@ Spring Boot Version: 4.1.0
 17:09:45.735 [schedule-pool-1] DEBUG c.h.s.m.S.selectOnlineByExpired - [debug,135] - ==> Parameters: 2026-10-20 16:39:45(String)
 17:09:45.753 [schedule-pool-1] DEBUG c.h.s.m.S.selectOnlineByExpired - [debug,135] - <==      Total: 0
 17:09:45.754 [schedule-pool-1] INFO  c.h.f.s.w.s.OnlineWebSessionManager - [validateSessions,165] - Finished invalidation session. No sessions were stopped.
+17:19:45.724 [schedule-pool-1] INFO  c.h.f.s.w.s.OnlineWebSessionManager - [validateSessions,100] - invalidation sessions...
+17:19:45.749 [schedule-pool-1] DEBUG c.h.s.m.S.selectOnlineByExpired - [debug,135] - ==>  Preparing: select sessionId, login_name, dept_name, ipaddr, login_location, browser, os, status, start_timestamp, last_access_time, expire_time, session_data from sys_user_online o WHERE o.last_access_time <= ? ORDER BY o.last_access_time ASC
+17:19:45.757 [schedule-pool-1] DEBUG c.h.s.m.S.selectOnlineByExpired - [debug,135] - ==> Parameters: 2026-10-20 16:49:45(String)
+17:19:45.760 [schedule-pool-1] DEBUG c.h.s.m.S.selectOnlineByExpired - [debug,135] - <==      Total: 0
+17:19:45.763 [schedule-pool-1] INFO  c.h.f.s.w.s.OnlineWebSessionManager - [validateSessions,165] - Finished invalidation session. No sessions were stopped.
+17:19:50.575 [http-nio-8088-exec-62] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - ==>  Preparing: select sessionId, login_name, dept_name, ipaddr, login_location, browser, os, status, start_timestamp, last_access_time, expire_time, session_data from sys_user_online where sessionId = ?
+17:19:50.601 [http-nio-8088-exec-62] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - ==> Parameters: 4B33E1190B00DB1BD702FDB6B31143A2(String)
+17:19:50.605 [http-nio-8088-exec-62] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - <==      Total: 0
+17:19:50.607 [http-nio-8088-exec-61] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - ==>  Preparing: select sessionId, login_name, dept_name, ipaddr, login_location, browser, os, status, start_timestamp, last_access_time, expire_time, session_data from sys_user_online where sessionId = ?
+17:19:50.607 [http-nio-8088-exec-61] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - ==> Parameters: 4B33E1190B00DB1BD702FDB6B31143A2(String)
+17:19:50.611 [http-nio-8088-exec-61] DEBUG c.h.s.m.S.selectOnlineById - [debug,135] - <==      Total: 0
+17:19:50.729 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectStats - [debug,135] - ==>  Preparing: select grade as grade, count(*) as cnt from htlb_entry group by grade
+17:19:50.736 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectStats - [debug,135] - ==> Parameters: 
+17:19:50.756 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectStats - [debug,135] - <==      Total: 3
+17:19:50.757 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectSections - [debug,135] - ==>  Preparing: select section_no, title, intro, file_name, entry_count, commit_hash, synced_at from htlb_section order by section_no
+17:19:50.758 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectSections - [debug,135] - ==> Parameters: 
+17:19:50.789 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectSections - [debug,135] - <==      Total: 34
+17:19:50.791 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries_COUNT - [debug,135] - ==>  Preparing: SELECT count(0) FROM htlb_entry e
+17:19:50.795 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries_COUNT - [debug,135] - ==> Parameters: 
+17:19:50.801 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries_COUNT - [debug,135] - <==      Total: 1
+17:19:50.803 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries - [debug,135] - ==>  Preparing: select e.id, e.section_no, e.section_title, e.entry_no, e.entry_key, e.title, e.cost_label, e.cost_money, e.cost_time, e.cost_will, e.ratio, e.scope, e.cost_text, e.plain, e.grade, e.is_dispute, e.synced_at from htlb_entry e order by e.section_no, e.entry_no LIMIT ?
+17:19:50.809 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries - [debug,135] - ==> Parameters: 20(Integer)
+17:19:50.819 [http-nio-8088-exec-61] DEBUG c.h.k.m.H.selectEntries - [debug,135] - <==      Total: 20
+17:19:50.820 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectEntries - [debug,135] - ==>  Preparing: select e.id, e.section_no, e.section_title, e.entry_no, e.entry_key, e.title, e.cost_label, e.cost_money, e.cost_time, e.cost_will, e.ratio, e.scope, e.cost_text, e.plain, e.grade, e.is_dispute, e.synced_at from htlb_entry e WHERE e.is_dispute = ? order by e.section_no, e.entry_no
+17:19:50.822 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectEntries - [debug,135] - ==> Parameters: 1(Integer)
+17:19:50.839 [http-nio-8088-exec-62] DEBUG c.h.k.m.H.selectEntries - [debug,135] - <==      Total: 88

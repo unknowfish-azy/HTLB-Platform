@@ -45,8 +45,11 @@ public class HtlbEntry implements Serializable
     /** 收益量级 大/中/小 */
     private String ratio;
 
-    /** 口径：死亡率/时间/钱/自由（四口径不可比） */
+    /** 口径：死亡率/时间/金钱/自由（四口径不可比） */
     private String scope;
+
+    /** 适用人群（上游「人群=」标签，可能为空） */
+    private String audience;
 
     /** 成本栏全文 */
     private String costText;
@@ -196,6 +199,16 @@ public class HtlbEntry implements Serializable
     public void setScope(String scope)
     {
         this.scope = scope;
+    }
+
+    public String getAudience()
+    {
+        return audience;
+    }
+
+    public void setAudience(String audience)
+    {
+        this.audience = audience;
     }
 
     public String getCostText()

@@ -20,7 +20,7 @@ import com.htlb.knowledge.service.IHtlbKnowledgeService;
  *
  * 接口约定（对应《高性价比人生指南》上游协议）：
  * - 数据只来自 book/*.md 的快照，回答不可引用书外数字；
- * - 四口径（scope: 死亡率/时间/钱/自由）分列展示，前端不得混排；
+ * - 四口径（scope: 死亡率/时间/金钱/自由）分列展示，前端不得混排；
  * - 每条结果带 grade（A/B/C）与 entryKey（section.no + entry.no），可指回原文。
  *
  * @author htlb
@@ -47,7 +47,7 @@ public class HtlbKnowledgeController extends BaseController
         return success(service.getSection(sectionNo));
     }
 
-    /** 条目列表：?sectionNo=&grade=A&costMoney=0&costTime=少&costWill=否&ratio=大&scope=死亡率&isDispute=1&pageNum=1&pageSize=20 */
+    /** 条目列表：?sectionNo=&grade=A&costMoney=0&costTime=少&costWill=否&ratio=大&scope=死亡率&audience=老人&isDispute=1&pageNum=1&pageSize=20 */
     @GetMapping("/entries")
     public TableDataInfo entries(HtlbEntry query)
     {
@@ -56,7 +56,7 @@ public class HtlbKnowledgeController extends BaseController
         return getDataTable(list);
     }
 
-    /** 全文检索：?q=安全带&grade=&scope=&pageNum=&pageSize= */
+    /** 全文检索：?q=安全带&grade=&scope=&audience=&pageNum=&pageSize= */
     @GetMapping("/search")
     public TableDataInfo search(@RequestParam(required = false) String q, HtlbEntry filter)
     {
