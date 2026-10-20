@@ -1,0 +1,26 @@
+== 1) 工具注册表 ==
+  PASS  返回 3 个工具  — 实际 3
+  PASS  含 paipan / rag_search / web_search
+  PASS  web_search 默认禁用
+  PASS  paipan 声明了 inputSchema
+== 2) status() 结构 ==
+  PASS  含 available/status/model
+== 3) _gather 上下文装配 ==
+  PASS  给了出生信息则产出命盘文本  — len=1006
+  PASS  产出命盘摘要 chart
+  PASS  检索产出引用  — 8 条
+  PASS  引用字段完整
+  PASS  引用模块在 A/B/C 内
+  PASS  无出生信息则无命盘
+  PASS  无出生信息仍有 A 模块引用
+== 4) _compose 预算守卫 ==
+  PASS  至少含 system + 资料 + 提问
+  PASS  总字符数在预算内 (<=6200)  — total=4507
+  PASS  引用被截断到预算内
+== 5) 查询扩展 ==
+  PASS  clean 去噪
+  PASS  expand 补词  — expanded='感情一直不顺 恋爱 分手 相亲 结婚 异地 表白 离婚 失恋 分开 介绍对象 认识人 约会 婚礼 领证 婚姻 婚育 异地'
+== 6) 端到端 chat（依赖本地模型）==
+  SKIP  本地模型离线（本地模型 qwen3:1.7b 尚未安装），跳过真实生成；服务层 503 路径已在前端/后端测试中覆盖。
+
+结果：17 通过 / 0 失败

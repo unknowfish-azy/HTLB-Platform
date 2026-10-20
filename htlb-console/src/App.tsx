@@ -1,0 +1,134 @@
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate, Outlet } from 'react-router-dom'
+import {
+  SidebarNav,
+  CommandPalette,
+  flatHtlbNav,
+  SidebarCloseIcon,
+  SidebarOpenIcon,
+  defaultBrand,
+} from './components/ui/dashboard-sidebar'
+
+// 路由 path → 侧栏导航 id（用于高亮与面包屑）
+function routeToNavId(pathname: string): string {
+  if (pathname.startsWith('/decisions')) return 'decisions'
+  if (pathname.startsWith('/calc')) return 'calculators'
+  if (pathname.startsWith('/radar')) return 'radar'
+  if (pathname.startsWith('/bazi')) return 'bazi'
+  if (pathname.startsWith('/rag')) return 'rag'
+  return 'home'
+}
+
+export default function AppLayout() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [isOpen, setIsOpen] = useState(true)
+  const [paletteOpen, setPaletteOpen] = useState(false)
+
+  const activeId = routeToNavId(location.pathname)
+  const activeItem = flatHtlbNav.find((i) => i.id === activeId)
+  const title = activeItem ? activeItem.title : 'HTLB'
+
+  const handleSelect = (id: string) => {
+    const map: Record<string, string> = {
+      home: '/',
+      decisions: '/decisions',
+      calculators: '/calc',
+      radar: '/radar',
+      bazi: '/bazi',
+      rag: '/rag',
+    }
+    if (map[id]) {
+      navigate(map[id])
+      return
+    }
+    if (id === 'settings') {
+      // 设置暂无独立页面，回首页占位
+      return
+    }
+    if (id === 'logout') {
+      // 当前为匿名本地标识，退出即清标识
+      localStorage.removeItem('htlb_anon_id')
+      navigate('/')
+    }
+  }
+
+  // ⌘K / Ctrl+K 打开命令面板
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  return (
+    <div className="flex h-screen w-full bg-background text-foreground overflow-hidden">
+      <div
+        className={`h-full transition-all duration-300 ease-in-out shrink-0 overflow-hidden bg-card/50 border-r border-border/50 ${
+          isOpen ? 'w-[260px] opacity-100' : 'w-0 opacity-0 border-none'
+        }`}
+      >
+        <SidebarNav
+          className="w-[260px] border-none bg-transparent"
+          activeId={activeId}
+          onSelect={handleSelect}
+        />
+      </div>
+
+      <div className="flex-1 flex flex-col min-w-0">
+        <header className="h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-1.5 rounded-md text-muted-foreground hover:bg-black/5 dark:hover:bg-white/5 hover:text-foreground transition-colors"
+              aria-label="切换侧栏"
+            >
+              {isOpen ? (
+                <SidebarCloseIcon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+              ) : (
+                <SidebarOpenIcon className="w-[18px] h-[18px]" strokeWidth={1.5} />
+              )}
+            </button>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span className="truncate">{defaultBrand.name}</span>
+              <span>/</span>
+              <span className="font-medium text-foreground truncate">{title}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setPaletteOpen(true)}
+              className="hidden md:flex items-center gap-2 h-8 w-64 px-2.5 rounded-md bg-black/5 dark:bg-white/5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <span>搜索条目…</span>
+              <kbd className="ml-auto inline-flex items-center justify-center h-5 px-1.5 text-[10px] font-mono bg-background/50 border border-border/50 rounded-[4px]">
+                ⌘K
+              </kbd>
+            </button>
+            <div className="w-8 h-8 bg-primary/10 rounded-full border border-primary/20 flex items-center justify-center text-[12px] font-semibold text-primary">
+              {defaultBrand.name.charAt(0)}
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <Outlet />
+        </main>
+      </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onSubmit={(q) => {
+          setPaletteOpen(false)
+          navigate(q ? `/?q=${encodeURIComponent(q)}` : '/')
+        }}
+      />
+    </div>
+  )
+}

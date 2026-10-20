@@ -1,0 +1,55 @@
+========================================================================
+[A] 高性价比人生指南
+========================================================================
+  entries=765  sections=34
+  entry keys: ['entry_no', 'title', 'cost_label', 'cost_money', 'cost_time', 'cost_will', 'ratio', 'scope', 'cost_text', 'plain', 'gain', 'grade', 'sources', 'note', 'is_dispute', 'extra_fields', 'section_no', 'section_title', 'entry_key', 'commit_hash', 'synced_at']
+  section keys: ['section_no', 'title', 'intro', 'file_name', 'entry_count', 'commit_hash', 'synced_at']
+  section_no field in entry: section_no
+  [OK] E:\Projects\HTLB-Platform\datasets\normalized\A_lifeguide.json  (2.51 MB)
+  grades={'A': 495, 'B': 218, 'C': 52}
+
+========================================================================
+[B] SBTI 赛博人格测试
+========================================================================
+  questions: main=30 special=2
+  dimensions: models=5 order=15 definitions=15
+  types: standard=25 special=2
+  config={"scoring": {"levelThresholds": {"L": [2, 3], "M": [4, 4], "H": [5, 6]}, "levelNumeric": {"L": 1, "M": 2, "H": 3}, "maxDistance": 30, "fallbackThreshold": 60}, "display": {"title": "SBTI 人格测试", "subtitle": "MBTI已经过时，SBTI来了。", "author": "B站UP主@蛆肉儿串儿 原创", "funNote": "本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。", "funNoteSpecial": "本测试仅供娱乐。隐藏人格和傻乐兜底都属于作者故意埋的损招，请勿把它当成医学、心理学、相学、命理学或灵异学依据。"}, "drinkGate": {"questionId": "drink_gate_q1", "triggerValue": 3, "drunkTriggerValue": 2}}
+  维度题目覆盖：{'S1': 2, 'S2': 2, 'S3': 2, 'E1': 2, 'E2': 2, 'E3': 2, 'A1': 2, 'A2': 2, 'A3': 2, 'Ac1': 2, 'Ac2': 2, 'Ac3': 2, 'So1': 2, 'So2': 2, 'So3': 2}
+  异常维度（非2题）：无
+  pattern 非法的类型：无
+  25 种人格代码：['CTRL', 'ATM-er', 'Dior-s', 'BOSS', 'THAN-K', 'OH-NO', 'GOGO', 'SEXY', 'LOVE-R', 'MUM', 'FAKE', 'OG8K', 'MALO', 'JOKE-R', 'WOC!', 'THIN-K', 'SHIT', 'ZZZZ', 'POOR', 'MONK', 'IMSB', 'SOLO', 'FU?K', 'DEAD', 'IMFW']
+  [OK] E:\Projects\HTLB-Platform\datasets\normalized\B_sbti.json  (0.04 MB)
+
+========================================================================
+[C] 开源生辰八字命理
+========================================================================
+  [bazi-pan-skill] bazi_pan.py                                                consts=15
+  [bazi-pan-skill] shen_sha_enhancer.py                                       consts=7
+  [bazi-pan-skill] xing_chong_he_hai.py                                       consts=14
+  [bazi-pan-skill] liu_yue.py                                                 consts=13
+  [bazi-pan-skill] comprehensive_score.py                                     consts=9
+  [tianji] heavenly_stems.py                                          consts=7
+  [tianji] earthly_branches.py                                        consts=0
+  [tianji] solar_terms.py                                             consts=0
+  [tianji] stem_branch.py                                             consts=1
+  [tianji] ten_gods.py                                                consts=0
+  [tianji] five_elements.py                                           consts=1
+  [tianji] day_master.py                                              consts=5
+  [tianji] luck_pillars.py                                            consts=1
+  [tianji] relationships.py                                           consts=0
+  [tianji] stars.py                                                   consts=0
+  [tianzhi-core] yongshen.py                                                consts=1
+  [tianzhi-core] tiaohou.py                                                 consts=1
+  [tianzhi-core] shensha.py                                                 consts=0
+  [tianzhi-core] geju.py                                                    consts=1
+  [tianzhi-core] shishen.py                                                 consts=1
+  [tianzhi-core] score.py                                                   consts=0
+  [tianzhi-core] jieqi.py                                                   consts=1
+  [tianzhi-core] catalog.py                                                 consts=1
+  ---- 常量表合计：79 张 ----
+  关键表核验：{'bazi-pan-skill::TIAN_GAN': True, 'bazi-pan-skill::DI_ZHI': True, 'bazi-pan-skill::GAN_WUXING': True, 'bazi-pan-skill::ZHI_WUXING': True, 'bazi-pan-skill::ZHI_CANG_GAN': True, 'bazi-pan-skill::SHI_SHEN': True, 'bazi-pan-skill::LIU_SHI_JIA_ZI': True, 'bazi-pan-skill::JIE_QI': True, 'bazi-pan-skill::GE_JU_RULES': True, 'bazi-pan-skill::YONG_SHEN_RULES': True, 'bazi-pan-skill::SHEN_SHA': True}
+  [OK] E:\Projects\HTLB-Platform\datasets\normalized\C_bazi.json  (0.04 MB)
+
+[OK] MANIFEST -> E:\Projects\HTLB-Platform\datasets\MANIFEST.json
+DONE

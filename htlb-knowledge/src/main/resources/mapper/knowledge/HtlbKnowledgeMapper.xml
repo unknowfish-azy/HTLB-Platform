@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.htlb.knowledge.mapper.HtlbKnowledgeMapper">
+
+    <resultMap type="HtlbSection" id="HtlbSectionResult">
+        <result property="sectionNo"   column="section_no"/>
+        <result property="title"       column="title"/>
+        <result property="intro"       column="intro"/>
+        <result property="fileName"    column="file_name"/>
+        <result property="entryCount"  column="entry_count"/>
+        <result property="commitHash"  column="commit_hash"/>
+        <result property="syncedAt"    column="synced_at"/>
+    </resultMap>
+
+    <resultMap type="HtlbEntry" id="HtlbEntryResult">
+        <result property="id"          column="id"/>
+        <result property="sectionNo"   column="section_no"/>
+        <result property="sectionTitle" column="section_title"/>
+        <result property="entryNo"     column="entry_no"/>
+        <result property="entryKey"    column="entry_key"/>
+        <result property="title"       column="title"/>
+        <result property="costLabel"   column="cost_label"/>
+        <result property="costMoney"   column="cost_money"/>
+        <result property="costTime"    column="cost_time"/>
+        <result property="costWill"    column="cost_will"/>
+        <result property="ratio"       column="ratio"/>
+        <result property="scope"       column="scope"/>
+        <result property="costText"    column="cost_text"/>
+        <result property="plain"       column="plain"/>
+        <result property="gain"        column="gain"/>
+        <result property="grade"       column="grade"/>
+        <result property="sources"     column="sources"/>
+        <result property="note"        column="note"/>
+        <result property="isDispute"   column="is_dispute"/>
+        <result property="extraFields" column="extra_fields"/>
+        <result property="commitHash"  column="commit_hash"/>
+        <result property="syncedAt"    column="synced_at"/>
+    </resultMap>
+
+    <sql id="selectEntryColumns">
+        select e.id, e.section_no, e.section_title, e.entry_no, e.entry_key, e.title,
+               e.cost_label, e.cost_money, e.cost_time, e.cost_will, e.ratio, e.scope,
+               e.cost_text, e.plain, e.grade, e.is_dispute, e.synced_at
+        from htlb_entry e
+    </sql>
+
+    <select id="selectSections" resultMap="HtlbSectionResult">
+        select section_no, title, intro, file_name, entry_count, commit_hash, synced_at
+        from htlb_section
+        order by section_no
+    </select>
+
+    <select id="selectSectionByNo" resultMap="HtlbSectionResult">
+        select section_no, title, intro, file_name, entry_count, commit_hash, synced_at
+        from htlb_section
+        where section_no = #{sectionNo}
+    </select>
+
+    <select id="selectEntries" parameterType="HtlbEntry" resultMap="HtlbEntryResult">
+        <include refid="selectEntryColumns"/>
+        <where>
+            <if test="sectionNo != null"> and e.section_no = #{sectionNo}</if>
+            <if test="sectionTitle != null and sectionTitle != ''"> and e.section_title = #{sectionTitle}</if>
+            <if test="grade != null and grade != ''"> and e.grade = #{grade}</if>
+            <if test="costMoney != null and costMoney != ''"> and e.cost_money = #{costMoney}</if>
+            <if test="costTime != null and costTime != ''"> and e.cost_time = #{costTime}</if>
+            <if test="costWill != null and costWill != ''"> and e.cost_will = #{costWill}</if>
+            <if test="ratio != null and ratio != ''"> and e.ratio = #{ratio}</if>
+            <if test="scope != null and scope != ''"> and e.scope = #{scope}</if>
+            <if test="isDispute != null"> and e.is_dispute = #{isDispute}</if>
+        </where>
+        order by e.section_no, e.entry_no
+    </select>
+
+    <select id="searchEntries" resultMap="HtlbEntryResult">
+        select e.id, e.section_no, e.section_title, e.entry_no, e.entry_key, e.title,
+               e.cost_label, e.cost_money, e.cost_time, e.cost_will, e.ratio, e.scope,
+               e.cost_text, e.plain, e.grade, e.is_dispute,
+               round(match(e.title, e.plain, e.gain, e.note) against(#{q} in boolean mode), 4) as score,
+               e.synced_at
+        from htlb_entry e
+        <where>
+            match(e.title, e.plain, e.gain, e.note) against(#{q} in boolean mode)
+            <if test="query.sectionNo != null"> and e.section_no = #{query.sectionNo}</if>
+            <if test="query.grade != null and query.grade != ''"> and e.grade = #{query.grade}</if>
+            <if test="query.costMoney != null and query.costMoney != ''"> and e.cost_money = #{query.costMoney}</if>
+            <if test="query.costTime != null and query.costTime != ''"> and e.cost_time = #{query.costTime}</if>
+            <if test="query.costWill != null and query.costWill != ''"> and e.cost_will = #{query.costWill}</if>
+            <if test="query.ratio != null and query.ratio != ''"> and e.ratio = #{query.ratio}</if>
+            <if test="query.scope != null and query.scope != ''"> and e.scope = #{query.scope}</if>
+        </where>
+        order by score desc, field(e.grade, 'A', 'B', 'C'), e.section_no, e.entry_no
+    </select>
+
+    <select id="countSearchEntries" resultType="long">
+        select count(*)
+        from htlb_entry e
+        <where>
+            match(e.title, e.plain, e.gain, e.note) against(#{q} in boolean mode)
+            <if test="query.sectionNo != null"> and e.section_no = #{query.sectionNo}</if>
+            <if test="query.grade != null and query.grade != ''"> and e.grade = #{query.grade}</if>
+            <if test="query.costMoney != null and query.costMoney != ''"> and e.cost_money = #{query.costMoney}</if>
+            <if test="query.costTime != null and query.costTime != ''"> and e.cost_time = #{query.costTime}</if>
+            <if test="query.costWill != null and query.costWill != ''"> and e.cost_will = #{query.costWill}</if>
+            <if test="query.ratio != null and query.ratio != ''"> and e.ratio = #{query.ratio}</if>
+            <if test="query.scope != null and query.scope != ''"> and e.scope = #{query.scope}</if>
+        </where>
+    </select>
+
+    <select id="selectEntryById" resultMap="HtlbEntryResult">
+        select e.*
+        from htlb_entry e
+        where e.id = #{id}
+    </select>
+
+    <select id="selectEntryByKey" resultMap="HtlbEntryResult">
+        select e.*
+        from htlb_entry e
+        where e.entry_key = #{entryKey}
+    </select>
+
+    <select id="selectStats" resultType="java.util.HashMap">
+        select grade as grade, count(*) as cnt from htlb_entry group by grade
+    </select>
+
+</mapper>

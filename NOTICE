@@ -1,0 +1,24 @@
+HTLB-Platform
+==============
+
+Knowledge content
+-----------------
+The knowledge base content displayed by this project is derived from
+"HowToLiveBetter" (《高性价比人生指南》):
+
+  https://github.com/eternity4719/HowToLiveBetter
+
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/
+
+Snapshot used: commit 5f210ca953b7b538c042ad8515d5c355b766a194
+Synced on: 2026-10-20
+
+Any redistribution or public display must retain attribution to the upstream
+project, the section/entry reference, the sync date, and the snapshot commit.
+
+Software
+--------
+The platform software is based on RuoYi v4.8.3 (MIT License) and remains under
+the MIT License. See LICENSE for the full text.

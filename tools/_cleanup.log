@@ -1,0 +1,18 @@
+正式副本 tianji                       files=71
+正式副本 chinese-metaphysics-skills   files=167
+
+重复目录 tianji     files=71  -> E:\Projects\HTLB-Platform\tianji
+  删除后存在？False
+重复目录 baipan     files=167  -> E:\Projects\HTLB-Platform\baipan
+  删除后存在？False
+
+清理后 datasets/raw 内容：
+  HowToLiveBetter                  files=36
+  SBTI                             files=21
+  chinese-metaphysics-skills       files=167
+  tianji                           files=71
+  tianzhi-core                     files=75
+
+工作区根目录残留检查：
+  tianji     exists=False
+  baipan     exists=False

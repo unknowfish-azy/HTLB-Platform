@@ -1,0 +1,101 @@
+# -*- coding: utf-8 -*-
+"""
+HTLB Mini 冒烟测试（无需本地模型即可跑大部分断言）。
+
+覆盖：
+  1. 工具注册表形态（MCP 形状、web_search 默认禁用）
+  2. MiniEngine.status() 返回结构
+  3. _gather 上下文装配：排盘 + 检索引用都能产出，且引用字段完整
+  4. _compose 预算守卫：引用按预算截断
+  5. clean/ expand 查询扩展不报错
+  6. 若本地模型在线，则跑一次真实 chat 校验端到端
+
+用法：
+    python tools/mini_smoke.py
+退出码：0 全部通过；1 有失败。
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mini_agent as M
+
+PASS, FAIL = 0, 0
+
+
+def check(name, cond, detail=""):
+    global PASS, FAIL
+    if cond:
+        PASS += 1
+        print("  PASS  %s%s" % (name, ("  — " + detail) if detail else ""))
+    else:
+        FAIL += 1
+        print("  FAIL  %s%s" % (name, ("  — " + detail) if detail else ""))
+
+
+def main():
+    print("== 1) 工具注册表 ==")
+    tools = M.list_tools()
+    check("返回 3 个工具", len(tools) == 3, "实际 %d" % len(tools))
+    names = {t["name"] for t in tools}
+    check("含 paipan / rag_search / web_search",
+          {"paipan", "rag_search", "web_search"} <= names)
+    web = next(t for t in tools if t["name"] == "web_search")
+    check("web_search 默认禁用", web.get("enabled") is False)
+    paipan = next(t for t in tools if t["name"] == "paipan")
+    check("paipan 声明了 inputSchema", isinstance(paipan.get("inputSchema"), dict))
+
+    print("== 2) status() 结构 ==")
+    st = M.MiniEngine().status()
+    check("含 available/status/model",
+          {"available", "status", "model"} <= set(st.keys()))
+
+    print("== 3) _gather 上下文装配 ==")
+    engine = M.MiniEngine()
+    profile = {"birth": "1990-05-15 14:30", "gender": "male", "longitude": 116.4}
+    pan_text, chart, ev = engine._gather("今年适合换工作吗", profile)
+    check("给了出生信息则产出命盘文本", bool(pan_text), "len=%d" % len(pan_text or ""))
+    check("产出命盘摘要 chart", isinstance(chart, dict))
+    check("检索产出引用", len(ev) > 0, "%d 条" % len(ev))
+    need = {"id", "rank", "module", "title", "source", "license", "cite", "snippet"}
+    check("引用字段完整", all(need <= set(c.keys()) for c in ev))
+    check("引用模块在 A/B/C 内", all(c["module"] in ("A", "B", "C") for c in ev))
+
+    # 不给出生信息：不应有命盘，但人生策略检索仍在
+    pan2, chart2, ev2 = engine._gather("财运怎么样", None)
+    check("无出生信息则无命盘", not pan2 and chart2 is None)
+    check("无出生信息仍有 A 模块引用", any(c["module"] == "A" for c in ev2))
+
+    print("== 4) _compose 预算守卫 ==")
+    msgs, kept = engine._compose("今年适合换工作吗", [], pan_text, ev)
+    check("至少含 system + 资料 + 提问", len(msgs) >= 3)
+    total = sum(len(m["content"]) for m in msgs)
+    check("总字符数在预算内 (<=6200)", total <= 6200, "total=%d" % total)
+    check("引用被截断到预算内", len(kept) <= len(ev))
+
+    print("== 5) 查询扩展 ==")
+    cleaned = M.clean_question("感情一直不顺怎么办")
+    expanded = M.expand_question(cleaned)
+    check("clean 去噪", isinstance(cleaned, str))
+    check("expand 补词", expanded != cleaned or "感情" not in expanded,
+          "expanded=%r" % expanded[:60])
+
+    print("== 6) 端到端 chat（依赖本地模型）==")
+    if st.get("available"):
+        try:
+            r = engine.chat("今年适合换工作吗", profile=profile)
+            check("chat 返回正文", bool(r.get("content")), "len=%d" % len(r.get("content") or ""))
+            check("chat 返回引用", isinstance(r.get("citations"), list))
+            print("     模型：%s  耗时：%s ms" % (r.get("model"), r.get("elapsedMs")))
+        except M.MiniError as e:
+            check("chat 未抛非预期错误", False, "[%d] %s" % (e.code, e.message))
+    else:
+        print("  SKIP  本地模型离线（%s），跳过真实生成；服务层 503 路径已在前端/后端测试中覆盖。"
+              % st.get("detail"))
+
+    print("\n结果：%d 通过 / %d 失败" % (PASS, FAIL))
+    sys.exit(1 if FAIL else 0)
+
+
+if __name__ == "__main__":
+    main()

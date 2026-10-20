@@ -1,0 +1,23 @@
+chart.build_chart(dt: 'datetime', *, longitude: 'float' = 0.0, gender: 'int' = 0, use_true_solar: 'bool' = True, late_zi: 'LateZi' = 'next_day') -> 'Chart'
+    doc: 从一个出生时刻排出四柱。
+shensha.shensha(quad: 'Quad', *, include_kong: 'bool' = True) -> 'list[ShenSha]'
+    doc: 四柱上能查出的神煞，按固定名次与柱序返回。
+shensha.xun_kong(day_gan: 'str', day_zhi: 'str') -> 'tuple[str, str]'
+    doc: 日柱所在旬的旬空（空亡）二支。甲子旬空戌亥，余仿此。
+yongshen.select(quad: 'Quad', *, month_siling: 'str | None' = None, priority: 'tuple[str, ...]' = ('格局', '扶抑', '通关', '病药', '调候')) -> 'YongShen'
+    doc: 取用。按 priority 逐档尝试，第一个给出用神的档即为依据。
+tiaohou.climate_need(quad: 'Quad') -> 'ClimateNeed | None'
+    doc: 查调候表，再按盘面剔除。查不到返回 None。
+tiaohou.climate_gods(day_gan: 'str', month_zhi: 'str') -> 'ClimateGods | None'
+    doc: 查《穷通宝鉴》。查不到返回 None。
+tiaohou.adverse_gods(day_gan: 'str', month_zhi: 'str') -> 'AdverseGods | None'
+    doc: 查《金不换》。查不到返回 None。
+
+=== 关键 dataclass 字段 ===
+  Chart: ['year', 'month', 'day', 'hour', 'solar', 'gender', 'clock', 'longitude', 'solar_correction', 'late_zi']
+  DaYun: ['index', 'pillar', 'start_age', 'end_age', 'start_year', 'end_year', 'forward']
+  LiuNian: ['year', 'age', 'pillar']
+  YongShen: ['yong', 'xi', 'ji', 'chou', 'xian', 'method', 'evidence']
+  ShenSha: ['name', 'pillar', 'position', 'char', 'base', 'source']
+  Strength: ['support', 'drain', 'net', 'ratio', 'label', 'category', 'has_root', 'root_note', 'items']
+  Pattern: ['name', 'ten_god', 'gan', 'month_zhi', 'basis', 'transparent_at', 'evidence']

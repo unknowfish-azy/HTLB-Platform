@@ -1,0 +1,34 @@
+八字topic              total=339     got=10
+八字name               total=0       got=0
+bazi-name            total=4827    got=10
+紫微斗数                 total=367     got=10
+黄历历法                 total=721     got=10
+chinese-astrology    ERR HTTP Error 422: Unprocessable Entity
+lunar-python         total=342     got=10
+sxtwl寿星历             total=9       got=9
+命理排盘                 total=1327    got=10
+干支五行lib              total=866     got=10
+
+===== 八字/历法方向 去重 TOP20 =====
+  fighting41love/funNLP                        *84028  Python    中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文
+  Dujltqzv/Some-Many-Books                     *24981  -         个人收藏书籍列表　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　
+  fish2018/pansou                              *14965  Go        PanSou是一款高性能的网盘资源搜索API服务，支持TG频道和插件搜索。系统设计以性能和可扩展性为核心，支持多
+  cirosantilli/x86-bare-metal-examples         *5406   Assembly  Dozens of minimal operating systems to learn x86 system 
+  Renhuai123/ziwei-doushu                      *5243   TypeScript 紫微斗数开源排盘引擎 — 基于倪海厦《天纪》体系，含完整排盘算法、四化系统、格局知识库、古籍原文数据
+  SylarLong/iztro                              *4241   TypeScript ⭐This is a lightweight kit for generating astrolabes for
+  jangviktor-web/nihaixia                      *3640   HTML      倪海厦视角的中医Agent Skill，基于倪海厦教学资料开发，蒸馏倪师伤寒论、金匮要略、黄帝内经、神农本草经、
+  jinchenma94/bazi-skill                       *3531   Python    四柱八字命理分析
+  cirosantilli/china-dictatorship              *3278   HTML      反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友
+  DestinyLinker/MingLi-Bench                   *2459   Python    A benchmark for evaluating LLMs on Chinese traditional f
+  gege-circle/.github                          *2053   -         这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙
+  wu529778790/panhub.shenzjd.com               *1755   Vue       PanHub 网盘聚合搜索 · Netdisk Search Aggregator。一个搜索框聚合夸克/阿里云盘
+  6tail/lunar-javascript                       *1707   JavaScript 日历、公历(阳历)、农历(阴历、老黄历)、佛历、道历，支持节假日、星座、儒略日、干支、生肖、节气、节日、彭祖百忌
+  china-testing/bazi                           *1538   Python    python八字排盘软件。清晰看出冲刑合会、阴阳等关系，并有凝聚大师多年经验的评判。另有合婚、风水等功能及手相教
+  FANzR-arch/Numerologist_skills               *1473   Python    🔮 An engineering framework to stop LLM hallucinations in
+  OCNYang/QBox                                 *1382   Java      :cat2:  RxJava+Retrofit+Okhttp+Glide + A life tool App, 
+  nanchen2251/AiYaGirl                         *1102   Kotlin    :fire: 爱吖妹纸（含 Kotlin 分支版本）——Retrofit + RxJava + MVP 架构 A
+  6tail/lunar-java                             *978    Java      日历、公历(阳历)、农历(阴历、老黄历)、佛历、道历，支持节假日、星座、儒略日、干支、生肖、节气、节日、彭祖百忌
+  OPN48/cnlunar                                *857    Python    农历，中国农历历法项目，无需数据库环境，以《钦定协纪辨方书》为核心的python3 农历、黄历、二十四节气、节假
+  learnwithu/mingli-master                     *758    Python    紫微斗数命盘解读 skill · 基于 iztro-py 精确排盘，生成可视化命盘 HTML
+
+[saved] E:\Projects\HTLB-Platform\tools\_github2.json  (unique=58)

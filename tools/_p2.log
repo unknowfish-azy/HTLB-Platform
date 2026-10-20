@@ -1,0 +1,22 @@
+=== 端口 ===
+  8088 空闲
+  5176 空闲
+  64787 占用
+  3306 占用
+  8080 空闲
+
+=== 打包配置里的 port ===
+-- E:/Projects/HTLB-Platform/htlb-admin/target/classes/application.yml True
+   L23:   port: 8088
+-- E:/Projects/HTLB-Platform/htlb-admin/src/main/resources/application.yml True
+   L23:   port: 8088
+
+=== npm-cli.js ===
+  True D:/RuanJianKaiFa/RuanJianKaiFa Package\nodejs\node_modules\npm\bin\npm-cli.js
+   node: True D:/RuanJianKaiFa/RuanJianKaiFa Package\nodejs\node.exe
+  True C:/Users/33908/.workbuddy/binaries/node/versions/22.22.2-3\node_modules\npm\bin\npm-cli.js
+   node: True C:/Users/33908/.workbuddy/binaries/node/versions/22.22.2-3\node.exe
+
+where npm: C:\Users\33908\.workbuddy\binaries\node\versions\22.22.2-3\npm
+C:\Users\33908\.workbuddy\binaries\node\versions\22.22.2-3\npm.cmd
+D:\RuanJianKaiFa\RuanJianKaiFa Package\nodejs\npm.cmd

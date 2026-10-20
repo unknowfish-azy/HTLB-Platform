@@ -1,0 +1,51 @@
+entries 总数: 765
+entry 字段: ['entry_no', 'title', 'cost_label', 'cost_money', 'cost_time', 'cost_will', 'ratio', 'scope', 'cost_text', 'plain', 'gain', 'grade', 'sources', 'note', 'is_dispute', 'extra_fields', 'section_no', 'section_title', 'entry_key', 'commit_hash', 'synced_at']
+entry_no 去重后: 50 个；出现>1次的: 48 个
+entry_no 取值范围: 1 ~ 50
+
+=== 各节 entry_no 起止（判断是否节内重编号）===
+  第 1节:  48 条  entry_no 1~48
+  第 2节:  47 条  entry_no 1~47
+  第 3节:  27 条  entry_no 1~27
+  第 4节:  18 条  entry_no 1~18
+  第 5节:  50 条  entry_no 1~50
+  第 6节:  35 条  entry_no 1~35
+  第 7节:  23 条  entry_no 1~23
+  第 8节:  46 条  entry_no 1~46
+  第 9节:  29 条  entry_no 1~29
+  第10节:  23 条  entry_no 1~23
+  第11节:  21 条  entry_no 1~21
+  第12节:  28 条  entry_no 1~28
+  第13节:  48 条  entry_no 1~48
+  第14节:  12 条  entry_no 1~12
+  第15节:  18 条  entry_no 1~18
+  第16节:  14 条  entry_no 1~14
+  第17节:  13 条  entry_no 1~13
+  第18节:   7 条  entry_no 1~7
+  第19节:  24 条  entry_no 1~24
+  第20节:  17 条  entry_no 1~17
+  第21节:  13 条  entry_no 1~13
+  第22节:  12 条  entry_no 1~12
+  第23节:  25 条  entry_no 1~25
+  第24节:  15 条  entry_no 1~15
+  第25节:  12 条  entry_no 1~12
+  第26节:  13 条  entry_no 1~13
+  第27节:  20 条  entry_no 1~20
+  第28节:  10 条  entry_no 1~10
+  第29节:  14 条  entry_no 1~14
+  第30节:  21 条  entry_no 1~21
+  第31节:  17 条  entry_no 1~17
+  第32节:  12 条  entry_no 1~12
+  第33节:  21 条  entry_no 1~21
+  第34节:  12 条  entry_no 1~12
+
+从 1 重新起编的节数: 33 / 34
+section_no 缺失条数: 0
+(section_no, entry_no) 组合数: 765；重复组合: 0
+
+=== 抽样：第10节 前5条的 (entry_no, section_no) ===
+  entry_no=1  section_no=10  title=认识更多人，而不是死磕一个：两个人合不合得来，见面之前预测不出来
+  entry_no=2  section_no=10  title=对方明确拒绝之后就停下，继续纠缠是治安违法，不是「诚意」
+  entry_no=3  section_no=10  title=判断对方有没有兴趣，看行为不看「信号」：谁主动、谁安排、谁跟进
+  entry_no=4  section_no=10  title=关系好不好，主要看你自己在这段关系里的感受，不是看对方条件
+  entry_no=5  section_no=10  title=想拉近距离就轮流回答一组由浅入深的问题，别学话术

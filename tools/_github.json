@@ -1,0 +1,1914 @@
+{
+  "meta": {
+    "collected_at": "2026-10-20 11:40:30",
+    "source": "GitHub REST API v3 /search/repositories (public, read-only)",
+    "ratelimit_note": "未认证 search API 限额 10 次/分钟，已串行限速 7s/次"
+  },
+  "results": {
+    "A 八字命理": {
+      "query": "bazi OR \"八字\" OR \"紫微斗数\" in:name,description,readme",
+      "total_count": 35617,
+      "items": [
+        {
+          "full_name": "punkpeye/awesome-mcp-servers",
+          "stars": 96628,
+          "forks": 18070,
+          "lang": null,
+          "license": "MIT",
+          "pushed_at": "2026-10-18T02:37:56Z",
+          "created_at": "2024-11-30T04:49:10Z",
+          "open_issues": 3228,
+          "desc": "A collection of MCP servers.",
+          "url": "https://github.com/punkpeye/awesome-mcp-servers",
+          "topics": [
+            "ai",
+            "mcp"
+          ]
+        },
+        {
+          "full_name": "awesomedata/awesome-public-datasets",
+          "stars": 79639,
+          "forks": 11904,
+          "lang": null,
+          "license": "MIT",
+          "pushed_at": "2026-10-19T21:10:15Z",
+          "created_at": "2014-11-20T06:20:50Z",
+          "open_issues": 165,
+          "desc": "A topic-centric list of HQ open datasets.",
+          "url": "https://github.com/awesomedata/awesome-public-datasets",
+          "topics": [
+            "aaron-swartz",
+            "awesome-public-datasets",
+            "datasets",
+            "opendata"
+          ]
+        },
+        {
+          "full_name": "1c7/chinese-independent-developer",
+          "stars": 61860,
+          "forks": 5494,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-10-20T01:24:58Z",
+          "created_at": "2017-09-21T11:08:23Z",
+          "open_issues": 1,
+          "desc": "👩🏿‍💻👨🏾‍💻👩🏼‍💻👨🏽‍💻👩🏻‍💻中国独立开发者项目列表 -- 分享大家都在做什么",
+          "url": "https://github.com/1c7/chinese-independent-developer",
+          "topics": [
+            "china",
+            "indie",
+            "indie-developer"
+          ]
+        },
+        {
+          "full_name": "deepseek-ai/awesome-deepseek-integration",
+          "stars": 39434,
+          "forks": 4282,
+          "lang": null,
+          "license": "CC0-1.0",
+          "pushed_at": "2026-02-23T16:27:47Z",
+          "created_at": "2024-01-11T02:43:17Z",
+          "open_issues": 177,
+          "desc": "Integrate the DeepSeek API into popular software",
+          "url": "https://github.com/deepseek-ai/awesome-deepseek-integration",
+          "topics": [
+            "awesome",
+            "deepseek"
+          ]
+        },
+        {
+          "full_name": "imDazui/Tvlist-awesome-m3u-m3u8",
+          "stars": 30177,
+          "forks": 3467,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2025-11-14T10:50:50Z",
+          "created_at": "2017-02-18T03:59:25Z",
+          "open_issues": 32,
+          "desc": "直播源相关资源汇总 📺 💯 IPTV、M3U —— 勤洗手、戴口罩，祝愿所有人百毒不侵",
+          "url": "https://github.com/imDazui/Tvlist-awesome-m3u-m3u8",
+          "topics": [
+            "awesome",
+            "iptv",
+            "iptv-channels",
+            "iptv-free",
+            "iptv-m3u8",
+            "iptv-playlist"
+          ]
+        },
+        {
+          "full_name": "fangzesheng/free-api",
+          "stars": 16281,
+          "forks": 1646,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-07-25T07:08:36Z",
+          "created_at": "2019-06-16T03:50:48Z",
+          "open_issues": 51,
+          "desc": "收集免费的接口服务,做一个api的搬运工",
+          "url": "https://github.com/fangzesheng/free-api",
+          "topics": [
+            "api",
+            "freeapi"
+          ]
+        },
+        {
+          "full_name": "Jackett/Jackett",
+          "stars": 16231,
+          "forks": 1591,
+          "lang": "C#",
+          "license": "GPL-2.0",
+          "pushed_at": "2026-10-20T02:48:48Z",
+          "created_at": "2015-10-29T16:23:19Z",
+          "open_issues": 216,
+          "desc": "API Support for your favorite torrent trackers",
+          "url": "https://github.com/Jackett/Jackett",
+          "topics": [
+            "api",
+            "couchpotato",
+            "duckietv",
+            "hacktoberfest",
+            "indexer",
+            "jackett"
+          ]
+        },
+        {
+          "full_name": "Mr-xn/Penetration_Testing_POC",
+          "stars": 7524,
+          "forks": 2037,
+          "lang": "HTML",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-10-19T12:42:27Z",
+          "created_at": "2019-07-24T03:37:55Z",
+          "open_issues": 0,
+          "desc": "渗透测试有关的POC、EXP、脚本、提权、小工具等---About penetration-testing python-script poc getshell csrf xss cms php-getshell domainmod-xss csrf-webshell cobub-razor cve rce sql s",
+          "url": "https://github.com/Mr-xn/Penetration_Testing_POC",
+          "topics": [
+            "authentication-bypass",
+            "bypass",
+            "cobalt-strike",
+            "csrf",
+            "csrf-webshell",
+            "cve"
+          ]
+        },
+        {
+          "full_name": "Renhuai123/ziwei-doushu",
+          "stars": 5243,
+          "forks": 1025,
+          "lang": "TypeScript",
+          "license": "MIT",
+          "pushed_at": "2026-10-19T21:17:50Z",
+          "created_at": "2026-05-01T05:09:59Z",
+          "open_issues": 5,
+          "desc": "紫微斗数开源排盘引擎 — 基于倪海厦《天纪》体系，含完整排盘算法、四化系统、格局知识库、古籍原文数据",
+          "url": "https://github.com/Renhuai123/ziwei-doushu",
+          "topics": [
+            "bazi",
+            "chinese-astrology",
+            "divination",
+            "fortune-telling",
+            "nextjs",
+            "open-source"
+          ]
+        },
+        {
+          "full_name": "xixu-me/awesome-persona-distill-skills",
+          "stars": 4702,
+          "forks": 516,
+          "lang": "JavaScript",
+          "license": "CC0-1.0",
+          "pushed_at": "2026-10-18T19:09:21Z",
+          "created_at": "2026-04-06T20:02:21Z",
+          "open_issues": 3,
+          "desc": "Curated list of Agent Skills centered on people, relationships, commemorative scenes, and methodological perspectives",
+          "url": "https://github.com/xixu-me/awesome-persona-distill-skills",
+          "topics": [
+            "agent-skills",
+            "awesome",
+            "awesome-list",
+            "persona-distill"
+          ]
+        },
+        {
+          "full_name": "tmstack/awesome-persona-skills",
+          "stars": 4255,
+          "forks": 359,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-09-30T13:18:05Z",
+          "created_at": "2026-04-06T01:49:23Z",
+          "open_issues": 0,
+          "desc": "同事.skill、老板.skill、前任.skill、自己.skill、永生.skill、女娲.skill……  ",
+          "url": "https://github.com/tmstack/awesome-persona-skills",
+          "topics": [
+            "skills"
+          ]
+        },
+        {
+          "full_name": "SylarLong/iztro",
+          "stars": 4241,
+          "forks": 685,
+          "lang": "TypeScript",
+          "license": "MIT",
+          "pushed_at": "2026-10-16T16:31:04Z",
+          "created_at": "2023-07-27T08:41:40Z",
+          "open_issues": 6,
+          "desc": "⭐This is a lightweight kit for generating astrolabes for Zi Wei Dou Shu (The Purple Star Astrology), an ancient Chinese astrology. It allows you to obtain your ",
+          "url": "https://github.com/SylarLong/iztro",
+          "topics": [
+            "astrolabe",
+            "astrology",
+            "chinese-astrology",
+            "horoscope",
+            "iztro",
+            "natal-chart"
+          ]
+        }
+      ]
+    },
+    "A 历法库": {
+      "query": "lunar OR \"chinese calendar\" OR 农历 in:name,description",
+      "total_count": 33725,
+      "items": [
+        {
+          "full_name": "chrislgarry/Apollo-11",
+          "stars": 75514,
+          "forks": 8214,
+          "lang": "Assembly",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-07-15T02:29:53Z",
+          "created_at": "2014-04-03T15:45:02Z",
+          "open_issues": 147,
+          "desc": "Original Apollo 11 Guidance Computer (AGC) source code for the command and lunar modules.",
+          "url": "https://github.com/chrislgarry/Apollo-11",
+          "topics": [
+            "agc",
+            "apollo",
+            "hacktoberfest",
+            "nasa"
+          ]
+        },
+        {
+          "full_name": "Dujltqzv/Some-Many-Books",
+          "stars": 24981,
+          "forks": 2371,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-06-18T05:36:05Z",
+          "created_at": "2021-09-05T08:25:23Z",
+          "open_issues": 10,
+          "desc": "个人收藏书籍列表　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+          "url": "https://github.com/Dujltqzv/Some-Many-Books",
+          "topics": []
+        },
+        {
+          "full_name": "LunarVim/LunarVim",
+          "stars": 19259,
+          "forks": 1484,
+          "lang": "Lua",
+          "license": "GPL-3.0",
+          "pushed_at": "2025-06-05T15:05:30Z",
+          "created_at": "2018-08-16T23:55:19Z",
+          "open_issues": 33,
+          "desc": "🌙 LunarVim is an IDE layer for Neovim. Completely free and community driven.",
+          "url": "https://github.com/LunarVim/LunarVim",
+          "topics": [
+            "formatters",
+            "hacktoberfest",
+            "ide",
+            "linters",
+            "lua",
+            "lunarvim"
+          ]
+        },
+        {
+          "full_name": "ldqk/Masuit.Tools",
+          "stars": 6192,
+          "forks": 1297,
+          "lang": "C#",
+          "license": "MIT",
+          "pushed_at": "2026-10-18T15:14:55Z",
+          "created_at": "2017-03-02T07:02:07Z",
+          "open_issues": 0,
+          "desc": "全龄段友好的C#万能工具库，码数吐司库，包含一些常用的操作类，大都是静态类，加密解密，反射操作，权重随机筛选算法，分布式短id，表达式树，linq扩展，文件压缩，多线程下载，硬件信息，字符串扩展方法，日期时间扩展操作，中国农历，大文件拷贝，图像裁剪，验证码，断点续传，集合扩展、Excel导出等常用封装。诸多功能集一身，",
+          "url": "https://github.com/ldqk/Masuit.Tools",
+          "topics": [
+            "datetime",
+            "encryption",
+            "excel",
+            "excel-export",
+            "expression",
+            "lambda"
+          ]
+        },
+        {
+          "full_name": "alin23/Lunar",
+          "stars": 5716,
+          "forks": 149,
+          "lang": "Swift",
+          "license": "MIT",
+          "pushed_at": "2026-10-18T15:41:45Z",
+          "created_at": "2018-07-03T17:23:54Z",
+          "open_issues": 5,
+          "desc": "Intelligent adaptive brightness for your external monitors",
+          "url": "https://github.com/alin23/Lunar",
+          "topics": [
+            "adaptive-brightness",
+            "brightness",
+            "brightness-control",
+            "contrast",
+            "ddc",
+            "ddc-ci"
+          ]
+        },
+        {
+          "full_name": "cirosantilli/x86-bare-metal-examples",
+          "stars": 5406,
+          "forks": 431,
+          "lang": "Assembly",
+          "license": "NOASSERTION",
+          "pushed_at": "2022-07-18T05:40:51Z",
+          "created_at": "2015-09-06T14:21:57Z",
+          "open_issues": 7,
+          "desc": "Dozens of minimal operating systems to learn x86 system programming. Tested on Ubuntu 17.10 host in QEMU 2.10 and real hardware. Userland cheat at: https://gith",
+          "url": "https://github.com/cirosantilli/x86-bare-metal-examples",
+          "topics": [
+            "assembly",
+            "bare-metal",
+            "baremetal",
+            "x64",
+            "x86",
+            "x86-64"
+          ]
+        },
+        {
+          "full_name": "lunarphp/lunar",
+          "stars": 3758,
+          "forks": 513,
+          "lang": "PHP",
+          "license": "MIT",
+          "pushed_at": "2026-10-19T16:28:24Z",
+          "created_at": "2021-12-21T16:14:38Z",
+          "open_issues": 80,
+          "desc": "An open-source package that brings the power of modern headless e-commerce functionality to Laravel.",
+          "url": "https://github.com/lunarphp/lunar",
+          "topics": [
+            "e-commerce",
+            "ecommerce",
+            "filamentphp",
+            "headless",
+            "laravel",
+            "php"
+          ]
+        },
+        {
+          "full_name": "Sanakan8472/copy-dialog-lunar-lander",
+          "stars": 3683,
+          "forks": 81,
+          "lang": "C#",
+          "license": "MIT",
+          "pushed_at": "2025-03-23T11:26:42Z",
+          "created_at": "2022-09-04T15:30:56Z",
+          "open_issues": 7,
+          "desc": "Play lunar lander in you windows file copy dialog",
+          "url": "https://github.com/Sanakan8472/copy-dialog-lunar-lander",
+          "topics": []
+        },
+        {
+          "full_name": "cirosantilli/china-dictatorship",
+          "stars": 3278,
+          "forks": 293,
+          "lang": "HTML",
+          "license": "CC-BY-SA-4.0",
+          "pushed_at": "2026-02-05T07:59:11Z",
+          "created_at": "2015-04-02T20:51:50Z",
+          "open_issues": 844,
+          "desc": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends wh",
+          "url": "https://github.com/cirosantilli/china-dictatorship",
+          "topics": [
+            "996",
+            "censorship",
+            "censorship-circumvention",
+            "china",
+            "china-dictatorship",
+            "chinese-communist-party"
+          ]
+        },
+        {
+          "full_name": "didriksg/Crisp",
+          "stars": 2134,
+          "forks": 91,
+          "lang": "Swift",
+          "license": "MIT",
+          "pushed_at": "2026-10-12T22:15:25Z",
+          "created_at": "2026-07-22T14:30:56Z",
+          "open_issues": 11,
+          "desc": "Every display control macOS hides, in one menu bar app: sharp HiDPI/Retina scaling (no more blurry or tiny text), DDC brightness and volume, Extra Brightness pa",
+          "url": "https://github.com/didriksg/Crisp",
+          "topics": [
+            "4k",
+            "apple-silicon",
+            "betterdisplay",
+            "brightness",
+            "brightness-control",
+            "ddc"
+          ]
+        },
+        {
+          "full_name": "gege-circle/.github",
+          "stars": 2053,
+          "forks": 153,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2025-10-04T07:56:18Z",
+          "created_at": "2020-09-20T04:47:25Z",
+          "open_issues": 918,
+          "desc": "这里是GitHub的草场，也是戈戈圈爱好者的交流地，主要讨论动漫、游戏、科技、人文、生活等所有话题，欢迎各位小伙伴们在此讨论趣事。This is GitHub grassland, and the community place for Gege circle lovers, mainly discusses anim",
+          "url": "https://github.com/gege-circle/.github",
+          "topics": [
+            "a-soul",
+            "acfun",
+            "bilibili",
+            "china",
+            "gege-circle",
+            "message-board"
+          ]
+        },
+        {
+          "full_name": "yannecer/NCalendar",
+          "stars": 1725,
+          "forks": 328,
+          "lang": "Kotlin",
+          "license": "Apache-2.0",
+          "pushed_at": "2024-07-04T03:41:23Z",
+          "created_at": "2017-06-14T00:50:12Z",
+          "open_issues": 35,
+          "desc": "一款安卓日历，仿miui，钉钉，华为的日历，万年历、365、周日历，月日历，月视图、周视图滑动切换，农历，节气，Andriod Calendar , MIUI Calendar,小米日历",
+          "url": "https://github.com/yannecer/NCalendar",
+          "topics": []
+        }
+      ]
+    },
+    "A 排盘实现": {
+      "query": "八字排盘 OR 命理 OR fortunetelling in:name,description",
+      "total_count": 6300,
+      "items": [
+        {
+          "full_name": "fighting41love/funNLP",
+          "stars": 84028,
+          "forks": 15294,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2024-05-10T07:38:24Z",
+          "created_at": "2018-08-21T11:20:39Z",
+          "open_issues": 54,
+          "desc": "中英文敏感词、语言检测、中外手机/电话归属地/运营商查询、名字推断性别、手机号抽取、身份证抽取、邮箱抽取、中日文人名库、中文缩写库、拆字词典、词汇情感值、停用词、反动词表、暴恐词表、繁简体转换、英文模拟中文发音、汪峰歌词生成器、职业名称词库、同义词库、反义词库、否定词库、汽车品牌词库、汽车零件词库、连续英文切割、各种中",
+          "url": "https://github.com/fighting41love/funNLP",
+          "topics": []
+        },
+        {
+          "full_name": "hankcs/HanLP",
+          "stars": 36522,
+          "forks": 10882,
+          "lang": "Python",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-09-15T06:50:15Z",
+          "created_at": "2014-10-09T06:36:16Z",
+          "open_issues": 14,
+          "desc": "中文分词 词性标注 命名实体识别 依存句法分析 成分句法分析 语义依存分析 语义角色标注 指代消解 风格转换 语义相似度 新词发现 关键词短语提取 自动摘要 文本分类聚类 拼音简繁转换 自然语言处理",
+          "url": "https://github.com/hankcs/HanLP",
+          "topics": [
+            "dependency-parser",
+            "hanlp",
+            "named-entity-recognition",
+            "natural-language-processing",
+            "nlp",
+            "pos-tagging"
+          ]
+        },
+        {
+          "full_name": "Dujltqzv/Some-Many-Books",
+          "stars": 24981,
+          "forks": 2371,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-06-18T05:36:05Z",
+          "created_at": "2021-09-05T08:25:23Z",
+          "open_issues": 10,
+          "desc": "个人收藏书籍列表　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+          "url": "https://github.com/Dujltqzv/Some-Many-Books",
+          "topics": []
+        },
+        {
+          "full_name": "cirosantilli/x86-bare-metal-examples",
+          "stars": 5406,
+          "forks": 431,
+          "lang": "Assembly",
+          "license": "NOASSERTION",
+          "pushed_at": "2022-07-18T05:40:51Z",
+          "created_at": "2015-09-06T14:21:57Z",
+          "open_issues": 7,
+          "desc": "Dozens of minimal operating systems to learn x86 system programming. Tested on Ubuntu 17.10 host in QEMU 2.10 and real hardware. Userland cheat at: https://gith",
+          "url": "https://github.com/cirosantilli/x86-bare-metal-examples",
+          "topics": [
+            "assembly",
+            "bare-metal",
+            "baremetal",
+            "x64",
+            "x86",
+            "x86-64"
+          ]
+        },
+        {
+          "full_name": "fuzhengwei/small-spring",
+          "stars": 4900,
+          "forks": 1421,
+          "lang": "Java",
+          "license": "Apache-2.0",
+          "pushed_at": "2023-07-17T12:45:42Z",
+          "created_at": "2021-05-15T06:07:28Z",
+          "open_issues": 35,
+          "desc": "🌱《 Spring 手撸专栏》，本专栏以 Spring 源码学习为目的，通过手写简化版 Spring 框架，了解 Spring 核心原理。在手写的过程中会简化 Spring 源码，摘取整体框架中的核心逻辑，简化代码实现过程，保留核心功能，例如：IOC、AOP、Bean生命周期、上下文、作用域、资源处理等内容实现。",
+          "url": "https://github.com/fuzhengwei/small-spring",
+          "topics": [
+            "aop",
+            "cglib",
+            "java",
+            "spring"
+          ]
+        },
+        {
+          "full_name": "allinssl/allinssl",
+          "stars": 3617,
+          "forks": 396,
+          "lang": "TypeScript",
+          "license": "AGPL-3.0",
+          "pushed_at": "2026-10-16T10:12:26Z",
+          "created_at": "2025-04-14T07:15:34Z",
+          "open_issues": 219,
+          "desc": "AllinSSL 是一个集证书申请、管理、部署和监控于一体的SSL证书全生命周期管理工具。AllinSSL is an all-in-one SSL certificate lifecycle management tool that integrates certificate application, manage",
+          "url": "https://github.com/allinssl/allinssl",
+          "topics": [
+            "acme",
+            "automation",
+            "go",
+            "https",
+            "letsencrypt",
+            "ssl"
+          ]
+        },
+        {
+          "full_name": "litesuits/android-common",
+          "stars": 3617,
+          "forks": 1072,
+          "lang": "Java",
+          "license": "Apache-2.0",
+          "pushed_at": "2017-09-06T00:23:05Z",
+          "created_at": "2014-05-29T08:08:00Z",
+          "open_issues": 13,
+          "desc": "Android Common Utils or Helper. Such as Log, Averager, Base64, Check, FlashLight, KeyguardLock, LogReader, Network, SilentInstaller, TimeAverager, TimeCounter, ",
+          "url": "https://github.com/litesuits/android-common",
+          "topics": []
+        },
+        {
+          "full_name": "jinchenma94/bazi-skill",
+          "stars": 3531,
+          "forks": 548,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-08-17T17:53:04Z",
+          "created_at": "2026-04-04T18:27:34Z",
+          "open_issues": 11,
+          "desc": "四柱八字命理分析",
+          "url": "https://github.com/jinchenma94/bazi-skill",
+          "topics": []
+        },
+        {
+          "full_name": "ownthink/Jiagu",
+          "stars": 3425,
+          "forks": 605,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2022-05-07T01:51:20Z",
+          "created_at": "2018-12-30T06:17:11Z",
+          "open_issues": 16,
+          "desc": "Jiagu深度学习自然语言处理工具  知识图谱关系抽取 中文分词 词性标注 命名实体识别 情感分析 新词发现 关键词 文本摘要 文本聚类",
+          "url": "https://github.com/ownthink/Jiagu",
+          "topics": [
+            "chinese-word-segmentation",
+            "cws",
+            "ner",
+            "nlp",
+            "pos"
+          ]
+        },
+        {
+          "full_name": "cirosantilli/china-dictatorship",
+          "stars": 3278,
+          "forks": 293,
+          "lang": "HTML",
+          "license": "CC-BY-SA-4.0",
+          "pushed_at": "2026-02-05T07:59:11Z",
+          "created_at": "2015-04-02T20:51:50Z",
+          "open_issues": 844,
+          "desc": "反中共政治宣传库。Anti Chinese government propaganda. 住在中国真名用户的网友请别给星星，不然你要被警察请喝茶。常见问答集，新闻集和饭店和音乐建议。卐习万岁卐。冠状病毒审查郝海东新疆改造中心六四事件法轮功 996.ICU709大抓捕巴拿马文件邓家贵低端人口西藏骚乱。Friends wh",
+          "url": "https://github.com/cirosantilli/china-dictatorship",
+          "topics": [
+            "996",
+            "censorship",
+            "censorship-circumvention",
+            "china",
+            "china-dictatorship",
+            "chinese-communist-party"
+          ]
+        },
+        {
+          "full_name": "Cp0204/quark-auto-save",
+          "stars": 3069,
+          "forks": 421,
+          "lang": "Python",
+          "license": "AGPL-3.0",
+          "pushed_at": "2026-07-09T11:44:49Z",
+          "created_at": "2023-12-26T05:45:21Z",
+          "open_issues": 9,
+          "desc": "夸克网盘签到、自动转存、命名整理、发推送提醒和刷新媒体库一条龙",
+          "url": "https://github.com/Cp0204/quark-auto-save",
+          "topics": []
+        },
+        {
+          "full_name": "yzhu798/CodingInterviewsNotes",
+          "stars": 2675,
+          "forks": 602,
+          "lang": "HTML",
+          "license": null,
+          "pushed_at": "2022-01-16T11:34:30Z",
+          "created_at": "2019-06-14T14:23:47Z",
+          "open_issues": 3,
+          "desc": "涵盖C++ Primer 5th、 effective C++ 、 STL api和demos C++ 基础知识与理论、 智能指针、C++11、 Git教程 Linux命令 Unix操作系统（进程、线程、内存管理、信号）计算机网络、 数据结构（排序、查找）、数据库、、C++对象模型、 设计模式、算法（《剑指offer》",
+          "url": "https://github.com/yzhu798/CodingInterviewsNotes",
+          "topics": []
+        }
+      ]
+    },
+    "B 若依": {
+      "query": "RuoYi in:name,description",
+      "total_count": 5720,
+      "items": [
+        {
+          "full_name": "YunaiV/ruoyi-vue-pro",
+          "stars": 39913,
+          "forks": 8598,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-09T04:42:29Z",
+          "created_at": "2021-01-24T03:18:25Z",
+          "open_issues": 37,
+          "desc": "🔥 官方推荐 🔥 RuoYi-Vue 全新 Pro 版本，优化重构所有功能。基于 Spring Boot + MyBatis Plus + Vue & Element 实现的后台管理系统 + 微信小程序，支持 RBAC 动态权限、数据权限、SaaS 多租户、Flowable 工作流、三方登录、支付、短信、商城、CRM、",
+          "url": "https://github.com/YunaiV/ruoyi-vue-pro",
+          "topics": [
+            "flowable",
+            "mybatis-plus",
+            "mysql",
+            "redis",
+            "redisson",
+            "spring-security"
+          ]
+        },
+        {
+          "full_name": "YunaiV/yudao-cloud",
+          "stars": 19645,
+          "forks": 4900,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-07T13:55:45Z",
+          "created_at": "2019-05-02T16:06:49Z",
+          "open_issues": 0,
+          "desc": "ruoyi-vue-pro 全新 Cloud 版本，优化重构所有功能。基于 Spring Cloud Alibaba + MyBatis Plus + Vue & Element 实现的后台管理系统 + 用户小程序，支持 RBAC 动态权限、多租户、数据权限、工作流、三方登录、支付、短信、商城、CRM、ERP、MES、",
+          "url": "https://github.com/YunaiV/yudao-cloud",
+          "topics": [
+            "dubbo",
+            "elasticsearch",
+            "mall",
+            "mysql",
+            "nacos",
+            "redis"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi",
+          "stars": 8613,
+          "forks": 2433,
+          "lang": "HTML",
+          "license": "MIT",
+          "pushed_at": "2026-10-10T07:44:40Z",
+          "created_at": "2019-10-17T02:51:07Z",
+          "open_issues": 22,
+          "desc": ":tada: (RuoYi)官方仓库 基于SpringBoot的权限管理系统 易读易懂、界面简洁美观。 核心技术采用Spring、MyBatis、Shiro没有任何其它重度依赖。直接运行即可用",
+          "url": "https://github.com/yangzongzhuan/RuoYi",
+          "topics": [
+            "activiti",
+            "bootstrap",
+            "bootstrap-table",
+            "druid",
+            "hplus",
+            "hutool"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Vue3",
+          "stars": 6788,
+          "forks": 2511,
+          "lang": "Vue",
+          "license": "MIT",
+          "pushed_at": "2026-09-16T04:20:22Z",
+          "created_at": "2021-11-29T12:39:57Z",
+          "open_issues": 8,
+          "desc": ":tada: (RuoYi)官方仓库 基于SpringBoot，Spring Security，JWT，Vue3 & Vite、Element Plus 的前后端分离权限管理系统",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Vue3",
+          "topics": [
+            "admin",
+            "element-plus",
+            "element-ui",
+            "vite",
+            "vite2",
+            "vue"
+          ]
+        },
+        {
+          "full_name": "ageerle/ruoyi-ai",
+          "stars": 5762,
+          "forks": 1417,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-20T01:31:12Z",
+          "created_at": "2024-01-16T04:16:41Z",
+          "open_issues": 9,
+          "desc": "Enterprise-grade AI agent framework with multi-provider LLM management, secure knowledge bases and high-precision RAG, visual workflow orchestration, and multi-",
+          "url": "https://github.com/ageerle/ruoyi-ai",
+          "topics": [
+            "agent",
+            "ai",
+            "knowledge",
+            "mcp",
+            "rag"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Vue",
+          "stars": 3261,
+          "forks": 1713,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-08-26T00:15:03Z",
+          "created_at": "2019-11-07T02:18:40Z",
+          "open_issues": 89,
+          "desc": ":tada: (RuoYi)官方仓库 基于SpringBoot，Spring Security，JWT，Vue & Element 的前后端分离权限管理系统，同时提供了 Vue3 的版本",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Vue",
+          "topics": [
+            "admin",
+            "axios",
+            "druid",
+            "element",
+            "element-ui",
+            "java"
+          ]
+        },
+        {
+          "full_name": "dromara/RuoYi-Vue-Plus",
+          "stars": 2789,
+          "forks": 798,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-19T02:54:49Z",
+          "created_at": "2021-06-23T06:32:20Z",
+          "open_issues": 3,
+          "desc": "多租户后台管理系统 重写RuoYi-Vue所有功能 集成 Sa-Token、Mybatis-Plus、WarmFlow、SpringDoc、Hutool、OSS 定期同步",
+          "url": "https://github.com/dromara/RuoYi-Vue-Plus",
+          "topics": [
+            "docker",
+            "mybatis",
+            "oss",
+            "springboot",
+            "vue"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Cloud",
+          "stars": 1796,
+          "forks": 930,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-09-18T06:23:21Z",
+          "created_at": "2020-05-25T04:04:33Z",
+          "open_issues": 17,
+          "desc": ":tada: (RuoYi)官方仓库 基于Spring Boot、Spring Cloud & Alibaba的分布式微服务架构权限管理系统",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Cloud",
+          "topics": [
+            "docker",
+            "elasticsearch",
+            "elk",
+            "fastdfs",
+            "feign",
+            "java"
+          ]
+        },
+        {
+          "full_name": "insistence/RuoYi-FastAPI",
+          "stars": 1564,
+          "forks": 419,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-10-18T14:53:28Z",
+          "created_at": "2024-01-29T08:06:18Z",
+          "open_issues": 18,
+          "desc": "基于Vue/React+FastAPI开发的一个通用中后台管理框架（若依的FastAPI版本），支持代码生成。A general middle and backend management framework developed with Vue/React+ FastAPI (FastAPI Edition of R",
+          "url": "https://github.com/insistence/RuoYi-FastAPI",
+          "topics": [
+            "admin",
+            "antd",
+            "element-plus",
+            "fastapi",
+            "react",
+            "ruoyi"
+          ]
+        },
+        {
+          "full_name": "dromara/RuoYi-Cloud-Plus",
+          "stars": 1317,
+          "forks": 409,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-09T01:48:39Z",
+          "created_at": "2021-06-23T06:50:18Z",
+          "open_issues": 1,
+          "desc": "微服务管理系统 重写RuoYi-Cloud所有功能 整合 SpringCloudAlibaba、Dubbo3.0、Sa-Token、Mybatis-Plus、MQ、WarmFlow、ES、Docker 全方位升级 定期同步",
+          "url": "https://github.com/dromara/RuoYi-Cloud-Plus",
+          "topics": [
+            "docker",
+            "dubbo",
+            "mybatis-plus",
+            "oss",
+            "springcloud",
+            "springcloudalibaba"
+          ]
+        },
+        {
+          "full_name": "zccbbg/wms-ruoyi",
+          "stars": 1221,
+          "forks": 303,
+          "lang": "Java",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-03-20T08:18:30Z",
+          "created_at": "2022-11-06T05:31:39Z",
+          "open_issues": 4,
+          "desc": "若依wms是一套基于若依的wms仓库管理系统，支持lodop和网页打印入库单、出库单。包括仓库/库区/货架管理，出入库管理，客户/供应商/承运商，库存看板、库存记录等功能。",
+          "url": "https://github.com/zccbbg/wms-ruoyi",
+          "topics": []
+        },
+        {
+          "full_name": "lerry903/RuoYi",
+          "stars": 1213,
+          "forks": 478,
+          "lang": "Java",
+          "license": "Apache-2.0",
+          "pushed_at": "2023-12-16T17:29:05Z",
+          "created_at": "2018-12-12T13:21:26Z",
+          "open_issues": 14,
+          "desc": "基于SpringBoot2.1的权限管理系统 易读易懂、界面简洁美观。 核心技术采用Spring、MyBatis、Shiro没有任何其它重度依赖。直接运行即可用",
+          "url": "https://github.com/lerry903/RuoYi",
+          "topics": [
+            "druid-spring-boot-starter",
+            "hutool",
+            "mybatis",
+            "shiro",
+            "spring-boot",
+            "swagger2"
+          ]
+        }
+      ]
+    },
+    "B 若依衍生": {
+      "query": "\"若依\" OR \"ruoyi-vue\" OR \"ruoyi-cloud\" in:name,description",
+      "total_count": 2729,
+      "items": [
+        {
+          "full_name": "YunaiV/ruoyi-vue-pro",
+          "stars": 39913,
+          "forks": 8598,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-09T04:42:29Z",
+          "created_at": "2021-01-24T03:18:25Z",
+          "open_issues": 37,
+          "desc": "🔥 官方推荐 🔥 RuoYi-Vue 全新 Pro 版本，优化重构所有功能。基于 Spring Boot + MyBatis Plus + Vue & Element 实现的后台管理系统 + 微信小程序，支持 RBAC 动态权限、数据权限、SaaS 多租户、Flowable 工作流、三方登录、支付、短信、商城、CRM、",
+          "url": "https://github.com/YunaiV/ruoyi-vue-pro",
+          "topics": [
+            "flowable",
+            "mybatis-plus",
+            "mysql",
+            "redis",
+            "redisson",
+            "spring-security"
+          ]
+        },
+        {
+          "full_name": "YunaiV/yudao-cloud",
+          "stars": 19645,
+          "forks": 4900,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-07T13:55:45Z",
+          "created_at": "2019-05-02T16:06:49Z",
+          "open_issues": 0,
+          "desc": "ruoyi-vue-pro 全新 Cloud 版本，优化重构所有功能。基于 Spring Cloud Alibaba + MyBatis Plus + Vue & Element 实现的后台管理系统 + 用户小程序，支持 RBAC 动态权限、多租户、数据权限、工作流、三方登录、支付、短信、商城、CRM、ERP、MES、",
+          "url": "https://github.com/YunaiV/yudao-cloud",
+          "topics": [
+            "dubbo",
+            "elasticsearch",
+            "mall",
+            "mysql",
+            "nacos",
+            "redis"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Vue",
+          "stars": 3261,
+          "forks": 1713,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-08-26T00:15:03Z",
+          "created_at": "2019-11-07T02:18:40Z",
+          "open_issues": 89,
+          "desc": ":tada: (RuoYi)官方仓库 基于SpringBoot，Spring Security，JWT，Vue & Element 的前后端分离权限管理系统，同时提供了 Vue3 的版本",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Vue",
+          "topics": [
+            "admin",
+            "axios",
+            "druid",
+            "element",
+            "element-ui",
+            "java"
+          ]
+        },
+        {
+          "full_name": "dromara/RuoYi-Vue-Plus",
+          "stars": 2789,
+          "forks": 798,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-19T02:54:49Z",
+          "created_at": "2021-06-23T06:32:20Z",
+          "open_issues": 3,
+          "desc": "多租户后台管理系统 重写RuoYi-Vue所有功能 集成 Sa-Token、Mybatis-Plus、WarmFlow、SpringDoc、Hutool、OSS 定期同步",
+          "url": "https://github.com/dromara/RuoYi-Vue-Plus",
+          "topics": [
+            "docker",
+            "mybatis",
+            "oss",
+            "springboot",
+            "vue"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Cloud",
+          "stars": 1796,
+          "forks": 930,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-09-18T06:23:21Z",
+          "created_at": "2020-05-25T04:04:33Z",
+          "open_issues": 17,
+          "desc": ":tada: (RuoYi)官方仓库 基于Spring Boot、Spring Cloud & Alibaba的分布式微服务架构权限管理系统",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Cloud",
+          "topics": [
+            "docker",
+            "elasticsearch",
+            "elk",
+            "fastdfs",
+            "feign",
+            "java"
+          ]
+        },
+        {
+          "full_name": "insistence/RuoYi-FastAPI",
+          "stars": 1564,
+          "forks": 419,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-10-18T14:53:28Z",
+          "created_at": "2024-01-29T08:06:18Z",
+          "open_issues": 18,
+          "desc": "基于Vue/React+FastAPI开发的一个通用中后台管理框架（若依的FastAPI版本），支持代码生成。A general middle and backend management framework developed with Vue/React+ FastAPI (FastAPI Edition of R",
+          "url": "https://github.com/insistence/RuoYi-FastAPI",
+          "topics": [
+            "admin",
+            "antd",
+            "element-plus",
+            "fastapi",
+            "react",
+            "ruoyi"
+          ]
+        },
+        {
+          "full_name": "dromara/RuoYi-Cloud-Plus",
+          "stars": 1317,
+          "forks": 409,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-10-09T01:48:39Z",
+          "created_at": "2021-06-23T06:50:18Z",
+          "open_issues": 1,
+          "desc": "微服务管理系统 重写RuoYi-Cloud所有功能 整合 SpringCloudAlibaba、Dubbo3.0、Sa-Token、Mybatis-Plus、MQ、WarmFlow、ES、Docker 全方位升级 定期同步",
+          "url": "https://github.com/dromara/RuoYi-Cloud-Plus",
+          "topics": [
+            "docker",
+            "dubbo",
+            "mybatis-plus",
+            "oss",
+            "springcloud",
+            "springcloudalibaba"
+          ]
+        },
+        {
+          "full_name": "zccbbg/wms-ruoyi",
+          "stars": 1221,
+          "forks": 303,
+          "lang": "Java",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-03-20T08:18:30Z",
+          "created_at": "2022-11-06T05:31:39Z",
+          "open_issues": 4,
+          "desc": "若依wms是一套基于若依的wms仓库管理系统，支持lodop和网页打印入库单、出库单。包括仓库/库区/货架管理，出入库管理，客户/供应商/承运商，库存看板、库存记录等功能。",
+          "url": "https://github.com/zccbbg/wms-ruoyi",
+          "topics": []
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Vue-fast",
+          "stars": 1142,
+          "forks": 631,
+          "lang": "Java",
+          "license": "MIT",
+          "pushed_at": "2026-08-26T00:15:06Z",
+          "created_at": "2020-07-19T01:54:06Z",
+          "open_issues": 1,
+          "desc": ":tada: (RuoYi)官方仓库 基于SpringBoot，Spring Security，JWT，Vue & Element 的前后端分离权限管理系统",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Vue-fast",
+          "topics": [
+            "admin",
+            "axios",
+            "druid",
+            "element",
+            "element-ui",
+            "java"
+          ]
+        },
+        {
+          "full_name": "yudaocode/yudao-ui-admin-vben",
+          "stars": 900,
+          "forks": 366,
+          "lang": "Vue",
+          "license": "MIT",
+          "pushed_at": "2026-10-19T12:55:08Z",
+          "created_at": "2023-04-17T09:36:32Z",
+          "open_issues": 7,
+          "desc": "ruoyi-vue-pro-vben 芋道管理后台，基于 vben5.0 最新版本，最新的 vue3 vite6 ant-design-vue typescript 语法进行重构开发，支持 springboot3 springcloud 版本",
+          "url": "https://github.com/yudaocode/yudao-ui-admin-vben",
+          "topics": [
+            "ant-design",
+            "ruoyi-vue-pro",
+            "typescript",
+            "vben",
+            "vue",
+            "yudao-cloud"
+          ]
+        },
+        {
+          "full_name": "yangzongzhuan/RuoYi-Cloud-Vue3",
+          "stars": 708,
+          "forks": 368,
+          "lang": "Vue",
+          "license": "MIT",
+          "pushed_at": "2026-09-16T04:20:24Z",
+          "created_at": "2021-12-01T10:21:46Z",
+          "open_issues": 3,
+          "desc": "🎉 基于Spring Boot、Spring Cloud & Alibaba、Vue3 & Vite、Element Plus的分布式前后端分离微服务架构权限管理系统",
+          "url": "https://github.com/yangzongzhuan/RuoYi-Cloud-Vue3",
+          "topics": [
+            "admin",
+            "element",
+            "element-admin",
+            "elementplus",
+            "vite",
+            "vite2"
+          ]
+        },
+        {
+          "full_name": "tony2y/RuoYi-flowable",
+          "stars": 698,
+          "forks": 166,
+          "lang": "Java",
+          "license": "Apache-2.0",
+          "pushed_at": "2025-06-05T11:55:10Z",
+          "created_at": "2021-04-22T01:10:40Z",
+          "open_issues": 8,
+          "desc": "基RuoYi-vue  + flowable 6.7.2 的工作流管理  右上角点个 star 🌟 持续关注更新哟   ",
+          "url": "https://github.com/tony2y/RuoYi-flowable",
+          "topics": [
+            "flowable",
+            "mybatis",
+            "oa",
+            "ruoyi",
+            "springboot",
+            "vue"
+          ]
+        }
+      ]
+    },
+    "C 生活指南": {
+      "query": "HowToLiveBetter OR \"生活指南\" OR \"life advice\" in:name,description",
+      "total_count": 364,
+      "items": [
+        {
+          "full_name": "eternity4719/HowToLiveBetter",
+          "stars": 66526,
+          "forks": 5711,
+          "lang": "HTML",
+          "license": "CC-BY-4.0",
+          "pushed_at": "2026-10-15T09:38:22Z",
+          "created_at": "2026-09-07T01:53:36Z",
+          "open_issues": 19,
+          "desc": "高性价比人生指南: 长寿防病、急救、省钱理财、法律红线、失业与工伤、医保社保、恋爱婚育、怀孕育儿、创业与做平台合规、出国与技能。每条写明成本、收益、证据等级和原始出处，只引期刊论文与官方文件。",
+          "url": "https://github.com/eternity4719/HowToLiveBetter",
+          "topics": []
+        },
+        {
+          "full_name": "HuiTurn/HowToLiveBetter",
+          "stars": 153,
+          "forks": 12,
+          "lang": "JavaScript",
+          "license": "CC-BY-4.0",
+          "pushed_at": "2026-10-15T04:53:36Z",
+          "created_at": "2026-09-29T10:23:45Z",
+          "open_issues": 0,
+          "desc": "人生指南库 · 高性价比人生指南小程序版；收录《高性价比人生指南》765 条循证建议，支持全文搜索、收藏、离线阅读、每日一读",
+          "url": "https://github.com/HuiTurn/HowToLiveBetter",
+          "topics": [
+            "evidence-based",
+            "howtolivebetter",
+            "life-guide",
+            "miniapp",
+            "miniprogram",
+            "wechat-miniapp"
+          ]
+        },
+        {
+          "full_name": "Survive-HFUT/survive-hfut.github.io",
+          "stars": 61,
+          "forks": 24,
+          "lang": "Markdown",
+          "license": "CC-BY-SA-4.0",
+          "pushed_at": "2026-10-15T10:59:36Z",
+          "created_at": "2023-08-08T15:37:04Z",
+          "open_issues": 5,
+          "desc": "活在肥宣 —— 肥工生存手册 · 更适合合工大学生的生活指南（肥区+宣区）",
+          "url": "https://github.com/Survive-HFUT/survive-hfut.github.io",
+          "topics": []
+        },
+        {
+          "full_name": "Shijiuwei/HowToLiveBetter-mirror-949",
+          "stars": 30,
+          "forks": 2,
+          "lang": "HTML",
+          "license": "Unlicense",
+          "pushed_at": "2026-10-12T05:32:39Z",
+          "created_at": "2026-09-26T20:46:00Z",
+          "open_issues": 80,
+          "desc": "High availability mirror and network topology specifications for eternity4719/HowToLiveBetter",
+          "url": "https://github.com/Shijiuwei/HowToLiveBetter-mirror-949",
+          "topics": []
+        },
+        {
+          "full_name": "xupt-wiki/xupt-wiki",
+          "stars": 29,
+          "forks": 6,
+          "lang": "Markdown",
+          "license": "MIT",
+          "pushed_at": "2026-10-16T14:14:05Z",
+          "created_at": "2024-07-20T11:14:47Z",
+          "open_issues": 0,
+          "desc": "西邮Wiki，西安邮电大学非官方校园生活指南",
+          "url": "https://github.com/xupt-wiki/xupt-wiki",
+          "topics": [
+            "xiyou",
+            "xupt"
+          ]
+        },
+        {
+          "full_name": "QiZishi/SurviveJNUManual",
+          "stars": 27,
+          "forks": 2,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2025-06-29T06:28:51Z",
+          "created_at": "2023-12-15T12:10:43Z",
+          "open_issues": 1,
+          "desc": "各位江南大学的学弟学妹们，你们好呀！这个仓库里含有一份江南大学学习生活指南（指南旨在为刚入学的江大新生指明方向，少走歪路，从学习篇和生活篇这两部分提供了一些学习和生活上的建议）和一份江南大学自动化课程学习经验分享（作者本人为江南大学自动化专业，现已保研至HUST）。此外，指南的附录里附上了一个百度网盘链接，该链接是一份",
+          "url": "https://github.com/QiZishi/SurviveJNUManual",
+          "topics": []
+        },
+        {
+          "full_name": "yuf22300-lmyfy/htlb",
+          "stars": 25,
+          "forks": 1,
+          "lang": "HTML",
+          "license": null,
+          "pushed_at": "2026-09-28T02:38:26Z",
+          "created_at": "2026-09-28T02:34:35Z",
+          "open_issues": 0,
+          "desc": "HowToLiveBetter 高性价比人生指南 - 手机阅读页 + PDF",
+          "url": "https://github.com/yuf22300-lmyfy/htlb",
+          "topics": []
+        },
+        {
+          "full_name": "LeGai325/XDUer-Study-and-Life-Guide",
+          "stars": 24,
+          "forks": 1,
+          "lang": null,
+          "license": "GPL-3.0",
+          "pushed_at": "2026-02-14T12:01:27Z",
+          "created_at": "2023-06-14T14:29:03Z",
+          "open_issues": 0,
+          "desc": "西电生活指南与计算机网信课程攻略开源共享项目——从入学到实习工作/升学的全方位指南，给各位西电的萌新一点小小的西电震撼！",
+          "url": "https://github.com/LeGai325/XDUer-Study-and-Life-Guide",
+          "topics": []
+        },
+        {
+          "full_name": "WenWuZhiDao/HowToLiveBetter",
+          "stars": 19,
+          "forks": 1,
+          "lang": null,
+          "license": "MIT",
+          "pushed_at": "2026-10-09T01:33:24Z",
+          "created_at": "2026-10-09T01:29:13Z",
+          "open_issues": 0,
+          "desc": "高性价比人生指南  fork from : https://eternity4719.github.io/HowToLiveBetter/?sec=1",
+          "url": "https://github.com/WenWuZhiDao/HowToLiveBetter",
+          "topics": []
+        },
+        {
+          "full_name": "jelven007/LiveBetter",
+          "stars": 17,
+          "forks": 2,
+          "lang": "HTML",
+          "license": "CC-BY-4.0",
+          "pushed_at": "2026-10-11T01:46:23Z",
+          "created_at": "2026-10-05T12:40:04Z",
+          "open_issues": 0,
+          "desc": "https://github.com/eternity4719/HowToLiveBetter",
+          "url": "https://github.com/jelven007/LiveBetter",
+          "topics": []
+        },
+        {
+          "full_name": "gjimzhou/US-China-Life-Playbook",
+          "stars": 16,
+          "forks": 3,
+          "lang": "Python",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-10-19T19:29:16Z",
+          "created_at": "2026-09-21T16:42:56Z",
+          "open_issues": 3,
+          "desc": "面向在美国生活、与中国保持家庭联系的中文生活指南：医疗、保险、税务、父母照护与跨境办事。提供官方来源、场景清单、在线检索及离线电子书。",
+          "url": "https://github.com/gjimzhou/US-China-Life-Playbook",
+          "topics": [
+            "chinese",
+            "cross-border",
+            "ebook",
+            "github-pages",
+            "immigration",
+            "life-guide"
+          ]
+        },
+        {
+          "full_name": "aboutguyuan/BJTU-book",
+          "stars": 14,
+          "forks": 0,
+          "lang": "JavaScript",
+          "license": null,
+          "pushed_at": "2026-07-15T04:24:11Z",
+          "created_at": "2026-07-06T02:03:44Z",
+          "open_issues": 0,
+          "desc": "面向北京交通大学新生与在校生的校园生活指南，整理学习、选课、住宿、校园资源与经验建议，帮助同学更高效地适应和规划大学生活。",
+          "url": "https://github.com/aboutguyuan/BJTU-book",
+          "topics": []
+        }
+      ]
+    },
+    "C 知识库": {
+      "query": "knowledge-base evidence-based in:name,description",
+      "total_count": 45,
+      "items": [
+        {
+          "full_name": "jdeworks/make-it-look-good",
+          "stars": 4,
+          "forks": 1,
+          "lang": "HTML",
+          "license": null,
+          "pushed_at": "2026-10-04T05:02:59Z",
+          "created_at": "2026-03-17T12:57:51Z",
+          "open_issues": 0,
+          "desc": "Evidence-based design knowledge base and analyzer for LLMs and developers, with a live preset preview and a web design analyzer.",
+          "url": "https://github.com/jdeworks/make-it-look-good",
+          "topics": [
+            "ai",
+            "design",
+            "tailwind",
+            "ui-ux"
+          ]
+        },
+        {
+          "full_name": "redone2000/router-recovery-knowledge-base",
+          "stars": 3,
+          "forks": 0,
+          "lang": "Python",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-07-25T09:57:59Z",
+          "created_at": "2026-05-12T03:56:07Z",
+          "open_issues": 0,
+          "desc": "Evidence-based router recovery, TFTP recovery, OpenWrt recovery, and device troubleshooting knowledge base.",
+          "url": "https://github.com/redone2000/router-recovery-knowledge-base",
+          "topics": [
+            "asus-router",
+            "firmware-recovery",
+            "immortalwrt",
+            "netgear",
+            "openwrt",
+            "router-recovery"
+          ]
+        },
+        {
+          "full_name": "SapientSapiens/capstoneproject-2025-llmz",
+          "stars": 3,
+          "forks": 1,
+          "lang": "Jupyter Notebook",
+          "license": "MIT",
+          "pushed_at": "2026-08-05T13:32:21Z",
+          "created_at": "2025-09-27T17:36:45Z",
+          "open_issues": 0,
+          "desc": "A Retrieval-Augmented Generation System for Evidence-Based Survival Advice with knowledge base sourced from selected YouTube playlists",
+          "url": "https://github.com/SapientSapiens/capstoneproject-2025-llmz",
+          "topics": []
+        },
+        {
+          "full_name": "Reaan06/fitness-knowledge",
+          "stars": 2,
+          "forks": 0,
+          "lang": "JavaScript",
+          "license": "MIT",
+          "pushed_at": "2026-07-08T17:15:29Z",
+          "created_at": "2026-07-08T11:32:26Z",
+          "open_issues": 0,
+          "desc": "Complete fitness knowledge base - evidence-based training, nutrition, recovery, and more",
+          "url": "https://github.com/Reaan06/fitness-knowledge",
+          "topics": []
+        },
+        {
+          "full_name": "CultureBotAI/CommunityMech",
+          "stars": 2,
+          "forks": 0,
+          "lang": "Python",
+          "license": "NOASSERTION",
+          "pushed_at": "2026-10-20T02:59:22Z",
+          "created_at": "2026-02-14T02:51:17Z",
+          "open_issues": 372,
+          "desc": "Microbial Community Mechanisms Knowledge Base - LinkML-based modeling of microbial communities with evidence-based ecological interactions",
+          "url": "https://github.com/CultureBotAI/CommunityMech",
+          "topics": [
+            "microbes",
+            "microbial-communities",
+            "microbial-community-assembly",
+            "microbial-community-dynamics",
+            "microbial-ecology",
+            "microbial-interactions"
+          ]
+        },
+        {
+          "full_name": "VainAsher/uk-eu-crm-erp-fsm-knowledge-base",
+          "stars": 1,
+          "forks": 0,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2026-07-14T21:39:04Z",
+          "created_at": "2026-07-14T20:38:36Z",
+          "open_issues": 0,
+          "desc": "Evidence-based knowledge base on CRM, ERP & Field Service Management software in the UK & EU market — documented capabilities and design gaps. Auto-generated by",
+          "url": "https://github.com/VainAsher/uk-eu-crm-erp-fsm-knowledge-base",
+          "topics": []
+        },
+        {
+          "full_name": "curajorge/longevity",
+          "stars": 1,
+          "forks": 0,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-02-15T20:52:37Z",
+          "created_at": "2026-02-15T20:44:20Z",
+          "open_issues": 0,
+          "desc": "Longevity science knowledge base + Claude Code skills. Evidence-based protocols grounded in 40+ books.",
+          "url": "https://github.com/curajorge/longevity",
+          "topics": []
+        },
+        {
+          "full_name": "Cyvid7-Darus10/peak-self",
+          "stars": 1,
+          "forks": 0,
+          "lang": null,
+          "license": "CC-BY-4.0",
+          "pushed_at": "2026-08-01T17:18:54Z",
+          "created_at": "2026-03-31T08:41:03Z",
+          "open_issues": 0,
+          "desc": "Personal knowledge base for peak performance — focus, fitness, health, career, business, engineering, and mindset. Evidence-based protocols, not theory.",
+          "url": "https://github.com/Cyvid7-Darus10/peak-self",
+          "topics": [
+            "health",
+            "knowledge-base",
+            "notes",
+            "productivity"
+          ]
+        },
+        {
+          "full_name": "whroman/cerebral-palsy-knowledge-base",
+          "stars": 0,
+          "forks": 0,
+          "lang": "JavaScript",
+          "license": null,
+          "pushed_at": "2025-12-06T04:00:54Z",
+          "created_at": "2025-11-26T03:23:22Z",
+          "open_issues": 0,
+          "desc": "Evidence-based knowledge base about cerebral palsy assessment and management for adults",
+          "url": "https://github.com/whroman/cerebral-palsy-knowledge-base",
+          "topics": []
+        },
+        {
+          "full_name": "CaoyuZhang03/medical-knowledge-base-skill",
+          "stars": 0,
+          "forks": 0,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2026-07-10T09:33:42Z",
+          "created_at": "2026-07-09T04:17:29Z",
+          "open_issues": 0,
+          "desc": "Codex skill for local biomedical knowledge-base construction, PubMed screening, JCR enrichment, and evidence-based QA.",
+          "url": "https://github.com/CaoyuZhang03/medical-knowledge-base-skill",
+          "topics": []
+        },
+        {
+          "full_name": "ShreyaK-10/medlogic-ehr-",
+          "stars": 0,
+          "forks": 0,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-03-30T17:06:36Z",
+          "created_at": "2026-03-30T17:06:36Z",
+          "open_issues": 0,
+          "desc": "A curated knowledge base of evidence-based medical research and evidence-based practice (EBP) projects.",
+          "url": "https://github.com/ShreyaK-10/medlogic-ehr-",
+          "topics": []
+        },
+        {
+          "full_name": "Jeongjibsa/lightweight",
+          "stars": 0,
+          "forks": 0,
+          "lang": "TypeScript",
+          "license": null,
+          "pushed_at": "2026-10-07T16:20:16Z",
+          "created_at": "2026-10-03T11:37:56Z",
+          "open_issues": 0,
+          "desc": "Evidence-based strength training app planning and knowledge base",
+          "url": "https://github.com/Jeongjibsa/lightweight",
+          "topics": []
+        }
+      ]
+    },
+    "D Agent评测": {
+      "query": "LLM benchmark evaluation harness in:name,description",
+      "total_count": 180,
+      "items": [
+        {
+          "full_name": "suyoumo/ClawProBench",
+          "stars": 827,
+          "forks": 54,
+          "lang": "Rust",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-08-25T11:47:44Z",
+          "created_at": "2025-03-02T09:15:10Z",
+          "open_issues": 0,
+          "desc": "ClawProBench is a live-first benchmark harness for evaluating LLM agents   in the OpenClaw runtime with deterministic grading and repeated-trial   reliability.",
+          "url": "https://github.com/suyoumo/ClawProBench",
+          "topics": [
+            "agent",
+            "benchmark",
+            "evaluation",
+            "harness",
+            "leaderboard",
+            "llm"
+          ]
+        },
+        {
+          "full_name": "ZubinGou/math-evaluation-harness",
+          "stars": 280,
+          "forks": 22,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2024-04-26T10:50:38Z",
+          "created_at": "2024-01-30T08:02:03Z",
+          "open_issues": 8,
+          "desc": "A simple toolkit for benchmarking LLMs on mathematical reasoning tasks. 🧮✨",
+          "url": "https://github.com/ZubinGou/math-evaluation-harness",
+          "topics": []
+        },
+        {
+          "full_name": "xiaobright/modeltest",
+          "stars": 260,
+          "forks": 11,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2026-09-20T12:48:11Z",
+          "created_at": "2026-08-05T11:18:17Z",
+          "open_issues": 6,
+          "desc": "Personal LLM engineering-maintenance evaluation harness (V4.1b, frozen). Not a public benchmark.",
+          "url": "https://github.com/xiaobright/modeltest",
+          "topics": []
+        },
+        {
+          "full_name": "agentscope-ai/PawBench",
+          "stars": 119,
+          "forks": 21,
+          "lang": "Python",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-08-03T12:09:53Z",
+          "created_at": "2026-05-15T03:26:19Z",
+          "open_issues": 11,
+          "desc": "A benchmark for evaluating LLM × harness performance.",
+          "url": "https://github.com/agentscope-ai/PawBench",
+          "topics": [
+            "agent",
+            "benchmark",
+            "harness",
+            "hermes",
+            "llm",
+            "openclaw"
+          ]
+        },
+        {
+          "full_name": "jayminbhan/41-llms-evaluated-on-19-benchmarks",
+          "stars": 101,
+          "forks": 4,
+          "lang": "Jupyter Notebook",
+          "license": null,
+          "pushed_at": "2025-09-05T06:33:15Z",
+          "created_at": "2025-08-24T04:28:46Z",
+          "open_issues": 0,
+          "desc": "This project benchmarks 41 open-source large language models across 19 evaluation tasks using the lm-evaluation-harness library.",
+          "url": "https://github.com/jayminbhan/41-llms-evaluated-on-19-benchmarks",
+          "topics": []
+        },
+        {
+          "full_name": "logic-star-ai/swt-bench",
+          "stars": 91,
+          "forks": 21,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-07-23T13:26:11Z",
+          "created_at": "2024-07-15T09:10:57Z",
+          "open_issues": 12,
+          "desc": "[NeurIPS 2024] Evaluation harness for SWT-Bench, a benchmark for evaluating LLM repository-level test-generation",
+          "url": "https://github.com/logic-star-ai/swt-bench",
+          "topics": [
+            "benchmark",
+            "evaluation-framework",
+            "llm",
+            "unit-testing"
+          ]
+        },
+        {
+          "full_name": "HealthRex/PhysicianBench",
+          "stars": 63,
+          "forks": 9,
+          "lang": "Python",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-08-13T03:44:18Z",
+          "created_at": "2026-04-28T18:46:37Z",
+          "open_issues": 2,
+          "desc": "The benchmark tasks and evaluation harness for \"PhysicianBench: Evaluating LLM Agents in Real-World EHR Environments\".",
+          "url": "https://github.com/HealthRex/PhysicianBench",
+          "topics": [
+            "benchmark",
+            "ehr",
+            "healthcare-ai",
+            "llm-agent",
+            "medical-ai"
+          ]
+        },
+        {
+          "full_name": "diohabara/pychd",
+          "stars": 56,
+          "forks": 7,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-05-27T14:51:44Z",
+          "created_at": "2023-04-19T04:59:30Z",
+          "open_issues": 0,
+          "desc": "Python .pyc decompiler (3.0–3.14) with a contamination-aware benchmark harness. Rule-only pass + one Codex call per module; evaluated on fuzz-synthetic (LLM-naï",
+          "url": "https://github.com/diohabara/pychd",
+          "topics": [
+            "ast",
+            "benchmark",
+            "bytecode",
+            "chatgpt-api",
+            "codex",
+            "cpython"
+          ]
+        },
+        {
+          "full_name": "InternScience/ResearchHarness",
+          "stars": 50,
+          "forks": 17,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-07-16T16:14:33Z",
+          "created_at": "2026-03-31T06:57:51Z",
+          "open_issues": 5,
+          "desc": "A lightweight, general-purpose harness for tool-using LLM agents, fair benchmark evaluation, harness baselines, and personal assistant workflows.",
+          "url": "https://github.com/InternScience/ResearchHarness",
+          "topics": [
+            "agent",
+            "agent-harness",
+            "assistant",
+            "baseline",
+            "benchmarking",
+            "evaluation"
+          ]
+        },
+        {
+          "full_name": "OpenRouterTeam/benchmark-harness",
+          "stars": 22,
+          "forks": 14,
+          "lang": "TypeScript",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-10-17T12:58:37Z",
+          "created_at": "2026-07-30T21:44:45Z",
+          "open_issues": 18,
+          "desc": "OpenRouter TypeScript harness for reproducible LLM benchmarks and evaluations.",
+          "url": "https://github.com/OpenRouterTeam/benchmark-harness",
+          "topics": [
+            "benchmarks",
+            "bun",
+            "evaluation",
+            "llm",
+            "openrouter",
+            "typescript"
+          ]
+        },
+        {
+          "full_name": "ratel-ai/ratel-bench",
+          "stars": 12,
+          "forks": 2,
+          "lang": "TypeScript",
+          "license": "MIT",
+          "pushed_at": "2026-10-17T12:11:32Z",
+          "created_at": "2026-05-10T11:32:51Z",
+          "open_issues": 1,
+          "desc": "Benchmark harness for Ratel: BM25 retrieval evaluation + agent-campaign with LLM judge",
+          "url": "https://github.com/ratel-ai/ratel-bench",
+          "topics": []
+        },
+        {
+          "full_name": "CTGT-Inc/lineage-eval",
+          "stars": 9,
+          "forks": 0,
+          "lang": "Python",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-09-05T06:56:00Z",
+          "created_at": "2026-07-29T10:44:34Z",
+          "open_issues": 1,
+          "desc": "Model-agnostic benchmark, generation and LLM-judging harness, and interactive viewer for evaluating selective censorship in language models.",
+          "url": "https://github.com/CTGT-Inc/lineage-eval",
+          "topics": []
+        }
+      ]
+    },
+    "D RAG溯源": {
+      "query": "RAG citation traceability in:name,description",
+      "total_count": 193,
+      "items": [
+        {
+          "full_name": "Champ-X/MMA-RAG",
+          "stars": 18,
+          "forks": 1,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2026-10-17T03:42:08Z",
+          "created_at": "2026-01-30T11:09:33Z",
+          "open_issues": 0,
+          "desc": "Tessmora — self-hosted multimodal RAG with an autonomous research agent. Search documents, images, audio, and video with traceable citations.",
+          "url": "https://github.com/Champ-X/MMA-RAG",
+          "topics": [
+            "agentic-rag",
+            "ai-agents",
+            "document-understanding",
+            "hybrid-search",
+            "knowledge-base",
+            "multimodal"
+          ]
+        },
+        {
+          "full_name": "HeZhongTian-xjtu/PaperRAG",
+          "stars": 9,
+          "forks": 1,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-09-02T09:58:19Z",
+          "created_at": "2026-08-22T10:11:26Z",
+          "open_issues": 0,
+          "desc": "An evidence-aware research Agent for local paper RAG, external MCP retrieval, and traceable citations.",
+          "url": "https://github.com/HeZhongTian-xjtu/PaperRAG",
+          "topics": []
+        },
+        {
+          "full_name": "vagelisNerantzis/Legal-RAG-Engine-with-Hybrid-Retrieval-Citation-Validation",
+          "stars": 6,
+          "forks": 0,
+          "lang": "Python",
+          "license": null,
+          "pushed_at": "2026-03-04T13:06:23Z",
+          "created_at": "2026-02-18T08:05:17Z",
+          "open_issues": 0,
+          "desc": "Production-grade Retrieval-Augmented Generation over codified Greek tax legislation — hybrid BM25 + vector search, post-processing citation validation, corpus v",
+          "url": "https://github.com/vagelisNerantzis/Legal-RAG-Engine-with-Hybrid-Retrieval-Citation-Validation",
+          "topics": []
+        },
+        {
+          "full_name": "Zephyrex21/agentic-rag-assistant",
+          "stars": 6,
+          "forks": 1,
+          "lang": "JavaScript",
+          "license": "MIT",
+          "pushed_at": "2026-10-13T02:16:22Z",
+          "created_at": "2026-07-16T02:47:06Z",
+          "open_issues": 0,
+          "desc": "Agentic RAG assistant with hybrid retrieval, LLM reranking, and verifiable citations — every answer traces back to its exact source. Node.js/Express · React · G",
+          "url": "https://github.com/Zephyrex21/agentic-rag-assistant",
+          "topics": [
+            "agentic-rag",
+            "ai-agent",
+            "generative-ai",
+            "hybrid-search",
+            "llm",
+            "pinecone"
+          ]
+        },
+        {
+          "full_name": "andresrodriguez55/knowledge-base",
+          "stars": 6,
+          "forks": 0,
+          "lang": "Java",
+          "license": "Apache-2.0",
+          "pushed_at": "2026-04-08T20:43:50Z",
+          "created_at": "2026-04-08T12:09:06Z",
+          "open_issues": 0,
+          "desc": "Knowledge Copilot is a Retrieval-Augmented Generation (RAG) application with multi tenant isolation based on  LDAP for companies.  It allows organizations to in",
+          "url": "https://github.com/andresrodriguez55/knowledge-base",
+          "topics": [
+            "enterprise",
+            "generative-ai",
+            "kafka",
+            "ldap",
+            "llm",
+            "multi-tenant"
+          ]
+        },
+        {
+          "full_name": "xing-0803/rag-trace-auditor",
+          "stars": 4,
+          "forks": 0,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-08-25T10:18:01Z",
+          "created_at": "2026-08-25T10:14:05Z",
+          "open_issues": 0,
+          "desc": "Offline RAG trace auditing for detecting context bloat, weak citations, stale evidence, and duplicate retrieval.",
+          "url": "https://github.com/xing-0803/rag-trace-auditor",
+          "topics": []
+        },
+        {
+          "full_name": "Genius-Wondering/CodeSentinel",
+          "stars": 3,
+          "forks": 0,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-06-21T09:57:27Z",
+          "created_at": "2026-06-21T08:45:56Z",
+          "open_issues": 0,
+          "desc": "AI-powered multi-agent RAG system that indexes Python codebases and documents (PDF, Markdown, DOCX, XLSX), then answers natural-language questions with exact fi",
+          "url": "https://github.com/Genius-Wondering/CodeSentinel",
+          "topics": []
+        },
+        {
+          "full_name": "HassanAbdullahHere/evidence-rag",
+          "stars": 2,
+          "forks": 0,
+          "lang": null,
+          "license": null,
+          "pushed_at": "2026-06-15T15:46:36Z",
+          "created_at": "2026-05-21T13:57:14Z",
+          "open_issues": 0,
+          "desc": "Evidence RAG Citation traceability for high-stakes documents. Built on a private hybrid evidence retrieval engine.",
+          "url": "https://github.com/HassanAbdullahHere/evidence-rag",
+          "topics": [
+            "ai",
+            "citations",
+            "documentation",
+            "hybrid-search",
+            "pageindex",
+            "rag"
+          ]
+        },
+        {
+          "full_name": "yingyuan-1190/RAGBench",
+          "stars": 2,
+          "forks": 0,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-08-23T17:30:11Z",
+          "created_at": "2026-08-23T16:50:04Z",
+          "open_issues": 0,
+          "desc": "Traceable Chinese RAG knowledge base with hybrid retrieval, refusal gating, citations, and reproducible evaluation",
+          "url": "https://github.com/yingyuan-1190/RAGBench",
+          "topics": []
+        },
+        {
+          "full_name": "jsdnaasd/rag-trace-auditor",
+          "stars": 2,
+          "forks": 0,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-06-30T18:21:31Z",
+          "created_at": "2026-06-30T18:21:28Z",
+          "open_issues": 4,
+          "desc": "Audit RAG and agent traces for evidence support, citation drift, and retrieved prompt-injection markers.",
+          "url": "https://github.com/jsdnaasd/rag-trace-auditor",
+          "topics": [
+            "agents",
+            "ai-infra",
+            "evaluation",
+            "llm",
+            "observability",
+            "prompt-injection"
+          ]
+        },
+        {
+          "full_name": "rakheOmar/EvidentRAG",
+          "stars": 2,
+          "forks": 0,
+          "lang": "TypeScript",
+          "license": "MIT",
+          "pushed_at": "2026-08-06T07:49:58Z",
+          "created_at": "2026-06-29T09:58:47Z",
+          "open_issues": 15,
+          "desc": "Adaptive RAG engine with sentence-level citation traces, hybrid retrieval, cross-encoder reranking, and evidence memory.",
+          "url": "https://github.com/rakheOmar/EvidentRAG",
+          "topics": [
+            "cross-encoder",
+            "fastapi",
+            "hybrid-search",
+            "information-retrieval",
+            "llm",
+            "python"
+          ]
+        },
+        {
+          "full_name": "Yashsh101/trace-rag-system",
+          "stars": 2,
+          "forks": 0,
+          "lang": "Python",
+          "license": "MIT",
+          "pushed_at": "2026-10-06T19:47:44Z",
+          "created_at": "2025-09-29T13:44:03Z",
+          "open_issues": 1,
+          "desc": "Production-focused full-stack RAG system with hybrid retrieval, citations, traces, evals, FastAPI, and Next.js.",
+          "url": "https://github.com/Yashsh101/trace-rag-system",
+          "topics": [
+            "ai",
+            "fastapi",
+            "machine-learning",
+            "mlops",
+            "nextjs",
+            "nlp"
+          ]
+        }
+      ]
+    }
+  }
+}

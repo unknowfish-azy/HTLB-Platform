@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.htlb.knowledge.mapper.HtlbDecisionMapper">
+
+    <resultMap type="HtlbDecision" id="DecisionResult">
+        <result property="id"              column="id"/>
+        <result property="anonId"          column="anon_id"/>
+        <result property="question"        column="question"/>
+        <result property="contextText"     column="context_text"/>
+        <result property="chosenOption"    column="chosen_option"/>
+        <result property="expectedCost"    column="expected_cost"/>
+        <result property="expectedBenefit" column="expected_benefit"/>
+        <result property="confidence"      column="confidence"/>
+        <result property="reviewAt"        column="review_at"/>
+        <result property="status"          column="status"/>
+        <result property="createdAt"       column="created_at"/>
+        <result property="updatedAt"       column="updated_at"/>
+    </resultMap>
+
+    <resultMap type="HtlbDecisionOption" id="OptionResult">
+        <result property="id"          column="id"/>
+        <result property="decisionId"  column="decision_id"/>
+        <result property="label"       column="label"/>
+        <result property="costText"    column="cost_text"/>
+        <result property="benefitText" column="benefit_text"/>
+        <result property="sortNo"      column="sort_no"/>
+    </resultMap>
+
+    <resultMap type="HtlbDecisionEvidenceView" id="EvidenceResult">
+        <result property="id"         column="id"/>
+        <result property="decisionId" column="decision_id"/>
+        <result property="entryId"    column="entry_id"/>
+        <result property="entryKey"   column="entry_key"/>
+        <result property="stance"     column="stance"/>
+        <result property="weight"     column="weight"/>
+        <result property="note"       column="note"/>
+        <result property="title"      column="title"/>
+        <result property="grade"      column="grade"/>
+        <result property="sectionNo"  column="section_no"/>
+        <result property="entryNo"    column="entry_no"/>
+    </resultMap>
+
+    <resultMap type="HtlbDecisionReview" id="ReviewResult">
+        <result property="id"            column="id"/>
+        <result property="decisionId"    column="decision_id"/>
+        <result property="actualCost"    column="actual_cost"/>
+        <result property="actualBenefit" column="actual_benefit"/>
+        <result property="outcome"       column="outcome"/>
+        <result property="satisfaction"  column="satisfaction"/>
+        <result property="note"          column="note"/>
+        <result property="reviewedAt"    column="reviewed_at"/>
+    </resultMap>
+
+    <sql id="decisionColumns">
+        id, anon_id, question, context_text, chosen_option, expected_cost, expected_benefit,
+        confidence, date_format(review_at, '%Y-%m-%d') as review_at, status,
+        date_format(created_at, '%Y-%m-%d %H:%i') as created_at,
+        date_format(updated_at, '%Y-%m-%d %H:%i') as updated_at
+    </sql>
+
+    <insert id="insertDecision" parameterType="HtlbDecision" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_decision
+            (anon_id, question, context_text, chosen_option, expected_cost, expected_benefit,
+             confidence, review_at, status)
+        values
+            (#{anonId}, #{question}, #{contextText}, #{chosenOption}, #{expectedCost}, #{expectedBenefit},
+             #{confidence}, #{reviewAt}, 'open')
+    </insert>
+
+    <insert id="insertOption" parameterType="HtlbDecisionOption" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_decision_option (decision_id, label, cost_text, benefit_text, sort_no)
+        values (#{decisionId}, #{label}, #{costText}, #{benefitText}, #{sortNo})
+    </insert>
+
+    <insert id="insertEvidence" parameterType="HtlbDecisionEvidenceView" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_decision_evidence (decision_id, entry_id, entry_key, stance, weight, note)
+        values (#{decisionId}, #{entryId}, #{entryKey}, #{stance}, #{weight}, #{note})
+    </insert>
+
+    <insert id="insertReview" parameterType="HtlbDecisionReview" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_decision_review
+            (decision_id, actual_cost, actual_benefit, outcome, satisfaction, note)
+        values
+            (#{decisionId}, #{actualCost}, #{actualBenefit}, #{outcome}, #{satisfaction}, #{note})
+    </insert>
+
+    <select id="selectDecision" resultMap="DecisionResult">
+        select <include refid="decisionColumns"/> from htlb_decision where id = #{id}
+    </select>
+
+    <select id="selectDecisions" resultMap="DecisionResult">
+        select <include refid="decisionColumns"/>
+        from htlb_decision
+        where anon_id = #{anonId}
+        order by id desc
+        limit #{limit}
+    </select>
+
+    <select id="selectOptions" resultMap="OptionResult">
+        select id, decision_id, label, cost_text, benefit_text, sort_no
+        from htlb_decision_option
+        where decision_id = #{decisionId}
+        order by sort_no, id
+    </select>
+
+    <select id="selectEvidence" resultMap="EvidenceResult">
+        select ev.id, ev.decision_id, ev.entry_id, ev.entry_key, ev.stance, ev.weight, ev.note,
+               e.title, e.grade, e.section_no, e.entry_no
+        from htlb_decision_evidence ev
+        left join htlb_entry e on e.id = ev.entry_id
+        where ev.decision_id = #{decisionId}
+        order by ev.id
+    </select>
+
+    <select id="selectReview" resultMap="ReviewResult">
+        select id, decision_id, actual_cost, actual_benefit, outcome, satisfaction, note,
+               date_format(reviewed_at, '%Y-%m-%d %H:%i') as reviewed_at
+        from htlb_decision_review
+        where decision_id = #{decisionId}
+    </select>
+
+    <select id="selectEntryIdByKey" resultType="long">
+        select id from htlb_entry where entry_key = #{entryKey}
+    </select>
+
+    <update id="updateDecisionReviewed">
+        update htlb_decision set status = 'reviewed' where id = #{id}
+    </update>
+
+    <delete id="deleteOptions">
+        delete from htlb_decision_option where decision_id = #{decisionId}
+    </delete>
+
+    <delete id="deleteEvidence">
+        delete from htlb_decision_evidence where decision_id = #{decisionId}
+    </delete>
+
+    <delete id="deleteReview">
+        delete from htlb_decision_review where decision_id = #{decisionId}
+    </delete>
+
+    <delete id="deleteDecision">
+        delete from htlb_decision where id = #{id}
+    </delete>
+
+</mapper>

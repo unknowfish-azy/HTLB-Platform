@@ -1,0 +1,29 @@
+============================================================
+E:\Projects\HTLB-Platform\tianji  存在=False
+============================================================
+E:\Projects\HTLB-Platform\datasets\raw\tianji  存在=True
+  ./  py=0  
+  examples/  py=2  bazi_reading.py, liuyao_divination.py
+  src\tianji/  py=4  __init__.py, __main__.py, config.py, models.py
+  src\tianji\api/  py=3  __init__.py, app.py, routes.py
+  src\tianji\bazi/  py=7  __init__.py, chart.py, day_master.py, five_elements.py, luck_pillars.py, relationships.py, ten_gods.py
+  src\tianji\calendar/  py=6  __init__.py, earthly_branches.py, heavenly_stems.py, lunar.py, solar_terms.py, stem_branch.py
+  src\tianji\liuyao/  py=4  __init__.py, analysis.py, casting.py, hexagram.py
+  src\tianji\llm/  py=3  __init__.py, interpreter.py, prompts.py
+  src\tianji\ziwei/  py=4  __init__.py, chart.py, palaces.py, stars.py
+  tests/  py=1  __init__.py
+  tests\test_bazi/  py=4  __init__.py, test_chart.py, test_known_dates.py, test_ten_gods.py
+  tests\test_calendar/  py=2  __init__.py, test_stem_branch.py
+  tests\test_liuyao/  py=3  __init__.py, test_casting.py, test_hexagram.py
+  tests\test_ziwei/  py=2  __init__.py, test_chart.py
+============================================================
+E:\Projects\HTLB-Platform\datasets\raw\tianzhi-core  存在=True
+  ./  py=0  
+  tests/  py=20  conftest.py, conftest_shusu_yunshu.py, test_calendar.py, test_catalog_layers.py, test_chart.py, test_ganzhi_hidden.py, test_geju.py, test_hepan.py, test_interact.py, test_liuren.py, test_liuren_bifa.py, test_liuren_keti.py
+  tianzhi_core/  py=2  __init__.py, catalog.py
+  tianzhi_core\bazi/  py=12  __init__.py, chart.py, geju.py, hepan.py, interact.py, luck_cycle.py, score.py, shensha.py, shishen.py, strength.py, tiaohou.py, yongshen.py
+  tianzhi_core\calendar/  py=3  __init__.py, jieqi.py, solar_time.py
+  tianzhi_core\core/  py=3  __init__.py, ganzhi.py, wuxing.py
+  tianzhi_core\data/  py=1  __init__.py
+  tianzhi_core\liuren/  py=5  __init__.py, bifa.py, keti.py, pan.py, zhanshi.py
+  tianzhi_core\ziwei/  py=7  __init__.py, chart.py, duanyu.py, geju.py, hepan.py, xianyun.py, yunxian.py

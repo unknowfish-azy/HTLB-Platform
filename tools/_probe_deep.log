@@ -1,0 +1,431 @@
+
+======================================================================
+datasets
+======================================================================
+datasets/
+  MANIFEST.json                                       2392
+  README.md                                           6697
+  normalized/
+    A_lifeguide.json                                 2632311
+    B_sbti.json                                        46353
+    C_bazi.json                                        42071
+  rag/
+    README.md                                           8358
+    htlb_rag.sqlite                                 12177408
+  raw/
+    HowToLiveBetter/
+      LICENSE                                            19053
+      README.md                                          52816
+      book/
+    SBTI/
+      .gitignore                                            62
+      LICENSE                                             1077
+      README.md                                           4604
+      index.html                                          3425
+      package-lock.json                                  35352
+      package.json                                         158
+      vite.config.js                                       132
+      data/
+      docs/
+      src/
+    chinese-metaphysics-skills/
+      XUANXUE-LINKAGE.md                                  6357
+      using-superpowers                                     38
+      bazi-pan-skill/
+      browser-use/
+      elite-longterm-memory-local/
+      fengshui-skill/
+      find-skills/
+      hamster-self-improving/
+      liuren-skill/
+      liuyao-najia-skill/
+      meihua-yishu-skill/
+      openclaw-workspace/
+      qimen-pan-skill/
+      qizheng-siyu-skill/
+      self-evolve-agent/
+      self-reflection/
+      skill-vetter/
+      taiyi-skill/
+      tavily-search/
+      xiucheng-self-improving-agent/
+      ze-ri-skill/
+      ziwei-skill/
+    tianji/
+      .editorconfig                                        320
+      .gitignore                                           755
+      CHANGELOG.md                                        3547
+      CODE_OF_CONDUCT.md                                  2204
+      CONTRIBUTING.md                                     2452
+      LICENSE                                             1087
+      README.md                                          10030
+      SECURITY.md                                          626
+      pyproject.toml                                      2018
+      tianji-ci.yml                                       1272
+      examples/
+      src/
+      tests/
+      web/
+    tianzhi-core/
+      .gitignore                                            73
+      CODE_OF_CONDUCT.md                                   973
+      CONTRIBUTING.md                                     2596
+      LICENSE                                             1086
+      README.md                                          13620
+      SECURITY.md                                          650
+      pyproject.toml                                      1158
+      tests/
+      tianzhi_core/
+
+======================================================================
+datasets/rag
+======================================================================
+rag/
+  README.md                                           8358
+  htlb_rag.sqlite                                 12177408
+
+======================================================================
+datasets/normalized
+======================================================================
+normalized/
+  A_lifeguide.json                                 2632311
+  B_sbti.json                                        46353
+  C_bazi.json                                        42071
+
+======================================================================
+datasets/raw
+======================================================================
+raw/
+  HowToLiveBetter/
+    LICENSE                                            19053
+    README.md                                          52816
+    book/
+      01-不要早死.md                                        159976
+      02-不要慢慢死.md                                       139275
+      03-不要浪费精力.md                                       67843
+      04-不要浪费时间.md                                       29596
+      05-不要浪费钱.md                                       144892
+      06-反面清单.md                                        131375
+      07-没钱的时候怎么活.md                                     75638
+      08-别把自己搭进去.md                                     153242
+      09-普通人容易踩的法律红线.md                                 111569
+      10-恋爱和结婚划不划算.md                                    63284
+      11-程序员和技术人容易踩的红线.md                                66140
+      12-创业与做生意.md                                       92337
+      13-紧急情况.md                                        161951
+      14-账号与信息安全.md                                      29819
+      15-租房与买房.md                                        47061
+      16-得了慢性病之后怎么活.md                                   49489
+      17-家里有老人.md                                        45329
+      18-养孩子划不划算.md                                      18172
+      19-在职离职和工伤.md                                      74848
+      20-刚出生的孩子怎么带.md                                    52493
+      21-出国旅行与境外安全.md                                    36038
+      22-怎么放松.md                                         28250
+      23-学什么技能划算.md                                      67046
+      24-看病.md                                           48247
+      25-人走了以后要办什么.md                                    34286
+      ... 9 more files
+  SBTI/
+    .gitignore                                            62
+    LICENSE                                             1077
+    README.md                                           4604
+    index.html                                          3425
+    package-lock.json                                  35352
+    package.json                                         158
+    vite.config.js                                       132
+    data/
+      config.json                                          919
+      dimensions.json                                     6385
+      questions.json                                     15514
+      types.json                                         27233
+    docs/
+      analysis.md                                        33809
+    src/
+      chart.js                                            3007
+      engine.js                                           3725
+      main.js                                             1752
+      quiz.js                                             2232
+      result.js                                           3571
+      share.js                                            7222
+      style.css                                           8073
+      utils.js                                             699
+  chinese-metaphysics-skills/
+    XUANXUE-LINKAGE.md                                  6357
+    using-superpowers                                     38
+    bazi-pan-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         684
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7336
+      SKILL.md                                           12345
+      SKILL.publish.md                                    1080
+      scripts/
+      tests/
+    browser-use/
+      SKILL.md                                           22772
+      _meta.json                                           135
+    elite-longterm-memory-local/
+      CHANGELOG.md                                         857
+      README.md                                           2403
+      SKILL.md                                            7787
+      _meta.json                                           151
+      index.js                                            7342
+      package-lock.json                                  16258
+      package.json                                         872
+      skill.json                                           727
+      bin/
+      lib/
+    fengshui-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         333
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7786
+      SKILL.md                                            9395
+      index.js                                            9938
+      scripts/
+    find-skills/
+      SKILL.md                                            4768
+      _meta.json                                           135
+    hamster-self-improving/
+      SKILL.md                                            6910
+      _meta.json                                           146
+      boundaries.md                                       2295
+      corrections.md                                      1062
+      learning.md                                         3057
+      memory-template.md                                  1074
+      memory.md                                            786
+      operations.md                                       3579
+      reflections.md                                       871
+      scaling.md                                          3070
+      setup.md                                            4640
+    liuren-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         257
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7247
+      SKILL.md                                            7266
+      index.js                                            7490
+      scripts/
+    liuyao-najia-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         333
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7836
+      SKILL.md                                            4070
+      scripts/
+      tests/
+    meihua-yishu-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         333
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           8567
+      SKILL.md                                            3489
+      scripts/
+      tests/
+    openclaw-workspace/
+      SKILL.md                                           10553
+      _meta.json                                           142
+    qimen-pan-skill/
+      .gitignore                                           382
+      CHANGELOG.md                                        6059
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7327
+      SKILL.md                                            7117
+      index.js                                              30
+      references/
+      scripts/
+    qizheng-siyu-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         257
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           9056
+      SKILL.md                                            3525
+      index.js                                              30
+      scripts/
+      tests/
+    self-evolve-agent/
+      README.md                                           2896
+      SKILL.md                                            3011
+      assets/
+      references/
+    self-reflection/
+      README.md                                          10947
+      SKILL.md                                              14
+      _meta.json                                           139
+      index.js                                              14
+      self-reflection.example.json                         172
+    skill-vetter/
+      SKILL.md                                            4699
+      _meta.json                                           136
+    taiyi-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         257
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           6760
+      SKILL.md                                            4813
+      index.js                                            6894
+      scripts/
+    tavily-search/
+      SKILL.md                                            5280
+      scripts/
+    xiucheng-self-improving-agent/
+      SKILL.md                                            1846
+      _meta.json                                           153
+      self_improving.py                                   7289
+      skill.yaml                                           222
+    ze-ri-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         257
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           8656
+      SKILL.md                                           11449
+      index.js                                            7582
+      scripts/
+    ziwei-skill/
+      .gitignore                                           366
+      CHANGELOG.md                                         257
+      CONTRIBUTING.md                                     3197
+      LICENSE                                             1090
+      README.md                                           7744
+      SKILL.md                                            3597
+      index.js                                            7294
+      scripts/
+  tianji/
+    .editorconfig                                        320
+    .gitignore                                           755
+    CHANGELOG.md                                        3547
+    CODE_OF_CONDUCT.md                                  2204
+    CONTRIBUTING.md                                     2452
+    LICENSE                                             1087
+    README.md                                          10030
+    SECURITY.md                                          626
+    pyproject.toml                                      2018
+    tianji-ci.yml                                       1272
+    examples/
+      bazi_reading.py                                     1990
+      liuyao_divination.py                                2138
+    src/
+      tianji/
+    tests/
+      __init__.py                                            9
+      test_bazi/
+      test_calendar/
+      test_liuyao/
+      test_ziwei/
+    web/
+      index.html                                         13435
+      css/
+      js/
+  tianzhi-core/
+    .gitignore                                            73
+    CODE_OF_CONDUCT.md                                   973
+    CONTRIBUTING.md                                     2596
+    LICENSE                                             1086
+    README.md                                          13620
+    SECURITY.md                                          650
+    pyproject.toml                                      1158
+    tests/
+      conftest.py                                         1170
+      conftest_shusu_yunshu.py                            1674
+      test_calendar.py                                    5657
+      test_catalog_layers.py                               688
+      test_chart.py                                      16123
+      test_ganzhi_hidden.py                               1994
+      test_geju.py                                        6270
+      test_hepan.py                                       5146
+      test_interact.py                                    7514
+      test_liuren.py                                      6493
+      test_liuren_bifa.py                                 3702
+      test_liuren_keti.py                                 2546
+      test_liuren_zhanshi.py                              5632
+      test_ops_conflicts.py                               2548
+      test_score.py                                       6484
+      test_shensha.py                                     6498
+      test_strength.py                                    7380
+      test_yongshen.py                                    9384
+      test_ziwei.py                                      12105
+      test_ziwei_hepan.py                                 1466
+      fixtures/
+    tianzhi_core/
+      __init__.py                                            0
+      catalog.py                                          6188
+      bazi/
+      calendar/
+      core/
+      data/
+      liuren/
+      ziwei/
+
+======================================================================
+htlb-knowledge/src
+======================================================================
+src/
+  main/
+    java/
+      com/
+    resources/
+      mapper/
+
+======================================================================
+htlb-console/src
+======================================================================
+src/
+  App.tsx                                              121
+  index.css                                           4040
+  main.tsx                                             230
+  vite-env.d.ts                                         38
+  components/
+    ui/
+      dashboard-sidebar.tsx                              16268
+  lib/
+    utils.ts                                             166
+  pages/
+
+======================================================================
+htlb-console/src/pages
+======================================================================
+pages/
+
+======================================================================
+htlb-console/src/components
+======================================================================
+components/
+  ui/
+    dashboard-sidebar.tsx                              16268
+
+======================================================================
+htlb-system/src
+======================================================================
+src/
+  main/
+    java/
+      com/
+    resources/
+      mapper/
+
+======================================================================
+htlb-admin/src
+======================================================================
+src/
+  main/
+    java/
+      com/
+    resources/
+      application-druid.yml                               2420
+      application.yml                                     4342
+      banner.txt                                          1631
+      logback.xml                                         3922
+      ehcache/
+      mybatis/
+      static/
+      templates/

@@ -1,0 +1,94 @@
+######################################################################
+# HTLB-Platform
+#
+# 设计原则：
+#   1. 上游克隆（datasets/raw/*）不入库 —— 由 tools/fetch_repos.py 与
+#      tools/_fetch_qimen_upstream.py 按 MANIFEST.json 记录的 commit 重建。
+#      嵌套 .git 会让 git 视其为 submodule，无法离线还原。
+#   2. 构建产物（target/ node_modules/ dist/）不入库 —— 可由 mvn / npm 重建。
+#   3. tools/*.log 是报告引用的校验证据（见 datasets/README.md 第四节），
+#      必须入库，故在下方显式反选。
+######################################################################
+
+# ---------- 构建产物 ----------
+target/
+/build/
+build/*
+nbbuild/
+nbdist/
+dist/
+.gradle/
+*.class
+*.jar
+*.war
+
+# ---------- 前端依赖 ----------
+node_modules/
+.pnpm-store/
+.vite/
+*.tsbuildinfo
+
+# ---------- 上游克隆（嵌套 git 仓库，由脚本重建） ----------
+datasets/raw/
+!datasets/raw/.gitkeep
+
+# ---------- 一次性取证/沙箱残留 ----------
+.tmp/
+*.log.bak
+
+# ---------- 本地配置与密钥 ----------
+application-local.yml
+application-local.yaml
+*.local
+.env
+.env.*
+!.env.example
+logs/
+*.pid
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+.rebel.xml
+nbproject/private/
+
+# ---------- OS / 编辑器 ----------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+
+# ---------- 打包 ----------
+*.zip
+*.tar
+*.tar.gz
+*.7z
+!htlb-admin/src/main/resources/**/*.zip
+
+# ---------- Others ----------
+*.xml.versionsBackup
+
+# ---------- 证据日志：显式反选，必须入库 ----------
+!tools/*.log
+!tools/**/*.log
+!datasets/**/*.log
+
+# ---------- 保留构建后处理文件 ----------
+!*/build/*.java
+!*/build/*.html
+!*/build/*.xml
+
+# ---------- 源码模板目录（名字带 build/dist，不是构建产物） ----------
+!htlb-admin/src/main/resources/templates/tool/build/
+!htlb-admin/src/main/resources/templates/tool/build/**

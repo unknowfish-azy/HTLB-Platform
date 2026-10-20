@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-10-20 17:05:00",
+  "root": "E:\\Projects\\HTLB-Platform",
+  "sources": [
+    {
+      "module": "A",
+      "name": "高性价比人生指南（人生优化算法）",
+      "upstream": "https://github.com/eternity4719/HowToLiveBetter",
+      "license": "正文 CC BY 4.0（代码见 LICENSE-CODE）",
+      "commit": "5f210ca953b7b538c042ad8515d5c355b766a194",
+      "records": 765,
+      "files": "datasets\\normalized\\A_lifeguide.json"
+    },
+    {
+      "module": "B",
+      "name": "SBTI 赛博人格测试",
+      "upstream": "https://github.com/pingfanfan/SBTI",
+      "license": "MIT（LICENSE 已随仓库落地）",
+      "commit": "21c945b3fe121ad3fc9c64ed256a90e8510c624d",
+      "records": 27,
+      "files": "datasets\\normalized\\B_sbti.json"
+    },
+    {
+      "module": "C",
+      "name": "开源生辰八字命理（排盘 / 喜用神 / 流年）",
+      "upstream": [
+        "https://github.com/Zijian-Ni/tianji",
+        "https://github.com/dglijin-oss/chinese-metaphysics-skills",
+        "https://github.com/zaoxu001/tianzhi-core"
+      ],
+      "license": "各仓库 LICENSE（tianji / tianzhi-core / bazi-pan-skill 均为开源协议）",
+      "commit": {
+        "tianji": "a48cf098bbb4f45ca7848a304ca8d90f50697473",
+        "chinese-metaphysics-skills": "2542ead6adb2fac1807e8eb801a95e39409cfeed",
+        "tianzhi-core": "419ed1af21fee9388b4e123ea671fd891c9192a2"
+      },
+      "records": 79,
+      "files": "datasets\\normalized\\C_bazi.json"
+    },
+    {
+      "module": "D",
+      "name": "奇门遁甲上游仓库（空间概率分布溯源落地）",
+      "source_report": "88-奇门遁甲-逆向溯源报告.md §2.2 (仓库根目录)",
+      "upstream": [
+        "https://github.com/qfdk/qimen",
+        "https://github.com/kentang2017/kinqimen",
+        "https://github.com/FANzR-arch/Numerologist_skills",
+        "https://github.com/oceanjustinlin/qimen",
+        "https://github.com/dglijin-oss/qimen-dunjia"
+      ],
+      "license": "qfdk/qimen=MIT, oceanjustinlin/qimen=MIT, dglijin-oss/qimen-dunjia=MIT, kentang2017/kinqimen=未声明, FANzR-arch/Numerologist_skills=未声明",
+      "commit": {
+        "qfdk-qimen": "1d0d1c5b39755e67525a11e68bab9b73baae1937",
+        "kentang2017-kinqimen": "44eff63fd18e5f42b558de5c674e853fb5da6618",
+        "FANzR-arch-Numerologist_skills": "53ab46e7856e8e07a8de8ea96a2d93ed6694bedf",
+        "oceanjustinlin-qimen": "366899f7f27d5d2ef697aa4c8fb25abf28a138c9",
+        "dglijin-oss-qimen-dunjia": "ccd8b1a39abc1700f248de5e5811f3b988439c20"
+      },
+      "records": 0,
+      "files": "datasets\\raw\\{qfdk-qimen,kentang2017-kinqimen,FANzR-arch-Numerologist_skills,oceanjustinlin-qimen,dglijin-oss-qimen-dunjia}",
+      "note": "候选上游落地，未归一化；用于替代缺陷实现 chinese-metaphysics-skills/qimen-pan-skill（报告 §4 实测节气/干支错误）。子模块 oceanjustinlin-qimen/bazi@7150d5b6fba5e563dd0751b957dc990bb84ab6f0 已 init"
+    }
+  ],
+  "modules": {
+    "A": {
+      "file": "normalized/A_lifeguide.json",
+      "records": "34 节 / 765 条",
+      "用途": "策略层：给出最高性价比的人生最优解（含成本、证据等级、出处）"
+    },
+    "B": {
+      "file": "normalized/B_sbti.json",
+      "records": "30 题 + 15 维度 + 27 人格",
+      "用途": "后天层：性格人设、思维 bug、社交雷点、适配赛道"
+    },
+    "C": {
+      "file": "normalized/C_bazi.json",
+      "records": "79 张命理常量表 / 3 个仓库",
+      "用途": "先天层：五行、喜用神、先天天赋与短板、大运流年"
+    },
+    "D": {
+      "file": "raw/ (5 个奇门遁甲上游仓库整仓保留)",
+      "records": "5 仓库 / 492 文件 / 约 19.9 MB",
+      "用途": "奇门层：排盘实现源头（优先 qfdk/qimen 与 kentang2017/kinqimen）"
+    }
+  },
+  "fusion_ready": {
+    "formula": "最终方案 = C先天天赋上限 + B后天性格行为 + A高性价比最优策略修正",
+    "A_records": 765,
+    "B_types": 27,
+    "C_tables": 79
+  }
+}

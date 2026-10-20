@@ -1,0 +1,13 @@
+=== RUN: install --no-audit --no-fund react react-dom lucide-react clsx tailwind-merge class-variance-authority
+rc = 0
+
+added 7 packages in 3m
+
+
+=== RUN: install --no-audit --no-fund -D vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node tailwindcss @tailwindcss/vite tw-animate-css
+rc = 0
+
+added 41 packages in 2m
+
+
+ALL DONE

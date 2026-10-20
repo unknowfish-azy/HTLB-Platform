@@ -1,0 +1,129 @@
+======================================================================
+目标根目录: E:\Projects\HTLB-Platform\datasets\raw
+======================================================================
+
+[A] 高性价比人生指南 eternity4719/HowToLiveBetter
+  $ git pull --ff-only
+  | Already up to date.
+  $ git rev-parse HEAD
+  | 5f210ca953b7b538c042ad8515d5c355b766a194
+  [OK] 复制 book/*.md 共 34 个文件
+
+[B] SBTI 赛博人格测试
+  $ git clone --depth 1 "https://github.com/pingfanfan/SBTI.git" "E:\Projects\HTLB-Platform\datasets\raw\SBTI"
+  ! Cloning into 'E:\Projects\HTLB-Platform\datasets\raw\SBTI'...
+  [OK] SBTI(primary)
+
+[C] 开源八字命理
+  $ git clone --depth 1 "https://github.com/Zijian-Ni/tianji.git" "E:\Projects\HTLB-Platform\datasets\raw\tianji"
+  ! Cloning into 'E:\Projects\HTLB-Platform\datasets\raw\tianji'...
+  ! Updating files:  69% (49/71)
+  ! Updating files:  70% (50/71)
+  ! Updating files:  71% (51/71)
+  ! Updating files:  73% (52/71)
+  ! Updating files:  74% (53/71)
+  ! Updating files:  76% (54/71)
+  ! Updating files:  77% (55/71)
+  ! Updating files:  78% (56/71)
+  ! Updating files:  80% (57/71)
+  ! Updating files:  81% (58/71)
+  ! Updating files:  83% (59/71)
+  ! Updating files:  84% (60/71)
+  ! Updating files:  85% (61/71)
+  ! Updating files:  87% (62/71)
+  ! Updating files:  88% (63/71)
+  ! Updating files:  90% (64/71)
+  ! Updating files:  91% (65/71)
+  ! Updating files:  92% (66/71)
+  ! Updating files:  94% (67/71)
+  ! Updating files:  95% (68/71)
+  ! Updating files:  97% (69/71)
+  ! Updating files:  98% (70/71)
+  ! Updating files: 100% (71/71)
+  ! Updating files: 100% (71/71), done.
+  [OK] tianji
+  $ git clone --depth 1 "https://github.com/dglijin-oss/chinese-metaphysics-skills.git" "E:\Projects\HTLB-Platform\datasets\raw\chinese-metaphysics-skills"
+  ! Cloning into 'E:\Projects\HTLB-Platform\datasets\raw\chinese-metaphysics-skills'...
+  ! Updating files:  29% (49/167)
+  ! Updating files:  30% (51/167)
+  ! Updating files:  31% (52/167)
+  ! Updating files:  32% (54/167)
+  ! Updating files:  33% (56/167)
+  ! Updating files:  34% (57/167)
+  ! Updating files:  35% (59/167)
+  ! Updating files:  36% (61/167)
+  ! Updating files:  37% (62/167)
+  ! Updating files:  38% (64/167)
+  ! Updating files:  39% (66/167)
+  ! Updating files:  40% (67/167)
+  ! Updating files:  41% (69/167)
+  ! Updating files:  42% (71/167)
+  ! Updating files:  43% (72/167)
+  ! Updating files:  44% (74/167)
+  ! Updating files:  45% (76/167)
+  ! Updating files:  46% (77/167)
+  ! Updating files:  47% (79/167)
+  ! Updating files:  48% (81/167)
+  ! Updating files:  49% (82/167)
+  ! Updating files:  50% (84/167)
+  ! Updating files:  51% (86/167)
+  ! Updating files:  52% (87/167)
+  ! Updating files:  53% (89/167)
+  ! Updating files:  54% (91/167)
+  ! Updating files:  55% (92/167)
+  ! Updating files:  56% (94/167)
+  ! Updating files:  57% (96/167)
+  ! Updating files:  58% (97/167)
+  ! Updating files:  59% (99/167)
+  ! Updating files:  60% (101/167)
+  ! Updating files:  61% (102/167)
+  ! Updating files:  62% (104/167)
+  ! Updating files:  63% (106/167)
+  ! Updating files:  64% (107/167)
+  ! Updating files:  65% (109/167)
+  ! Updating files:  66% (111/167)
+  ! Updating files:  67% (112/167)
+  ! Updating files:  68% (114/167)
+  ! Updating files:  69% (116/167)
+  ! Updating
+  [OK] chinese-metaphysics-skills
+  $ git clone --depth 1 "https://github.com/zaoxu001/tianzhi-core.git" "E:\Projects\HTLB-Platform\datasets\raw\tianzhi-core"
+  ! Cloning into 'E:\Projects\HTLB-Platform\datasets\raw\tianzhi-core'...
+  ! Updating files:  65% (49/75)
+  ! Updating files:  66% (50/75)
+  ! Updating files:  68% (51/75)
+  ! Updating files:  69% (52/75)
+  ! Updating files:  70% (53/75)
+  ! Updating files:  72% (54/75)
+  ! Updating files:  73% (55/75)
+  ! Updating files:  74% (56/75)
+  ! Updating files:  76% (57/75)
+  ! Updating files:  77% (58/75)
+  ! Updating files:  78% (59/75)
+  ! Updating files:  80% (60/75)
+  ! Updating files:  81% (61/75)
+  ! Updating files:  82% (62/75)
+  ! Updating files:  84% (63/75)
+  ! Updating files:  85% (64/75)
+  ! Updating files:  86% (65/75)
+  ! Updating files:  88% (66/75)
+  ! Updating files:  89% (67/75)
+  ! Updating files:  90% (68/75)
+  ! Updating files:  92% (69/75)
+  ! Updating files:  93% (70/75)
+  ! Updating files:  94% (71/75)
+  ! Updating files:  96% (72/75)
+  ! Updating files:  97% (73/75)
+  ! Updating files:  98% (74/75)
+  ! Updating files: 100% (75/75)
+  ! Updating files: 100% (75/75), done.
+  [OK] tianzhi-core
+
+======================================================================
+抓取结果汇总
+======================================================================
+  HowToLiveBetter                  files=36    size= 2385.66 KB
+  SBTI                             files=21    size=  155.97 KB
+  chinese-metaphysics-skills       files=167   size=  901.63 KB
+  tianji                           files=71    size=  455.34 KB
+  tianzhi-core                     files=75    size=  931.36 KB

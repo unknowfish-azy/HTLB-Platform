@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.htlb.knowledge.mapper.HtlbEvidenceMapper">
+
+    <resultMap type="HtlbSource" id="HtlbSourceResult">
+        <result property="id"             column="id"/>
+        <result property="url"            column="url"/>
+        <result property="urlHash"        column="url_hash"/>
+        <result property="domain"         column="domain"/>
+        <result property="title"          column="title"/>
+        <result property="publisher"      column="publisher"/>
+        <result property="docType"        column="doc_type"/>
+        <result property="jurisdiction"   column="jurisdiction"/>
+        <result property="checkFreqDays"  column="check_freq_days"/>
+        <result property="ttlDays"        column="ttl_days"/>
+        <result property="status"         column="status"/>
+        <result property="radarEnabled"   column="radar_enabled"/>
+        <result property="lastCheckedAt"  column="last_checked_at"/>
+        <result property="lastHttpStatus" column="last_http_status"/>
+        <result property="lastHash"       column="last_hash"/>
+        <result property="entryCount"     column="entry_count"/>
+        <result property="createdAt"      column="created_at"/>
+        <result property="updatedAt"      column="updated_at"/>
+    </resultMap>
+
+    <resultMap type="HtlbEntrySourceView" id="EntrySourceResult">
+        <result property="id"             column="id"/>
+        <result property="entryId"        column="entry_id"/>
+        <result property="entryKey"       column="entry_key"/>
+        <result property="sourceId"       column="source_id"/>
+        <result property="citationText"   column="citation_text"/>
+        <result property="quote"          column="quote"/>
+        <result property="locator"        column="locator"/>
+        <result property="effectiveDate"  column="effective_date"/>
+        <result property="expiresAt"      column="expires_at"/>
+        <result property="verifyStatus"   column="verify_status"/>
+        <result property="verifiedAt"     column="verified_at"/>
+        <result property="snapshotId"     column="snapshot_id"/>
+        <result property="url"            column="url"/>
+        <result property="title"          column="title"/>
+        <result property="publisher"      column="publisher"/>
+        <result property="domain"         column="domain"/>
+        <result property="docType"        column="doc_type"/>
+        <result property="jurisdiction"   column="jurisdiction"/>
+        <result property="sourceStatus"   column="source_status"/>
+        <result property="lastCheckedAt"  column="last_checked_at"/>
+        <result property="lastHttpStatus" column="last_http_status"/>
+        <result property="ttlDays"        column="ttl_days"/>
+        <result property="checkFreqDays"  column="check_freq_days"/>
+    </resultMap>
+
+    <resultMap type="HtlbSourceSnapshot" id="SnapshotResult">
+        <result property="id"           column="id"/>
+        <result property="sourceId"     column="source_id"/>
+        <result property="fetchedAt"    column="fetched_at"/>
+        <result property="httpStatus"   column="http_status"/>
+        <result property="contentHash"  column="content_hash"/>
+        <result property="textLength"   column="text_length"/>
+        <result property="textExcerpt"  column="text_excerpt"/>
+        <result property="diffSummary"  column="diff_summary"/>
+        <result property="errorMsg"     column="error_msg"/>
+    </resultMap>
+
+    <resultMap type="HtlbChangeEventView" id="ChangeEventResult">
+        <result property="id"                column="id"/>
+        <result property="sourceId"          column="source_id"/>
+        <result property="oldSnapshotId"     column="old_snapshot_id"/>
+        <result property="newSnapshotId"     column="new_snapshot_id"/>
+        <result property="severity"          column="severity"/>
+        <result property="summary"           column="summary"/>
+        <result property="affectedEntryKeys" column="affected_entry_keys"/>
+        <result property="status"            column="status"/>
+        <result property="note"              column="note"/>
+        <result property="reviewedBy"        column="reviewed_by"/>
+        <result property="reviewedAt"        column="reviewed_at"/>
+        <result property="createdAt"         column="created_at"/>
+        <result property="sourceUrl"         column="source_url"/>
+        <result property="sourceTitle"       column="source_title"/>
+        <result property="sourcePublisher"   column="source_publisher"/>
+    </resultMap>
+
+    <sql id="sourceColumns">
+        id, url, url_hash, domain, title, publisher, doc_type, jurisdiction,
+        check_freq_days, ttl_days, status, radar_enabled,
+        date_format(last_checked_at, '%Y-%m-%d %H:%i') as last_checked_at,
+        last_http_status, last_hash, entry_count,
+        date_format(created_at, '%Y-%m-%d %H:%i') as created_at,
+        date_format(updated_at, '%Y-%m-%d %H:%i') as updated_at
+    </sql>
+
+    <sql id="entrySourceColumns">
+        es.id, es.entry_id, es.entry_key, es.source_id, es.citation_text, es.quote, es.locator,
+        date_format(es.effective_date, '%Y-%m-%d') as effective_date,
+        date_format(es.expires_at, '%Y-%m-%d') as expires_at,
+        es.verify_status, date_format(es.verified_at, '%Y-%m-%d %H:%i') as verified_at, es.snapshot_id,
+        s.url, s.title, s.publisher, s.domain, s.doc_type, s.jurisdiction, s.status as source_status,
+        date_format(s.last_checked_at, '%Y-%m-%d %H:%i') as last_checked_at,
+        s.last_http_status, s.ttl_days, s.check_freq_days
+    </sql>
+
+    <select id="selectEntrySources" resultMap="EntrySourceResult">
+        select <include refid="entrySourceColumns"/>
+        from htlb_entry_source es
+        join htlb_source s on s.id = es.source_id
+        where es.entry_key = #{entryKey}
+        order by s.publisher, es.id
+    </select>
+
+    <select id="selectSources" resultMap="HtlbSourceResult">
+        select <include refid="sourceColumns"/>
+        from htlb_source
+        <where>
+            <if test="status != null and status != ''">and status = #{status}</if>
+            <if test="radarEnabled != null">and radar_enabled = #{radarEnabled}</if>
+        </where>
+        order by radar_enabled desc, entry_count desc, id
+        limit #{limit}
+    </select>
+
+    <select id="selectSourceById" resultMap="HtlbSourceResult">
+        select <include refid="sourceColumns"/>
+        from htlb_source where id = #{id}
+    </select>
+
+    <select id="selectDueSources" resultMap="HtlbSourceResult">
+        select <include refid="sourceColumns"/>
+        from htlb_source
+        where status = 'active'
+          and (last_checked_at is null
+               or last_checked_at &lt;= date_sub(now(), interval check_freq_days day))
+        order by last_checked_at is not null, last_checked_at
+        limit #{limit}
+    </select>
+
+    <select id="selectLatestSnapshot" resultMap="SnapshotResult">
+        select id, source_id, date_format(fetched_at, '%Y-%m-%d %H:%i') as fetched_at,
+               http_status, content_hash, text_length, text_excerpt, diff_summary, error_msg
+        from htlb_source_snapshot
+        where source_id = #{sourceId}
+        order by id desc limit 1
+    </select>
+
+    <insert id="insertSnapshot" parameterType="HtlbSourceSnapshot" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_source_snapshot
+            (source_id, http_status, content_hash, text_length, text_excerpt, diff_summary, error_msg)
+        values
+            (#{sourceId}, #{httpStatus}, #{contentHash}, #{textLength}, #{textExcerpt}, #{diffSummary}, #{errorMsg})
+    </insert>
+
+    <update id="updateSourceAfterCheck">
+        update htlb_source
+        set last_checked_at = now(),
+            last_http_status = #{httpStatus},
+            last_hash = #{hash},
+            status = #{status}
+        where id = #{id}
+    </update>
+
+    <select id="selectEntrySourcesBySource" resultMap="EntrySourceResult">
+        select <include refid="entrySourceColumns"/>
+        from htlb_entry_source es
+        join htlb_source s on s.id = es.source_id
+        where es.source_id = #{sourceId}
+        order by es.entry_key
+    </select>
+
+    <update id="updateEntrySourceVerify">
+        update htlb_entry_source
+        set verify_status = #{status},
+            verified_at = now(),
+            snapshot_id = #{snapshotId}
+        where id = #{id}
+    </update>
+
+    <select id="selectEntryKeysBySource" resultType="string">
+        select distinct entry_key from htlb_entry_source
+        where source_id = #{sourceId}
+        order by entry_key
+    </select>
+
+    <insert id="insertChangeEvent" parameterType="HtlbChangeEventView" useGeneratedKeys="true" keyProperty="id">
+        insert into htlb_change_event
+            (source_id, old_snapshot_id, new_snapshot_id, severity, summary, affected_entry_keys, status)
+        values
+            (#{sourceId}, #{oldSnapshotId}, #{newSnapshotId}, #{severity}, #{summary}, #{affectedEntryKeys}, 'pending')
+    </insert>
+
+    <select id="selectChangeEvents" resultMap="ChangeEventResult">
+        select c.id, c.source_id, c.old_snapshot_id, c.new_snapshot_id, c.severity, c.summary,
+               c.affected_entry_keys, c.status, c.note, c.reviewed_by,
+               date_format(c.reviewed_at, '%Y-%m-%d %H:%i') as reviewed_at,
+               date_format(c.created_at, '%Y-%m-%d %H:%i') as created_at,
+               s.url as source_url, s.title as source_title, s.publisher as source_publisher
+        from htlb_change_event c
+        join htlb_source s on s.id = c.source_id
+        <where>
+            <if test="status != null and status != ''">and c.status = #{status}</if>
+        </where>
+        order by c.id desc
+        limit #{limit}
+    </select>
+
+    <update id="updateChangeStatus">
+        update htlb_change_event
+        set status = #{status},
+            note = #{note},
+            reviewed_by = #{reviewedBy},
+            reviewed_at = now()
+        where id = #{id}
+    </update>
+
+</mapper>

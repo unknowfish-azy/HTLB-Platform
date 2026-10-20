@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.htlb.knowledge.mapper.HtlbCalcMapper">
+
+    <resultMap type="HtlbRule" id="RuleResult">
+        <result property="id"            column="id"/>
+        <result property="ruleKey"       column="rule_key"/>
+        <result property="name"          column="name"/>
+        <result property="jurisdiction"  column="jurisdiction"/>
+        <result property="effectiveFrom" column="effective_from"/>
+        <result property="effectiveTo"   column="effective_to"/>
+        <result property="formula"       column="formula"/>
+        <result property="sourceTitle"   column="source_title"/>
+        <result property="sourceUrl"     column="source_url"/>
+        <result property="disclaimer"    column="disclaimer"/>
+        <result property="version"       column="version"/>
+        <result property="status"        column="status"/>
+    </resultMap>
+
+    <resultMap type="HtlbRuleParam" id="ParamResult">
+        <result property="id"            column="id"/>
+        <result property="ruleKey"       column="rule_key"/>
+        <result property="paramKey"      column="param_key"/>
+        <result property="paramValue"    column="param_value"/>
+        <result property="unit"          column="unit"/>
+        <result property="effectiveFrom" column="effective_from"/>
+        <result property="effectiveTo"   column="effective_to"/>
+        <result property="sourceUrl"     column="source_url"/>
+        <result property="note"          column="note"/>
+    </resultMap>
+
+    <select id="selectRules" resultMap="RuleResult">
+        select id, rule_key, name, jurisdiction,
+               date_format(effective_from, '%Y-%m-%d') as effective_from,
+               date_format(effective_to, '%Y-%m-%d') as effective_to,
+               formula, source_title, source_url, disclaimer, version, status
+        from htlb_rule
+        <where>
+            <if test="status != null and status != ''">and status = #{status}</if>
+        </where>
+        order by id
+    </select>
+
+    <select id="selectRule" resultMap="RuleResult">
+        select id, rule_key, name, jurisdiction,
+               date_format(effective_from, '%Y-%m-%d') as effective_from,
+               date_format(effective_to, '%Y-%m-%d') as effective_to,
+               formula, source_title, source_url, disclaimer, version, status
+        from htlb_rule
+        where rule_key = #{ruleKey}
+    </select>
+
+    <select id="selectParams" resultMap="ParamResult">
+        select id, rule_key, param_key, param_value, unit,
+               date_format(effective_from, '%Y-%m-%d') as effective_from,
+               date_format(effective_to, '%Y-%m-%d') as effective_to,
+               source_url, note
+        from htlb_rule_param
+        where rule_key = #{ruleKey}
+          and (effective_from is null or effective_from &lt;= #{at})
+          and (effective_to is null or effective_to &gt;= #{at})
+        order by param_key
+    </select>
+
+    <insert id="insertCalcRecord">
+        insert into htlb_calc_record (rule_key, inputs_json, result_json, trace_json)
+        values (#{ruleKey}, #{inputsJson}, #{resultJson}, #{traceJson})
+    </insert>
+
+</mapper>

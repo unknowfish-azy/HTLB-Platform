@@ -1,0 +1,16 @@
+OK   C:\Users\33908\.workbuddy\binaries\node\versions\22.22.2-3\node.exe
+OK   C:\Users\33908\.workbuddy\binaries\node\versions\22.22.2-3\node_modules\npm\bin\npm-cli.js
+OK   D:\RuanJianKaiFa\RuanJianKaiFa Package\nodejs\node.exe
+OK   D:\RuanJianKaiFa\RuanJianKaiFa Package\nodejs\node_modules\npm\bin\npm-cli.js
+--- node -v
+v22.22.2
+--- registry ping
+rc= 0
+
+npm notice PING https://registry.npmmirror.com/
+npm notice PONG 8114ms
+npm notice PONG {
+npm notice PONG   "pong": true,
+npm notice PONG   "use": 0.22869599610567093
+npm notice PONG }
+

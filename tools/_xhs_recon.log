@@ -1,0 +1,277 @@
+======================================================================
+[A] 小红书分享页取证
+======================================================================
+HTTP 200 len 36211
+saved -> E:\Projects\HTLB-Platform\.tmp\xhs.html
+  title: 小红书 - 你的生活兴趣社区
+  __INITIAL_STATE__ present: True
+  state blob len: 12165
+    key 'noteDetailMap': 0 hit(s)
+    key 'title': 3 hit(s)
+    key 'desc': 0 hit(s)
+    key 'type': 1 hit(s)
+    key 'user': 3 hit(s)
+    key 'interactInfo': 0 hit(s)
+    key 'imageList': 0 hit(s)
+    key 'time': 3 hit(s)
+    key 'lastUpdateTime': 0 hit(s)
+  ---- state head ----
+{"global":{"appSettings":{"notificationInterval":30,"prefetchTimeout":3001,"prefetchRedisExpires":259200000,"webLabRedisExpires":864000000,"searchFilterGuideConfig":{"maxDailyShow":1,"maxTotalShow":3,"showInterval":1,"validDays":15,"autoCloseDelay":5000},"retryFeeds":true,"worldCupSSRDowngrade":false,"worldCupNightRedirectEnable":"enable","grayModeConfig":{"global":false,"dateRange":["2026-08-12 00:00:00","2026-09-01 00:00:00"],"greyRule":{"layout":{"enable":false,"pages":["Explore"]},"pages":[]},"disableLikeNotes":["6a7c4784000000003300a1bc","6a7c45a50000000008013910","6a7c487b0000000022015390","6a7c4b83000000002102215c","6a7c4a0a0000000024026a8d","6a7c4b480000000026035dcd","6a7c4f02000000003203339b","6a7c4d560000000032022eea","6a7c4f420000000005029434","6a7c48d000000000330192bd","6a7c5556000000002203092f","6a7c5b410000000025007493","6a7c5b57000000002500ad8e","6a7c5b0100000000280034bc","6a7c56860000000006006437","6a7c5ea900000000250133a5","6a7c5ff4000000003400dea6","6a7c55c3000000003301ffb6","6a7c496a000000002402c400","6a7c5e5b000000002701f189","6a7c48dc00000000320319bb","6a7c60c30000000022017582"],"disableSearchHint":false},"NIO":true,"disableBanAlert":"false","showAdBlockAlert":0,"aiSearchConfig":{"searchInputImageConfig":{"disableTextWhenAcrossWeb":"联网搜索暂不支持上传图片"},"acrosssWebConfig":{"enable":false,"text":"联网搜索","icon":"","disableTextWhenInputImage":"图片搜索暂不支持联网搜索","offTooltipContent":"","onTooltipContent":"开启后将搜索全网内容"},"searchHintConfig":{"homePageSearchInputHint":"搜索或输入任何问题"},"sugConfig":{"maxSugCount":10}},"signConfig":{"url":"https:\u002F\u002Ffe-static.xhscdn.com\u002Fas\u002Fv2\u002Fds\u002F4c0bab9011f51d35ca6280649340e9b9.js"},"webPlayerConfig":{"videoConfig":{"useR265Video":true},"useHdr":"enabled","catonRetryDelta":5000,"timeoutDelay":5000,"isForceHdrMem":true,"gameConfig":[[4000,-800,[400,400],[[1600,3200,4800],[105,110,120]]]],"normalConfig":[[4000,-3000,[500,500],[[3000,4000,5000],[105,110,120]]]],"abConfig":[[4000,-600,[300,300],[[1200,2400,3600],[105,110,120]]]],"abConfig2":[[4000,-800,[400,400],[[1600,3200,4800],[105,110,120]]]],"bitrateHardCore":[12,8],"forceMemory":false,"bitrate264HardCore":[8,8],"closeMultiChannelStream":false,"expGearList":[{"streamType":330,"resolution":3},{"streamType":329,"resolution":2},{"streamType":338,"resolution":3},{"streamType":337,"resolution":2}]},"pcRelatedSearch":{"useWidget":"enable"},"liveFeatureSwitchConfig":{"sendGiftFunc":{"giftPanel":true,"recharge":true,"giftDock":true,"bigGiftEffect":true,"giftResourceScatterConfig":{"minDelaySeconds":0,"maxDelaySeconds":10}},"worldCupMultiTab":{"situation":true,"lineup":true,"stats":true,"schedule":true,"highlight":true},"hardwareTierDegrade":{"disableHardwareTierDegrade":false},"liveCommonSwitch":{"heartReportByHttp":true}},"aiSkillOverlayConfig":{},"pcEds":"enable","homefeedInitUseEdithInt":"enable"},"supportWebp":false,"serverTime":1792484954892,"grayMode":false,"referer":"","pwaAddDesktopPrompt":undefined,"firstVisitUrl":undefined,"easyAccessModal
+  ---- state tail ----
+,"canShowHotspotQueryNote":true,"forceHotspotSearch":false,"searchCardHotSpots":[],"isHotspotSearch":false,"filters":undefined,"activeFilters":[],"filterParams":undefined,"sessionId":"","rootSearchId":"","searchUserContext":{"keyword":"","searchId":"","page":1,"pageSize":15,"bizType":"web_search_user","requestId":""},"aiSearchAcrosssWeb":false,"aiAcrosssWebActivedFromHeaderInput":false,"aiWendianActive":false,"aiSearchImageList":[],"aiSearchSelectedNotes":[],"aiSearchTriggerMode":"normal","lastWendianSearchId":"","lastOneboxRenderedSearchId":"","isSearchFromAiInput":false,"currentUserMessageId":null,"currentSearchRoundId":null,"hasPreFetchedNotes":false,"currentAnchorId":-1,"isRoundSwitching":false,"requestDqaInstant":false,"dqaInstantBaseInfo":null,"dqaInstantElements":null,"isDqaInstantDirectRender":false,"dqaInstantMessageId":null,"dqaInstantIntentType":null,"dqaOneboxScene":null,"dqaOneboxSearchKeyword":null,"dqaInstantLastSearchId":null},"conversation":{"activeConversation":null,"pendingResumeScrollCid":"","historyQuerys":[],"agentAdapter":null,"currentActiveRoundId":null,"coordinator":null,"historyLoadError":false,"historyLoadForbidden":false,"currentScene":"onebox"},"traceSourceStore":{"traceSourceInfo":undefined,"traceSourceKeywordInfo":null,"dataSource":"default"},"rightPanelStore":{},"activity":{"isOpen":false,"currentUrl":"","entryList":[]},"sportSearchOnebox":{"oneboxData":undefined,"trailerReservedMap":{}},"worldCup26":{"accessData":null,"isRedDotVisible":false}}
+
+======================================================================
+[B] GitHub 仓库搜索
+======================================================================
+
+### q='qimen dunjia'  total=50
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      10 * | Python     | hxd0818/qimen-dunjia                       | ⚔️ 奇门遁甲排盘解卦破局系统 | Qimen Dunjia Divination Skill for AI Agents
+         https://github.com/hxd0818/qimen-dunjia
+       8 * | JavaScript | arc119226/qimen_dunjia                     | 奇門遁甲起盤模組
+         https://github.com/arc119226/qimen_dunjia
+       5 * | Python     | MarkChenXY163/qimendunjia_mcp              | Unlock precise Qimen Dunjia insights using Qimen Dunjia MCP.
+         https://github.com/MarkChenXY163/qimendunjia_mcp
+       4 * | Python     | bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia | 多术数 AI 占卜平台，集成塔罗、生辰八字、梅花易数、大六壬、紫平八字、奇门遁甲，基于 FastAPI + React + Tauri
+         https://github.com/bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia
+       3 * | Python     | Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia | 本项目是一款基于 Python 开发的奇门遁甲时家排盘自动化工具，旨在替代传统手动排盘流程，通过程序自动完成干支计算、节气推演、奇门局数判定，并最终生成可视化的九宫格排盘图，为奇门
+         https://github.com/Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia
+       2 * | HTML       | weig19364/Dunjia_Physics                   | A Python & CSS3D based Qimen Dunjia Physics Engine. 基于物理引擎的奇门遁甲排盘系统。
+         https://github.com/weig19364/Dunjia_Physics
+       2 * | Python     | Maximilian-Winter/Qimen-Dunjia             | Qimen Dunjia Framework in Python
+         https://github.com/Maximilian-Winter/Qimen-Dunjia
+       2 * | JavaScript | alibabamayun888/CosmicChart-Metaphysics-Engine | 中国传统易经周易八卦排盘计算引擎 | 紫微斗数 · 四柱八字 · 奇门遁甲 · 大六壬 · 七政四余 · 神煞体系 | 独创数字货币运势占星模块 | 前后端分离架构：Vue3/Ja
+         https://github.com/alibabamayun888/CosmicChart-Metaphysics-Engine
+       1 * | Python     | leslietong2046-ship-it/qimen-dunjia.skill  | 🌀 奇门直断：三式之首，帝王之学。一句话直断九宫排盘
+         https://github.com/leslietong2046-ship-it/qimen-dunjia.skill
+       1 * | HTML       | jacqueeslynn/bazi-ziwei-qimen-calculator   | 八字排盘 紫微斗数 奇门遁甲 人生K线图 - 免费在线命理分析工具 | 输入生辰八字一键生成完整命理报告 | Bazi Calculator Ziwei Doushu Qimen 
+         https://github.com/jacqueeslynn/bazi-ziwei-qimen-calculator
+       0 * | HTML       | Dayou-ht/qimen-dunjia2026                  | 
+         https://github.com/Dayou-ht/qimen-dunjia2026
+       0 * | Java       | xiaoqiannb/QimenDunjia-minecraft           | 一个minecraft 1.20.1 forge的奇门遁甲法术系统mod，采用排盘踏罡的方式施法
+         https://github.com/xiaoqiannb/QimenDunjia-minecraft
+       0 * | JavaScript | JASW-1989/QimenDunjia                      | 
+         https://github.com/JASW-1989/QimenDunjia
+       0 * | Python     | rl3740/qimen-dunjia                        | 奇门遁甲
+         https://github.com/rl3740/qimen-dunjia
+       0 * | -          | Gerrard603/qimen_dunjia816                 | 
+         https://github.com/Gerrard603/qimen_dunjia816
+       0 * | TypeScript | Alan1995v250/qimen-dunjia                  | 
+         https://github.com/Alan1995v250/qimen-dunjia
+       0 * | Kotlin     | ArcherLee1207/QimenWeather                 | A simple weather model based on Qimen Dunjia
+         https://github.com/ArcherLee1207/QimenWeather
+       0 * | Python     | dglijin-oss/qimen-dunjia                   | 
+         https://github.com/dglijin-oss/qimen-dunjia
+       0 * | TypeScript | rli228/qimen-dunjia                        | 开源奇门遁甲排盘与解盘系统 — Open-source Qimen Dunjia charting and interpretation platform
+         https://github.com/rli228/qimen-dunjia
+
+### q='奇门遁甲'  total=182
+   24991 * | -          | Dujltqzv/Some-Many-Books                   | 个人收藏书籍列表　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　
+         https://github.com/Dujltqzv/Some-Many-Books
+    1474 * | Python     | FANzR-arch/Numerologist_skills             | 🔮 An engineering framework to stop LLM hallucinations in Chinese astrology. / 给“赛博半仙”戴上紧箍咒
+         https://github.com/FANzR-arch/Numerologist_skills
+     659 * | TypeScript | hhszzzz/taibu                              | 🔮 高精度AI算命工具，涵盖八字、紫微斗数、六爻、梅花易数、奇门遁甲、大六壬、小六壬、占星术、太乙神数、塔罗、MBTI、面相手相、合盘配对、每日/每月运势、周公解梦等。支持MCP服
+         https://github.com/hhszzzz/taibu
+     542 * | -          | pxvr-official/1                            | 無許諾配信 企業理念剽窃 動物の森収益化 大神ミオ権利者削除 戌神権利侵害発言 常闇トワ炎上 夜空メルストーカー被害 建築王サポーター放置 赤十字マーク 魔乃アロエ卒業 一つの中國
+         https://github.com/pxvr-official/1
+     472 * | Python     | Horace-Maxwell/horosa-skill                | 让你的 AI 本地挂载一个玄学家：92 个术数/占星技法全部离线本地算（MCP + CLI）。西占本命·转盘·中点·调波·巴比伦·印占·20+ 推运·主限·卜卦·择日·占星地图·合
+         https://github.com/Horace-Maxwell/horosa-skill
+     454 * | HTML       | fundgao/DAO_DE_JING                        | 《道德经》《阳明心学》《易经》《奇门遁甲》《黄帝内经》《抱朴子》《阴阳五行》《山海经》《河图洛书》东方古老文化传承与研究，易经风水、奇门遁甲、禅修灵修、道法仙学、天医祝由、中医道医
+         https://github.com/fundgao/DAO_DE_JING
+     206 * | JavaScript | qfdk/qimen                                 |  奇门遁甲在线排盘(转盘)
+         https://github.com/qfdk/qimen
+     181 * | Java       | MartingKing/xuanxueapp                     | 奇门遁甲自动排盘，风水罗盘寻龙点穴，八字推演
+         https://github.com/MartingKing/xuanxueapp
+     164 * | TypeScript | gaoxt/zhouwenwang                          | 一个现代化的中华传统占卜系统，融合古代智慧与现代AI技术，为用户提供专业的六爻、奇门遁甲、八字推命、手相分析、周公解梦、人生K线图等占卜服务。
+         https://github.com/gaoxt/zhouwenwang
+     161 * | Python     | Sudo-Biao/Chinese-Metaphysics-Platform     | 八卦推演系统是一套将传统东方命理学与现代软件工程深度融合的开源全栈应用。项目以纯 Python 计算引擎为核心，严格依照古籍推算逻辑实现八字四柱、六爻占卜、紫微斗数、奇门遁甲、玄空
+         https://github.com/Sudo-Biao/Chinese-Metaphysics-Platform
+     150 * | Python     | youngzs/xuanxue                            | 玄学，奇门遁甲，八卦，中医古书整理成网络可以访问的markdown文档，便于搜索和查找
+         https://github.com/youngzs/xuanxue
+     142 * | C++        | banderzhm/ZhouYiLab                        | 玄学计算引擎，包含大六壬、六爻、紫薇斗数、八字、奇门遁甲、梅花易数，适用于玄学算法训练、文化研究或教育类项目。
+         https://github.com/banderzhm/ZhouYiLab
+     120 * | TypeScript | ChesterRa/mingpan                          | 中华术数 MCP 排盘服务：八字・紫微斗数・六爻・梅花易数・大六壬・奇门遁甲｜Deterministic Chinese-metaphysics chart calculator 
+         https://github.com/ChesterRa/mingpan
+      93 * | Python     | weizeW/mingli-skills                       | AI 命理工程化 — 5 大命理体系（紫微斗数/八字/六爻/印占/奇门遁甲）的工程化 Skill 系统，专为 Claude Code / LLM Agent 设计
+         https://github.com/weizeW/mingli-skills
+      81 * | Shell      | skyfiredao/qmenpowers                      | 奇门遁甲 八门化气阵
+         https://github.com/skyfiredao/qmenpowers
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      58 * | JavaScript | Taogram/taobi                              | 奇门遁甲,基于js的在线奇门遁甲摆盘库，二十四节气采用天文VSOP87D算法，可精确至分钟 支持自定义拆补法、茅山法、均分法（原创） 2024持续更新中
+         https://github.com/Taogram/taobi
+      52 * | JavaScript | gaojunxin/yunque-qimen                     | 云雀奇门遁甲排盘，通过三维模型构建奇门遁甲排盘软件。
+         https://github.com/gaojunxin/yunque-qimen
+      49 * | C++        | taynpg/csp                                 | csp-(cpp shi pan，C++式盘)，一个cmd命令行奇门遁甲起盘工具。
+         https://github.com/taynpg/csp
+      46 * | Java       | MartingKing/AAAI                           | 奇门遁甲排盘
+         https://github.com/MartingKing/AAAI
+
+### q='qimen'  total=565
+     407 * | JavaScript | Horace-Maxwell/Horosa-Web-App-comprehensively-improved-Windows | 十项全能玄学术数 Windows 工作站：命·卜·工具三区 26 门主技法、60+ 子技法流派。占星/八字/紫微/七政/印占/合盘/铁板神数/河洛/策天飞星/演禽/一掌经；含正统主
+         https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-Windows
+     396 * | JavaScript | Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS | 十项全能玄学术数 Mac 工作站：命·卜·工具三区 26 门主技法、60+ 子技法流派。占星/八字/紫微/七政/印占/合盘/铁板神数/河洛/策天飞星/演禽/一掌经；含正统主限法在内
+         https://github.com/Horace-Maxwell/Horosa-Web-App-comprehensively-improved-MacOS
+     206 * | JavaScript | qfdk/qimen                                 |  奇门遁甲在线排盘(转盘)
+         https://github.com/qfdk/qimen
+     168 * | Python     | kentang2017/kinqimen                       | Python 奇門遁甲，占卜用，運籌帷幄。包含金函玉鏡日家奇門、拆補置閏時家奇門、刻家奇門排盤。A Python package of Qimendunjia, one of th
+         https://github.com/kentang2017/kinqimen
+     113 * | Python     | kentang2017/kinliuren                      | Python 大六壬，占卜用，簡單，但不包含年月日時干支演化。A Python package of Dailiuren, one of the three greatest An
+         https://github.com/kentang2017/kinliuren
+      86 * | Go         | ml8s/liki                                  | Liki — 专业命理 Skill，按命理师的专业标准构建：排盘走天文历算引擎，断语附经典出处，结论可验证， 八字 · 紫微 · 六爻 · 奇门 · 黄历择日 · 风水 · 起名。
+         https://github.com/ml8s/liki
+      70 * | -          | nozomi199/qimen_star                       | (End dev and support) My qimen(奇門遁甲), lui yin(大六壬), and astrology(參星) in single html file
+         https://github.com/nozomi199/qimen_star
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      68 * | Java       | ChuqiCloud/QimenIDC                        | 开源、免费、云原生的多云管理及混合云融合系统。 Open source, free, cloud-native multi-cloud management and hybrid 
+         https://github.com/ChuqiCloud/QimenIDC
+      63 * | Python     | kentang2017/kintaiyi                       | Python 太乙神數，占天文異象、占國運人事、占戰爭兵陣。本套件包含太乙年計、月計、日計、時計、分計、命法。 A Python package of Taiyishenshu, 
+         https://github.com/kentang2017/kintaiyi
+      58 * | JavaScript | Taogram/taobi                              | 奇门遁甲,基于js的在线奇门遁甲摆盘库，二十四节气采用天文VSOP87D算法，可精确至分钟 支持自定义拆补法、茅山法、均分法（原创） 2024持续更新中
+         https://github.com/Taogram/taobi
+      52 * | JavaScript | gaojunxin/yunque-qimen                     | 云雀奇门遁甲排盘，通过三维模型构建奇门遁甲排盘软件。
+         https://github.com/gaojunxin/yunque-qimen
+      49 * | C++        | taynpg/csp                                 | csp-(cpp shi pan，C++式盘)，一个cmd命令行奇门遁甲起盘工具。
+         https://github.com/taynpg/csp
+      35 * | Verilog    | QiMeng-IPRC/QiMeng-cpu-v1                  | [IJCAI 2024] QiMeng-CPU-v1: Automated CPU Design by Learning from Input-Output Examples
+         https://github.com/QiMeng-IPRC/QiMeng-cpu-v1
+      29 * | Python     | ownthink/Qimen                             | Qimen表示的是奇门遁甲之术，用于抽取各种实体的工具。
+         https://github.com/ownthink/Qimen
+      24 * | JavaScript | oceanjustinlin/qimen                       | 基于AI的奇门遁甲在线起局，局势分析，定论分析和可视化
+         https://github.com/oceanjustinlin/qimen
+      24 * | Go         | deminzhang/qimen-go                        | golang版奇门遁甲排盘
+         https://github.com/deminzhang/qimen-go
+      24 * | TypeScript | qianmiao888/qimendunjia                    | 「数术演天机，代码通玄冥」​​奇门遁甲遇LLM，九天玄女授API。阴阳二至转九宫，祸福吉凶算哈希。排盘精确至分秒，解卦赛过老神仙。若能了达阴阳理，天地都来一掌中    "卦不敢算尽
+         https://github.com/qianmiao888/qimendunjia
+      18 * | CSS        | mingyuepianzhou-gif/qimen                  | 在obsidian中生成奇门盘
+         https://github.com/mingyuepianzhou-gif/qimen
+      18 * | Python     | d1210182010/daliurenpython-zh-tw           | 大六壬（DaLiuRen）/六壬神課（りくじんしんか） for Python
+         https://github.com/d1210182010/daliurenpython-zh-tw
+
+### q='qimen in:name'  total=516
+     206 * | JavaScript | qfdk/qimen                                 |  奇门遁甲在线排盘(转盘)
+         https://github.com/qfdk/qimen
+      70 * | -          | nozomi199/qimen_star                       | (End dev and support) My qimen(奇門遁甲), lui yin(大六壬), and astrology(參星) in single html file
+         https://github.com/nozomi199/qimen_star
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      68 * | Java       | ChuqiCloud/QimenIDC                        | 开源、免费、云原生的多云管理及混合云融合系统。 Open source, free, cloud-native multi-cloud management and hybrid 
+         https://github.com/ChuqiCloud/QimenIDC
+      52 * | JavaScript | gaojunxin/yunque-qimen                     | 云雀奇门遁甲排盘，通过三维模型构建奇门遁甲排盘软件。
+         https://github.com/gaojunxin/yunque-qimen
+      35 * | Verilog    | QiMeng-IPRC/QiMeng-cpu-v1                  | [IJCAI 2024] QiMeng-CPU-v1: Automated CPU Design by Learning from Input-Output Examples
+         https://github.com/QiMeng-IPRC/QiMeng-cpu-v1
+      29 * | Python     | ownthink/Qimen                             | Qimen表示的是奇门遁甲之术，用于抽取各种实体的工具。
+         https://github.com/ownthink/Qimen
+      24 * | JavaScript | oceanjustinlin/qimen                       | 基于AI的奇门遁甲在线起局，局势分析，定论分析和可视化
+         https://github.com/oceanjustinlin/qimen
+      24 * | Go         | deminzhang/qimen-go                        | golang版奇门遁甲排盘
+         https://github.com/deminzhang/qimen-go
+      24 * | TypeScript | qianmiao888/qimendunjia                    | 「数术演天机，代码通玄冥」​​奇门遁甲遇LLM，九天玄女授API。阴阳二至转九宫，祸福吉凶算哈希。排盘精确至分秒，解卦赛过老神仙。若能了达阴阳理，天地都来一掌中    "卦不敢算尽
+         https://github.com/qianmiao888/qimendunjia
+      18 * | CSS        | mingyuepianzhou-gif/qimen                  | 在obsidian中生成奇门盘
+         https://github.com/mingyuepianzhou-gif/qimen
+      17 * | Python     | redrockhorse/qimenpaipan                   | 奇门遁甲排盘python实现，支持拆补法和置闰法，默认置闰法
+         https://github.com/redrockhorse/qimenpaipan
+      17 * | TypeScript | QMACG/qimeng-next                          | The QMGame.
+         https://github.com/QMACG/qimeng-next
+      16 * | Verilog    | Taskii-Lei/QiMeng-CRUX-V                   | 
+         https://github.com/Taskii-Lei/QiMeng-CRUX-V
+      16 * | JavaScript | shaoshitong/qimen-codex-skill              | 
+         https://github.com/shaoshitong/qimen-codex-skill
+      15 * | Kotlin     | lusing/qimen                               | 奇门遁甲
+         https://github.com/lusing/qimen
+      15 * | TypeScript | perfhelf/bigfishmarquis-qimen              | 鲲侯 · 奇门遁甲排盘引擎 | Qimen Dun Jia Divination Engine — 4 layers, 3 methods, 81 patterns, zero d
+         https://github.com/perfhelf/bigfishmarquis-qimen
+      14 * | Python     | QiMeng-IPRC/QiMeng-SALV                    | [NeurIPS 2025] QiMeng-SALV: Signal-Aware Learning for Verilog Code Generation 
+         https://github.com/QiMeng-IPRC/QiMeng-SALV
+      13 * | Python     | dxbuyi/qimen.skill                         | 奇门遁甲排盘与预测分析 - Claude Code Skill
+         https://github.com/dxbuyi/qimen.skill
+      12 * | TypeScript | anthonylee1994/qimen                       | 
+         https://github.com/anthonylee1994/qimen
+
+### q='dunjia'  total=64
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      20 * | TypeScript | 3metaJun/3meta                             | ⭐ This is a lightweight toolkit for generating Dunjia formation charts, an ancient Chinese
+         https://github.com/3metaJun/3meta
+      10 * | Python     | hxd0818/qimen-dunjia                       | ⚔️ 奇门遁甲排盘解卦破局系统 | Qimen Dunjia Divination Skill for AI Agents
+         https://github.com/hxd0818/qimen-dunjia
+       8 * | JavaScript | arc119226/qimen_dunjia                     | 奇門遁甲起盤模組
+         https://github.com/arc119226/qimen_dunjia
+       5 * | Python     | MarkChenXY163/qimendunjia_mcp              | Unlock precise Qimen Dunjia insights using Qimen Dunjia MCP.
+         https://github.com/MarkChenXY163/qimendunjia_mcp
+       4 * | Python     | bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia | 多术数 AI 占卜平台，集成塔罗、生辰八字、梅花易数、大六壬、紫平八字、奇门遁甲，基于 FastAPI + React + Tauri
+         https://github.com/bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia
+       3 * | HTML       | weig19364/dunjia-web                       | 遁甲归一和物理天体完美结合
+         https://github.com/weig19364/dunjia-web
+       3 * | -          | mohismtaoism/Dunjia-Note                   | The learning note for Qi men Dun Jia
+         https://github.com/mohismtaoism/Dunjia-Note
+       3 * | Python     | Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia | 本项目是一款基于 Python 开发的奇门遁甲时家排盘自动化工具，旨在替代传统手动排盘流程，通过程序自动完成干支计算、节气推演、奇门局数判定，并最终生成可视化的九宫格排盘图，为奇门
+         https://github.com/Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia
+       2 * | HTML       | weig19364/Dunjia_Physics                   | A Python & CSS3D based Qimen Dunjia Physics Engine. 基于物理引擎的奇门遁甲排盘系统。
+         https://github.com/weig19364/Dunjia_Physics
+       2 * | Python     | Maximilian-Winter/Qimen-Dunjia             | Qimen Dunjia Framework in Python
+         https://github.com/Maximilian-Winter/Qimen-Dunjia
+       2 * | JavaScript | alibabamayun888/CosmicChart-Metaphysics-Engine | 中国传统易经周易八卦排盘计算引擎 | 紫微斗数 · 四柱八字 · 奇门遁甲 · 大六壬 · 七政四余 · 神煞体系 | 独创数字货币运势占星模块 | 前后端分离架构：Vue3/Ja
+         https://github.com/alibabamayun888/CosmicChart-Metaphysics-Engine
+       1 * | HTML       | weig19364/DunjiaCore-YinShi                | DunjiaCore-YinShi--六甲之阴的用法
+         https://github.com/weig19364/DunjiaCore-YinShi
+       1 * | Python     | leslietong2046-ship-it/qimen-dunjia.skill  | 🌀 奇门直断：三式之首，帝王之学。一句话直断九宫排盘
+         https://github.com/leslietong2046-ship-it/qimen-dunjia.skill
+       1 * | HTML       | jacqueeslynn/bazi-ziwei-qimen-calculator   | 八字排盘 紫微斗数 奇门遁甲 人生K线图 - 免费在线命理分析工具 | 输入生辰八字一键生成完整命理报告 | Bazi Calculator Ziwei Doushu Qimen 
+         https://github.com/jacqueeslynn/bazi-ziwei-qimen-calculator
+       0 * | HTML       | Dayou-ht/qimen-dunjia2026                  | 
+         https://github.com/Dayou-ht/qimen-dunjia2026
+       0 * | -          | starli-spec/dunjia                         | fengshui and dimendunjia
+         https://github.com/starli-spec/dunjia
+       0 * | -          | FWdalaoshi/dunjia                          | 
+         https://github.com/FWdalaoshi/dunjia
+       0 * | -          | Gerrard603/qimen_dunjia816                 | 
+         https://github.com/Gerrard603/qimen_dunjia816
+       0 * | HTML       | Gxf1101/dunjiao                            | 
+         https://github.com/Gxf1101/dunjiao
+
+### q='qimen dunjia in:name,description'  total=50
+      69 * | JavaScript | masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code | 八字排盘、周易易经源码：HTML/JavaScript 与 Java 接口，涵盖四柱、五行、流年、大六壬、七政四余，并提供紫微斗数、奇门遁甲集成参考。Bazi and Chines
+         https://github.com/masterai-top/Bazi-Ziwei-Qimen-Dunjia-Divination-System-Source-Code
+      10 * | Python     | hxd0818/qimen-dunjia                       | ⚔️ 奇门遁甲排盘解卦破局系统 | Qimen Dunjia Divination Skill for AI Agents
+         https://github.com/hxd0818/qimen-dunjia
+       8 * | JavaScript | arc119226/qimen_dunjia                     | 奇門遁甲起盤模組
+         https://github.com/arc119226/qimen_dunjia
+       5 * | Python     | MarkChenXY163/qimendunjia_mcp              | Unlock precise Qimen Dunjia insights using Qimen Dunjia MCP.
+         https://github.com/MarkChenXY163/qimendunjia_mcp
+       4 * | Python     | bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia | 多术数 AI 占卜平台，集成塔罗、生辰八字、梅花易数、大六壬、紫平八字、奇门遁甲，基于 FastAPI + React + Tauri
+         https://github.com/bingxinv5/Tarot-Cards-Birthday-Characters-Easy-Numbering-of-Plum-Blossoms-Da-Liuren-Ziping-Bazi-Qimen-Dunjia
+       3 * | Python     | Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia | 本项目是一款基于 Python 开发的奇门遁甲时家排盘自动化工具，旨在替代传统手动排盘流程，通过程序自动完成干支计算、节气推演、奇门局数判定，并最终生成可视化的九宫格排盘图，为奇门
+         https://github.com/Jason-Lee051/Evander-s-Fun-Little-Gadget_qimen-dunjia
+       2 * | HTML       | weig19364/Dunjia_Physics                   | A Python & CSS3D based Qimen Dunjia Physics Engine. 基于物理引擎的奇门遁甲排盘系统。
+         https://github.com/weig19364/Dunjia_Physics
+       2 * | Python     | Maximilian-Winter/Qimen-Dunjia             | Qimen Dunjia Framework in Python
+         https://github.com/Maximilian-Winter/Qimen-Dunjia
+       2 * | JavaScript | alibabamayun888/CosmicChart-Metaphysics-Engine | 中国传统易经周易八卦排盘计算引擎 | 紫微斗数 · 四柱八字 · 奇门遁甲 · 大六壬 · 七政四余 · 神煞体系 | 独创数字货币运势占星模块 | 前后端分离架构：Vue3/Ja
+         https://github.com/alibabamayun888/CosmicChart-Metaphysics-Engine
+       1 * | Python     | leslietong2046-ship-it/qimen-dunjia.skill  | 🌀 奇门直断：三式之首，帝王之学。一句话直断九宫排盘
+         https://github.com/leslietong2046-ship-it/qimen-dunjia.skill
+       1 * | HTML       | jacqueeslynn/bazi-ziwei-qimen-calculator   | 八字排盘 紫微斗数 奇门遁甲 人生K线图 - 免费在线命理分析工具 | 输入生辰八字一键生成完整命理报告 | Bazi Calculator Ziwei Doushu Qimen 
+         https://github.com/jacqueeslynn/bazi-ziwei-qimen-calculator
+       0 * | HTML       | Dayou-ht/qimen-dunjia2026                  | 
+         https://github.com/Dayou-ht/qimen-dunjia2026
+       0 * | Java       | xiaoqiannb/QimenDunjia-minecraft           | 一个minecraft 1.20.1 forge的奇门遁甲法术系统mod，采用排盘踏罡的方式施法
+         https://github.com/xiaoqiannb/QimenDunjia-minecraft
+       0 * | JavaScript | JASW-1989/QimenDunjia                      | 
+         https://github.com/JASW-1989/QimenDunjia
+       0 * | Python     | rl3740/qimen-dunjia                        | 奇门遁甲
+         https://github.com/rl3740/qimen-dunjia
+       0 * | -          | Gerrard603/qimen_dunjia816                 | 
+         https://github.com/Gerrard603/qimen_dunjia816
+       0 * | TypeScript | Alan1995v250/qimen-dunjia                  | 
+         https://github.com/Alan1995v250/qimen-dunjia
+       0 * | Kotlin     | ArcherLee1207/QimenWeather                 | A simple weather model based on Qimen Dunjia
+         https://github.com/ArcherLee1207/QimenWeather
+       0 * | Python     | dglijin-oss/qimen-dunjia                   | 
+         https://github.com/dglijin-oss/qimen-dunjia
+       0 * | TypeScript | rli228/qimen-dunjia                        | 开源奇门遁甲排盘与解盘系统 — Open-source Qimen Dunjia charting and interpretation platform
+         https://github.com/rli228/qimen-dunjia

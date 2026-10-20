@@ -1,0 +1,55 @@
+Exception in thread Thread-3 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\33908\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 1044, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\33908\.workbuddy\binaries\python\versions\3.13.12\Lib\threading.py", line 995, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\33908\.workbuddy\binaries\python\versions\3.13.12\Lib\subprocess.py", line 1615, in _readerthread
+    buffer.append(fh.read())
+                  ~~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xcf in position 4: invalid continuation byte
+=== 1. 后端 jar ===
+  路径: E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar
+  存在: True 87.1 MB
+  target 目录内容: ['classes', 'generated-sources', 'htlb-admin.jar', 'htlb-admin.jar.original', 'maven-archiver', 'maven-status']
+
+=== 2. JDK 候选 ===
+  C:\Users\33908\scoop\apps\openjdk21\current\bin\java.exe               True
+  C:\Users\33908\scoop\apps\openjdk17\current\bin\java.exe               True
+  C:\Users\33908\.workbuddy\binaries\jdk\versions\21\bin\java.exe        False
+  默认 java -version: java version "1.8.0_202"
+
+=== 3. 前端依赖 ===
+  node_modules       True
+  package.json       True
+  vite.config.ts     False
+  vite.config.js     True
+  .env               False
+  node_modules 包数: 27
+
+=== 4. 端口占用 ===
+  8088   空闲
+  5176   空闲
+  3306   已被占用
+
+=== 5. MySQL 进程 ===
+  查询失败: 'NoneType' object has no attribute 'strip'
+
+=== 6. 数据库配置（只显示库名与端口，不显示口令） ===
+  文件存在: True
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/htlb_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: ****** （已脱敏）
+    password: ****** （已脱敏）
+    url:
+    username: ****** （已脱敏）
+    password: ****** （已脱敏）
+    url-pattern: /druid/*
+    login-username: ****** （已脱敏）
+    login-password: ****** （已脱敏）
+
+=== 7. package.json scripts ===
+  {"dev": "vite", "build": "vite build", "preview": "vite preview"}

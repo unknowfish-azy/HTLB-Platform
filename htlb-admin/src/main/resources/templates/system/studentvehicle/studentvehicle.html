@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('学生车辆列表')" />
+</head>
+<body class="gray-bg">
+    <div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="studentvehicle-form">
+					<div class="select-list">
+						<ul>
+							<li>
+								车辆类型：<select name="vehicleType">
+									<option value="">所有</option>
+									<option value="自行车">自行车</option>
+									<option value="电动自行车">电动自行车</option>
+								</select>
+							</li>
+							<li>
+								车牌：<input type="text" name="plateNo"/>
+							</li>
+							<li>
+								学生姓名：<input type="text" name="studentName"/>
+							</li>
+							<li>
+								状态：<select name="status">
+									<option value="">所有</option>
+									<option value="1">启用</option>
+									<option value="2">停用</option>
+								</select>
+							</li>
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+						</ul>
+					</div>
+				</form>
+			</div>
+
+	        <div class="btn-group-sm" id="toolbar" role="group">
+		        <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:studentvehicle:add">
+		            <i class="fa fa-plus"></i> 新增
+		        </a>
+		        <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:studentvehicle:edit">
+		            <i class="fa fa-edit"></i> 修改
+		        </a>
+		        <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="system:studentvehicle:remove">
+		            <i class="fa fa-remove"></i> 删除
+		        </a>
+		        <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:studentvehicle:export">
+		            <i class="fa fa-download"></i> 导出
+		        </a>
+	        </div>
+
+	        <div class="col-sm-12 select-table table-striped">
+	            <table id="bootstrap-table"></table>
+	        </div>
+    	</div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('system:studentvehicle:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('system:studentvehicle:remove')}]];
+        var datas = [{dictValue: '1', dictLabel: '启用', listClass: 'primary'}, {dictValue: '2', dictLabel: '停用', listClass: 'danger'}];
+        var prefix = ctx + "system/studentvehicle";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "学生车辆",
+                columns: [{
+		            checkbox: true
+		        },
+				{
+					field : 'id',
+					title : '序号'
+				},
+				{
+		            field: 'vehicleType',
+		            title: '车辆类型',
+		            align: 'center'
+		        },
+				{
+		            field: 'plateNo',
+		            title: '车牌'
+		        },
+				{
+		            field: 'studentName',
+		            title: '学生姓名'
+		        },
+				{
+		            field: 'studentNo',
+		            title: '学生学号'
+		        },
+				{
+		            field: 'college',
+		            title: '学院'
+		        },
+				{
+		            field: 'phone',
+		            title: '联系电话'
+		        },
+				{
+		            field: 'registerDate',
+		            title: '登记日期',
+		            sortable: true
+		        },
+				{
+		            field: 'status',
+		            title: '状态',
+		            align: 'center',
+		            formatter: function(value, row, index) {
+		            	return $.table.selectDictLabel(datas, String(value));
+		            }
+		        },
+				{
+		            field: 'remark',
+		            title: '备注',
+		            visible: false
+		        },
+		        {
+		            title: '操作',
+		            align: 'center',
+		            formatter: function(value, row, index) {
+		            	var actions = [];
+		            	actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.id + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.id + '\')"><i class="fa fa-remove"></i>删除</a>');
+						return actions.join('');
+		            }
+		        }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

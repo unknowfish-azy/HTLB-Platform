@@ -1,0 +1,802 @@
+[
+  {
+    "id": "T001",
+    "kind": "title",
+    "query": "系安全带，前排后排都系",
+    "sectionNo": 1,
+    "expectedEntryKey": "s01e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T002",
+    "kind": "title",
+    "query": "骑摩托车、电动自行车戴头盔并扣好",
+    "sectionNo": 1,
+    "expectedEntryKey": "s01e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T003",
+    "kind": "title",
+    "query": "戒烟，越早越好",
+    "sectionNo": 2,
+    "expectedEntryKey": "s02e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T004",
+    "kind": "title",
+    "query": "别在家里和车里抽烟，也别让客人在家里抽",
+    "sectionNo": 2,
+    "expectedEntryKey": "s02e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T005",
+    "kind": "title",
+    "query": "每晚睡够 7 到 8 小时，别把 6 小时当作够用",
+    "sectionNo": 3,
+    "expectedEntryKey": "s03e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T006",
+    "kind": "title",
+    "query": "下午两点以后不碰咖啡因",
+    "sectionNo": 3,
+    "expectedEntryKey": "s03e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T007",
+    "kind": "title",
+    "query": "把「打算做」写成「几点、在哪、遇到什么就做什么」",
+    "sectionNo": 4,
+    "expectedEntryKey": "s04e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T008",
+    "kind": "title",
+    "query": "把拖延当成在躲开难受，不要当成不够努力",
+    "sectionNo": 4,
+    "expectedEntryKey": "s04e09",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T009",
+    "kind": "title",
+    "query": "每年三月到六月做一次个税汇算，专项附加扣除该填的填",
+    "sectionNo": 5,
+    "expectedEntryKey": "s05e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T010",
+    "kind": "title",
+    "query": "公积金不只用来买房：租房、装修、物业费都能提，2026 年 9 月 20 日起按新条例办",
+    "sectionNo": 5,
+    "expectedEntryKey": "s05e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T011",
+    "kind": "title",
+    "query": "不要为了长寿或防心血管病吃复合维生素",
+    "sectionNo": 6,
+    "expectedEntryKey": "s06e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T012",
+    "kind": "title",
+    "query": "不要为了预防心血管病吃普通鱼油",
+    "sectionNo": 6,
+    "expectedEntryKey": "s06e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T013",
+    "kind": "title",
+    "query": "失业了先在线申领失业保险金",
+    "sectionNo": 7,
+    "expectedEntryKey": "s07e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T014",
+    "kind": "title",
+    "query": "被欠薪先投诉劳动监察，再申请劳动仲裁，两条路都不收费，多数案子几个月内有结果",
+    "sectionNo": 7,
+    "expectedEntryKey": "s07e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T015",
+    "kind": "title",
+    "query": "出了交通事故先停车、救人、报警，不要跑",
+    "sectionNo": 8,
+    "expectedEntryKey": "s08e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T016",
+    "kind": "title",
+    "query": "发现被骗，立刻打 110 或 96110 要求止付，别先自己查",
+    "sectionNo": 8,
+    "expectedEntryKey": "s08e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T017",
+    "kind": "title",
+    "query": "群里不转发不知真假的灾情、疫情、警情消息，不 P 图、不用 AI 造现场图",
+    "sectionNo": 9,
+    "expectedEntryKey": "s09e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T018",
+    "kind": "title",
+    "query": "不发、不转侮辱英烈的图片、表情包和评论，不拿国旗国歌开玩笑",
+    "sectionNo": 9,
+    "expectedEntryKey": "s09e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T019",
+    "kind": "title",
+    "query": "认识更多人，而不是死磕一个：两个人合不合得来，见面之前预测不出来",
+    "sectionNo": 10,
+    "expectedEntryKey": "s10e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T020",
+    "kind": "title",
+    "query": "对方明确拒绝之后就停下，继续纠缠是治安违法，不是「诚意」",
+    "sectionNo": 10,
+    "expectedEntryKey": "s10e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T021",
+    "kind": "title",
+    "query": "不做、不卖游戏外挂和辅助，包括「只读屏幕不碰内存」的 AI 辅助，也不卖给微信这类软件加功能的改版",
+    "sectionNo": 11,
+    "expectedEntryKey": "s11e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T022",
+    "kind": "title",
+    "query": "不写、不卖抢票、秒杀、刷单、薅羊毛脚本，哪怕只是「自动化点按钮」",
+    "sectionNo": 11,
+    "expectedEntryKey": "s11e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T023",
+    "kind": "title",
+    "query": "不给公司贷款签个人担保，配偶更不要跟着签",
+    "sectionNo": 12,
+    "expectedEntryKey": "s12e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T024",
+    "kind": "title",
+    "query": "开张前选对主体：个体户和合伙人赔到底，有限公司才「有限」",
+    "sectionNo": 12,
+    "expectedEntryKey": "s12e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T025",
+    "kind": "title",
+    "query": "有人倒地没呼吸，立刻用力按压胸口，让旁人打 120 并找 AED",
+    "sectionNo": 13,
+    "expectedEntryKey": "s13e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T026",
+    "kind": "title",
+    "query": "突然嘴歪、一侧胳膊没劲、说话说不清，立刻打 120，不要等、不要自己开车去",
+    "sectionNo": 13,
+    "expectedEntryKey": "s13e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T027",
+    "kind": "title",
+    "query": "邮箱、支付、社交账号都开二次验证，优先用手机弹窗确认，其次才是短信验证码",
+    "sectionNo": 14,
+    "expectedEntryKey": "s14e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T028",
+    "kind": "title",
+    "query": "卡被盗刷先挂失冻结再报警，然后要求银行赔：证明「是你自己刷的」是银行的责任",
+    "sectionNo": 14,
+    "expectedEntryKey": "s14e05",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T029",
+    "kind": "title",
+    "query": "租房时押金的数额、退还时间和扣减情形，必须写进合同",
+    "sectionNo": 15,
+    "expectedEntryKey": "s15e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T030",
+    "kind": "title",
+    "query": "被断水断电、换锁、上门威胁赶人，先报警留证：法规禁止用这些方式逼你腾房",
+    "sectionNo": 15,
+    "expectedEntryKey": "s15e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T031",
+    "kind": "title",
+    "query": "药按医嘱吃满，别感觉好了就停",
+    "sectionNo": 16,
+    "expectedEntryKey": "s16e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T032",
+    "kind": "title",
+    "query": "先办门诊慢特病认定再办异地备案，高血压、糖尿病、放化疗、透析、抗排异就能异地直接结算",
+    "sectionNo": 16,
+    "expectedEntryKey": "s16e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T033",
+    "kind": "title",
+    "query": "趁老人清醒，书面指定将来的监护人",
+    "sectionNo": 17,
+    "expectedEntryKey": "s17e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T034",
+    "kind": "title",
+    "query": "把遗嘱立了，记住后立的推翻先立的，公证遗嘱不再优先",
+    "sectionNo": 17,
+    "expectedEntryKey": "s17e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T035",
+    "kind": "title",
+    "query": "先把能领的算进来：国家育儿补贴每孩每年 3600 元，发到 3 岁；个税专项附加扣除每孩每月 2000 元",
+    "sectionNo": 18,
+    "expectedEntryKey": "s18e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T036",
+    "kind": "title",
+    "query": "产假 98 天，生育津贴由生育保险基金按单位上年度职工月平均工资发；男方的陪产假和夫妻俩的育儿假按本省条例休",
+    "sectionNo": 18,
+    "expectedEntryKey": "s18e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T037",
+    "kind": "title",
+    "query": "加班费按 1.5 倍、2 倍、3 倍三档算，不给就投诉劳动监察，逾期不付还要加付 50% 到 100%",
+    "sectionNo": 19,
+    "expectedEntryKey": "s19e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T038",
+    "kind": "title",
+    "query": "年休假按累计工龄算 5、10、15 天，没休成的按日工资 300% 折钱",
+    "sectionNo": 19,
+    "expectedEntryKey": "s19e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T039",
+    "kind": "title",
+    "query": "让婴儿期的孩子仰着睡，睡硬的平面，同房不同床，床上不放任何软东西",
+    "sectionNo": 20,
+    "expectedEntryKey": "s20e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T040",
+    "kind": "title",
+    "query": "出生后 24 小时内打上乙肝疫苗第一针",
+    "sectionNo": 20,
+    "expectedEntryKey": "s20e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T041",
+    "kind": "title",
+    "query": "出发前查一次外交部安全提醒，标了「暂勿前往」的地方就别去",
+    "sectionNo": 21,
+    "expectedEntryKey": "s21e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T042",
+    "kind": "title",
+    "query": "把 12308 和当地使领馆的领保电话存进手机，再抄一份放钱包，别等出事再找",
+    "sectionNo": 21,
+    "expectedEntryKey": "s21e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T043",
+    "kind": "title",
+    "query": "进 KTV、酒吧、密室之前先看一眼安全出口在哪，被锁被堵就换一家",
+    "sectionNo": 22,
+    "expectedEntryKey": "s22e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T044",
+    "kind": "title",
+    "query": "点单前要价目表，娱乐场所必须明码标价，不接受「先玩后算」",
+    "sectionNo": 22,
+    "expectedEntryKey": "s22e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T045",
+    "kind": "title",
+    "query": "不满 16 周岁没有「去打工」这个选项：招你的单位每月被罚 5000 元，肯招的都是黑工",
+    "sectionNo": 23,
+    "expectedEntryKey": "s23e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T046",
+    "kind": "title",
+    "query": "把「读书有没有用」也放进死亡率账里：每多受一年教育，成人死亡风险降约 1.9%",
+    "sectionNo": 23,
+    "expectedEntryKey": "s23e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T047",
+    "kind": "title",
+    "query": "常见病先在社区看，经基层逐级转诊上去，住院起付线接着算",
+    "sectionNo": 24,
+    "expectedEntryKey": "s24e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T048",
+    "kind": "title",
+    "query": "同一个统筹地区（医保参保地）里，级别越低报销比例越高，差距约 10 个百分点",
+    "sectionNo": 24,
+    "expectedEntryKey": "s24e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T049",
+    "kind": "title",
+    "query": "人在家里或外面没了，先分清正常死亡还是非正常死亡：意外、死因不明、独居才发现的，立刻报警，遗体和现场不要动",
+    "sectionNo": 25,
+    "expectedEntryKey": "s25e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T050",
+    "kind": "title",
+    "query": "死亡证明是后面所有事的钥匙：谁救治谁开，家中正常死亡找社区卫生服务机构，一日内签发",
+    "sectionNo": 25,
+    "expectedEntryKey": "s25e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T051",
+    "kind": "title",
+    "query": "平台不要自己收钱再转给卖家，让钱走持牌支付机构直接结算",
+    "sectionNo": 26,
+    "expectedEntryKey": "s26e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T052",
+    "kind": "title",
+    "query": "收费的网站多数要许可证，自己卖货不让别人入驻的不用，撮合交易的是另一类许可，免费的只要备案",
+    "sectionNo": 26,
+    "expectedEntryKey": "s26e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T053",
+    "kind": "title",
+    "query": "准备怀孕就开始每天补 0.4 毫克叶酸，一直吃到孕早期满 3 个月",
+    "sectionNo": 27,
+    "expectedEntryKey": "s27e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T054",
+    "kind": "title",
+    "query": "孕 13 周前去社区卫生服务中心建《母子健康手册》，把免费产检额度用掉",
+    "sectionNo": 27,
+    "expectedEntryKey": "s27e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T055",
+    "kind": "title",
+    "query": "不要用极端节食、断食或催吐来控制体重，要减就从运动那一侧减",
+    "sectionNo": 28,
+    "expectedEntryKey": "s28e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T056",
+    "kind": "title",
+    "query": "打针、埋线、开刀之前查两样：机构许可证上有没有「医疗美容」，动手的人是不是主诊医师",
+    "sectionNo": 28,
+    "expectedEntryKey": "s28e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T057",
+    "kind": "title",
+    "query": "亲人刚走的那几天别一个人待着，有心脏病、高血压、糖尿病的照常吃药，胸口压着疼就叫 120",
+    "sectionNo": 29,
+    "expectedEntryKey": "s29e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T058",
+    "kind": "title",
+    "query": "被告知重病诊断的那一周，别一个人去拿报告，治疗以外的决定往后放",
+    "sectionNo": 29,
+    "expectedEntryKey": "s29e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T059",
+    "kind": "title",
+    "query": "孩子说突然剧痛、而且越来越重，立刻去医院，不要让他忍到放学",
+    "sectionNo": 30,
+    "expectedEntryKey": "s30e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T060",
+    "kind": "title",
+    "query": "该做的治疗别为了「等考完」往后拖，有些窗口跟着骨龄走，不跟着考试安排走",
+    "sectionNo": 30,
+    "expectedEntryKey": "s30e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T061",
+    "kind": "title",
+    "query": "先把门槛对一遍：十二条路的年龄和学历要求大多都是明文写死的",
+    "sectionNo": 31,
+    "expectedEntryKey": "s31e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T062",
+    "kind": "title",
+    "query": "十八岁那年 10 月 31 日前要做兵役登记；义务兵服现役就是两年",
+    "sectionNo": 31,
+    "expectedEntryKey": "s31e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T063",
+    "kind": "title",
+    "query": "交学费之前先查学校在不在留服中心的认证院校名单里",
+    "sectionNo": 32,
+    "expectedEntryKey": "s32e01",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T064",
+    "kind": "title",
+    "query": "盯住美国 F-1 新规的官司：「最长四年、读完 30 天内走」原定 2026 年 9 月 15 日生效，前一天被法院暂停，眼下仍是「读完为止」",
+    "sectionNo": 32,
+    "expectedEntryKey": "s32e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T065",
+    "kind": "title",
+    "query": "脊髓损伤致残之后的头十年是自杀的高风险期，别当成「想开点」就行的事",
+    "sectionNo": 33,
+    "expectedEntryKey": "s33e02",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T066",
+    "kind": "title",
+    "query": "精神障碍住院以自愿为原则，只有两种情形可以不经本人同意",
+    "sectionNo": 33,
+    "expectedEntryKey": "s33e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T067",
+    "kind": "title",
+    "query": "60 岁以上、胃出过血、在吃抗凝药或激素的人，吃布洛芬这类止痛药之前先问医生",
+    "sectionNo": 34,
+    "expectedEntryKey": "s34e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "T068",
+    "kind": "title",
+    "query": "普通感冒别找医生要抗生素",
+    "sectionNo": 34,
+    "expectedEntryKey": "s34e07",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P001",
+    "kind": "plain",
+    "query": "光 2025 年一年，中国疾控中心就调查了 828 起蘑菇中毒，2165 人中招，13 人死",
+    "sectionNo": 1,
+    "expectedEntryKey": "s01e05",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P002",
+    "kind": "plain",
+    "query": "吃伐尼克兰的人戒成的比例，是吃安慰剂的两倍多",
+    "sectionNo": 2,
+    "expectedEntryKey": "s02e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P003",
+    "kind": "plain",
+    "query": "快走、慢跑、瑜伽和力量训练都能减轻抑郁，强度越大越有效，细节见第 22 节第 6 条（心情差就去走或者跑）",
+    "sectionNo": 3,
+    "expectedEntryKey": "s03e18",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P004",
+    "kind": "plain",
+    "query": "想逼自己做到，可以做到了就领奖金，也可以先交押金、做到才退还再加奖",
+    "sectionNo": 4,
+    "expectedEntryKey": "s04e11",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P005",
+    "kind": "plain",
+    "query": "你用的老套餐，往往比现在新卖的贵几十块钱",
+    "sectionNo": 5,
+    "expectedEntryKey": "s05e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P006",
+    "kind": "plain",
+    "query": "本来就不缺维 D 的人补上 5 年，得癌症、心血管病和死亡的人数，都和不补的一样",
+    "sectionNo": 6,
+    "expectedEntryKey": "s06e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P007",
+    "kind": "plain",
+    "query": "讨薪、要赡养费、要社保或低保待遇、见义勇为受了损失，都能申请免费法律援助",
+    "sectionNo": 7,
+    "expectedEntryKey": "s07e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P008",
+    "kind": "plain",
+    "query": "被叫去问话的第一次，你就可以请律师了",
+    "sectionNo": 8,
+    "expectedEntryKey": "s08e05",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P009",
+    "kind": "plain",
+    "query": "这些法条罚的是往外传，不罚看",
+    "sectionNo": 9,
+    "expectedEntryKey": "s09e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P010",
+    "kind": "plain",
+    "query": "最能说明关系好不好的，是你自己的感受，不是对方的条件",
+    "sectionNo": 10,
+    "expectedEntryKey": "s10e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P011",
+    "kind": "plain",
+    "query": "绕过登录、token、签名这些防护去拿数据，情节严重的判 3 年以下，特别严重的判 3 到 7 年",
+    "sectionNo": 11,
+    "expectedEntryKey": "s11e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P012",
+    "kind": "plain",
+    "query": "名字登记在册，你在法律上就是股东",
+    "sectionNo": 12,
+    "expectedEntryKey": "s12e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P013",
+    "kind": "plain",
+    "query": "要看的是多快疼到最厉害，一小时内疼到顶的剧烈头痛，约 6% 是脑表面的血管破了",
+    "sectionNo": 13,
+    "expectedEntryKey": "s13e09",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P014",
+    "kind": "plain",
+    "query": "App 要你的信息，如果不是提供这项服务必须用的，你不同意给，它不能因此不让你用",
+    "sectionNo": 14,
+    "expectedEntryKey": "s14e07",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P015",
+    "kind": "plain",
+    "query": "按规定，房租和押金不能由中介代收代付，钱直接付给房东",
+    "sectionNo": 15,
+    "expectedEntryKey": "s15e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P016",
+    "kind": "plain",
+    "query": "病情稳定、吃的药也没换的人，在社区卫生服务中心一次最多能开 12 周的药",
+    "sectionNo": 16,
+    "expectedEntryKey": "s16e05",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P017",
+    "kind": "plain",
+    "query": "让老人先交钱、又许诺回报的养老名目，都是同一套骗局",
+    "sectionNo": 17,
+    "expectedEntryKey": "s17e05",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P018",
+    "kind": "plain",
+    "query": "单位因为你怀孕、生孩子、喂奶，给你降工资或者把你辞了，都是违法的",
+    "sectionNo": 18,
+    "expectedEntryKey": "s18e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P019",
+    "kind": "plain",
+    "query": "合同签 3 个月到 1 年的，试用期最多 1 个月，签 1 到 3 年的最多 2 个月，签 3 年以上的最多 6 个月",
+    "sectionNo": 19,
+    "expectedEntryKey": "s19e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P020",
+    "kind": "plain",
+    "query": "国家免疫规划里的疫苗全程免费，接种单位不能收钱",
+    "sectionNo": 20,
+    "expectedEntryKey": "s20e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P021",
+    "kind": "plain",
+    "query": "你在国外被抓，使领馆能做的是：向当地核实情况、要求依法公正处理、去看你、开庭时旁听",
+    "sectionNo": 21,
+    "expectedEntryKey": "s21e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P022",
+    "kind": "plain",
+    "query": "娱乐场所不许贩毒、不许提供毒品，也不许留人在里面吸",
+    "sectionNo": 22,
+    "expectedEntryKey": "s22e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P023",
+    "kind": "plain",
+    "query": "2020 年人口普查时，全国念到大专及以上的约占 15%",
+    "sectionNo": 23,
+    "expectedEntryKey": "s23e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P024",
+    "kind": "plain",
+    "query": "医联体里牵头的大医院要留出一部分号和床位，专门给从基层转来的人",
+    "sectionNo": 24,
+    "expectedEntryKey": "s24e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P025",
+    "kind": "plain",
+    "query": "接运、存放、防腐、整容、火化，只能由殡仪馆来做",
+    "sectionNo": 25,
+    "expectedEntryKey": "s25e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P026",
+    "kind": "plain",
+    "query": "做直播、做游戏解说，要省级文化部门发的网络文化经营许可证，经营范围里得写明网络表演",
+    "sectionNo": 26,
+    "expectedEntryKey": "s26e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P027",
+    "kind": "plain",
+    "query": "第一次产检就把艾滋病、梅毒、乙肝这三样查掉",
+    "sectionNo": 27,
+    "expectedEntryKey": "s27e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P028",
+    "kind": "plain",
+    "query": "这类产品里常查出偷加西布曲明，它原来是减肥药，2010 年在中国被停掉了",
+    "sectionNo": 28,
+    "expectedEntryKey": "s28e04",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P029",
+    "kind": "plain",
+    "query": "失业的人之后死亡的概率比在职的人高约六成，男性和年纪不大的人更明显，头十年最高",
+    "sectionNo": 29,
+    "expectedEntryKey": "s29e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P030",
+    "kind": "plain",
+    "query": "被同伴欺凌的孩子，冒出自杀念头的可能约是没被欺凌的 2.2 倍，有过自杀行为的约 2.6 倍",
+    "sectionNo": 30,
+    "expectedEntryKey": "s30e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P031",
+    "kind": "plain",
+    "query": "报了名又拒绝去当兵、责令改正后还不改的，后果是一串",
+    "sectionNo": 31,
+    "expectedEntryKey": "s31e03",
+    "expectedGrade": "A"
+  },
+  {
+    "id": "P032",
+    "kind": "plain",
+    "query": "四个国家都给学生签证的打工时间定了上限",
+    "sectionNo": 32,
+    "expectedEntryKey": "s32e03",
+    "expectedGrade": "A"
+  }
+]
