@@ -82,6 +82,40 @@
               <button class="btn small ghost" @click="review(c, 'dismissed')">忽略</button>
             </div>
             <p v-else-if="c.reviewedAt" class="hint">复核于 {{ c.reviewedAt }}</p>
+
+            <!-- 逐字对比（懒加载） -->
+            <div class="diff-box">
+              <button class="btn small ghost diff-toggle" @click="toggleDiff(c)">
+                {{ diffState(c.id).open ? '收起对比 ▲' : '逐字对比 ▼' }}
+              </button>
+              <div v-if="diffState(c.id).open" class="diff-body">
+                <div v-if="diffState(c.id).loading" class="hint">正在计算差异…</div>
+                <div v-else-if="diffState(c.id).err" class="error">{{ diffState(c.id).err }}</div>
+                <template v-else-if="diffState(c.id).data">
+                  <p v-if="!diffState(c.id).data.available" class="hint">不可对比：{{ diffState(c.id).data.reason }}</p>
+                  <template v-else>
+                    <div class="diff-stats">
+                      <span class="ds add">+{{ diffState(c.id).data.stats.added }} 新增</span>
+                      <span class="ds del">−{{ diffState(c.id).data.stats.removed }} 删除</span>
+                      <span class="ds mod">{{ diffState(c.id).data.stats.modified }} 处改动</span>
+                      <span class="ds eq">{{ diffState(c.id).data.stats.unchanged }} 段未变</span>
+                      <span v-if="diffState(c.id).data.truncated" class="hint">超长部分已截断</span>
+                    </div>
+                    <p v-if="diffState(c.id).data.note" class="hint diff-note">{{ diffState(c.id).data.note }}</p>
+                    <div class="diff-stream" spellcheck="false">
+                      <template v-for="(b, i) in diffState(c.id).data.blocks" :key="i">
+                        <span v-if="b.type === 'equal'" class="db eq">{{ eqlBrief(b.text) }}</span>
+                        <span v-else-if="b.type === 'del'" class="db del">{{ b.text }}</span>
+                        <span v-else-if="b.type === 'add'" class="db add">{{ b.text }}</span>
+                        <span v-else class="db mod"><template v-for="(s, j) in b.segments" :key="j"><del
+                          v-if="s.t === 'del'">{{ s.v }}</del><ins v-else-if="s.t === 'add'">{{ s.v }}</ins><span
+                          v-else>{{ s.v }}</span></template></span>
+                      </template>
+                    </div>
+                  </template>
+                </template>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -199,5 +233,122 @@ async function review(c, status) {
   }
 }
 
+/* ---- 逐字 diff ---- */
+const diffs = ref({})
+
+function diffState(id) {
+  if (!diffs.value[id]) diffs.value[id] = { open: false, loading: false, data: null, err: '' }
+  return diffs.value[id]
+}
+
+async function toggleDiff(c) {
+  const st = diffState(c.id)
+  st.open = !st.open
+  if (st.open && !st.data && !st.loading) {
+    st.loading = true
+    try {
+      st.data = await api(`/api/htlb/radar/changes/${c.id}/diff`)
+    } catch (x) {
+      st.err = '差异加载失败：' + x.message
+    } finally {
+      st.loading = false
+    }
+  }
+}
+
+/* 未变段落太长时折叠展示，保住首尾各一小段 */
+function eqlBrief(t) {
+  if (!t) return ''
+  if (t.length <= 110) return t
+  return t.slice(0, 64) + ' ⋯ ' + t.slice(-44)
+}
+
 onMounted(loadAll)
 </script>
+
+<style scoped>
+.diff-box {
+  margin-top: 10px;
+}
+.diff-toggle {
+  font-variant-numeric: tabular-nums;
+}
+.diff-body {
+  margin-top: 8px;
+}
+.diff-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ds {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-variant-numeric: tabular-nums;
+}
+.ds.add {
+  color: #276b47;
+  background: #e7f4ec;
+  border-color: #bfe0cc;
+}
+.ds.del {
+  color: #9c3636;
+  background: #faecec;
+  border-color: #e8c4c4;
+}
+.ds.mod {
+  color: #7a5a14;
+  background: #faf3e0;
+  border-color: #e8d8ab;
+}
+.ds.eq {
+  color: #5d6b7a;
+  background: #eff2f5;
+  border-color: #d7dee5;
+}
+.diff-note {
+  margin: 0 0 8px;
+}
+.diff-stream {
+  max-height: 420px;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid #dde3ea;
+  border-radius: 10px;
+  background: #fbfcfd;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.db {
+  border-radius: 3px;
+  padding: 1px 2px;
+}
+.db.eq {
+  color: #7b8593;
+}
+.db.add {
+  color: #14532d;
+  background: #e2f3e9;
+}
+.db.del {
+  color: #7f1d1d;
+  background: #fbe4e4;
+  text-decoration: line-through;
+}
+.db.mod del {
+  color: #7f1d1d;
+  background: #fbe4e4;
+  text-decoration: line-through;
+}
+.db.mod ins {
+  color: #14532d;
+  background: #e2f3e9;
+  text-decoration: none;
+}
+</style>

@@ -17,7 +17,7 @@ export default createRouter({
     { path: '/entry/:key', name: 'entry', component: EntryDetail },
     { path: '/decisions', name: 'decisions', component: Decisions },
     { path: '/decisions/:id', name: 'decision', component: DecisionDetail },
-    { path: '/calc', name: 'calc', component: Calculators },
+    { path: '/calc', name: 'calc', component: Calculators, meta: { dark: true } },
     { path: '/radar', name: 'radar', component: Radar },
     { path: '/mini', name: 'mini', component: Mini },
     { path: '/qimen', name: 'qimen', component: Qimen },

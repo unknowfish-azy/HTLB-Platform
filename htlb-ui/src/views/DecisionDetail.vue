@@ -21,6 +21,85 @@
         </div>
       </div>
 
+      <section v-if="d" class="panel chain-panel">
+        <div class="chain-head">
+          <span class="chain-tag">决</span>
+          <div class="chain-title">
+            <b>决策链</b>
+            <span>{{ (d.createdAt || '').slice(0, 10) }} 建立 →
+              {{ d.review ? (d.review.reviewedAt || '').slice(0, 10) + ' 复盘' : '未复盘' }}</span>
+          </div>
+        </div>
+        <svg class="chain" viewBox="0 0 980 340" role="img" aria-label="决策链">
+          <defs>
+            <radialGradient id="chainCore" cx="50%" cy="42%" r="68%">
+              <stop offset="0%" stop-color="#f9ecc2" />
+              <stop offset="42%" stop-color="#d9ad3c" />
+              <stop offset="100%" stop-color="#211806" />
+            </radialGradient>
+            <marker id="chainArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7"
+              orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#cfa14a" />
+            </marker>
+          </defs>
+
+          <!-- 主链：建立 → 选定 → 复盘 -->
+          <line x1="196" y1="170" x2="418" y2="170" stroke="#cfa14a" stroke-opacity="0.75"
+            stroke-width="1.6" marker-end="url(#chainArrow)" class="chain-flow" />
+          <line x1="556" y1="170" x2="778" y2="170" stroke="#cfa14a" stroke-opacity="0.75"
+            stroke-width="1.6" marker-end="url(#chainArrow)" class="chain-flow" />
+
+          <!-- 节点一：建立 -->
+          <circle cx="130" cy="170" r="64" fill="url(#chainCore)" class="chain-core" />
+          <text x="130" y="178" text-anchor="middle" class="chain-char">建</text>
+          <path v-if="d.confidence" :d="gaugePath(130, 170, 76, d.confidence / 100)" fill="none"
+            stroke="#e8c34a" stroke-width="3.5" stroke-linecap="round" />
+          <text x="130" y="112" text-anchor="middle" class="chain-label">{{ d.confidence }}/100</text>
+          <text x="196" y="238" text-anchor="middle" class="chain-gauge">信心</text>
+          <text x="130" y="288" text-anchor="middle" class="chain-fine">
+            预期 {{ money(d.expectedCost) }} / {{ money(d.expectedBenefit) }}
+          </text>
+
+          <!-- 节点二：选定 -->
+          <circle cx="490" cy="170" r="58" fill="url(#chainCore)" class="chain-core" />
+          <text x="490" y="178" text-anchor="middle" class="chain-char">决</text>
+          <text x="490" y="254" text-anchor="middle" class="chain-opt">{{ (d.chosenOption || '未记录').slice(0, 10) }}</text>
+          <text x="490" y="288" text-anchor="middle" class="chain-fine">选定方案</text>
+
+          <!-- 证据分支星（点击跳条目） -->
+          <g v-for="(ev, i) in evidenceNodes" :key="'ev' + i" class="chain-ev" @click="goEntry(ev)">
+            <line :x1="ev.lx" :y1="ev.ly" :x2="ev.x" :y2="ev.y" :stroke="ev.color" stroke-opacity="0.55"
+              stroke-width="1.2" />
+            <circle :cx="ev.x" :cy="ev.y" r="5" :fill="ev.color" opacity="0.2" />
+            <circle :cx="ev.x" :cy="ev.y" r="2.6" :fill="ev.color" />
+            <text :x="ev.tx" :y="ev.ty" text-anchor="middle" :fill="ev.color" font-size="12"
+              font-weight="600">{{ ev.grade }}</text>
+            <text :x="ev.tx" :y="ev.ty + 15" text-anchor="middle" fill="#9d8f6d" font-size="10.5">{{
+              ev.entryKey }}</text>
+            <circle :cx="ev.x" :cy="ev.y" r="16" class="hit" />
+          </g>
+
+          <!-- 节点三：复盘 -->
+          <circle v-if="d.review" cx="850" cy="170" r="64" fill="url(#chainCore)" class="chain-core" />
+          <circle v-else cx="850" cy="170" r="64" fill="none" stroke="#3a2f14" stroke-width="2"
+            stroke-dasharray="5 6" />
+          <text x="850" y="178" text-anchor="middle" :class="['chain-char', { dim: !d.review }]">复</text>
+          <path v-if="d.review" :d="gaugePath(850, 170, 76, (d.review.satisfaction || 0) / 100)" fill="none"
+            :stroke="outcomeColor(d.review.outcome)" stroke-width="3.5" stroke-linecap="round" />
+          <text x="850" y="112" text-anchor="middle"
+            :style="{ fill: d.review ? outcomeColor(d.review.outcome) : '#8d805f' }" class="chain-label">
+            {{ d.review ? outcomeLabel(d.review.outcome) : '待复盘' }}
+          </text>
+          <text v-if="d.review" x="916" y="238" text-anchor="middle" class="chain-gauge">满意度</text>
+          <text v-else x="916" y="238" text-anchor="middle" class="chain-gauge dim">复盘日</text>
+          <text x="850" y="288" text-anchor="middle" class="chain-fine">
+            {{ d.review
+              ? '实际 ' + money(d.review.actualCost) + ' / ' + money(d.review.actualBenefit)
+              : (d.reviewAt ? d.reviewAt + ' 到复盘日' : '未设置复盘日') }}
+          </text>
+        </svg>
+      </section>
+
       <div class="split">
         <section class="panel">
           <h2>当时的选择</h2>
@@ -137,6 +216,56 @@ function outcomeLabel(value) {
   return OUTCOMES[value] || value || '—'
 }
 
+const OUTCOME_COLORS = {
+  better: '#6ec48c',
+  as_expected: '#e8c34a',
+  worse: '#d96a6a',
+  mixed: '#6ea8e8',
+}
+function outcomeColor(v) {
+  return OUTCOME_COLORS[v] || '#8d99ae'
+}
+
+const GRADE_COLORS = { A: '#6ec48c', B: '#cfa14a', C: '#8d99ae' }
+
+function goEntry(ev) {
+  if (ev && ev.entryKey) router.push('/entry/' + ev.entryKey)
+}
+
+function polar(cx, cy, r, deg) {
+  const a = deg * Math.PI / 180
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
+}
+/* 环形表盘：从 -135° 顺时针扫 270° * ratio */
+function gaugePath(cx, cy, r, ratio) {
+  const a0 = -135
+  const a1 = a0 + 270 * Math.min(1, Math.max(0.02, ratio))
+  const [x0, y0] = polar(cx, cy, r, a0)
+  const [x1, y1] = polar(cx, cy, r, a1)
+  return `M ${x0} ${y0} A ${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}`
+}
+
+/* 证据以星形分支挂在「选定」节点（490,170）上方 */
+const evidenceNodes = computed(() => {
+  const list = d.value?.evidence || []
+  const n = list.length
+  if (!n) return []
+  const cx = 490, cy = 170, r = 132
+  const a0 = -165, a1 = -15
+  return list.slice(0, 5).map((ev, i) => {
+    const ang = a0 + (a1 - a0) * (n === 1 ? 0.5 : i / (n - 1))
+    const [x, y] = polar(cx, cy, r, ang)
+    const [lx, ly] = polar(cx, cy, 74, ang)
+    const [tx, ty] = polar(cx, cy, r + 26, ang)
+    return {
+      x, y, lx, ly, tx, ty,
+      grade: ev.grade || '·',
+      entryKey: ev.entryKey || '',
+      color: GRADE_COLORS[ev.grade] || '#8d99ae',
+    }
+  })
+})
+
 function money(v) {
   if (v === null || v === undefined || v === '') return '—'
   return Number(v).toLocaleString('zh-CN', { maximumFractionDigits: 2 })
@@ -188,3 +317,103 @@ async function remove() {
 watch(() => route.params.id, id => id && load(id))
 onMounted(() => load(route.params.id))
 </script>
+
+<style scoped>
+/* 决策链 · 暗盘面板 */
+.chain-panel {
+  background:
+    radial-gradient(700px 300px at 50% 0%, rgba(122, 94, 18, 0.14) 0%, rgba(0, 0, 0, 0) 70%),
+    #100e08;
+  border-color: #2c2514;
+  margin-bottom: 22px;
+}
+.chain-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chain-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(232, 195, 74, 0.55);
+  border-radius: 6px;
+  color: #e8c34a;
+  font-size: 16px;
+}
+.chain-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.chain-title b {
+  color: #f0e2b0;
+  font-size: 16px;
+}
+.chain-title span {
+  color: #77704f;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+.chain {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+}
+.chain-core {
+  filter: drop-shadow(0 0 16px rgba(232, 195, 74, 0.3));
+}
+.chain-char {
+  fill: #2c1f04;
+  font-size: 30px;
+  font-weight: 700;
+  font-family: Georgia, 'Source Han Serif SC', serif;
+}
+.chain-char.dim {
+  fill: #6e5c33;
+}
+.chain-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: #e7d9ae;
+}
+.chain-gauge {
+  font-size: 12px;
+  letter-spacing: 1px;
+  fill: #9d8f6d;
+}
+.chain-gauge.dim {
+  fill: #5c5238;
+}
+.chain-opt {
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: #e7d9ae;
+}
+.chain-fine {
+  font-size: 12px;
+  fill: #9d8f6d;
+  font-variant-numeric: tabular-nums;
+}
+.chain-flow {
+  stroke-dasharray: 7 5;
+  animation: chainDash 1.6s linear infinite;
+}
+@keyframes chainDash {
+  to { stroke-dashoffset: -12; }
+}
+.chain-ev {
+  cursor: pointer;
+}
+.chain-ev .hit {
+  fill: transparent;
+  pointer-events: all;
+}
+
+@media (max-width: 700px) {
+  .chain-fine, .chain-opt { font-size: 10.5px; }
+}
+</style>

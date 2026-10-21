@@ -262,5 +262,35 @@ body {
   .topnav { flex-wrap: wrap; justify-content: flex-end; }
   .form-grid { grid-template-columns: 1fr; }
   .page-head { flex-direction: column; }
+  .brand-sub { display: none; }
 }
 
+
+/* ===== 算账阵盘 · 暗色壳（/calc 路由 meta.dark 时生效） ===== */
+.shell-dark {
+  --ink: #e7dfc8;
+  --ink-soft: #9d8f6d;
+  --paper: #0a0906;
+  --card: #131009;
+  --line: #2c2514;
+  --green: #e8c34a;
+  --amber: #cfa14a;
+  --red: #d96a6a;
+  --blue: #a79a6f;
+  --radius: 12px;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 50% -180px, rgba(122, 94, 20, 0.20) 0%, rgba(0, 0, 0, 0) 62%),
+    radial-gradient(900px 520px at 88% 115%, rgba(92, 68, 16, 0.16) 0%, rgba(0, 0, 0, 0) 55%),
+    #0a0906;
+}
+.shell-dark .topbar { background: rgba(10, 9, 6, 0.92); border-bottom-color: #241e10; }
+.shell-dark .brand { color: #e8c34a; }
+.shell-dark .brand-mark { text-shadow: 0 0 14px rgba(232, 195, 74, 0.45); }
+.shell-dark .brand-sub, .shell-dark .foot { color: #77704f; }
+.shell-dark .foot { background: #080705; border-top-color: #241e10; }
+.shell-dark .topnav a { color: #97906f; }
+.shell-dark .topnav a.router-link-active { color: #e8c34a; }
+.shell-dark .sync-tag { background: #171406; border-color: #33290f; color: #a0852f; }
+.shell-dark .foot a { color: #97906f; }
+.shell-dark .foot code { color: #a0852f; }

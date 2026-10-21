@@ -1,5 +1,5 @@
 <template>
-  <div class="shell">
+  <div :class="['shell', route.meta.dark ? 'shell-dark' : '']">
     <header class="topbar">
       <router-link to="/" class="brand">
         <span class="brand-mark">HTLB</span>
@@ -32,7 +32,10 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 import { api } from './api.js'
+
+const route = useRoute()
 
 const stats = ref(null)
 const syncDate = computed(() => (stats.value ? (stats.value.syncedAt || '').slice(0, 16) : ''))
