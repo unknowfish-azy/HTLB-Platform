@@ -17,7 +17,7 @@
 | H | 易经（64 卦经传 / 十翼 / 八卦速查） | 经典引证、卦爻辞原文 |
 | I | 道德经（王弼本 81 章） | 哲思引证 |
 | J | 孙子兵法（十三篇） | 策略引证 |
-| K | 战国策（33 卷 498 篇全文 + 30 精读篇） | 谋略案例引证 |
+| K | 战国策（33 卷 497 篇全文 + 30 精读篇） | 谋略案例引证 |
 
 ---
 
@@ -27,7 +27,7 @@
 |---|---|---|
 | 上游仓库落地 | ✅ 已完成 | `datasets/raw/`（5 个仓库） |
 | 结构化归一 | ✅ 已完成 | `datasets/normalized/*.json` |
-| 检索索引 | ✅ 已完成 | `datasets/rag/htlb_rag.sqlite`（**3227 chunk**，A–K 十一模块） |
+| 检索索引 | ✅ 已完成 | `datasets/rag/htlb_rag.sqlite`（**3224 chunk**，A–K 十一模块） |
 | 排盘工具层 | ✅ **本次新建** | `tools/fortune_api.py` |
 | 上下文装配 | ✅ **本次新建** | `tools/agent_bridge.py` |
 | 向量通道 | ✅ 已完成 | `chunk_embedding` 表（bge-small-zh-v1.5，512 维），见 `tools/embed_build.py` |
@@ -107,6 +107,14 @@ $PY tools/norm_classics.py      # 只重建 H/I/J/K 的归一化 JSON（含繁�
 
 > 向量由 `rag_build.py` 末尾自动重算（见 3.5）。**只跑 `rag_build` 之外的
 > 手工删库会让向量表一起消失**，此时补跑 `embed_build.py` 即可。
+
+`build_meta` 记录 `built_at`、模块计数、`schema_version`、`corpus_sha256`、
+`source_manifest_sha256`、`builder_sha256`、`git_commit` 和向量行数。
+`rag_build.py` 结束时自动补写；只想给现有库补溯源信息、不重建索引时：
+
+```bash
+$PY tools/rag_meta.py --print
+```
 
 ### 2 · 检索
 
@@ -277,8 +285,8 @@ score(d) = Σ  1 / (k + rank_i(d))      k = 60
 | H 易经 | 64 卦经传 + 十翼 5 篇 + 八卦速查 8 | 82 | 一卦一 chunk（卦辞/爻辞/彖/大象/小象/文言合条），见 4.4 |
 | I 道德经 | 王弼本 81 章 | 83 | 一章一 chunk，标注上篇/下篇，见 4.4 |
 | J 孙子兵法 | 十三篇 | 15 | 一篇一 chunk，见 4.4 |
-| K 战国策 | 33 卷 **498 篇**全文 + 30 精读篇 | 545 | 一策一 chunk，超长按句切段；精读带【导读】，见 4.4 |
-| **合计** | | **3227** | 约 27.4 MB（不含向量表） |
+| K 战国策 | 33 卷 **497 篇**全文 + 30 精读篇 | 542 | 一策一 chunk，超长按句切段；精读带【导读】，见 4.4 |
+| **合计** | | **3224** | 约 26.1 MB（不含向量表） |
 
 ### 4.1 E 奇门遁甲模块的分类设计
 
@@ -415,7 +423,7 @@ score(d) = Σ  1 / (k + rank_i(d))      k = 60
 | | `trigram` 八卦 | 8 | 卦符 / 自然象 / 卦德 / 人伦 / 身体 / 动物速查 |
 | I 道德经 | `chapter` 章 | 81 | 一章一 chunk（王弼本正文，不含王弼注），标注上篇/下篇 |
 | J 孙子兵法 | `chapter` 篇 | 13 | 一篇一 chunk |
-| K 战国策 | `piece` 策 | 513 | 一策一 chunk（33 卷 498 篇，超长按句号切段聚合） |
+| K 战国策 | `piece` 策 | 510 | 一策一 chunk（33 卷 497 篇，超长按句号切段聚合） |
 | | `selected` 精读 | 30 | 【原文】+【现代汉语导读】，来自 GitHub jingdian 仓库 |
 
 每个模块另带 `capability`（能力清单）与 `usage`（用法边界）各 1 条。
@@ -516,12 +524,16 @@ score(d) = Σ  1 / (k + rank_i(d))      k = 60
 |---|---|---|
 | A 人生哲学 | `eternity4719/HowToLiveBetter` | 正文 **CC BY 4.0**（**要求署名**） |
 | B 人格测试 | `pingfanfan/SBTI` | MIT |
-| C 八字 | `Zijian-Ni/tianji`、`dglijin-oss/chinese-metaphysics-skills`、`zaoxu001/tianzhi-core` | 各上游开源协议 |
+| C 八字 | `Zijian-Ni/tianji`、`dglijin-oss/chinese-metaphysics-skills`、`zaoxu001/tianzhi-core` | **MIT**（三个上游仓库的 LICENSE 文件均为 MIT） |
 | D 五行卦象 | `jangviktor-web/...`（倪海厦天纪） | MulanPSL-2.0（README 声明；仓库内无 LICENSE 文件，需核实） |
-| E 奇门遁甲 | `MartingKing/AAAI`（assets 四表）、`dglijin-oss/chinese-metaphysics-skills`（基础知识） | **AAAI 仓库未见 LICENSE 文件，需核实**；基础知识见上游 LICENSE |
+| E 奇门遁甲 | `MartingKing/AAAI`（assets 四表）、`dglijin-oss/chinese-metaphysics-skills`（基础知识） | **AAAI 仓库未见 LICENSE 文件，需核实**；基础知识为 MIT |
 | F 星座 / G 日历 | `6tail/lunar-python` | **MIT** ✅ |
 | H/I/J/K 四部经典 | 维基文库（周易 / 道德經王弼本 / 孫子兵法 / 戰國策士禮居本） | **原文公共领域**（先秦/西汉）；录入版 CC BY-SA 4.0（要求署名维基文库） |
 | K 精读导读 | `biechuyangwang/jingdian`（GitHub） | **未声明许可证**，仅本地研究用；OpenCC 字典 Apache-2.0 |
+
+> 2026-10-21 许可证核对：C 的三个上游仓库均有 `LICENSE`（MIT）；
+> D 仓库只有 README 徽章声明 MulanPSL-2.0，未见 `LICENSE` 文件；
+> E 的 `MartingKing/AAAI` 与 K 的 `jingdian` 均未见 `LICENSE`。
 
 每个 chunk 都带 `source` 与 `license` 字段，`build_context()` /
 `agent_bridge` 输出的每条引用都会带上来源编号。

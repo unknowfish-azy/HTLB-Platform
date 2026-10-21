@@ -81,6 +81,8 @@ def _rebuild_once(db_path, batch_size, verbose):
                     "VALUES ('embedding','bge-small-zh-v1.5')")
         con.execute("INSERT OR REPLACE INTO build_meta (k,v) "
                     "VALUES ('embedding_dim','512')")
+        con.execute("INSERT OR REPLACE INTO build_meta (k,v) "
+                    "VALUES ('embedding_rows',?)", (len(rows),))
     total = con.execute("SELECT COUNT(*) FROM chunk_embedding").fetchone()[0]
     con.close()
     if verbose:

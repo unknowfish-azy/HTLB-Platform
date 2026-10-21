@@ -27,6 +27,7 @@ import os
 import sys
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
@@ -124,6 +125,14 @@ class Handler(BaseHTTPRequestHandler):
                                  "vector": R.vector_status()})
             elif path == "/v1/stats":
                 self._send(200, {"ok": True, "stats": R.stats()})
+            elif path == "/v1/days":
+                # 日历页专用：按区间精确取日课，不走 BM25 排序
+                qs = parse_qs(urlparse(self.path).query)
+                dfrom = (qs.get("from") or [""])[0].strip()
+                dto = (qs.get("to") or [""])[0].strip()
+                full = (qs.get("full") or [""])[0].strip().lower() in ("1", "true", "yes")
+                days = R.day_range(dfrom or None, dto or None, full=full)
+                self._send(200, {"ok": True, "count": len(days), "days": days})
             elif path.startswith("/v1/chunk/"):
                 cid = path[len("/v1/chunk/"):]
                 row = R.get_by_id(cid)

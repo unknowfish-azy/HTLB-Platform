@@ -2,12 +2,13 @@
 """
 HTLB RAG 索引构建器
 ==================
-把 datasets/normalized/*.json 三个模块切成检索单元，写入 SQLite + FTS5（中文 bigram）。
+把 datasets/normalized/*.json 的 A–K 十一个模块切成检索单元，写入
+SQLite + FTS5（中文 bigram）；末尾调用 embed_build 重算向量，并补写溯源元数据。
 
 设计要点
 --------
-1. 零第三方依赖：只用标准库 sqlite3 / json / re。模型下载、向量库选型后面再加，
-   关键词通道本来就是混合检索的一半，先建好不浪费。
+1. 关键词通道零第三方依赖：只用标准库 sqlite3 / json / re；向量通道由
+   embed_build 另行处理，模型缺失时自动退化为纯关键词检索。
 2. 中文分词用 bigram：把「高性价比人生」切成「高性 性价 价比 比人 人生」，
    配合 FTS5 的 unicode61 分词器，无需 jieba 也能召回。
 3. 每个 chunk 带 module / kind / meta，检索时可按证据等级、成本口径等硬过滤。
@@ -242,7 +243,7 @@ def build_C(data):
             "chunk_id": "C:CAP:001",
             "module": "C", "kind": "capability",
             "source": "tianji / chinese-metaphysics-skills / tianzhi-core",
-            "license": "各上游开源协议",
+            "license": "MIT（tianji / tianzhi-core / bazi-pan-skill）",
             "title": "八字能力清单（排盘 / 十神 / 格局 / 喜用神 / 大运流年）",
             "body": body,
             "meta": {"table_count": (data.get("stats") or {}).get("tables")},
@@ -265,7 +266,7 @@ def build_C(data):
                     "chunk_id": f"C:TBL:{tid}:{i:03d}",
                     "module": "C", "kind": "duanyu",
                     "source": project,
-                    "license": "各上游开源协议",
+                    "license": "MIT（tianji / tianzhi-core / bazi-pan-skill）",
                     "title": f"八字断语 · {lb}",
                     "body": f"{lb}：{val}",
                     "meta": {"table": tkey, "const": const, "key": lb, "project": project},
@@ -276,7 +277,7 @@ def build_C(data):
                     "chunk_id": f"C:TBL:{tid}:{gi:02d}",
                     "module": "C", "kind": "const_table",
                     "source": project,
-                    "license": "各上游开源协议",
+                    "license": "MIT（tianji / tianzhi-core / bazi-pan-skill）",
                     "title": f"八字常量表 · {const or tkey}" + (f"（第{gi+1}段）" if gi else ""),
                     "body": body,
                     "meta": {"table": tkey, "const": const, "project": project,
@@ -1057,6 +1058,18 @@ def main():
         log.append(f"索引总大小 {os.path.getsize(DB_PATH)/1024/1024:.1f} MB（含向量）")
     except Exception as e:
         log.append(f"!! 向量索引未生成（关键词通道不受影响）: "
+                   f"{type(e).__name__}: {e}")
+
+    # 溯源元数据：清单/构建器/corpus 的哈希与 git commit，方便回答
+    # 「这份索引到底对应哪版语料」。只写 build_meta，不影响检索。
+    try:
+        import rag_meta
+        m = rag_meta.write(DB_PATH, ROOT, verbose=False)
+        log.append(f"溯源元数据: corpus_sha256={m['corpus_sha256'][:12]}… "
+                   f"manifest_sha256={m['source_manifest_sha256'][:12]}… "
+                   f"git={m.get('git_commit', 'n/a')[:12]}")
+    except Exception as e:
+        log.append(f"!! 溯源元数据未写入（不影响检索）: "
                    f"{type(e).__name__}: {e}")
 
     print("\n".join(log))

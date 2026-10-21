@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-20 18:48:17",
+  "generated_at": "2026-10-21 08:45:56",
   "root": "E:\\Projects\\HTLB-Platform",
   "sources": [
     {
@@ -28,7 +28,7 @@
         "https://github.com/dglijin-oss/chinese-metaphysics-skills",
         "https://github.com/zaoxu001/tianzhi-core"
       ],
-      "license": "各仓库 LICENSE（tianji / tianzhi-core / bazi-pan-skill 均为开源协议）",
+      "license": "MIT（tianji / tianzhi-core / bazi-pan-skill，三个仓库均有 LICENSE）",
       "commit": {
         "tianji": "a48cf098bbb4f45ca7848a304ca8d90f50697473",
         "chinese-metaphysics-skills": "2542ead6adb2fac1807e8eb801a95e39409cfeed",
@@ -46,6 +46,35 @@
       "commit_time": "2026-10-15T08:02:47+08:00",
       "records": 97,
       "files": "datasets\\normalized\\D_wuxing_gua.json"
+    },
+    {
+      "module": "E",
+      "name": "奇门遁甲 RAG 语料（格局 / 九星八门八神 / 用神）",
+      "upstream": [
+        "https://github.com/MartingKing/AAAI",
+        "https://github.com/dglijin-oss/chinese-metaphysics-skills"
+      ],
+      "license": "MartingKing/AAAI 未见 LICENSE（仅本地学习研究）；chinese-metaphysics-skills 为 MIT",
+      "records": 173,
+      "files": "datasets\\normalized\\E_qimen.json",
+      "note": "排盘引擎见 module Q / tools/qimen_api.py；这里只统计进入 RAG 的 chunk"
+    },
+    {
+      "module": "F",
+      "name": "星座（12 星座画像 / 四象 / 模式）",
+      "upstream": "https://github.com/6tail/lunar-python",
+      "license": "MIT（lunar-python）；画像文案为传统占星学通说整理",
+      "records": 21,
+      "files": "datasets\\normalized\\F_xingzuo.json"
+    },
+    {
+      "module": "G",
+      "name": "日历每日走势（黄历宜忌 / 冲煞 / 吉方 / 二十八宿）",
+      "upstream": "https://github.com/6tail/lunar-python",
+      "license": "MIT（lunar-python，6tail/lunar 系列）",
+      "records": 1105,
+      "files": "datasets\\normalized\\G_calendar.json",
+      "note": "覆盖 2025–2027 每日，生成逻辑见 tools/norm_astro.py"
     },
     {
       "module": "Q",
@@ -67,7 +96,23 @@
       },
       "records": 0,
       "files": "datasets/raw/{5 个奇门遁甲上游仓库}",
-      "note": "奇门为确定性计算模块，不进 RAG；见 docs/qimen-module.md"
+      "note": "排盘引擎为确定性计算；module E 只存概念/星门神/格局语料，见 docs/qimen-module.md"
+    },
+    {
+      "module": "H-K",
+      "name": "四部经典（易经 / 道德经 / 孙子兵法 / 战国策）",
+      "upstream": [
+        "https://zh.wikisource.org/周易（含 64 卦子页与十翼）",
+        "https://zh.wikisource.org/道德經_(王弼本)",
+        "https://zh.wikisource.org/孫子兵法",
+        "https://zh.wikisource.org/戰國策_(士禮居叢書本)",
+        "https://github.com/biechuyangwang/jingdian（战国策 30 精读篇）",
+        "https://github.com/BYVoid/OpenCC（繁简转换字典）"
+      ],
+      "license": "原文公共领域（先秦/西汉）；维基文库录入版 CC BY-SA 4.0；jingdian 导读未声明许可证（仅本地研究用）；OpenCC Apache-2.0",
+      "records": 722,
+      "files": "datasets\\raw\\classics\\{yijing,daodejing,sunzi,zhanguoce,opencc} + datasets\\normalized\\{H_yijing,I_daodejing,J_sunzi,K_zhanguoce}.json",
+      "note": "tools/classics_crawl.py 抓取 → tools/norm_classics.py 归一（OpenCC 繁转简+卦名保护，剥校注/附录/页脚）→ rag_build.py 入库"
     }
   ],
   "modules": {
@@ -91,10 +136,45 @@
       "records": "14 主星 / 12 宫位 / 64 卦 / 5 地理要",
       "用途": "五行层：五行配星、六十四卦人事应用、阳宅地理"
     },
+    "E": {
+      "file": "normalized/E_qimen.json",
+      "records": "173 chunk（概念 / 星 / 门 / 神 / 格局 / 用神）",
+      "用途": "奇门层：排盘后的格局与用神引证（排盘走 tools/qimen_api.py）"
+    },
+    "F": {
+      "file": "normalized/F_xingzuo.json",
+      "records": "12 星座 / 4 象 / 3 模式",
+      "用途": "破冰层：星座画像、四象与模式"
+    },
+    "G": {
+      "file": "normalized/G_calendar.json",
+      "records": "2025–2027 每日黄历",
+      "用途": "时间层：当日宜忌、冲煞、吉时、吉方"
+    },
     "Q": {
       "file": "raw/ (5 个奇门遁甲上游仓库整仓保留) + UPSTREAM_QIMEN.json",
       "records": "5 仓库（1 个已实跑校验通过，4 个仅落地）",
       "用途": "奇门层：排盘引擎上游来源（计算走 Java+Python，非检索）"
+    },
+    "H": {
+      "file": "normalized/H_yijing.json",
+      "records": "64 卦经传 + 十翼 5 篇 + 八卦 8",
+      "用途": "经典层：易经卦爻辞 / 彖象 / 文言原文引证"
+    },
+    "I": {
+      "file": "normalized/I_daodejing.json",
+      "records": "王弼本 81 章",
+      "用途": "经典层：道德经哲思引证"
+    },
+    "J": {
+      "file": "normalized/J_sunzi.json",
+      "records": "十三篇",
+      "用途": "经典层：孙子兵法策略引证"
+    },
+    "K": {
+      "file": "normalized/K_zhanguoce.json",
+      "records": "33 卷 497 篇全文 + 30 精读篇",
+      "用途": "经典层：战国策谋略案例引证（精读篇带现代汉语导读）"
     }
   },
   "fusion_ready": {

@@ -27,7 +27,8 @@ DB_PATH = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
 
 # 不传 module 时的安全默认：人生命题 + 八字断语。
 # 原来默认全库 OR 检索会让 B 的短人格类型、E 的短格局抢占 BM25 前排
-# （「我今年运势」曾返回 B:TYPE:IMSB）。要全库检索请显式传 A,B,C,D,E,F,G。
+# （「我今年运势」曾返回 B:TYPE:IMSB）。要全库检索请显式传
+# A,B,C,D,E,F,G,H,I,J,K。
 DEFAULT_MODULES = ("A", "C")
 
 CJK = r"\u4e00-\u9fff"
@@ -141,15 +142,48 @@ _ROUTE_H = (
     "杂卦", "十翼", "六十四卦", "64卦", "八卦", "乾卦", "坤卦", "震卦",
     "巽卦", "坎卦", "离卦", "艮卦", "兑卦", "泰卦", "否卦", "谦卦", "复卦",
     "革卦", "鼎卦", "既济", "未济",
+    # 常见爻辞/象辞：用户通常直接引原句，不会带「易经」二字
+    "潜龙勿用", "见龙在田", "飞龙在天", "亢龙有悔",
+    "厚德载物", "自强不息", "群龙无首",
 )
+# 六十四卦全名。H 是唯一以卦名为入口的模块，但卦名不一定带「卦」字
+# （「乾为天」「水雷屯」），所以按实体名做一次路由，避免回退到 A。
+_H_GUA_NAMES = (
+    "乾为天", "坤为地", "水雷屯", "山水蒙", "水天需", "天水讼", "地水师", "水地比",
+    "风天小畜", "天泽履", "地天泰", "天地否", "天火同人", "火天大有", "地山谦", "雷地豫",
+    "泽雷随", "山风蛊", "地泽临", "风地观", "火雷噬嗑", "山火贲", "山地剥", "地雷复",
+    "天雷无妄", "山天大畜", "山雷颐", "泽风大过", "坎为水", "离为火", "泽山咸", "雷风恒",
+    "天山遁", "雷天大壮", "火地晋", "地火明夷", "风火家人", "火泽睽", "水山蹇", "雷水解",
+    "山泽损", "风雷益", "泽天夬", "天风姤", "泽地萃", "地风升", "泽水困", "水风井",
+    "泽火革", "火风鼎", "震为雷", "艮为山", "风山渐", "雷泽归妹", "雷火丰", "火山旅",
+    "巽为风", "兑为泽", "风水涣", "水泽节", "风泽中孚", "雷山小过", "水火既济", "火水未济",
+)
+
+
+def hexagram_no(text):
+    """从全名（如「水雷屯」）反查卦序；找不到返回 None。"""
+    q = text or ""
+    for i, name in enumerate(_H_GUA_NAMES, 1):
+        if name in q:
+            return i
+    return None
+
+
 _ROUTE_I = ("道德经", "道德經", "老子", "道经", "德经", "上善若水", "道可道", "无为")
 _ROUTE_J = (
-    "孙子兵法", "孙子", "兵法", "始计", "作战", "谋攻", "军形", "兵势",
-    "虚实", "军争", "九变", "行军", "地形", "九地", "火攻", "用间",
+    # 「孙子」单用极易与「孙子（孙辈）」混淆（如「孙子今年运势」），
+    # 只认书名/作者/篇名，宁可漏掉「孙子怎么说」这种模糊问法。
+    "孙子兵法", "孙武", "孙子曰", "兵法", "始计", "作战", "谋攻", "军形",
+    "兵势", "虚实", "军争", "九变", "行军", "地形", "九地", "火攻", "用间",
+    # 名句入口。用户问「知己知彼」时不一定说「孙子兵法」。
+    "知己知彼", "百战不殆", "不战而屈人之兵", "攻其不备", "出奇制胜",
 )
 _ROUTE_K = (
     "战国策", "战国", "东周策", "西周策", "秦策", "齐策", "楚策", "赵策",
     "魏策", "韩策", "燕策", "宋卫策", "中山策", "苏秦", "张仪", "触龙", "邹忌",
+    # 精读篇常用成语/典故入口
+    "狐假虎威", "画蛇添足", "鹬蚌相争", "亡羊补牢", "奇货可居",
+    "南辕北辙", "惊弓之鸟", "三人成虎", "前倨后恭", "狡兔三窟",
 )
 # D 只保留「五行卦象 / 紫微 / 阳宅」；易经由 H 接管，避免一行摘要压过全本。
 _ROUTE_D = (
@@ -192,7 +226,11 @@ def route_query(query, role_name=None, has_birth=False):
 
     # 显式术语。E/C 放在 G 前：问「今天下午三点排一盘」时，
     # 「今天」只是起局时间，不该把问题带到黄历日课。
-    if any(k in q for k in _ROUTE_E):
+    if (any(k in q for k in _ROUTE_E)
+            # 「天蓬星」这类单星查询不一定带「奇门/九星」
+            or re.search(r"天(?:蓬|芮|冲|辅|禽|心|柱|任|英)星", q)
+            # 单独问一个门（「生门」）时入口词是门名，不是「八门」
+            or re.fullmatch(r"[开休生伤杜景死惊]门", q)):
         add("E")
     if any(k in q for k in _ROUTE_C):
         add("C")
@@ -206,8 +244,9 @@ def route_query(query, role_name=None, has_birth=False):
         add("F")
     if any(k in q for k in _ROUTE_B):
         add("B")
-    if any(k in q for k in _ROUTE_H) or re.search(
-            r"第\s*[0-9零〇一二两三四五六七八九十百]{1,3}\s*卦", q):
+    if (any(k in q for k in _ROUTE_H)
+            or any(name in q for name in _H_GUA_NAMES)
+            or re.search(r"第\s*[0-9零〇一二两三四五六七八九十百]{1,3}\s*卦", q)):
         add("H")
     if any(k in q for k in _ROUTE_I):
         add("I")
@@ -300,6 +339,15 @@ _SYN = {
     "体检": "筛查 检查 早筛",
     "失眠": "睡眠 睡不着 熬夜",
     "抑郁": "情绪 心理 自杀念头 心理咨询",
+    # 「情绪崩溃/热线」是求助场景的口语，语料标题写的是「自杀念头/心理援助」。
+    "情绪崩溃": "抑郁 心理 自杀念头 心理咨询 热线",
+    "撑不住": "崩溃 抑郁 心理 自杀念头",
+    # 作息口语：「几点睡几点起」不等于「失眠」，但指向同一批睡眠条目。
+    "几点睡": "睡眠 作息 规律 熬夜",
+    "睡几点起": "睡眠 作息 规律 熬夜",
+    # SBTI 算法问法；不加这条时「SBTI」会被题目 chunk 的短文本抢走。
+    "SBTI 怎么算": "评分算法 维度 曼哈顿距离",
+    "SBTI怎么算": "评分算法 维度 曼哈顿距离",
     "减肥": "减重 体重 肥胖 瘦身",
     "生病住院": "住院 手术 医保 报销",
     # 学业 / 前途
@@ -611,7 +659,7 @@ def search(query, module=None, kind=None, grade=None, scope=None,
     所以被锁定的那一天至少能靠这个 token 命中，不会零召回。
 
     module 省略时默认 A+C（DEFAULT_MODULES），不再全库乱撞；
-    需要跨模块检索时显式传 module="A,B,C,D,E,F,G"。
+    需要跨模块检索时显式传 module="A,B,C,D,E,F,G,H,I,J,K"。
     """
     if module is None:
         module = DEFAULT_MODULES
@@ -760,6 +808,8 @@ def search_vector(query, module=None, top_k=5, db_path=DB_PATH):
 
     模块过滤发生在**截断之前**：若先取 top_k 再过滤，被滤掉的高分项会
     浪费名额，库里明明还有合格候选却少返回几条（实测 top_k=3 只回 2 条）。
+    查询里带日期时也先做日期硬约束——向量对 2026-10-21 这种 token 不敏感，
+    不锁日期会返回同一天的别的年份（实测 2026-10-21 飘到 2026-04-06）。
     """
     if module is None:
         module = DEFAULT_MODULES
@@ -777,8 +827,15 @@ def search_vector(query, module=None, top_k=5, db_path=DB_PATH):
 
     if mods:
         mod_of = _module_map(db_path)
-        cand = np.array([i for i, cid in enumerate(ids)
-                         if mod_of.get(cid) in mods])
+        cand_idx = [i for i, cid in enumerate(ids)
+                    if mod_of.get(cid) in mods]
+        # 日期硬约束与 search() 保持一致；命不中日期时退回普通向量检索。
+        lock = set(day_chunk_ids(date_keys(query), db_path)) if "G" in mods else set()
+        if lock:
+            locked_idx = [i for i in cand_idx if ids[i] in lock]
+            if locked_idx:
+                cand_idx = locked_idx
+        cand = np.array(cand_idx)
         if cand.size == 0:
             return []
         cand = cand[np.argsort(-sims[cand])]
@@ -928,6 +985,52 @@ def get_day(date_text, db_path=DB_PATH):
         return None
     y, mo, d = keys[0][:4], keys[0][4:6], keys[0][6:8]
     return get_by_id(f"G:DAY:{y}-{mo}-{d}", db_path)
+
+
+def day_range(dfrom=None, dto=None, full=False, db_path=DB_PATH):
+    """按日期区间取 G 模块日课的**结构化字段**，供日历页整月渲染。
+
+    与 search() 的分工：日历要的是「某一天到底写了什么」，不是「哪天最像查询词」——
+    所以走 meta.date 的精确区间比较，不做 BM25 排序。用 BM25 查日历会出现
+    「问 2026-10-28 返回 2026-11-03」这类日期漂移，因为排序只看词面像不像。
+
+    full=True 时附带正文（含吉神凶煞、彭祖百忌、十二时辰吉凶）与出处，
+    供单日详情使用；整月渲染别开，1095 天正文约 1MB 没必要全传。
+    """
+    con = sqlite3.connect(db_path)
+    con.row_factory = sqlite3.Row
+    try:
+        sql = ("SELECT chunk_id, title, body, meta, source, license FROM chunks "
+               "WHERE module = 'G' AND kind = 'day'")
+        args = []
+        if dfrom:
+            sql += " AND json_extract(meta, '$.date') >= ?"
+            args.append(dfrom)
+        if dto:
+            sql += " AND json_extract(meta, '$.date') <= ?"
+            args.append(dto)
+        sql += " ORDER BY json_extract(meta, '$.date')"
+        rows = con.execute(sql, args).fetchall()
+    finally:
+        con.close()
+
+    fields = ("date", "week", "xingzuo", "ganzhi", "nayin", "yi", "ji", "chong",
+              "sha", "cai", "xi", "fu", "tianshen", "tianshen_luck", "zhixing",
+              "xiu", "xiu_luck", "jieqi", "festivals", "ji_shi", "nine_star",
+              "wuhou")
+    out = []
+    for r in rows:
+        meta = json.loads(r["meta"] or "{}")
+        item = {"chunk_id": r["chunk_id"]}
+        for f in fields:
+            item[f] = meta.get(f)
+        if full:
+            item["title"] = r["title"]
+            item["body"] = r["body"]
+            item["source"] = r["source"]
+            item["license"] = r["license"]
+        out.append(item)
+    return out
 
 
 _URL_RE = re.compile(r"https?://[^\s<>\"'）)]+")
