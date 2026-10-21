@@ -1,0 +1,1769 @@
+{
+  "generatedAt": "2026-10-21T16:36:18",
+  "base": "http://localhost:8088",
+  "caseCount": 48,
+  "metrics": {
+    "raw": {
+      "total": 48,
+      "zeroResultRate": 0.0,
+      "recall@5": 0.9375,
+      "top1": 0.5625,
+      "mrr@10": 0.7374,
+      "avgLatencyMs": 39.2
+    },
+    "tokens": {
+      "total": 48,
+      "zeroResultRate": 0.0,
+      "recall@5": 0.9792,
+      "top1": 0.7708,
+      "mrr@10": 0.8672,
+      "avgLatencyMs": 23.2
+    },
+    "bigram": {
+      "total": 48,
+      "zeroResultRate": 0.0,
+      "recall@5": 0.9375,
+      "top1": 0.5625,
+      "mrr@10": 0.7374,
+      "avgLatencyMs": 35.1
+    },
+    "unigram": {
+      "total": 48,
+      "zeroResultRate": 1.0,
+      "recall@5": 0.0,
+      "top1": 0.0,
+      "mrr@10": 0.0,
+      "avgLatencyMs": 21.1
+    }
+  },
+  "cases": [
+    {
+      "id": "S001",
+      "kind": "semantic",
+      "query": "骑电驴送外卖，头盔卡扣松着挂头上算不算白戴",
+      "expected": "s01e02",
+      "variants": {
+        "raw": {
+          "q": "骑电驴送外卖，头盔卡扣松着挂头上算不算白戴",
+          "total": 118,
+          "rank": 2,
+          "latency_ms": 81.9,
+          "error": null
+        },
+        "tokens": {
+          "q": "头盔 扣带",
+          "total": 4,
+          "rank": 2,
+          "latency_ms": 33.5,
+          "error": null
+        },
+        "bigram": {
+          "q": "骑电 电驴 驴送 送外 外卖 头盔 盔卡 卡扣 扣松 松着 着挂 挂头 头上 上算 算不 不算 算白 白戴",
+          "total": 118,
+          "rank": 2,
+          "latency_ms": 25.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "骑 电 驴 送 外 卖 头 盔 卡 扣 松 着 挂 头 上 算 不 算 白 戴",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 13.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S002",
+      "kind": "semantic",
+      "query": "山上自己采的蘑菇，按老人传的土办法能分辨毒不毒吗",
+      "expected": "s01e05",
+      "variants": {
+        "raw": {
+          "q": "山上自己采的蘑菇，按老人传的土办法能分辨毒不毒吗",
+          "total": 547,
+          "rank": 1,
+          "latency_ms": 42.3,
+          "error": null
+        },
+        "tokens": {
+          "q": "野生蘑菇 土办法",
+          "total": 131,
+          "rank": 1,
+          "latency_ms": 22.7,
+          "error": null
+        },
+        "bigram": {
+          "q": "山上 上自 自己 己采 采的 的蘑 蘑菇 按老 老人 人传 传的 的土 土办 办法 法能 能分 分辨 辨毒 毒不 不毒 毒吗",
+          "total": 547,
+          "rank": 1,
+          "latency_ms": 33.7,
+          "error": null
+        },
+        "unigram": {
+          "q": "山 上 自 己 采 的 蘑 菇 按 老 人 传 的 土 办 法 能 分 辨 毒 不 毒 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 29.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S003",
+      "kind": "semantic",
+      "query": "把电瓶车推进楼道或者拎电池回家充电，违规吗",
+      "expected": "s01e06",
+      "variants": {
+        "raw": {
+          "q": "把电瓶车推进楼道或者拎电池回家充电，违规吗",
+          "total": 432,
+          "rank": 2,
+          "latency_ms": 32.7,
+          "error": null
+        },
+        "tokens": {
+          "q": "电动自行车 楼道 充电",
+          "total": 24,
+          "rank": 2,
+          "latency_ms": 21.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "把电 电瓶 瓶车 车推 推进 进楼 楼道 道或 或者 者拎 拎电 电池 池回 回家 家充 充电 违规 规吗",
+          "total": 432,
+          "rank": 2,
+          "latency_ms": 30.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "把 电 瓶 车 推 进 楼 道 或 者 拎 电 池 回 家 充 电 违 规 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 22.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S004",
+      "kind": "semantic",
+      "query": "体检血糖正常但肚子胖，多少岁开始该筛查糖尿病",
+      "expected": "s01e08",
+      "variants": {
+        "raw": {
+          "q": "体检血糖正常但肚子胖，多少岁开始该筛查糖尿病",
+          "total": 319,
+          "rank": 2,
+          "latency_ms": 58.0,
+          "error": null
+        },
+        "tokens": {
+          "q": "糖尿病 筛查 超重",
+          "total": 62,
+          "rank": 2,
+          "latency_ms": 14.6,
+          "error": null
+        },
+        "bigram": {
+          "q": "体检 检血 血糖 糖正 正常 常但 但肚 肚子 子胖 多少 少岁 岁开 开始 始该 该筛 筛查 查糖 糖尿 尿病",
+          "total": 319,
+          "rank": 2,
+          "latency_ms": 49.3,
+          "error": null
+        },
+        "unigram": {
+          "q": "体 检 血 糖 正 常 但 肚 子 胖 多 少 岁 开 始 该 筛 查 糖 尿 病",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 37.0,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S005",
+      "kind": "semantic",
+      "query": "家里老人七十岁摔过一跤，跌倒预防练什么、家里改什么",
+      "expected": "s01e13",
+      "variants": {
+        "raw": {
+          "q": "家里老人七十岁摔过一跤，跌倒预防练什么、家里改什么",
+          "total": 334,
+          "rank": 1,
+          "latency_ms": 44.1,
+          "error": null
+        },
+        "tokens": {
+          "q": "老人 跌倒 改造",
+          "total": 60,
+          "rank": 1,
+          "latency_ms": 33.7,
+          "error": null
+        },
+        "bigram": {
+          "q": "家里 里老 老人 人七 七十 十岁 岁摔 摔过 过一 一跤 跌倒 倒预 预防 防练 练什 什么 家里 里改 改什 什么",
+          "total": 334,
+          "rank": 1,
+          "latency_ms": 38.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "家 里 老 人 七 十 岁 摔 过 一 跤 跌 倒 预 防 练 什 么 家 里 改 什 么",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 33.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S006",
+      "kind": "semantic",
+      "query": "宫颈癌疫苗是不是越年轻打效果越好",
+      "expected": "s01e16",
+      "variants": {
+        "raw": {
+          "q": "宫颈癌疫苗是不是越年轻打效果越好",
+          "total": 387,
+          "rank": 2,
+          "latency_ms": 26.1,
+          "error": null
+        },
+        "tokens": {
+          "q": "HPV 疫苗 宫颈癌",
+          "total": 26,
+          "rank": 2,
+          "latency_ms": 36.6,
+          "error": null
+        },
+        "bigram": {
+          "q": "宫颈 颈癌 癌疫 疫苗 苗是 是不 不是 是越 越年 年轻 轻打 打效 效果 果越 越好",
+          "total": 387,
+          "rank": 2,
+          "latency_ms": 41.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "宫 颈 癌 疫 苗 是 不 是 越 年 轻 打 效 果 越 好",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 10.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S007",
+      "kind": "semantic",
+      "query": "五十多岁要不要自费打带状疱疹疫苗，听说挺贵",
+      "expected": "s01e21",
+      "variants": {
+        "raw": {
+          "q": "五十多岁要不要自费打带状疱疹疫苗，听说挺贵",
+          "total": 249,
+          "rank": 1,
+          "latency_ms": 33.3,
+          "error": null
+        },
+        "tokens": {
+          "q": "带状疱疹 疫苗",
+          "total": 25,
+          "rank": 1,
+          "latency_ms": 17.2,
+          "error": null
+        },
+        "bigram": {
+          "q": "五十 十多 多岁 岁要 要不 不要 要自 自费 费打 打带 带状 状疱 疱疹 疹疫 疫苗 听说 说挺 挺贵",
+          "total": 249,
+          "rank": 1,
+          "latency_ms": 27.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "五 十 多 岁 要 不 要 自 费 打 带 状 疱 疹 疫 苗 听 说 挺 贵",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 21.6,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S008",
+      "kind": "semantic",
+      "query": "半夜情绪崩溃撑不住的时候，有什么热线可以打",
+      "expected": "s01e25",
+      "variants": {
+        "raw": {
+          "q": "半夜情绪崩溃撑不住的时候，有什么热线可以打",
+          "total": 513,
+          "rank": null,
+          "latency_ms": 52.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "12356 自杀",
+          "total": 33,
+          "rank": 8,
+          "latency_ms": 33.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "半夜 夜情 情绪 绪崩 崩溃 溃撑 撑不 不住 住的 的时 时候 有什 什么 么热 热线 线可 可以 以打",
+          "total": 513,
+          "rank": null,
+          "latency_ms": 50.0,
+          "error": null
+        },
+        "unigram": {
+          "q": "半 夜 情 绪 崩 溃 撑 不 住 的 时 候 有 什 么 热 线 可 以 打",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 13.1,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S009",
+      "kind": "semantic",
+      "query": "伴侣是 HIV 阳性，全程戴套能不能防住",
+      "expected": "s01e30",
+      "variants": {
+        "raw": {
+          "q": "伴侣是 HIV 阳性，全程戴套能不能防住",
+          "total": 292,
+          "rank": 2,
+          "latency_ms": 26.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "安全套 HIV",
+          "total": 111,
+          "rank": 1,
+          "latency_ms": 30.8,
+          "error": null
+        },
+        "bigram": {
+          "q": "伴侣 侣是 阳性 全程 程戴 戴套 套能 能不 不能 能防 防住 hiv",
+          "total": 292,
+          "rank": 2,
+          "latency_ms": 17.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "伴 侣 是 阳 性 全 程 戴 套 能 不 能 防 住",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 8.5,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S010",
+      "kind": "semantic",
+      "query": "喝了百草枯赶紧洗胃是不是就保住了",
+      "expected": "s01e33",
+      "variants": {
+        "raw": {
+          "q": "喝了百草枯赶紧洗胃是不是就保住了",
+          "total": 346,
+          "rank": 1,
+          "latency_ms": 40.2,
+          "error": null
+        },
+        "tokens": {
+          "q": "百草枯 解药",
+          "total": 2,
+          "rank": 1,
+          "latency_ms": 23.2,
+          "error": null
+        },
+        "bigram": {
+          "q": "喝了 了百 百草 草枯 枯赶 赶紧 紧洗 洗胃 胃是 是不 不是 是就 就保 保住 住了",
+          "total": 346,
+          "rank": 1,
+          "latency_ms": 19.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "喝 了 百 草 枯 赶 紧 洗 胃 是 不 是 就 保 住 了",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 9.5,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S011",
+      "kind": "semantic",
+      "query": "把一颗肾卖了换钱，后患到底大不大",
+      "expected": "s01e35",
+      "variants": {
+        "raw": {
+          "q": "把一颗肾卖了换钱，后患到底大不大",
+          "total": 61,
+          "rank": 3,
+          "latency_ms": 14.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "捐肾 尿毒症",
+          "total": 2,
+          "rank": 1,
+          "latency_ms": 12.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "把一 一颗 颗肾 肾卖 卖了 了换 换钱 后患 患到 到底 底大 大不 不大",
+          "total": 61,
+          "rank": 3,
+          "latency_ms": 26.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "把 一 颗 肾 卖 了 换 钱 后 患 到 底 大 不 大",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 26.7,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S012",
+      "kind": "semantic",
+      "query": "工地废墟里捡到一个亮闪闪的金属小罐，能拿回家吗",
+      "expected": "s01e36",
+      "variants": {
+        "raw": {
+          "q": "工地废墟里捡到一个亮闪闪的金属小罐，能拿回家吗",
+          "total": 281,
+          "rank": 2,
+          "latency_ms": 43.1,
+          "error": null
+        },
+        "tokens": {
+          "q": "放射源 警示",
+          "total": 14,
+          "rank": 1,
+          "latency_ms": 22.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "工地 地废 废墟 墟里 里捡 捡到 到一 一个 个亮 亮闪 闪闪 闪的 的金 金属 属小 小罐 能拿 拿回 回家 家吗",
+          "total": 281,
+          "rank": 2,
+          "latency_ms": 36.6,
+          "error": null
+        },
+        "unigram": {
+          "q": "工 地 废 墟 里 捡 到 一 个 亮 闪 闪 的 金 属 小 罐 能 拿 回 家 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 23.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S013",
+      "kind": "semantic",
+      "query": "好朋友情绪低落，我直接问他有没有想过轻生，会不会把他推下去",
+      "expected": "s01e43",
+      "variants": {
+        "raw": {
+          "q": "好朋友情绪低落，我直接问他有没有想过轻生，会不会把他推下去",
+          "total": 577,
+          "rank": 1,
+          "latency_ms": 32.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "自杀 问卷",
+          "total": 45,
+          "rank": 1,
+          "latency_ms": 31.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "好朋 朋友 友情 情绪 绪低 低落 我直 直接 接问 问他 他有 有没 没有 有想 想过 过轻 轻生 会不 不会 会把 把他 他推 推下 下去",
+          "total": 577,
+          "rank": 1,
+          "latency_ms": 45.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "好 朋 友 情 绪 低 落 我 直 接 问 他 有 没 有 想 过 轻 生 会 不 会 把 他 推 下 去",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 31.1,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S014",
+      "kind": "semantic",
+      "query": "农村自家化粪池要下人清理，先做什么再下去",
+      "expected": "s01e46",
+      "variants": {
+        "raw": {
+          "q": "农村自家化粪池要下人清理，先做什么再下去",
+          "total": 201,
+          "rank": 1,
+          "latency_ms": 40.2,
+          "error": null
+        },
+        "tokens": {
+          "q": "化粪池 通风",
+          "total": 7,
+          "rank": 1,
+          "latency_ms": 20.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "农村 村自 自家 家化 化粪 粪池 池要 要下 下人 人清 清理 先做 做什 什么 么再 再下 下去",
+          "total": 201,
+          "rank": 1,
+          "latency_ms": 40.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "农 村 自 家 化 粪 池 要 下 人 清 理 先 做 什 么 再 下 去",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 18.7,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S015",
+      "kind": "semantic",
+      "query": "泡了两天才吃的凉拌木耳有风险吗",
+      "expected": "s01e48",
+      "variants": {
+        "raw": {
+          "q": "泡了两天才吃的凉拌木耳有风险吗",
+          "total": 233,
+          "rank": 1,
+          "latency_ms": 44.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "木耳 泡发",
+          "total": 3,
+          "rank": 1,
+          "latency_ms": 9.1,
+          "error": null
+        },
+        "bigram": {
+          "q": "泡了 了两 两天 天才 才吃 吃的 的凉 凉拌 拌木 木耳 耳有 有风 风险 险吗",
+          "total": 233,
+          "rank": 1,
+          "latency_ms": 16.3,
+          "error": null
+        },
+        "unigram": {
+          "q": "泡 了 两 天 才 吃 的 凉 拌 木 耳 有 风 险 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 23.5,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S016",
+      "kind": "semantic",
+      "query": "四十岁以前戒烟，能补回多少寿命",
+      "expected": "s02e01",
+      "variants": {
+        "raw": {
+          "q": "四十岁以前戒烟，能补回多少寿命",
+          "total": 305,
+          "rank": 1,
+          "latency_ms": 47.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "戒烟 寿命",
+          "total": 21,
+          "rank": 1,
+          "latency_ms": 32.1,
+          "error": null
+        },
+        "bigram": {
+          "q": "四十 十岁 岁以 以前 前戒 戒烟 能补 补回 回多 多少 少寿 寿命",
+          "total": 305,
+          "rank": 1,
+          "latency_ms": 37.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "四 十 岁 以 前 戒 烟 能 补 回 多 少 寿 命",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 26.6,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S017",
+      "kind": "semantic",
+      "query": "戒烟老是失败，用尼古丁贴和处方药哪个更有效",
+      "expected": "s02e03",
+      "variants": {
+        "raw": {
+          "q": "戒烟老是失败，用尼古丁贴和处方药哪个更有效",
+          "total": 146,
+          "rank": 1,
+          "latency_ms": 38.1,
+          "error": null
+        },
+        "tokens": {
+          "q": "伐尼克兰 戒烟",
+          "total": 15,
+          "rank": 1,
+          "latency_ms": 10.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "戒烟 烟老 老是 是失 失败 用尼 尼古 古丁 丁贴 贴和 和处 处方 方药 药哪 哪个 个更 更有 有效",
+          "total": 146,
+          "rank": 1,
+          "latency_ms": 32.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "戒 烟 老 是 失 败 用 尼 古 丁 贴 和 处 方 药 哪 个 更 有 效",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 8.4,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S018",
+      "kind": "semantic",
+      "query": "戒烟要循序渐进减量好，还是挑个日子一次断好",
+      "expected": "s02e04",
+      "variants": {
+        "raw": {
+          "q": "戒烟要循序渐进减量好，还是挑个日子一次断好",
+          "total": 291,
+          "rank": 1,
+          "latency_ms": 45.0,
+          "error": null
+        },
+        "tokens": {
+          "q": "戒烟 一次停掉",
+          "total": 217,
+          "rank": 1,
+          "latency_ms": 24.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "戒烟 烟要 要循 循序 序渐 渐进 进减 减量 量好 还是 是挑 挑个 个日 日子 子一 一次 次断 断好",
+          "total": 291,
+          "rank": 1,
+          "latency_ms": 15.6,
+          "error": null
+        },
+        "unigram": {
+          "q": "戒 烟 要 循 序 渐 进 减 量 好 还 是 挑 个 日 子 一 次 断 好",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 24.0,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S019",
+      "kind": "semantic",
+      "query": "本来抽烟的人改抽电子烟，真能帮助戒烟吗",
+      "expected": "s02e06",
+      "variants": {
+        "raw": {
+          "q": "本来抽烟的人改抽电子烟，真能帮助戒烟吗",
+          "total": 442,
+          "rank": 1,
+          "latency_ms": 20.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "电子烟 戒烟",
+          "total": 45,
+          "rank": 1,
+          "latency_ms": 9.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "本来 来抽 抽烟 烟的 的人 人改 改抽 抽电 电子 子烟 真能 能帮 帮助 助戒 戒烟 烟吗",
+          "total": 442,
+          "rank": 1,
+          "latency_ms": 42.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "本 来 抽 烟 的 人 改 抽 电 子 烟 真 能 帮 助 戒 烟 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 19.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S020",
+      "kind": "semantic",
+      "query": "老人得过中风，家里的盐要不要换成低钠盐",
+      "expected": "s02e09",
+      "variants": {
+        "raw": {
+          "q": "老人得过中风，家里的盐要不要换成低钠盐",
+          "total": 408,
+          "rank": 1,
+          "latency_ms": 30.9,
+          "error": null
+        },
+        "tokens": {
+          "q": "低钠盐 中风",
+          "total": 20,
+          "rank": 1,
+          "latency_ms": 33.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "老人 人得 得过 过中 中风 家里 里的 的盐 盐要 要不 不要 要换 换成 成低 低钠 钠盐",
+          "total": 408,
+          "rank": 1,
+          "latency_ms": 51.3,
+          "error": null
+        },
+        "unigram": {
+          "q": "老 人 得 过 中 风 家 里 的 盐 要 不 要 换 成 低 钠 盐",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 22.5,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S021",
+      "kind": "semantic",
+      "query": "听说只刷牙不清理牙缝等于白刷，有没有依据",
+      "expected": "s02e10",
+      "variants": {
+        "raw": {
+          "q": "听说只刷牙不清理牙缝等于白刷，有没有依据",
+          "total": 524,
+          "rank": 1,
+          "latency_ms": 34.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "牙缝 牙线",
+          "total": 1,
+          "rank": 1,
+          "latency_ms": 47.1,
+          "error": null
+        },
+        "bigram": {
+          "q": "听说 说只 只刷 刷牙 牙不 不清 清理 理牙 牙缝 缝等 等于 于白 白刷 有没 没有 有依 依据",
+          "total": 524,
+          "rank": 1,
+          "latency_ms": 52.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "听 说 只 刷 牙 不 清 理 牙 缝 等 于 白 刷 有 没 有 依 据",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 23.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S022",
+      "kind": "semantic",
+      "query": "每天几点睡几点起不固定，虽然凑够七小时，风险大吗",
+      "expected": "s02e13",
+      "variants": {
+        "raw": {
+          "q": "每天几点睡几点起不固定，虽然凑够七小时，风险大吗",
+          "total": 340,
+          "rank": null,
+          "latency_ms": 26.3,
+          "error": null
+        },
+        "tokens": {
+          "q": "睡眠 作息",
+          "total": 26,
+          "rank": 1,
+          "latency_ms": 36.1,
+          "error": null
+        },
+        "bigram": {
+          "q": "每天 天几 几点 点睡 睡几 几点 点起 起不 不固 固定 虽然 然凑 凑够 够七 七小 小时 风险 险大 大吗",
+          "total": 340,
+          "rank": null,
+          "latency_ms": 37.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "每 天 几 点 睡 几 点 起 不 固 定 虽 然 凑 够 七 小 时 风 险 大 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 23.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S023",
+      "kind": "semantic",
+      "query": "想延寿，游泳和打羽毛球选哪个更划算",
+      "expected": "s02e14",
+      "variants": {
+        "raw": {
+          "q": "想延寿，游泳和打羽毛球选哪个更划算",
+          "total": 75,
+          "rank": 1,
+          "latency_ms": 39.1,
+          "error": null
+        },
+        "tokens": {
+          "q": "球拍 游泳",
+          "total": 2,
+          "rank": 1,
+          "latency_ms": 13.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "想延 延寿 游泳 泳和 和打 打羽 羽毛 毛球 球选 选哪 哪个 个更 更划 划算",
+          "total": 75,
+          "rank": 1,
+          "latency_ms": 25.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "想 延 寿 游 泳 和 打 羽 毛 球 选 哪 个 更 划 算",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 28.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S024",
+      "kind": "semantic",
+      "query": "没空锻炼，每天爬楼梯那几分钟算不算数",
+      "expected": "s02e15",
+      "variants": {
+        "raw": {
+          "q": "没空锻炼，每天爬楼梯那几分钟算不算数",
+          "total": 273,
+          "rank": 1,
+          "latency_ms": 21.2,
+          "error": null
+        },
+        "tokens": {
+          "q": "爬楼梯 用力",
+          "total": 16,
+          "rank": 1,
+          "latency_ms": 25.5,
+          "error": null
+        },
+        "bigram": {
+          "q": "没空 空锻 锻炼 每天 天爬 爬楼 楼梯 梯那 那几 几分 分钟 钟算 算不 不算 算数",
+          "total": 273,
+          "rank": 1,
+          "latency_ms": 18.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "没 空 锻 炼 每 天 爬 楼 梯 那 几 分 钟 算 不 算 数",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 8.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S025",
+      "kind": "semantic",
+      "query": "两天喝一瓶白酒是什么水平，要不要减",
+      "expected": "s02e19",
+      "variants": {
+        "raw": {
+          "q": "两天喝一瓶白酒是什么水平，要不要减",
+          "total": 291,
+          "rank": 2,
+          "latency_ms": 42.5,
+          "error": null
+        },
+        "tokens": {
+          "q": "纯酒精 白酒",
+          "total": 13,
+          "rank": 1,
+          "latency_ms": 22.4,
+          "error": null
+        },
+        "bigram": {
+          "q": "两天 天喝 喝一 一瓶 瓶白 白酒 酒是 是什 什么 么水 水平 要不 不要 要减",
+          "total": 291,
+          "rank": 2,
+          "latency_ms": 17.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "两 天 喝 一 瓶 白 酒 是 什 么 水 平 要 不 要 减",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 27.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S026",
+      "kind": "semantic",
+      "query": "长期喝酒的人一停就手抖心慌，该怎么办",
+      "expected": "s02e20",
+      "variants": {
+        "raw": {
+          "q": "长期喝酒的人一停就手抖心慌，该怎么办",
+          "total": 513,
+          "rank": 1,
+          "latency_ms": 49.0,
+          "error": null
+        },
+        "tokens": {
+          "q": "戒断 停酒",
+          "total": 3,
+          "rank": 1,
+          "latency_ms": 8.5,
+          "error": null
+        },
+        "bigram": {
+          "q": "长期 期喝 喝酒 酒的 的人 人一 一停 停就 就手 手抖 抖心 心慌 该怎 怎么 么办",
+          "total": 513,
+          "rank": 1,
+          "latency_ms": 35.6,
+          "error": null
+        },
+        "unigram": {
+          "q": "长 期 喝 酒 的 人 一 停 就 手 抖 心 慌 该 怎 么 办",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 30.7,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S027",
+      "kind": "semantic",
+      "query": "想减少喝酒的量，医生能提供什么帮助",
+      "expected": "s02e21",
+      "variants": {
+        "raw": {
+          "q": "想减少喝酒的量，医生能提供什么帮助",
+          "total": 349,
+          "rank": 7,
+          "latency_ms": 41.9,
+          "error": null
+        },
+        "tokens": {
+          "q": "简短干预 饮酒",
+          "total": 28,
+          "rank": 1,
+          "latency_ms": 25.5,
+          "error": null
+        },
+        "bigram": {
+          "q": "想减 减少 少喝 喝酒 酒的 的量 医生 生能 能提 提供 供什 什么 么帮 帮助",
+          "total": 349,
+          "rank": 7,
+          "latency_ms": 38.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "想 减 少 喝 酒 的 量 医 生 能 提 供 什 么 帮 助",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 8.7,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S028",
+      "kind": "semantic",
+      "query": "家庭应急物资清单里，火灾逃生该备哪几样",
+      "expected": "s01e26",
+      "variants": {
+        "raw": {
+          "q": "家庭应急物资清单里，火灾逃生该备哪几样",
+          "total": 139,
+          "rank": 1,
+          "latency_ms": 17.5,
+          "error": null
+        },
+        "tokens": {
+          "q": "应急物资 灭火",
+          "total": 28,
+          "rank": 1,
+          "latency_ms": 10.6,
+          "error": null
+        },
+        "bigram": {
+          "q": "家庭 庭应 应急 急物 物资 资清 清单 单里 火灾 灾逃 逃生 生该 该备 备哪 哪几 几样",
+          "total": 139,
+          "rank": 1,
+          "latency_ms": 36.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "家 庭 应 急 物 资 清 单 里 火 灾 逃 生 该 备 哪 几 样",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 9.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S029",
+      "kind": "semantic",
+      "query": "三十年烟龄的老烟枪，每年查肺癌要做 CT 还是胸片",
+      "expected": "s01e24",
+      "variants": {
+        "raw": {
+          "q": "三十年烟龄的老烟枪，每年查肺癌要做 CT 还是胸片",
+          "total": 282,
+          "rank": 1,
+          "latency_ms": 24.7,
+          "error": null
+        },
+        "tokens": {
+          "q": "低剂量 肺癌",
+          "total": 26,
+          "rank": 1,
+          "latency_ms": 16.7,
+          "error": null
+        },
+        "bigram": {
+          "q": "三十 十年 年烟 烟龄 龄的 的老 老烟 烟枪 每年 年查 查肺 肺癌 癌要 要做 还是 是胸 胸片 ct",
+          "total": 282,
+          "rank": 1,
+          "latency_ms": 27.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "三 十 年 烟 龄 的 老 烟 枪 每 年 查 肺 癌 要 做 还 是 胸 片",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 15.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S030",
+      "kind": "semantic",
+      "query": "零食换成每天一小把坚果，对寿命有帮助吗",
+      "expected": "s02e22",
+      "variants": {
+        "raw": {
+          "q": "零食换成每天一小把坚果，对寿命有帮助吗",
+          "total": 161,
+          "rank": 2,
+          "latency_ms": 24.3,
+          "error": null
+        },
+        "tokens": {
+          "q": "坚果",
+          "total": 5,
+          "rank": 2,
+          "latency_ms": 14.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "零食 食换 换成 成每 每天 天一 一小 小把 把坚 坚果 对寿 寿命 命有 有帮 帮助 助吗",
+          "total": 161,
+          "rank": 2,
+          "latency_ms": 38.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "零 食 换 成 每 天 一 小 把 坚 果 对 寿 命 有 帮 助 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 11.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S031",
+      "kind": "semantic",
+      "query": "每周练多久的举铁合适，练太多是不是白练",
+      "expected": "s02e16",
+      "variants": {
+        "raw": {
+          "q": "每周练多久的举铁合适，练太多是不是白练",
+          "total": 394,
+          "rank": 3,
+          "latency_ms": 31.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "力量训练 有氧",
+          "total": 26,
+          "rank": 1,
+          "latency_ms": 18.4,
+          "error": null
+        },
+        "bigram": {
+          "q": "每周 周练 练多 多久 久的 的举 举铁 铁合 合适 练太 太多 多是 是不 不是 是白 白练",
+          "total": 394,
+          "rank": 3,
+          "latency_ms": 30.3,
+          "error": null
+        },
+        "unigram": {
+          "q": "每 周 练 多 久 的 举 铁 合 适 练 太 多 是 不 是 白 练",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 22.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "S032",
+      "kind": "semantic",
+      "query": "办公室一坐一整天，怎么把久坐的伤害抵消掉",
+      "expected": "s02e17",
+      "variants": {
+        "raw": {
+          "q": "办公室一坐一整天，怎么把久坐的伤害抵消掉",
+          "total": 268,
+          "rank": 1,
+          "latency_ms": 42.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "久坐 死亡",
+          "total": 176,
+          "rank": 1,
+          "latency_ms": 15.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "办公 公室 室一 一坐 坐一 一整 整天 怎么 么把 把久 久坐 坐的 的伤 伤害 害抵 抵消 消掉",
+          "total": 268,
+          "rank": 1,
+          "latency_ms": 20.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "办 公 室 一 坐 一 整 天 怎 么 把 久 坐 的 伤 害 抵 消 掉",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 34.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N001",
+      "kind": "number",
+      "query": "系上安全带，被撞死的概率能降多少个百分点",
+      "expected": "s01e01",
+      "variants": {
+        "raw": {
+          "q": "系上安全带，被撞死的概率能降多少个百分点",
+          "total": 340,
+          "rank": 1,
+          "latency_ms": 48.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "安全带 45",
+          "total": 196,
+          "rank": 1,
+          "latency_ms": 23.8,
+          "error": null
+        },
+        "bigram": {
+          "q": "系上 上安 安全 全带 被撞 撞死 死的 的概 概率 率能 能降 降多 多少 少个 个百 百分 分点",
+          "total": 340,
+          "rank": 1,
+          "latency_ms": 38.3,
+          "error": null
+        },
+        "unigram": {
+          "q": "系 上 安 全 带 被 撞 死 的 概 率 能 降 多 少 个 百 分 点",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 26.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N002",
+      "kind": "number",
+      "query": "收缩压降 10 mmHg，中风风险能降百分之多少",
+      "expected": "s01e07",
+      "variants": {
+        "raw": {
+          "q": "收缩压降 10 mmHg，中风风险能降百分之多少",
+          "total": 557,
+          "rank": 3,
+          "latency_ms": 58.7,
+          "error": null
+        },
+        "tokens": {
+          "q": "收缩压 卒中",
+          "total": 17,
+          "rank": 2,
+          "latency_ms": 39.4,
+          "error": null
+        },
+        "bigram": {
+          "q": "收缩 缩压 压降 中风 风风 风险 险能 能降 降百 百分 分之 之多 多少 10 mmhg",
+          "total": 557,
+          "rank": 3,
+          "latency_ms": 45.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "收 缩 压 降 中 风 风 险 能 降 百 分 之 多 少",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 22.5,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N003",
+      "kind": "number",
+      "query": "一岁以下婴儿用安全座椅，致命伤风险能降多少个百分点",
+      "expected": "s01e10",
+      "variants": {
+        "raw": {
+          "q": "一岁以下婴儿用安全座椅，致命伤风险能降多少个百分点",
+          "total": 506,
+          "rank": 2,
+          "latency_ms": 52.5,
+          "error": null
+        },
+        "tokens": {
+          "q": "安全座椅 婴儿",
+          "total": 130,
+          "rank": 2,
+          "latency_ms": 14.7,
+          "error": null
+        },
+        "bigram": {
+          "q": "一岁 岁以 以下 下婴 婴儿 儿用 用安 安全 全座 座椅 致命 命伤 伤风 风险 险能 能降 降多 多少 少个 个百 百分 分点",
+          "total": 506,
+          "rank": 2,
+          "latency_ms": 50.0,
+          "error": null
+        },
+        "unigram": {
+          "q": "一 岁 以 下 婴 儿 用 安 全 座 椅 致 命 伤 风 险 能 降 多 少 个 百 分 点",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 21.6,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N004",
+      "kind": "number",
+      "query": "破伤风一旦发病，死亡率大概是多少",
+      "expected": "s01e15",
+      "variants": {
+        "raw": {
+          "q": "破伤风一旦发病，死亡率大概是多少",
+          "total": 352,
+          "rank": 1,
+          "latency_ms": 27.7,
+          "error": null
+        },
+        "tokens": {
+          "q": "破伤风",
+          "total": 1,
+          "rank": 1,
+          "latency_ms": 39.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "破伤 伤风 风一 一旦 旦发 发病 死亡 亡率 率大 大概 概是 是多 多少",
+          "total": 352,
+          "rank": 1,
+          "latency_ms": 41.7,
+          "error": null
+        },
+        "unigram": {
+          "q": "破 伤 风 一 旦 发 病 死 亡 率 大 概 是 多 少",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 30.4,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N005",
+      "kind": "number",
+      "query": "五十岁后自费打带状疱疹疫苗，防发病的有效率多少",
+      "expected": "s01e21",
+      "variants": {
+        "raw": {
+          "q": "五十岁后自费打带状疱疹疫苗，防发病的有效率多少",
+          "total": 350,
+          "rank": 1,
+          "latency_ms": 28.2,
+          "error": null
+        },
+        "tokens": {
+          "q": "带状疱疹 疫苗",
+          "total": 25,
+          "rank": 1,
+          "latency_ms": 13.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "五十 十岁 岁后 后自 自费 费打 打带 带状 状疱 疱疹 疹疫 疫苗 防发 发病 病的 的有 有效 效率 率多 多少",
+          "total": 350,
+          "rank": 1,
+          "latency_ms": 35.9,
+          "error": null
+        },
+        "unigram": {
+          "q": "五 十 岁 后 自 费 打 带 状 疱 疹 疫 苗 防 发 病 的 有 效 率 多 少",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 33.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N006",
+      "kind": "number",
+      "query": "冬天想在结了冰的湖面上走，冰层多厚才安全",
+      "expected": "s01e41",
+      "variants": {
+        "raw": {
+          "q": "冬天想在结了冰的湖面上走，冰层多厚才安全",
+          "total": 140,
+          "rank": 1,
+          "latency_ms": 18.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "冰层 厘米",
+          "total": 6,
+          "rank": 1,
+          "latency_ms": 30.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "冬天 天想 想在 在结 结了 了冰 冰的 的湖 湖面 面上 上走 冰层 层多 多厚 厚才 才安 安全",
+          "total": 140,
+          "rank": 1,
+          "latency_ms": 35.6,
+          "error": null
+        },
+        "unigram": {
+          "q": "冬 天 想 在 结 了 冰 的 湖 面 上 走 冰 层 多 厚 才 安 全",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 25.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N007",
+      "kind": "number",
+      "query": "戒烟吃伐尼克兰，成功率是不吃药的多少倍",
+      "expected": "s02e03",
+      "variants": {
+        "raw": {
+          "q": "戒烟吃伐尼克兰，成功率是不吃药的多少倍",
+          "total": 356,
+          "rank": 1,
+          "latency_ms": 27.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "伐尼克兰",
+          "total": 3,
+          "rank": 1,
+          "latency_ms": 35.5,
+          "error": null
+        },
+        "bigram": {
+          "q": "戒烟 烟吃 吃伐 伐尼 尼克 克兰 成功 功率 率是 是不 不吃 吃药 药的 的多 多少 少倍",
+          "total": 356,
+          "rank": 1,
+          "latency_ms": 44.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "戒 烟 吃 伐 尼 克 兰 成 功 率 是 不 吃 药 的 多 少 倍",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 9.1,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N008",
+      "kind": "number",
+      "query": "戒烟一次停干净和慢慢减，六个月各有百分之多少的人没复吸",
+      "expected": "s02e04",
+      "variants": {
+        "raw": {
+          "q": "戒烟一次停干净和慢慢减，六个月各有百分之多少的人没复吸",
+          "total": 608,
+          "rank": 1,
+          "latency_ms": 57.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "戒烟 一次停掉",
+          "total": 217,
+          "rank": 1,
+          "latency_ms": 26.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "戒烟 烟一 一次 次停 停干 干净 净和 和慢 慢慢 慢减 六个 个月 月各 各有 有百 百分 分之 之多 多少 少的 的人 人没 没复 复吸",
+          "total": 608,
+          "rank": 1,
+          "latency_ms": 50.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "戒 烟 一 次 停 干 净 和 慢 慢 减 六 个 月 各 有 百 分 之 多 少 的 人 没 复 吸",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 26.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N009",
+      "kind": "number",
+      "query": "每天走多少步、快走多少分钟，对延寿比较划算",
+      "expected": "s02e11",
+      "variants": {
+        "raw": {
+          "q": "每天走多少步、快走多少分钟，对延寿比较划算",
+          "total": 331,
+          "rank": 2,
+          "latency_ms": 51.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "步数 快走",
+          "total": 4,
+          "rank": 1,
+          "latency_ms": 12.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "每天 天走 走多 多少 少步 快走 走多 多少 少分 分钟 对延 延寿 寿比 比较 较划 划算",
+          "total": 331,
+          "rank": 2,
+          "latency_ms": 40.4,
+          "error": null
+        },
+        "unigram": {
+          "q": "每 天 走 多 少 步 快 走 多 少 分 钟 对 延 寿 比 较 划 算",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 20.9,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "N010",
+      "kind": "number",
+      "query": "每周喝多少克纯酒精算安全上限",
+      "expected": "s02e19",
+      "variants": {
+        "raw": {
+          "q": "每周喝多少克纯酒精算安全上限",
+          "total": 308,
+          "rank": 2,
+          "latency_ms": 42.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "纯酒精 每周",
+          "total": 44,
+          "rank": 1,
+          "latency_ms": 11.0,
+          "error": null
+        },
+        "bigram": {
+          "q": "每周 周喝 喝多 多少 少克 克纯 纯酒 酒精 精算 算安 安全 全上 上限",
+          "total": 308,
+          "rank": 2,
+          "latency_ms": 19.1,
+          "error": null
+        },
+        "unigram": {
+          "q": "每 周 喝 多 少 克 纯 酒 精 算 安 全 上 限",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 19.4,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C001",
+      "kind": "citation",
+      "query": "安全带到底能把车内死亡风险降多少，数据口径是谁的",
+      "expected": "s01e01",
+      "variants": {
+        "raw": {
+          "q": "安全带到底能把车内死亡风险降多少，数据口径是谁的",
+          "total": 521,
+          "rank": 1,
+          "latency_ms": 55.4,
+          "error": null
+        },
+        "tokens": {
+          "q": "安全带",
+          "total": 111,
+          "rank": 1,
+          "latency_ms": 26.7,
+          "error": null
+        },
+        "bigram": {
+          "q": "安全 全带 带到 到底 底能 能把 把车 车内 内死 死亡 亡风 风险 险降 降多 多少 数据 据口 口径 径是 是谁 谁的",
+          "total": 521,
+          "rank": 1,
+          "latency_ms": 30.8,
+          "error": null
+        },
+        "unigram": {
+          "q": "安 全 带 到 底 能 把 车 内 死 亡 风 险 降 多 少 数 据 口 径 是 谁 的",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 10.3,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C002",
+      "kind": "citation",
+      "query": "新生儿打乙肝疫苗防肝癌，是哪一项长期随访得出的结论",
+      "expected": "s01e14",
+      "variants": {
+        "raw": {
+          "q": "新生儿打乙肝疫苗防肝癌，是哪一项长期随访得出的结论",
+          "total": 380,
+          "rank": 4,
+          "latency_ms": 49.8,
+          "error": null
+        },
+        "tokens": {
+          "q": "乙肝疫苗 肝癌",
+          "total": 28,
+          "rank": 4,
+          "latency_ms": 30.6,
+          "error": null
+        },
+        "bigram": {
+          "q": "新生 生儿 儿打 打乙 乙肝 肝疫 疫苗 苗防 防肝 肝癌 是哪 哪一 一项 项长 长期 期随 随访 访得 得出 出的 的结 结论",
+          "total": 380,
+          "rank": 4,
+          "latency_ms": 24.2,
+          "error": null
+        },
+        "unigram": {
+          "q": "新 生 儿 打 乙 肝 疫 苗 防 肝 癌 是 哪 一 项 长 期 随 访 得 出 的 结 论",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 23.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C003",
+      "kind": "citation",
+      "query": "长期每天只睡六小时，死亡风险会怎么变，有研究支撑吗",
+      "expected": "s03e03",
+      "variants": {
+        "raw": {
+          "q": "长期每天只睡六小时，死亡风险会怎么变，有研究支撑吗",
+          "total": 550,
+          "rank": 2,
+          "latency_ms": 56.7,
+          "error": null
+        },
+        "tokens": {
+          "q": "睡够",
+          "total": 4,
+          "rank": 1,
+          "latency_ms": 21.1,
+          "error": null
+        },
+        "bigram": {
+          "q": "长期 期每 每天 天只 只睡 睡六 六小 小时 死亡 亡风 风险 险会 会怎 怎么 么变 有研 研究 究支 支撑 撑吗",
+          "total": 550,
+          "rank": 2,
+          "latency_ms": 56.9,
+          "error": null
+        },
+        "unigram": {
+          "q": "长 期 每 天 只 睡 六 小 时 死 亡 风 险 会 怎 么 变 有 研 究 支 撑 吗",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 22.2,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C004",
+      "kind": "citation",
+      "query": "个税专项附加扣除每年什么时候办、该填些什么",
+      "expected": "s05e02",
+      "variants": {
+        "raw": {
+          "q": "个税专项附加扣除每年什么时候办、该填些什么",
+          "total": 282,
+          "rank": 2,
+          "latency_ms": 29.5,
+          "error": null
+        },
+        "tokens": {
+          "q": "个税 汇算",
+          "total": 9,
+          "rank": 4,
+          "latency_ms": 35.9,
+          "error": null
+        },
+        "bigram": {
+          "q": "个税 税专 专项 项附 附加 加扣 扣除 除每 每年 年什 什么 么时 时候 候办 该填 填些 些什 什么",
+          "total": 282,
+          "rank": 2,
+          "latency_ms": 25.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "个 税 专 项 附 加 扣 除 每 年 什 么 时 候 办 该 填 些 什 么",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 12.1,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C005",
+      "kind": "citation",
+      "query": "公积金除了买房还能怎么提，新条例什么时候施行",
+      "expected": "s05e03",
+      "variants": {
+        "raw": {
+          "q": "公积金除了买房还能怎么提，新条例什么时候施行",
+          "total": 455,
+          "rank": 2,
+          "latency_ms": 34.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "公积金 提取",
+          "total": 15,
+          "rank": 2,
+          "latency_ms": 12.3,
+          "error": null
+        },
+        "bigram": {
+          "q": "公积 积金 金除 除了 了买 买房 房还 还能 能怎 怎么 么提 新条 条例 例什 什么 么时 时候 候施 施行",
+          "total": 455,
+          "rank": 2,
+          "latency_ms": 52.0,
+          "error": null
+        },
+        "unigram": {
+          "q": "公 积 金 除 了 买 房 还 能 怎 么 提 新 条 例 什 么 时 候 施 行",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 29.8,
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C006",
+      "kind": "citation",
+      "query": "低钠盐能降中风和死亡的说法来自什么研究",
+      "expected": "s02e09",
+      "variants": {
+        "raw": {
+          "q": "低钠盐能降中风和死亡的说法来自什么研究",
+          "total": 453,
+          "rank": 1,
+          "latency_ms": 53.6,
+          "error": null
+        },
+        "tokens": {
+          "q": "低钠盐 试验",
+          "total": 139,
+          "rank": 1,
+          "latency_ms": 14.8,
+          "error": null
+        },
+        "bigram": {
+          "q": "低钠 钠盐 盐能 能降 降中 中风 风和 和死 死亡 亡的 的说 说法 法来 来自 自什 什么 么研 研究",
+          "total": 453,
+          "rank": 1,
+          "latency_ms": 41.5,
+          "error": null
+        },
+        "unigram": {
+          "q": "低 钠 盐 能 降 中 风 和 死 亡 的 说 法 来 自 什 么 研 究",
+          "total": 0,
+          "rank": null,
+          "latency_ms": 8.3,
+          "error": null
+        }
+      }
+    }
+  ]
+}

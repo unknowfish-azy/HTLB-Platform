@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-20T11:47:38",
+  "generatedAt": "2026-10-21T01:15:04",
   "base": "http://127.0.0.1:8088",
   "pageSize": 10,
   "total": 100,
@@ -9,7 +9,7 @@
     "top1": 0.97,
     "mrr@10": 0.985,
     "zeroResultRate": 0.0,
-    "avgLatencyMs": 49.8
+    "avgLatencyMs": 52.4
   },
   "byKind": {
     "title": {
@@ -34,7 +34,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 80.9
+      "ms": 35.1
     },
     {
       "id": "T002",
@@ -45,7 +45,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 47.9
+      "ms": 10.8
     },
     {
       "id": "T003",
@@ -56,7 +56,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 42.4
+      "ms": 41.2
     },
     {
       "id": "T004",
@@ -67,7 +67,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 31.1
+      "ms": 42.4
     },
     {
       "id": "T005",
@@ -78,7 +78,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 42.5
+      "ms": 44.5
     },
     {
       "id": "T006",
@@ -89,7 +89,7 @@
       "expectedGrade": "A",
       "rank": 2,
       "count": 3,
-      "ms": 38.7
+      "ms": 33.4
     },
     {
       "id": "T007",
@@ -100,7 +100,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 61.2
+      "ms": 14.6
     },
     {
       "id": "T008",
@@ -111,7 +111,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 47.9
+      "ms": 40.2
     },
     {
       "id": "T009",
@@ -122,7 +122,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 29.1
+      "ms": 57.9
     },
     {
       "id": "T010",
@@ -133,7 +133,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 45.5
+      "ms": 87.7
     },
     {
       "id": "T011",
@@ -144,7 +144,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 49.1
+      "ms": 65.1
     },
     {
       "id": "T012",
@@ -155,7 +155,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 68.6
+      "ms": 45.5
     },
     {
       "id": "T013",
@@ -166,7 +166,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 39.7
+      "ms": 27.2
     },
     {
       "id": "T014",
@@ -177,7 +177,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 5,
-      "ms": 82.0
+      "ms": 77.9
     },
     {
       "id": "T015",
@@ -188,7 +188,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 37.0
+      "ms": 61.8
     },
     {
       "id": "T016",
@@ -199,7 +199,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 73.1
+      "ms": 75.3
     },
     {
       "id": "T017",
@@ -210,7 +210,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 88.7
+      "ms": 55.7
     },
     {
       "id": "T018",
@@ -221,7 +221,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 51.6
+      "ms": 28.4
     },
     {
       "id": "T019",
@@ -232,7 +232,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 66.5
+      "ms": 86.0
     },
     {
       "id": "T020",
@@ -243,7 +243,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 40.2
+      "ms": 52.1
     },
     {
       "id": "T021",
@@ -254,7 +254,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 55.3
+      "ms": 44.3
     },
     {
       "id": "T022",
@@ -265,7 +265,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 72.9
+      "ms": 42.1
     },
     {
       "id": "T023",
@@ -276,7 +276,7 @@
       "expectedGrade": "A",
       "rank": 2,
       "count": 2,
-      "ms": 102.4
+      "ms": 48.0
     },
     {
       "id": "T024",
@@ -287,7 +287,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 69.9
+      "ms": 46.6
     },
     {
       "id": "T025",
@@ -298,7 +298,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 60.6
+      "ms": 62.7
     },
     {
       "id": "T026",
@@ -309,7 +309,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 30.3
+      "ms": 96.3
     },
     {
       "id": "T027",
@@ -320,7 +320,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 57.5
+      "ms": 35.4
     },
     {
       "id": "T028",
@@ -331,7 +331,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 64.0
+      "ms": 26.7
     },
     {
       "id": "T029",
@@ -342,7 +342,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 42.6
+      "ms": 39.5
     },
     {
       "id": "T030",
@@ -353,7 +353,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 3,
-      "ms": 29.6
+      "ms": 17.5
     },
     {
       "id": "T031",
@@ -364,7 +364,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 6,
-      "ms": 47.3
+      "ms": 44.9
     },
     {
       "id": "T032",
@@ -375,7 +375,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 47.8
+      "ms": 36.3
     },
     {
       "id": "T033",
@@ -386,7 +386,7 @@
       "expectedGrade": "A",
       "rank": 2,
       "count": 4,
-      "ms": 50.8
+      "ms": 42.5
     },
     {
       "id": "T034",
@@ -397,7 +397,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 33.3
+      "ms": 23.0
     },
     {
       "id": "T035",
@@ -408,7 +408,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 52.8
+      "ms": 60.7
     },
     {
       "id": "T036",
@@ -419,7 +419,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 40.9
+      "ms": 54.1
     },
     {
       "id": "T037",
@@ -430,7 +430,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 58.9
+      "ms": 90.4
     },
     {
       "id": "T038",
@@ -441,7 +441,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 53.9
+      "ms": 78.1
     },
     {
       "id": "T039",
@@ -452,7 +452,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 35.3
+      "ms": 44.1
     },
     {
       "id": "T040",
@@ -463,7 +463,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 31.9
+      "ms": 52.6
     },
     {
       "id": "T041",
@@ -474,7 +474,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 33.6
+      "ms": 36.9
     },
     {
       "id": "T042",
@@ -485,7 +485,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 52.5
+      "ms": 46.2
     },
     {
       "id": "T043",
@@ -496,7 +496,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 3,
-      "ms": 28.5
+      "ms": 39.3
     },
     {
       "id": "T044",
@@ -507,7 +507,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 3,
-      "ms": 40.6
+      "ms": 12.9
     },
     {
       "id": "T045",
@@ -518,7 +518,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 42.8
+      "ms": 58.5
     },
     {
       "id": "T046",
@@ -529,7 +529,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 47.1
+      "ms": 48.4
     },
     {
       "id": "T047",
@@ -540,7 +540,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 66.1
+      "ms": 38.4
     },
     {
       "id": "T048",
@@ -551,7 +551,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 59.0
+      "ms": 45.7
     },
     {
       "id": "T049",
@@ -562,7 +562,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 68.2
+      "ms": 80.6
     },
     {
       "id": "T050",
@@ -573,7 +573,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 76.8
+      "ms": 62.0
     },
     {
       "id": "T051",
@@ -584,7 +584,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 86.8
+      "ms": 54.8
     },
     {
       "id": "T052",
@@ -595,7 +595,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 58.8
+      "ms": 55.9
     },
     {
       "id": "T053",
@@ -606,7 +606,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 43.9
+      "ms": 49.9
     },
     {
       "id": "T054",
@@ -617,7 +617,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 70.5
+      "ms": 21.0
     },
     {
       "id": "T055",
@@ -628,7 +628,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 76.9
+      "ms": 41.5
     },
     {
       "id": "T056",
@@ -639,7 +639,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 49.8
+      "ms": 85.1
     },
     {
       "id": "T057",
@@ -650,7 +650,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 71.2
+      "ms": 112.5
     },
     {
       "id": "T058",
@@ -661,7 +661,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 73.8
+      "ms": 63.2
     },
     {
       "id": "T059",
@@ -672,7 +672,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 5,
-      "ms": 40.0
+      "ms": 41.5
     },
     {
       "id": "T060",
@@ -683,7 +683,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 4,
-      "ms": 55.8
+      "ms": 63.1
     },
     {
       "id": "T061",
@@ -694,7 +694,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 37.5
+      "ms": 54.9
     },
     {
       "id": "T062",
@@ -705,7 +705,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 41.4
+      "ms": 57.2
     },
     {
       "id": "T063",
@@ -716,7 +716,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 33.4
+      "ms": 40.4
     },
     {
       "id": "T064",
@@ -727,7 +727,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 32.7
+      "ms": 112.6
     },
     {
       "id": "T065",
@@ -738,7 +738,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 8,
-      "ms": 54.1
+      "ms": 61.9
     },
     {
       "id": "T066",
@@ -749,7 +749,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 48.0
+      "ms": 60.9
     },
     {
       "id": "T067",
@@ -760,7 +760,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 64.3
+      "ms": 92.3
     },
     {
       "id": "T068",
@@ -771,7 +771,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 24.6
+      "ms": 47.2
     },
     {
       "id": "P001",
@@ -782,7 +782,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 61.5
+      "ms": 90.1
     },
     {
       "id": "P002",
@@ -793,7 +793,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 21.4
+      "ms": 38.1
     },
     {
       "id": "P003",
@@ -804,7 +804,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 62.6
+      "ms": 103.8
     },
     {
       "id": "P004",
@@ -815,7 +815,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 47.1
+      "ms": 83.4
     },
     {
       "id": "P005",
@@ -826,7 +826,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 23.6
+      "ms": 42.8
     },
     {
       "id": "P006",
@@ -837,7 +837,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 32.9
+      "ms": 44.1
     },
     {
       "id": "P007",
@@ -848,7 +848,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 30.7
+      "ms": 39.7
     },
     {
       "id": "P008",
@@ -859,7 +859,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 36.3
+      "ms": 59.9
     },
     {
       "id": "P009",
@@ -870,7 +870,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 48.3
+      "ms": 38.1
     },
     {
       "id": "P010",
@@ -881,7 +881,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 47.8
+      "ms": 56.1
     },
     {
       "id": "P011",
@@ -892,7 +892,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 40.8
+      "ms": 65.7
     },
     {
       "id": "P012",
@@ -903,7 +903,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 24.0
+      "ms": 27.0
     },
     {
       "id": "P013",
@@ -914,7 +914,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 25.8
+      "ms": 38.6
     },
     {
       "id": "P014",
@@ -925,7 +925,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 41.2
+      "ms": 49.9
     },
     {
       "id": "P015",
@@ -936,7 +936,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 53.8
+      "ms": 53.3
     },
     {
       "id": "P016",
@@ -947,7 +947,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 53.6
+      "ms": 52.6
     },
     {
       "id": "P017",
@@ -958,7 +958,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 65.8
+      "ms": 47.1
     },
     {
       "id": "P018",
@@ -969,7 +969,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 82.0
+      "ms": 65.2
     },
     {
       "id": "P019",
@@ -980,7 +980,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 63.9
+      "ms": 66.5
     },
     {
       "id": "P020",
@@ -991,7 +991,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 24.9
+      "ms": 45.6
     },
     {
       "id": "P021",
@@ -1002,7 +1002,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 41.7
+      "ms": 50.4
     },
     {
       "id": "P022",
@@ -1013,7 +1013,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 25.5
+      "ms": 47.8
     },
     {
       "id": "P023",
@@ -1024,7 +1024,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 52.0
+      "ms": 97.1
     },
     {
       "id": "P024",
@@ -1035,7 +1035,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 42.1
+      "ms": 45.9
     },
     {
       "id": "P025",
@@ -1046,7 +1046,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 8,
-      "ms": 33.1
+      "ms": 13.0
     },
     {
       "id": "P026",
@@ -1057,7 +1057,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 2,
-      "ms": 46.0
+      "ms": 49.1
     },
     {
       "id": "P027",
@@ -1068,7 +1068,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 4,
-      "ms": 44.0
+      "ms": 39.7
     },
     {
       "id": "P028",
@@ -1079,7 +1079,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 10,
-      "ms": 38.2
+      "ms": 38.4
     },
     {
       "id": "P029",
@@ -1090,7 +1090,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 65.4
+      "ms": 84.3
     },
     {
       "id": "P030",
@@ -1101,7 +1101,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 41.5
+      "ms": 46.2
     },
     {
       "id": "P031",
@@ -1112,7 +1112,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 43.4
+      "ms": 16.8
     },
     {
       "id": "P032",
@@ -1123,7 +1123,7 @@
       "expectedGrade": "A",
       "rank": 1,
       "count": 1,
-      "ms": 41.7
+      "ms": 52.4
     }
   ]
 }

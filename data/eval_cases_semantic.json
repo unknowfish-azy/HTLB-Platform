@@ -1,0 +1,476 @@
+[
+  {
+    "id": "S001",
+    "kind": "semantic",
+    "query": "骑电驴送外卖，头盔卡扣松着挂头上算不算白戴",
+    "expectedEntryKey": "s01e02",
+    "expectedGrade": "A",
+    "note": "改写自 s01e02「戴头盔并扣好」：口语「电驴」、扣带松垮与否是正文要点",
+    "tokens": "头盔 扣带"
+  },
+  {
+    "id": "S002",
+    "kind": "semantic",
+    "query": "山上自己采的蘑菇，按老人传的土办法能分辨毒不毒吗",
+    "expectedEntryKey": "s01e05",
+    "expectedGrade": "A",
+    "note": "s01e05：银针试毒等土办法全不成立",
+    "tokens": "野生蘑菇 土办法"
+  },
+  {
+    "id": "S003",
+    "kind": "semantic",
+    "query": "把电瓶车推进楼道或者拎电池回家充电，违规吗",
+    "expectedEntryKey": "s01e06",
+    "expectedGrade": "A",
+    "note": "s01e06「电动自行车不进楼道」：口语「电瓶车」",
+    "tokens": "电动自行车 楼道 充电"
+  },
+  {
+    "id": "S004",
+    "kind": "semantic",
+    "query": "体检血糖正常但肚子胖，多少岁开始该筛查糖尿病",
+    "expectedEntryKey": "s01e08",
+    "expectedGrade": "A",
+    "note": "s01e08：35 岁超重即查；「肚子胖」=超重的口语化",
+    "tokens": "糖尿病 筛查 超重"
+  },
+  {
+    "id": "S005",
+    "kind": "semantic",
+    "query": "家里老人七十岁摔过一跤，跌倒预防练什么、家里改什么",
+    "expectedEntryKey": "s01e13",
+    "expectedGrade": "A",
+    "note": "s01e13：练平衡+居家改造",
+    "tokens": "老人 跌倒 改造"
+  },
+  {
+    "id": "S006",
+    "kind": "semantic",
+    "query": "宫颈癌疫苗是不是越年轻打效果越好",
+    "expectedEntryKey": "s01e16",
+    "expectedGrade": "A",
+    "note": "s01e16「HPV 疫苗越早越好」",
+    "tokens": "HPV 疫苗 宫颈癌"
+  },
+  {
+    "id": "S007",
+    "kind": "semantic",
+    "query": "五十多岁要不要自费打带状疱疹疫苗，听说挺贵",
+    "expectedEntryKey": "s01e21",
+    "expectedGrade": "A",
+    "note": "s01e21：50 岁后自费两针三四千",
+    "tokens": "带状疱疹 疫苗"
+  },
+  {
+    "id": "S008",
+    "kind": "semantic",
+    "query": "半夜情绪崩溃撑不住的时候，有什么热线可以打",
+    "expectedEntryKey": "s01e25",
+    "expectedGrade": "B",
+    "note": "s01e25：12356 热线；与 s01e32/s01e37 语义相近，用于测歧义",
+    "tokens": "12356 自杀"
+  },
+  {
+    "id": "S009",
+    "kind": "semantic",
+    "query": "伴侣是 HIV 阳性，全程戴套能不能防住",
+    "expectedEntryKey": "s01e30",
+    "expectedGrade": "A",
+    "note": "s01e30：安全套降约七成；与 s01e38 相近测区分度",
+    "tokens": "安全套 HIV"
+  },
+  {
+    "id": "S010",
+    "kind": "semantic",
+    "query": "喝了百草枯赶紧洗胃是不是就保住了",
+    "expectedEntryKey": "s01e33",
+    "expectedGrade": "B",
+    "note": "s01e33：综述写明不应洗胃",
+    "tokens": "百草枯 解药"
+  },
+  {
+    "id": "S011",
+    "kind": "semantic",
+    "query": "把一颗肾卖了换钱，后患到底大不大",
+    "expectedEntryKey": "s01e35",
+    "expectedGrade": "A",
+    "note": "s01e35：卖肾人群 86% 述身体变差",
+    "tokens": "捐肾 尿毒症"
+  },
+  {
+    "id": "S012",
+    "kind": "semantic",
+    "query": "工地废墟里捡到一个亮闪闪的金属小罐，能拿回家吗",
+    "expectedEntryKey": "s01e36",
+    "expectedGrade": "A",
+    "note": "s01e36：放射源三叶草警示、不捡不拆",
+    "tokens": "放射源 警示"
+  },
+  {
+    "id": "S013",
+    "kind": "semantic",
+    "query": "好朋友情绪低落，我直接问他有没有想过轻生，会不会把他推下去",
+    "expectedEntryKey": "s01e43",
+    "expectedGrade": "B",
+    "note": "s01e43：问了不会更想（RCT）",
+    "tokens": "自杀 问卷"
+  },
+  {
+    "id": "S014",
+    "kind": "semantic",
+    "query": "农村自家化粪池要下人清理，先做什么再下去",
+    "expectedEntryKey": "s01e46",
+    "expectedGrade": "C",
+    "note": "s01e46：先通风、救援打 119/120",
+    "tokens": "化粪池 通风"
+  },
+  {
+    "id": "S015",
+    "kind": "semantic",
+    "query": "泡了两天才吃的凉拌木耳有风险吗",
+    "expectedEntryKey": "s01e48",
+    "expectedGrade": "B",
+    "note": "s01e48：泡发过夜=米酵菌酸风险",
+    "tokens": "木耳 泡发"
+  },
+  {
+    "id": "S016",
+    "kind": "semantic",
+    "query": "四十岁以前戒烟，能补回多少寿命",
+    "expectedEntryKey": "s02e01",
+    "expectedGrade": "A",
+    "note": "s02e01：40 岁前戒消掉九成风险",
+    "tokens": "戒烟 寿命"
+  },
+  {
+    "id": "S017",
+    "kind": "semantic",
+    "query": "戒烟老是失败，用尼古丁贴和处方药哪个更有效",
+    "expectedEntryKey": "s02e03",
+    "expectedGrade": "A",
+    "note": "s02e03：伐尼克兰 2.32 倍",
+    "tokens": "伐尼克兰 戒烟"
+  },
+  {
+    "id": "S018",
+    "kind": "semantic",
+    "query": "戒烟要循序渐进减量好，还是挑个日子一次断好",
+    "expectedEntryKey": "s02e04",
+    "expectedGrade": "A",
+    "note": "s02e04：一次停掉胜过渐减",
+    "tokens": "戒烟 一次停掉"
+  },
+  {
+    "id": "S019",
+    "kind": "semantic",
+    "query": "本来抽烟的人改抽电子烟，真能帮助戒烟吗",
+    "expectedEntryKey": "s02e06",
+    "expectedGrade": "A",
+    "note": "s02e06：换电子烟戒成率 +61%，仅限原吸烟者",
+    "tokens": "电子烟 戒烟"
+  },
+  {
+    "id": "S020",
+    "kind": "semantic",
+    "query": "老人得过中风，家里的盐要不要换成低钠盐",
+    "expectedEntryKey": "s02e09",
+    "expectedGrade": "A",
+    "note": "s02e09：低钠盐试验对象即卒中史/高血压老人",
+    "tokens": "低钠盐 中风"
+  },
+  {
+    "id": "S021",
+    "kind": "semantic",
+    "query": "听说只刷牙不清理牙缝等于白刷，有没有依据",
+    "expectedEntryKey": "s02e10",
+    "expectedGrade": "B",
+    "note": "s02e10：每天清一次牙缝",
+    "tokens": "牙缝 牙线"
+  },
+  {
+    "id": "S022",
+    "kind": "semantic",
+    "query": "每天几点睡几点起不固定，虽然凑够七小时，风险大吗",
+    "expectedEntryKey": "s02e13",
+    "expectedGrade": "A",
+    "note": "s02e13：作息规律比时长更关键",
+    "tokens": "睡眠 作息"
+  },
+  {
+    "id": "S023",
+    "kind": "semantic",
+    "query": "想延寿，游泳和打羽毛球选哪个更划算",
+    "expectedEntryKey": "s02e14",
+    "expectedGrade": "A",
+    "note": "s02e14：球拍类运动死亡降 47%、游泳 28%",
+    "tokens": "球拍 游泳"
+  },
+  {
+    "id": "S024",
+    "kind": "semantic",
+    "query": "没空锻炼，每天爬楼梯那几分钟算不算数",
+    "expectedEntryKey": "s02e15",
+    "expectedGrade": "A",
+    "note": "s02e15：日常用力活动 VILPA",
+    "tokens": "爬楼梯 用力"
+  },
+  {
+    "id": "S025",
+    "kind": "semantic",
+    "query": "两天喝一瓶白酒是什么水平，要不要减",
+    "expectedEntryKey": "s02e19",
+    "expectedGrade": "A",
+    "note": "s02e19：每周 100g 纯酒精上限；500mL 白酒≈200g",
+    "tokens": "纯酒精 白酒"
+  },
+  {
+    "id": "S026",
+    "kind": "semantic",
+    "query": "长期喝酒的人一停就手抖心慌，该怎么办",
+    "expectedEntryKey": "s02e20",
+    "expectedGrade": "B",
+    "note": "s02e20：戒断反应须就医",
+    "tokens": "戒断 停酒"
+  },
+  {
+    "id": "S027",
+    "kind": "semantic",
+    "query": "想减少喝酒的量，医生能提供什么帮助",
+    "expectedEntryKey": "s02e21",
+    "expectedGrade": "A",
+    "note": "s02e21：简短干预",
+    "tokens": "简短干预 饮酒"
+  },
+  {
+    "id": "S028",
+    "kind": "semantic",
+    "query": "家庭应急物资清单里，火灾逃生该备哪几样",
+    "expectedEntryKey": "s01e26",
+    "expectedGrade": "B",
+    "note": "s01e26：灭火器/毯/面罩/急救包",
+    "tokens": "应急物资 灭火"
+  },
+  {
+    "id": "S029",
+    "kind": "semantic",
+    "query": "三十年烟龄的老烟枪，每年查肺癌要做 CT 还是胸片",
+    "expectedEntryKey": "s01e24",
+    "expectedGrade": "A",
+    "note": "s01e24：低剂量 CT 优于胸片",
+    "tokens": "低剂量 肺癌"
+  },
+  {
+    "id": "S030",
+    "kind": "semantic",
+    "query": "零食换成每天一小把坚果，对寿命有帮助吗",
+    "expectedEntryKey": "s02e22",
+    "expectedGrade": "A",
+    "note": "s02e22：坚果死亡风险低约两成",
+    "tokens": "坚果"
+  },
+  {
+    "id": "S031",
+    "kind": "semantic",
+    "query": "每周练多久的举铁合适，练太多是不是白练",
+    "expectedEntryKey": "s02e16",
+    "expectedGrade": "A",
+    "note": "s02e16：30–60 分钟最优",
+    "tokens": "力量训练 有氧"
+  },
+  {
+    "id": "S032",
+    "kind": "semantic",
+    "query": "办公室一坐一整天，怎么把久坐的伤害抵消掉",
+    "expectedEntryKey": "s02e17",
+    "expectedGrade": "A",
+    "note": "s02e17：60–75 分钟中强度活动可抵消",
+    "tokens": "久坐 死亡"
+  },
+  {
+    "id": "N001",
+    "kind": "number",
+    "query": "系上安全带，被撞死的概率能降多少个百分点",
+    "expectedEntryKey": "s01e01",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "45"
+    ],
+    "note": "NHTSA 口径：轿车前排降 45%",
+    "tokens": "安全带 45"
+  },
+  {
+    "id": "N002",
+    "kind": "number",
+    "query": "收缩压降 10 mmHg，中风风险能降百分之多少",
+    "expectedEntryKey": "s01e07",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "27"
+    ],
+    "note": "荟萃：卒中 RR 0.73，即降约 27%",
+    "tokens": "收缩压 卒中"
+  },
+  {
+    "id": "N003",
+    "kind": "number",
+    "query": "一岁以下婴儿用安全座椅，致命伤风险能降多少个百分点",
+    "expectedEntryKey": "s01e10",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "71"
+    ],
+    "note": "NHTSA：婴儿降 71%",
+    "tokens": "安全座椅 婴儿"
+  },
+  {
+    "id": "N004",
+    "kind": "number",
+    "query": "破伤风一旦发病，死亡率大概是多少",
+    "expectedEntryKey": "s01e15",
+    "expectedGrade": "B",
+    "expectedNumbers": [
+      "10",
+      "1"
+    ],
+    "note": "每 10 例死约 1 例",
+    "tokens": "破伤风"
+  },
+  {
+    "id": "N005",
+    "kind": "number",
+    "query": "五十岁后自费打带状疱疹疫苗，防发病的有效率多少",
+    "expectedEntryKey": "s01e21",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "97"
+    ],
+    "note": "三期试验总体效力 97.2%",
+    "tokens": "带状疱疹 疫苗"
+  },
+  {
+    "id": "N006",
+    "kind": "number",
+    "query": "冬天想在结了冰的湖面上走，冰层多厚才安全",
+    "expectedEntryKey": "s01e41",
+    "expectedGrade": "C",
+    "expectedNumbers": [
+      "15"
+    ],
+    "note": "中国口径 15 厘米",
+    "tokens": "冰层 厘米"
+  },
+  {
+    "id": "N007",
+    "kind": "number",
+    "query": "戒烟吃伐尼克兰，成功率是不吃药的多少倍",
+    "expectedEntryKey": "s02e03",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "2.32"
+    ],
+    "note": "RR 2.32（95% CI 2.15–2.51）",
+    "tokens": "伐尼克兰"
+  },
+  {
+    "id": "N008",
+    "kind": "number",
+    "query": "戒烟一次停干净和慢慢减，六个月各有百分之多少的人没复吸",
+    "expectedEntryKey": "s02e04",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "22",
+      "15.5"
+    ],
+    "note": "RCT：22% 对 15.5%",
+    "tokens": "戒烟 一次停掉"
+  },
+  {
+    "id": "N009",
+    "kind": "number",
+    "query": "每天走多少步、快走多少分钟，对延寿比较划算",
+    "expectedEntryKey": "s02e11",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "7000",
+      "8000",
+      "150"
+    ],
+    "note": "7000–8000 步或每周 150–300 分钟",
+    "tokens": "步数 快走"
+  },
+  {
+    "id": "N010",
+    "kind": "number",
+    "query": "每周喝多少克纯酒精算安全上限",
+    "expectedEntryKey": "s02e19",
+    "expectedGrade": "A",
+    "expectedNumbers": [
+      "100"
+    ],
+    "note": "60 万人汇总：最低风险点≤100g/周",
+    "tokens": "纯酒精 每周"
+  },
+  {
+    "id": "C001",
+    "kind": "citation",
+    "query": "安全带到底能把车内死亡风险降多少，数据口径是谁的",
+    "expectedEntryKey": "s01e01",
+    "expectedGrade": "A",
+    "minSources": 2,
+    "note": "应有 NHTSA/WHO/国家统计局等 ≥2 个登记来源",
+    "tokens": "安全带"
+  },
+  {
+    "id": "C002",
+    "kind": "citation",
+    "query": "新生儿打乙肝疫苗防肝癌，是哪一项长期随访得出的结论",
+    "expectedEntryKey": "s01e14",
+    "expectedGrade": "A",
+    "minSources": 1,
+    "note": "启东 30 年试验，学术文献（doi.org）",
+    "tokens": "乙肝疫苗 肝癌"
+  },
+  {
+    "id": "C003",
+    "kind": "citation",
+    "query": "长期每天只睡六小时，死亡风险会怎么变，有研究支撑吗",
+    "expectedEntryKey": "s03e03",
+    "expectedGrade": "A",
+    "minSources": 1,
+    "note": "睡眠荟萃，学术来源",
+    "tokens": "睡够"
+  },
+  {
+    "id": "C004",
+    "kind": "citation",
+    "query": "个税专项附加扣除每年什么时候办、该填些什么",
+    "expectedEntryKey": "s05e02",
+    "expectedGrade": "A",
+    "minSources": 1,
+    "expectDomain": "www.gov.cn",
+    "note": "法规口径，来源应为 www.gov.cn",
+    "tokens": "个税 汇算"
+  },
+  {
+    "id": "C005",
+    "kind": "citation",
+    "query": "公积金除了买房还能怎么提，新条例什么时候施行",
+    "expectedEntryKey": "s05e03",
+    "expectedGrade": "A",
+    "minSources": 1,
+    "expectDomain": "www.gov.cn",
+    "note": "2026-09-20 新条例，来源 www.gov.cn",
+    "tokens": "公积金 提取"
+  },
+  {
+    "id": "C006",
+    "kind": "citation",
+    "query": "低钠盐能降中风和死亡的说法来自什么研究",
+    "expectedEntryKey": "s02e09",
+    "expectedGrade": "A",
+    "minSources": 1,
+    "note": "SSaSS 试验（doi.org）",
+    "tokens": "低钠盐 试验"
+  }
+]

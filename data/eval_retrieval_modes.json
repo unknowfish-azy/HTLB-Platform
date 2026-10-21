@@ -1,0 +1,5944 @@
+{
+  "generatedAt": "2026-10-21T10:15:17",
+  "today": "2026-10-21",
+  "topK": 10,
+  "database": "E:\\Projects\\HTLB-Platform\\datasets\\rag\\htlb_rag.sqlite",
+  "caseCount": 87,
+  "moduleCounts": {
+    "A": 48,
+    "B": 5,
+    "C": 4,
+    "D": 4,
+    "E": 5,
+    "F": 3,
+    "G": 4,
+    "H": 4,
+    "I": 3,
+    "J": 3,
+    "K": 4
+  },
+  "notes": [
+    "keyword/vector/hybrid 只按 module 过滤，不把 kind/grade 作为先知条件。",
+    "agent 使用 mini_agent._gather() 的真实路由与 8 条引用上限；日期固定为 today 参数。",
+    "rank=None 计为未命中；zeroResultRate 只统计该通道完全没有返回的用例。"
+  ],
+  "metrics": {
+    "keyword": {
+      "total": 87,
+      "cutoff": 10,
+      "recall@5": 0.977,
+      "hit@10": 0.9885,
+      "top1": 0.8506,
+      "mrr@10": 0.9057,
+      "zeroResultRate": 0.0,
+      "avgLatencyMs": 14.55,
+      "p95LatencyMs": 32.23,
+      "errors": 0
+    },
+    "vector": {
+      "total": 87,
+      "cutoff": 10,
+      "recall@5": 0.9885,
+      "hit@10": 1.0,
+      "top1": 0.908,
+      "mrr@10": 0.9476,
+      "zeroResultRate": 0.0,
+      "avgLatencyMs": 33.01,
+      "p95LatencyMs": 45.6,
+      "errors": 0
+    },
+    "hybrid": {
+      "total": 87,
+      "cutoff": 10,
+      "recall@5": 1.0,
+      "hit@10": 1.0,
+      "top1": 0.9425,
+      "mrr@10": 0.9678,
+      "zeroResultRate": 0.0,
+      "avgLatencyMs": 43.53,
+      "p95LatencyMs": 73.46,
+      "errors": 0
+    },
+    "agent": {
+      "total": 87,
+      "cutoff": 8,
+      "recall@5": 0.9885,
+      "hit@8": 0.9885,
+      "top1": 0.7931,
+      "mrr@8": 0.8676,
+      "zeroResultRate": 0.0,
+      "avgLatencyMs": 11.61,
+      "p95LatencyMs": 26.07,
+      "errors": 0
+    }
+  },
+  "byModule": {
+    "keyword": {
+      "A": {
+        "total": 48,
+        "cutoff": 10,
+        "recall@5": 0.9792,
+        "hit@10": 1.0,
+        "top1": 0.875,
+        "mrr@10": 0.9227,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 16.33,
+        "p95LatencyMs": 32.23,
+        "errors": 0
+      },
+      "B": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 7.84,
+        "p95LatencyMs": 14.16,
+        "errors": 0
+      },
+      "C": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 11.75,
+        "p95LatencyMs": 16.5,
+        "errors": 0
+      },
+      "D": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.75,
+        "mrr@10": 0.875,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 6.18,
+        "p95LatencyMs": 14.4,
+        "errors": 0
+      },
+      "E": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.6,
+        "mrr@10": 0.7667,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 7.96,
+        "p95LatencyMs": 21.54,
+        "errors": 0
+      },
+      "F": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 20.71,
+        "p95LatencyMs": 25.31,
+        "errors": 0
+      },
+      "G": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 35.14,
+        "p95LatencyMs": 51.19,
+        "errors": 0
+      },
+      "H": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.5,
+        "mrr@10": 0.7083,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 8.06,
+        "p95LatencyMs": 18.68,
+        "errors": 0
+      },
+      "I": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 0.6667,
+        "hit@10": 0.6667,
+        "top1": 0.6667,
+        "mrr@10": 0.6667,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 9.44,
+        "p95LatencyMs": 17.59,
+        "errors": 0
+      },
+      "J": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.6667,
+        "mrr@10": 0.7778,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 8.32,
+        "p95LatencyMs": 8.95,
+        "errors": 0
+      },
+      "K": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 10.75,
+        "p95LatencyMs": 21.72,
+        "errors": 0
+      }
+    },
+    "vector": {
+      "A": {
+        "total": 48,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.9375,
+        "mrr@10": 0.9688,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 27.76,
+        "p95LatencyMs": 42.09,
+        "errors": 0
+      },
+      "B": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.8,
+        "mrr@10": 0.9,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 37.87,
+        "p95LatencyMs": 39.77,
+        "errors": 0
+      },
+      "C": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.75,
+        "mrr@10": 0.875,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 37.55,
+        "p95LatencyMs": 38.51,
+        "errors": 0
+      },
+      "D": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 36.74,
+        "p95LatencyMs": 37.15,
+        "errors": 0
+      },
+      "E": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.8,
+        "mrr@10": 0.8667,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 38.55,
+        "p95LatencyMs": 43.94,
+        "errors": 0
+      },
+      "F": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 36.58,
+        "p95LatencyMs": 38.29,
+        "errors": 0
+      },
+      "G": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 54.32,
+        "p95LatencyMs": 60.21,
+        "errors": 0
+      },
+      "H": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 0.75,
+        "hit@10": 1.0,
+        "top1": 0.5,
+        "mrr@10": 0.6528,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 36.58,
+        "p95LatencyMs": 39.9,
+        "errors": 0
+      },
+      "I": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 37.66,
+        "p95LatencyMs": 38.29,
+        "errors": 0
+      },
+      "J": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 40.23,
+        "p95LatencyMs": 42.22,
+        "errors": 0
+      },
+      "K": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 38.28,
+        "p95LatencyMs": 39.62,
+        "errors": 0
+      }
+    },
+    "hybrid": {
+      "A": {
+        "total": 48,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.9583,
+        "mrr@10": 0.9792,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 38.31,
+        "p95LatencyMs": 60.1,
+        "errors": 0
+      },
+      "B": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 45.31,
+        "p95LatencyMs": 52.12,
+        "errors": 0
+      },
+      "C": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 50.36,
+        "p95LatencyMs": 52.83,
+        "errors": 0
+      },
+      "D": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 41.67,
+        "p95LatencyMs": 43.59,
+        "errors": 0
+      },
+      "E": {
+        "total": 5,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.8,
+        "mrr@10": 0.9,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 46.9,
+        "p95LatencyMs": 58.74,
+        "errors": 0
+      },
+      "F": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 57.4,
+        "p95LatencyMs": 60.99,
+        "errors": 0
+      },
+      "G": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 82.36,
+        "p95LatencyMs": 93.19,
+        "errors": 0
+      },
+      "H": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.75,
+        "mrr@10": 0.875,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 43.39,
+        "p95LatencyMs": 51.25,
+        "errors": 0
+      },
+      "I": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 0.6667,
+        "mrr@10": 0.7333,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 45.47,
+        "p95LatencyMs": 55.08,
+        "errors": 0
+      },
+      "J": {
+        "total": 3,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 39.75,
+        "p95LatencyMs": 44.32,
+        "errors": 0
+      },
+      "K": {
+        "total": 4,
+        "cutoff": 10,
+        "recall@5": 1.0,
+        "hit@10": 1.0,
+        "top1": 1.0,
+        "mrr@10": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 47.12,
+        "p95LatencyMs": 58.02,
+        "errors": 0
+      }
+    },
+    "agent": {
+      "A": {
+        "total": 48,
+        "cutoff": 8,
+        "recall@5": 0.9792,
+        "hit@8": 0.9792,
+        "top1": 0.7083,
+        "mrr@8": 0.8052,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 12.19,
+        "p95LatencyMs": 22.51,
+        "errors": 0
+      },
+      "B": {
+        "total": 5,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 8.69,
+        "p95LatencyMs": 19.8,
+        "errors": 0
+      },
+      "C": {
+        "total": 4,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 12.33,
+        "p95LatencyMs": 16.62,
+        "errors": 0
+      },
+      "D": {
+        "total": 4,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 0.75,
+        "mrr@8": 0.875,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 3.98,
+        "p95LatencyMs": 5.12,
+        "errors": 0
+      },
+      "E": {
+        "total": 5,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 0.6,
+        "mrr@8": 0.7667,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 12.29,
+        "p95LatencyMs": 40.64,
+        "errors": 0
+      },
+      "F": {
+        "total": 3,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 22.29,
+        "p95LatencyMs": 26.07,
+        "errors": 0
+      },
+      "G": {
+        "total": 4,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 29.85,
+        "p95LatencyMs": 34.71,
+        "errors": 0
+      },
+      "H": {
+        "total": 4,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 0.75,
+        "mrr@8": 0.875,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 3.04,
+        "p95LatencyMs": 5.88,
+        "errors": 0
+      },
+      "I": {
+        "total": 3,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 3.24,
+        "p95LatencyMs": 4.78,
+        "errors": 0
+      },
+      "J": {
+        "total": 3,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 3.23,
+        "p95LatencyMs": 3.81,
+        "errors": 0
+      },
+      "K": {
+        "total": 4,
+        "cutoff": 8,
+        "recall@5": 1.0,
+        "hit@8": 1.0,
+        "top1": 1.0,
+        "mrr@8": 1.0,
+        "zeroResultRate": 0.0,
+        "avgLatencyMs": 9.29,
+        "p95LatencyMs": 19.48,
+        "errors": 0
+      }
+    }
+  },
+  "failures": [
+    {
+      "id": "A-S011",
+      "module": "A",
+      "query": "把一颗肾卖了换钱，后患到底大不大",
+      "expected": "A:E:01-035",
+      "expectedAny": [],
+      "mode": "agent",
+      "rank": null,
+      "cutoff": 8,
+      "top5": [
+        "A:E:11-002",
+        "A:E:09-004",
+        "A:E:06-006",
+        "A:E:02-010",
+        "A:E:03-022"
+      ],
+      "error": null
+    },
+    {
+      "id": "I03",
+      "module": "I",
+      "query": "道德经 第一章",
+      "expected": "I:CH:01",
+      "expectedAny": [],
+      "mode": "keyword",
+      "rank": null,
+      "cutoff": 10,
+      "top5": [
+        "I:USAGE:001",
+        "I:CH:40",
+        "I:CH:18",
+        "I:CH:06",
+        "I:CH:71"
+      ],
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "id": "A-S001",
+      "module": "A",
+      "kind": "semantic",
+      "query": "骑电驴送外卖，头盔卡扣松着挂头上算不算白戴",
+      "expected": "A:E:01-002",
+      "expectedAny": [],
+      "note": "改写自 s01e02「戴头盔并扣好」：口语「电驴」、扣带松垮与否是正文要点",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 13.89,
+          "top5": [
+            "A:E:01-002",
+            "A:E:31-012",
+            "A:E:05-047",
+            "A:E:30-020",
+            "A:E:14-004"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 25.4,
+          "top5": [
+            "A:E:01-002",
+            "A:E:22-012",
+            "A:E:11-002",
+            "A:E:13-036",
+            "A:E:06-008"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 32.7,
+          "top5": [
+            "A:E:01-002",
+            "A:E:22-012",
+            "A:E:31-012",
+            "A:E:30-020",
+            "A:E:11-002"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 6.94,
+          "top5": [
+            "A:E:01-002",
+            "A:E:31-012",
+            "A:E:05-047",
+            "A:E:30-020",
+            "A:E:14-004"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S002",
+      "module": "A",
+      "kind": "semantic",
+      "query": "山上自己采的蘑菇，按老人传的土办法能分辨毒不毒吗",
+      "expected": "A:E:01-005",
+      "expectedAny": [],
+      "note": "s01e05：银针试毒等土办法全不成立",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 23.15,
+          "top5": [
+            "A:E:01-005",
+            "A:E:33-004",
+            "A:E:06-015",
+            "A:E:01-029",
+            "A:E:17-010"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 31.07,
+          "top5": [
+            "A:E:01-005",
+            "A:E:01-048",
+            "A:E:02-046",
+            "A:E:22-004",
+            "A:E:13-035"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 35.68,
+          "top5": [
+            "A:E:01-005",
+            "A:E:01-048",
+            "A:E:09-028",
+            "A:SEC:01",
+            "A:E:17-004"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 10.91,
+          "top5": [
+            "A:E:01-005",
+            "A:E:33-004",
+            "A:E:01-029",
+            "A:E:06-015",
+            "A:E:17-010"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S003",
+      "module": "A",
+      "kind": "semantic",
+      "query": "把电瓶车推进楼道或者拎电池回家充电，违规吗",
+      "expected": "A:E:01-006",
+      "expectedAny": [],
+      "note": "s01e06「电动自行车不进楼道」：口语「电瓶车」",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.99,
+          "top5": [
+            "A:E:01-006",
+            "A:SEC:01",
+            "A:E:13-045",
+            "A:E:21-009",
+            "A:E:08-003"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 23.58,
+          "top5": [
+            "A:E:01-006",
+            "A:E:15-002",
+            "A:E:22-001",
+            "A:E:30-020",
+            "A:E:08-027"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 30.26,
+          "top5": [
+            "A:E:01-006",
+            "A:E:22-001",
+            "A:E:09-027",
+            "A:E:13-018",
+            "A:E:05-047"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 7.55,
+          "top5": [
+            "A:E:01-006",
+            "A:SEC:01"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S004",
+      "module": "A",
+      "kind": "semantic",
+      "query": "体检血糖正常但肚子胖，多少岁开始该筛查糖尿病",
+      "expected": "A:E:01-008",
+      "expectedAny": [],
+      "note": "s01e08：35 岁超重即查；「肚子胖」=超重的口语化",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.18,
+          "top5": [
+            "A:E:01-008",
+            "A:E:27-006",
+            "A:E:01-017",
+            "A:E:06-018",
+            "A:E:16-007"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 24.71,
+          "top5": [
+            "A:E:01-008",
+            "A:E:27-006",
+            "A:E:02-045",
+            "A:E:16-007",
+            "A:E:16-013"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.62,
+          "top5": [
+            "A:E:01-008",
+            "A:E:27-006",
+            "A:E:16-007",
+            "A:E:02-045",
+            "A:E:06-018"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 8.92,
+          "top5": [
+            "A:E:01-008",
+            "A:E:06-018",
+            "A:E:27-006",
+            "A:E:01-017",
+            "A:E:01-039"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S005",
+      "module": "A",
+      "kind": "semantic",
+      "query": "家里老人七十岁摔过一跤，跌倒预防练什么、家里改什么",
+      "expected": "A:E:01-013",
+      "expectedAny": [],
+      "note": "s01e13：练平衡+居家改造",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.62,
+          "top5": [
+            "A:E:01-013",
+            "A:E:17-010",
+            "A:E:17-009",
+            "A:E:13-010",
+            "A:E:06-032"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 23.62,
+          "top5": [
+            "A:E:01-013",
+            "A:E:13-002",
+            "A:SEC:17",
+            "A:E:17-010",
+            "A:E:13-010"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 31.84,
+          "top5": [
+            "A:E:01-013",
+            "A:E:17-010",
+            "A:E:17-009",
+            "A:E:13-010",
+            "A:E:13-002"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 10.81,
+          "top5": [
+            "A:E:01-013",
+            "A:E:17-010",
+            "A:E:17-009",
+            "A:E:13-010",
+            "A:E:06-032"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S006",
+      "module": "A",
+      "kind": "semantic",
+      "query": "宫颈癌疫苗是不是越年轻打效果越好",
+      "expected": "A:E:01-016",
+      "expectedAny": [],
+      "note": "s01e16「HPV 疫苗越早越好」",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 9.41,
+          "top5": [
+            "A:E:01-016",
+            "A:E:01-018",
+            "A:E:03-018",
+            "A:E:22-006",
+            "A:SEC:01"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.14,
+          "top5": [
+            "A:E:01-016",
+            "A:E:01-018",
+            "A:E:01-014",
+            "A:E:01-021",
+            "A:E:01-022"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.55,
+          "top5": [
+            "A:E:01-016",
+            "A:E:01-018",
+            "A:E:01-022",
+            "A:E:01-021",
+            "A:E:01-014"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 7.8,
+          "top5": [
+            "A:E:01-016",
+            "A:E:01-018",
+            "A:E:03-018",
+            "A:E:22-006",
+            "A:SEC:01"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S007",
+      "module": "A",
+      "kind": "semantic",
+      "query": "五十多岁要不要自费打带状疱疹疫苗，听说挺贵",
+      "expected": "A:E:01-021",
+      "expectedAny": [],
+      "note": "s01e21：50 岁后自费两针三四千",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.19,
+          "top5": [
+            "A:E:01-021",
+            "A:SEC:01",
+            "A:E:06-010",
+            "A:E:01-016",
+            "A:E:06-027"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 22.02,
+          "top5": [
+            "A:E:01-021",
+            "A:SEC:01",
+            "A:E:01-022",
+            "A:E:01-014",
+            "A:E:20-003"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.99,
+          "top5": [
+            "A:E:01-021",
+            "A:SEC:01",
+            "A:E:01-016",
+            "A:E:20-003",
+            "A:E:01-022"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 6.31,
+          "top5": [
+            "A:E:01-021",
+            "A:E:06-010",
+            "A:SEC:01"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S008",
+      "module": "A",
+      "kind": "semantic",
+      "query": "半夜情绪崩溃撑不住的时候，有什么热线可以打",
+      "expected": "A:E:01-025",
+      "expectedAny": [],
+      "note": "s01e25：12356 热线；与 s01e32/s01e37 语义相近，用于测歧义",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 32.23,
+          "top5": [
+            "A:E:01-025",
+            "A:E:30-008",
+            "A:E:08-014",
+            "A:E:01-037",
+            "A:E:03-018"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 22.21,
+          "top5": [
+            "A:E:01-025",
+            "A:E:29-011",
+            "A:E:03-018",
+            "A:E:13-022",
+            "A:SEC:22"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 32.26,
+          "top5": [
+            "A:E:01-025",
+            "A:E:03-018",
+            "A:E:29-011",
+            "A:E:08-014",
+            "A:SEC:29"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 11.93,
+          "top5": [
+            "A:E:01-025",
+            "A:E:30-008",
+            "A:E:01-043",
+            "A:E:06-028",
+            "A:E:01-037"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S009",
+      "module": "A",
+      "kind": "semantic",
+      "query": "伴侣是 HIV 阳性，全程戴套能不能防住",
+      "expected": "A:E:01-030",
+      "expectedAny": [],
+      "note": "s01e30：安全套降约七成；与 s01e38 相近测区分度",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 5.35,
+          "top5": [
+            "A:E:01-030",
+            "A:E:01-031",
+            "A:E:01-038",
+            "A:E:01-014",
+            "A:E:01-045"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.49,
+          "top5": [
+            "A:E:01-030",
+            "A:E:10-020",
+            "A:E:01-031",
+            "A:E:10-017",
+            "A:E:13-042"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 24.13,
+          "top5": [
+            "A:E:01-030",
+            "A:E:01-031",
+            "A:E:10-020",
+            "A:E:01-038",
+            "A:E:10-018"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 3.87,
+          "top5": [
+            "A:E:01-030",
+            "A:E:01-031",
+            "A:E:01-038",
+            "A:E:01-014",
+            "A:E:01-045"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S010",
+      "module": "A",
+      "kind": "semantic",
+      "query": "喝了百草枯赶紧洗胃是不是就保住了",
+      "expected": "A:E:01-033",
+      "expectedAny": [],
+      "note": "s01e33：综述写明不应洗胃",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 4.21,
+          "top5": [
+            "A:E:01-033",
+            "A:E:30-001",
+            "A:E:08-007",
+            "A:E:22-011",
+            "A:E:29-009"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.38,
+          "top5": [
+            "A:E:01-033",
+            "A:E:01-048",
+            "A:E:13-020",
+            "A:E:13-022",
+            "A:E:01-023"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.74,
+          "top5": [
+            "A:E:01-033",
+            "A:E:02-021",
+            "A:E:22-011",
+            "A:E:13-046",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 4,
+          "hit_count": 5,
+          "latency_ms": 3.86,
+          "top5": [
+            "A:E:30-001",
+            "A:E:08-007",
+            "A:E:29-009",
+            "A:E:01-033",
+            "A:E:22-011"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S011",
+      "module": "A",
+      "kind": "semantic",
+      "query": "把一颗肾卖了换钱，后患到底大不大",
+      "expected": "A:E:01-035",
+      "expectedAny": [],
+      "note": "s01e35：卖肾人群 86% 述身体变差",
+      "results": {
+        "keyword": {
+          "rank": 8,
+          "hit_count": 10,
+          "latency_ms": 10.95,
+          "top5": [
+            "A:E:02-010",
+            "A:E:11-002",
+            "A:E:03-022",
+            "A:E:09-004",
+            "A:E:06-006"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.63,
+          "top5": [
+            "A:E:01-035",
+            "A:E:09-022",
+            "A:E:16-013",
+            "A:E:01-027",
+            "A:E:16-008"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.17,
+          "top5": [
+            "A:E:01-035",
+            "A:E:11-002",
+            "A:E:01-028",
+            "A:E:05-005",
+            "A:E:01-029"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": null,
+          "hit_count": 5,
+          "latency_ms": 7.2,
+          "top5": [
+            "A:E:11-002",
+            "A:E:09-004",
+            "A:E:06-006",
+            "A:E:02-010",
+            "A:E:03-022"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S012",
+      "module": "A",
+      "kind": "semantic",
+      "query": "工地废墟里捡到一个亮闪闪的金属小罐，能拿回家吗",
+      "expected": "A:E:01-036",
+      "expectedAny": [],
+      "note": "s01e36：放射源三叶草警示、不捡不拆",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 11.59,
+          "top5": [
+            "A:E:01-036",
+            "A:E:18-005",
+            "A:E:05-005",
+            "A:E:09-007",
+            "A:E:02-021"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.83,
+          "top5": [
+            "A:E:01-036",
+            "A:E:09-007",
+            "A:E:06-022",
+            "A:E:05-034",
+            "A:E:09-009"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.07,
+          "top5": [
+            "A:E:01-036",
+            "A:E:09-007",
+            "A:E:18-005",
+            "A:E:05-005",
+            "A:E:06-022"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 8.92,
+          "top5": [
+            "A:E:01-036",
+            "A:E:05-005",
+            "A:E:09-007",
+            "A:E:02-021",
+            "A:E:18-005"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S013",
+      "module": "A",
+      "kind": "semantic",
+      "query": "好朋友情绪低落，我直接问他有没有想过轻生，会不会把他推下去",
+      "expected": "A:E:01-043",
+      "expectedAny": [],
+      "note": "s01e43：问了不会更想（RCT）",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 11.92,
+          "top5": [
+            "A:E:01-043",
+            "A:E:01-032",
+            "A:SEC:03",
+            "A:E:08-015",
+            "A:SEC:29"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.55,
+          "top5": [
+            "A:E:01-043",
+            "A:E:29-008",
+            "A:E:03-016",
+            "A:SEC:29",
+            "A:E:08-015"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.48,
+          "top5": [
+            "A:E:01-043",
+            "A:E:08-015",
+            "A:SEC:29",
+            "A:E:03-018",
+            "A:E:03-023"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 5,
+          "latency_ms": 9.53,
+          "top5": [
+            "A:E:08-015",
+            "A:E:01-043",
+            "A:E:01-032",
+            "A:SEC:03",
+            "A:SEC:29"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S014",
+      "module": "A",
+      "kind": "semantic",
+      "query": "农村自家化粪池要下人清理，先做什么再下去",
+      "expected": "A:E:01-046",
+      "expectedAny": [],
+      "note": "s01e46：先通风、救援打 119/120",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 12.24,
+          "top5": [
+            "A:E:01-046",
+            "A:E:13-043",
+            "A:E:01-012",
+            "A:E:06-025",
+            "A:E:06-033"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.11,
+          "top5": [
+            "A:E:01-046",
+            "A:E:13-020",
+            "A:E:25-006",
+            "A:E:01-006",
+            "A:E:25-003"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 30.39,
+          "top5": [
+            "A:E:01-046",
+            "A:SEC:25",
+            "A:SEC:34",
+            "A:E:01-048",
+            "A:E:02-009"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 5,
+          "hit_count": 5,
+          "latency_ms": 10.67,
+          "top5": [
+            "A:E:01-012",
+            "A:E:06-025",
+            "A:E:06-033",
+            "A:E:13-043",
+            "A:E:01-046"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S015",
+      "module": "A",
+      "kind": "semantic",
+      "query": "泡了两天才吃的凉拌木耳有风险吗",
+      "expected": "A:E:01-048",
+      "expectedAny": [],
+      "note": "s01e48：泡发过夜=米酵菌酸风险",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 11.07,
+          "top5": [
+            "A:E:01-048",
+            "A:E:34-003",
+            "A:E:30-021",
+            "A:E:02-047",
+            "A:E:16-010"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.44,
+          "top5": [
+            "A:E:01-048",
+            "A:E:06-006",
+            "A:E:13-023",
+            "A:E:13-014",
+            "A:E:13-022"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 26.94,
+          "top5": [
+            "A:E:01-048",
+            "A:E:34-003",
+            "A:E:34-006",
+            "A:E:02-033",
+            "A:E:34-007"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 5,
+          "latency_ms": 6.4,
+          "top5": [
+            "A:E:34-003",
+            "A:E:01-048",
+            "A:E:30-021",
+            "A:E:02-047",
+            "A:E:16-010"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S016",
+      "module": "A",
+      "kind": "semantic",
+      "query": "四十岁以前戒烟，能补回多少寿命",
+      "expected": "A:E:02-001",
+      "expectedAny": [],
+      "note": "s02e01：40 岁前戒消掉九成风险",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 9.57,
+          "top5": [
+            "A:E:02-001",
+            "A:E:01-016",
+            "A:SEC:04",
+            "A:E:06-032",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.92,
+          "top5": [
+            "A:E:02-001",
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:01-029",
+            "A:E:01-024"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.51,
+          "top5": [
+            "A:E:02-001",
+            "A:E:02-006",
+            "A:SEC:02",
+            "A:E:06-032",
+            "A:E:01-029"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 7.97,
+          "top5": [
+            "A:E:02-001",
+            "A:E:01-016",
+            "A:E:06-032",
+            "A:SEC:04",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S017",
+      "module": "A",
+      "kind": "semantic",
+      "query": "戒烟老是失败，用尼古丁贴和处方药哪个更有效",
+      "expected": "A:E:02-003",
+      "expectedAny": [],
+      "note": "s02e03：伐尼克兰 2.32 倍",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.27,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:04-011",
+            "A:E:02-001"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.76,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-006",
+            "A:E:02-004",
+            "A:E:02-005",
+            "A:E:01-029"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 30.26,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:02-001",
+            "A:E:28-005"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 7.66,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-004",
+            "A:E:02-006"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S018",
+      "module": "A",
+      "kind": "semantic",
+      "query": "戒烟要循序渐进减量好，还是挑个日子一次断好",
+      "expected": "A:E:02-004",
+      "expectedAny": [],
+      "note": "s02e04：一次停掉胜过渐减",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 10.27,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-003",
+            "A:E:05-014",
+            "A:E:08-015",
+            "A:E:29-008"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 24.51,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:02-001",
+            "A:E:02-005",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 32.9,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-003",
+            "A:E:02-005",
+            "A:SEC:02",
+            "A:E:02-001"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 9.11,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-003",
+            "A:E:08-015",
+            "A:E:29-008",
+            "A:E:05-014"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S019",
+      "module": "A",
+      "kind": "semantic",
+      "query": "本来抽烟的人改抽电子烟，真能帮助戒烟吗",
+      "expected": "A:E:02-006",
+      "expectedAny": [],
+      "note": "s02e06：换电子烟戒成率 +61%，仅限原吸烟者",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 8.56,
+          "top5": [
+            "A:E:02-006",
+            "A:E:02-001",
+            "A:SEC:02",
+            "A:E:02-002",
+            "A:E:27-004"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.78,
+          "top5": [
+            "A:E:02-006",
+            "A:E:22-004",
+            "A:E:02-005",
+            "A:E:02-004",
+            "A:E:02-002"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.07,
+          "top5": [
+            "A:E:02-006",
+            "A:E:02-005",
+            "A:E:02-002",
+            "A:E:02-001",
+            "A:E:22-004"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 8.0,
+          "top5": [
+            "A:E:02-006",
+            "A:E:02-001",
+            "A:E:02-002",
+            "A:E:27-004",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S020",
+      "module": "A",
+      "kind": "semantic",
+      "query": "老人得过中风，家里的盐要不要换成低钠盐",
+      "expected": "A:E:02-009",
+      "expectedAny": [],
+      "note": "s02e09：低钠盐试验对象即卒中史/高血压老人",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.36,
+          "top5": [
+            "A:E:02-009",
+            "A:SEC:02",
+            "A:E:34-006",
+            "A:E:33-016",
+            "A:E:17-003"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.99,
+          "top5": [
+            "A:E:02-009",
+            "A:SEC:17",
+            "A:E:16-008",
+            "A:E:01-040",
+            "A:E:16-009"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 26.1,
+          "top5": [
+            "A:E:02-009",
+            "A:SEC:02",
+            "A:E:01-044",
+            "A:SEC:17",
+            "A:E:34-008"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 6.43,
+          "top5": [
+            "A:E:02-009"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S021",
+      "module": "A",
+      "kind": "semantic",
+      "query": "听说只刷牙不清理牙缝等于白刷，有没有依据",
+      "expected": "A:E:02-010",
+      "expectedAny": [],
+      "note": "s02e10：每天清一次牙缝",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 8.13,
+          "top5": [
+            "A:E:02-010",
+            "A:E:27-009",
+            "A:E:20-010",
+            "A:E:02-019",
+            "A:E:03-013"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.65,
+          "top5": [
+            "A:E:02-010",
+            "A:E:13-048",
+            "A:E:30-013",
+            "A:E:28-009",
+            "A:E:24-012"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 26.69,
+          "top5": [
+            "A:E:02-010",
+            "A:E:13-048",
+            "A:E:05-034",
+            "A:E:28-009",
+            "A:E:08-041"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 3,
+          "hit_count": 5,
+          "latency_ms": 8.81,
+          "top5": [
+            "A:E:27-009",
+            "A:E:02-019",
+            "A:E:02-010",
+            "A:E:03-013",
+            "A:E:20-010"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S022",
+      "module": "A",
+      "kind": "semantic",
+      "query": "每天几点睡几点起不固定，虽然凑够七小时，风险大吗",
+      "expected": "A:E:02-013",
+      "expectedAny": [],
+      "note": "s02e13：作息规律比时长更关键",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.25,
+          "top5": [
+            "A:E:02-013",
+            "A:E:03-002",
+            "A:E:02-038",
+            "A:E:03-009",
+            "A:E:03-026"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 19.72,
+          "top5": [
+            "A:E:03-003",
+            "A:E:02-013",
+            "A:E:02-037",
+            "A:E:03-002",
+            "A:E:03-011"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.33,
+          "top5": [
+            "A:E:02-013",
+            "A:E:03-002",
+            "A:E:03-003",
+            "A:E:02-038",
+            "A:E:03-009"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 7,
+          "latency_ms": 22.51,
+          "top5": [
+            "A:E:02-013",
+            "A:E:03-026",
+            "A:E:03-002",
+            "A:E:02-038",
+            "A:E:03-009"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S023",
+      "module": "A",
+      "kind": "semantic",
+      "query": "想延寿，游泳和打羽毛球选哪个更划算",
+      "expected": "A:E:02-014",
+      "expectedAny": [],
+      "note": "s02e14：球拍类运动死亡降 47%、游泳 28%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 4.52,
+          "top5": [
+            "A:E:02-014",
+            "A:E:22-010",
+            "A:E:05-028",
+            "A:E:18-004",
+            "A:E:13-025"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.44,
+          "top5": [
+            "A:E:02-014",
+            "A:E:22-010",
+            "A:E:05-021",
+            "A:SEC:05",
+            "A:E:02-016"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 22.58,
+          "top5": [
+            "A:E:02-014",
+            "A:E:22-010",
+            "A:E:05-021",
+            "A:E:23-017",
+            "A:SEC:10"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 4.92,
+          "top5": [
+            "A:E:02-014",
+            "A:E:22-010",
+            "A:E:05-028",
+            "A:E:18-004"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S024",
+      "module": "A",
+      "kind": "semantic",
+      "query": "没空锻炼，每天爬楼梯那几分钟算不算数",
+      "expected": "A:E:02-015",
+      "expectedAny": [],
+      "note": "s02e15：日常用力活动 VILPA",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 6.78,
+          "top5": [
+            "A:E:02-015",
+            "A:E:04-015",
+            "A:E:04-012",
+            "A:E:10-009",
+            "A:E:06-029"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.82,
+          "top5": [
+            "A:E:02-015",
+            "A:E:04-012",
+            "A:E:02-011",
+            "A:E:02-016",
+            "A:SEC:04"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.01,
+          "top5": [
+            "A:E:02-015",
+            "A:E:04-012",
+            "A:E:02-011",
+            "A:E:06-029",
+            "A:E:04-015"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 6.98,
+          "top5": [
+            "A:E:02-015",
+            "A:E:10-009",
+            "A:E:06-029",
+            "A:E:04-012",
+            "A:E:04-015"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S025",
+      "module": "A",
+      "kind": "semantic",
+      "query": "两天喝一瓶白酒是什么水平，要不要减",
+      "expected": "A:E:02-019",
+      "expectedAny": [],
+      "note": "s02e19：每周 100g 纯酒精上限；500mL 白酒≈200g",
+      "results": {
+        "keyword": {
+          "rank": 3,
+          "hit_count": 10,
+          "latency_ms": 19.66,
+          "top5": [
+            "A:E:16-010",
+            "A:E:02-034",
+            "A:E:02-019",
+            "A:E:02-030",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 21.15,
+          "top5": [
+            "A:E:02-021",
+            "A:E:02-019",
+            "A:E:02-020",
+            "A:E:06-014",
+            "A:E:34-011"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 28.08,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-020",
+            "A:E:16-010",
+            "A:E:02-034",
+            "A:E:02-026"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 9.72,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-030",
+            "A:E:16-010",
+            "A:E:02-034",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S026",
+      "module": "A",
+      "kind": "semantic",
+      "query": "长期喝酒的人一停就手抖心慌，该怎么办",
+      "expected": "A:E:02-020",
+      "expectedAny": [],
+      "note": "s02e20：戒断反应须就医",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 7.26,
+          "top5": [
+            "A:E:02-020",
+            "A:E:02-019",
+            "A:SEC:02",
+            "A:E:13-046",
+            "A:E:02-030"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.79,
+          "top5": [
+            "A:E:02-020",
+            "A:E:34-011",
+            "A:E:13-046",
+            "A:E:02-021",
+            "A:E:13-028"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 26.2,
+          "top5": [
+            "A:E:02-020",
+            "A:E:13-046",
+            "A:SEC:02",
+            "A:E:02-019",
+            "A:E:34-011"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 3,
+          "hit_count": 5,
+          "latency_ms": 8.01,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-030",
+            "A:E:02-020",
+            "A:E:13-046",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S027",
+      "module": "A",
+      "kind": "semantic",
+      "query": "想减少喝酒的量，医生能提供什么帮助",
+      "expected": "A:E:02-021",
+      "expectedAny": [],
+      "note": "s02e21：简短干预",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 8.11,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-021",
+            "A:E:02-030",
+            "A:E:02-020",
+            "A:E:16-010"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.21,
+          "top5": [
+            "A:E:02-021",
+            "A:E:02-019",
+            "A:E:13-023",
+            "A:E:34-011",
+            "A:E:06-014"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 27.19,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-021",
+            "A:E:02-020",
+            "A:E:13-046",
+            "A:E:03-004"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 5,
+          "latency_ms": 9.7,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-021",
+            "A:E:02-030",
+            "A:E:02-020",
+            "A:E:16-010"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S028",
+      "module": "A",
+      "kind": "semantic",
+      "query": "家庭应急物资清单里，火灾逃生该备哪几样",
+      "expected": "A:E:01-026",
+      "expectedAny": [],
+      "note": "s01e26：灭火器/毯/面罩/急救包",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 5.09,
+          "top5": [
+            "A:E:01-026",
+            "A:E:13-024",
+            "A:E:01-006",
+            "A:E:25-006",
+            "A:E:22-005"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.68,
+          "top5": [
+            "A:E:01-026",
+            "A:E:13-024",
+            "A:E:01-036",
+            "A:E:22-005",
+            "A:E:01-003"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 23.71,
+          "top5": [
+            "A:E:01-026",
+            "A:E:13-024",
+            "A:E:22-005",
+            "A:E:09-028",
+            "A:E:01-003"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 4,
+          "hit_count": 5,
+          "latency_ms": 6.12,
+          "top5": [
+            "A:E:01-006",
+            "A:E:25-006",
+            "A:E:22-005",
+            "A:E:01-026",
+            "A:E:13-024"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S029",
+      "module": "A",
+      "kind": "semantic",
+      "query": "三十年烟龄的老烟枪，每年查肺癌要做 CT 还是胸片",
+      "expected": "A:E:01-024",
+      "expectedAny": [],
+      "note": "s01e24：低剂量 CT 优于胸片",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 11.23,
+          "top5": [
+            "A:E:01-024",
+            "A:E:13-010",
+            "A:E:02-012",
+            "A:E:02-042",
+            "A:E:08-031"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.95,
+          "top5": [
+            "A:E:01-024",
+            "A:E:02-042",
+            "A:E:01-017",
+            "A:E:06-004",
+            "A:E:01-047"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 27.95,
+          "top5": [
+            "A:E:01-024",
+            "A:E:02-042",
+            "A:E:02-012",
+            "A:E:01-018",
+            "A:E:06-004"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 9.56,
+          "top5": [
+            "A:E:01-024",
+            "A:E:02-012",
+            "A:E:13-010",
+            "A:E:02-042",
+            "A:E:08-031"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S030",
+      "module": "A",
+      "kind": "semantic",
+      "query": "零食换成每天一小把坚果，对寿命有帮助吗",
+      "expected": "A:E:02-022",
+      "expectedAny": [],
+      "note": "s02e22：坚果死亡风险低约两成",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 6.74,
+          "top5": [
+            "A:E:02-022",
+            "A:SEC:02",
+            "A:E:02-035",
+            "A:E:02-046",
+            "A:E:02-007"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.36,
+          "top5": [
+            "A:E:02-022",
+            "A:E:02-024",
+            "A:E:02-035",
+            "A:E:02-027",
+            "A:E:02-007"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 24.33,
+          "top5": [
+            "A:E:02-022",
+            "A:E:02-035",
+            "A:E:02-007",
+            "A:SEC:02",
+            "A:E:02-024"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 6.78,
+          "top5": [
+            "A:E:02-022",
+            "A:E:02-035",
+            "A:E:02-046",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S031",
+      "module": "A",
+      "kind": "semantic",
+      "query": "每周练多久的举铁合适，练太多是不是白练",
+      "expected": "A:E:02-016",
+      "expectedAny": [],
+      "note": "s02e16：30–60 分钟最优",
+      "results": {
+        "keyword": {
+          "rank": 3,
+          "hit_count": 10,
+          "latency_ms": 4.8,
+          "top5": [
+            "A:E:01-013",
+            "A:E:33-016",
+            "A:E:02-016",
+            "A:E:03-013",
+            "A:E:03-026"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.64,
+          "top5": [
+            "A:E:02-016",
+            "A:E:02-017",
+            "A:E:16-014",
+            "A:E:04-012",
+            "A:E:22-008"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 22.32,
+          "top5": [
+            "A:E:02-016",
+            "A:E:02-017",
+            "A:E:04-012",
+            "A:E:03-013",
+            "A:E:01-013"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 3,
+          "hit_count": 5,
+          "latency_ms": 4.98,
+          "top5": [
+            "A:E:01-013",
+            "A:E:33-016",
+            "A:E:02-016",
+            "A:E:03-026",
+            "A:E:03-013"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-S032",
+      "module": "A",
+      "kind": "semantic",
+      "query": "办公室一坐一整天，怎么把久坐的伤害抵消掉",
+      "expected": "A:E:02-017",
+      "expectedAny": [],
+      "note": "s02e17：60–75 分钟中强度活动可抵消",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 6.88,
+          "top5": [
+            "A:E:02-017",
+            "A:E:03-012",
+            "A:E:13-011",
+            "A:E:32-002",
+            "A:E:29-003"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.56,
+          "top5": [
+            "A:E:02-017",
+            "A:E:33-005",
+            "A:E:19-005",
+            "A:E:02-004",
+            "A:E:08-013"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 46.61,
+          "top5": [
+            "A:E:02-017",
+            "A:SEC:03",
+            "A:E:01-015",
+            "A:E:02-031",
+            "A:E:02-011"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 18.31,
+          "top5": [
+            "A:E:02-017",
+            "A:E:32-002",
+            "A:E:29-003",
+            "A:E:03-012",
+            "A:E:13-011"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N001",
+      "module": "A",
+      "kind": "number",
+      "query": "系上安全带，被撞死的概率能降多少个百分点",
+      "expected": "A:E:01-001",
+      "expectedAny": [],
+      "note": "NHTSA 口径：轿车前排降 45%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 15.42,
+          "top5": [
+            "A:E:01-001",
+            "A:E:01-009",
+            "A:E:30-004",
+            "A:E:06-005",
+            "A:E:24-002"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 44.03,
+          "top5": [
+            "A:E:01-001",
+            "A:E:01-010",
+            "A:E:01-009",
+            "A:E:08-001",
+            "A:E:08-014"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.29,
+          "top5": [
+            "A:E:01-001",
+            "A:E:01-009",
+            "A:E:01-010",
+            "A:E:08-013",
+            "A:E:08-006"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 15.75,
+          "top5": [
+            "A:E:01-001",
+            "A:E:30-004",
+            "A:E:06-005",
+            "A:E:24-002",
+            "A:E:01-009"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N002",
+      "module": "A",
+      "kind": "number",
+      "query": "收缩压降 10 mmHg，中风风险能降百分之多少",
+      "expected": "A:E:01-007",
+      "expectedAny": [],
+      "note": "荟萃：卒中 RR 0.73，即降约 27%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 106.25,
+          "top5": [
+            "A:E:01-007",
+            "A:E:02-012",
+            "A:E:01-044",
+            "A:E:33-016",
+            "A:E:24-007"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.49,
+          "top5": [
+            "A:E:01-007",
+            "A:E:02-012",
+            "A:E:16-009",
+            "A:E:01-044",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 73.46,
+          "top5": [
+            "A:E:01-007",
+            "A:E:02-012",
+            "A:E:01-044",
+            "A:E:16-003",
+            "A:E:02-032"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 31.65,
+          "top5": [
+            "A:E:01-007",
+            "A:E:02-012",
+            "A:E:01-044",
+            "A:E:33-016",
+            "A:E:24-007"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N003",
+      "module": "A",
+      "kind": "number",
+      "query": "一岁以下婴儿用安全座椅，致命伤风险能降多少个百分点",
+      "expected": "A:E:01-010",
+      "expectedAny": [],
+      "note": "NHTSA：婴儿降 71%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.99,
+          "top5": [
+            "A:E:01-010",
+            "A:E:20-011",
+            "A:E:30-004",
+            "A:E:01-016",
+            "A:E:06-005"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.38,
+          "top5": [
+            "A:E:01-010",
+            "A:E:01-013",
+            "A:E:01-034",
+            "A:E:01-011",
+            "A:E:20-011"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.99,
+          "top5": [
+            "A:E:01-010",
+            "A:E:20-011",
+            "A:E:20-001",
+            "A:SEC:01",
+            "A:E:01-001"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 17.86,
+          "top5": [
+            "A:E:01-010",
+            "A:E:20-011"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N004",
+      "module": "A",
+      "kind": "number",
+      "query": "破伤风一旦发病，死亡率大概是多少",
+      "expected": "A:E:01-015",
+      "expectedAny": [],
+      "note": "每 10 例死约 1 例",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.45,
+          "top5": [
+            "A:E:01-015",
+            "A:E:01-048",
+            "A:E:01-012",
+            "A:E:23-002",
+            "A:E:19-012"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.4,
+          "top5": [
+            "A:E:01-015",
+            "A:E:16-009",
+            "A:E:01-034",
+            "A:E:16-010",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 55.36,
+          "top5": [
+            "A:E:01-015",
+            "A:SEC:01",
+            "A:SEC:02",
+            "A:E:01-012",
+            "A:E:13-013"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 4,
+          "hit_count": 5,
+          "latency_ms": 16.11,
+          "top5": [
+            "A:E:01-012",
+            "A:E:23-002",
+            "A:E:19-012",
+            "A:E:01-015",
+            "A:E:01-048"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N005",
+      "module": "A",
+      "kind": "number",
+      "query": "五十岁后自费打带状疱疹疫苗，防发病的有效率多少",
+      "expected": "A:E:01-021",
+      "expectedAny": [],
+      "note": "三期试验总体效力 97.2%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.65,
+          "top5": [
+            "A:E:01-021",
+            "A:SEC:01",
+            "A:E:06-010",
+            "A:E:01-016",
+            "A:E:01-020"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.57,
+          "top5": [
+            "A:E:01-021",
+            "A:E:01-022",
+            "A:E:01-014",
+            "A:SEC:01",
+            "A:E:20-002"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 57.48,
+          "top5": [
+            "A:E:01-021",
+            "A:SEC:01",
+            "A:E:01-022",
+            "A:E:01-016",
+            "A:E:01-020"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 16.1,
+          "top5": [
+            "A:E:01-021",
+            "A:E:06-010",
+            "A:SEC:01"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N006",
+      "module": "A",
+      "kind": "number",
+      "query": "冬天想在结了冰的湖面上走，冰层多厚才安全",
+      "expected": "A:E:01-041",
+      "expectedAny": [],
+      "note": "中国口径 15 厘米",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 10.73,
+          "top5": [
+            "A:E:01-041",
+            "A:E:06-012",
+            "A:E:07-021",
+            "A:E:13-019",
+            "A:E:07-004"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.76,
+          "top5": [
+            "A:E:01-041",
+            "A:E:13-032",
+            "A:E:13-047",
+            "A:E:22-012",
+            "A:E:13-035"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 48.17,
+          "top5": [
+            "A:E:01-041",
+            "A:E:06-012",
+            "A:E:07-021",
+            "A:E:13-019",
+            "A:E:13-024"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 5,
+          "hit_count": 5,
+          "latency_ms": 13.09,
+          "top5": [
+            "A:E:07-004",
+            "A:E:06-012",
+            "A:E:07-021",
+            "A:E:13-019",
+            "A:E:01-041"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N007",
+      "module": "A",
+      "kind": "number",
+      "query": "戒烟吃伐尼克兰，成功率是不吃药的多少倍",
+      "expected": "A:E:02-003",
+      "expectedAny": [],
+      "note": "RR 2.32（95% CI 2.15–2.51）",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 15.6,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-005",
+            "A:E:02-004",
+            "A:SEC:02",
+            "A:E:34-001"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.27,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-006",
+            "A:E:02-005",
+            "A:E:02-004",
+            "A:E:02-008"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 54.61,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-005",
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:01-029"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 16.22,
+          "top5": [
+            "A:E:02-003",
+            "A:E:02-005"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N008",
+      "module": "A",
+      "kind": "number",
+      "query": "戒烟一次停干净和慢慢减，六个月各有百分之多少的人没复吸",
+      "expected": "A:E:02-004",
+      "expectedAny": [],
+      "note": "RCT：22% 对 15.5%",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 20.95,
+          "top5": [
+            "A:E:02-004",
+            "A:E:04-011",
+            "A:E:06-033",
+            "A:E:02-001",
+            "A:E:33-016"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.33,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-006",
+            "A:E:02-005",
+            "A:E:02-001",
+            "A:E:02-003"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 61.27,
+          "top5": [
+            "A:E:02-004",
+            "A:E:02-001",
+            "A:E:02-006",
+            "A:E:02-005",
+            "A:E:01-029"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 20.55,
+          "top5": [
+            "A:E:02-004",
+            "A:E:04-011"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N009",
+      "module": "A",
+      "kind": "number",
+      "query": "每天走多少步、快走多少分钟，对延寿比较划算",
+      "expected": "A:E:02-011",
+      "expectedAny": [],
+      "note": "7000–8000 步或每周 150–300 分钟",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 11.5,
+          "top5": [
+            "A:E:02-011",
+            "A:E:10-009",
+            "A:E:33-016",
+            "A:E:04-015",
+            "A:SEC:10"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.87,
+          "top5": [
+            "A:E:02-011",
+            "A:SEC:04",
+            "A:E:02-015",
+            "A:E:02-017",
+            "A:E:02-016"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 55.0,
+          "top5": [
+            "A:E:02-011",
+            "A:E:02-015",
+            "A:E:04-012",
+            "A:E:02-017",
+            "A:SEC:04"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 22.19,
+          "top5": [
+            "A:E:02-011",
+            "A:E:10-009",
+            "A:E:33-016",
+            "A:E:04-015",
+            "A:SEC:10"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-N010",
+      "module": "A",
+      "kind": "number",
+      "query": "每周喝多少克纯酒精算安全上限",
+      "expected": "A:E:02-019",
+      "expectedAny": [],
+      "note": "60 万人汇总：最低风险点≤100g/周",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 11.53,
+          "top5": [
+            "A:E:02-021",
+            "A:E:02-019",
+            "A:E:02-020",
+            "A:E:04-012",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 42.09,
+          "top5": [
+            "A:E:02-019",
+            "A:E:02-021",
+            "A:E:02-020",
+            "A:E:02-025",
+            "A:SEC:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 54.53,
+          "top5": [
+            "A:E:02-021",
+            "A:E:02-019",
+            "A:E:02-020",
+            "A:SEC:02",
+            "A:E:01-009"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 3,
+          "latency_ms": 13.28,
+          "top5": [
+            "A:E:02-021",
+            "A:E:02-019",
+            "A:E:02-020"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C001",
+      "module": "A",
+      "kind": "citation",
+      "query": "安全带到底能把车内死亡风险降多少，数据口径是谁的",
+      "expected": "A:E:01-001",
+      "expectedAny": [],
+      "note": "应有 NHTSA/WHO/国家统计局等 ≥2 个登记来源",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.13,
+          "top5": [
+            "A:E:01-001",
+            "A:E:23-002",
+            "A:E:01-010",
+            "A:E:02-015",
+            "A:E:02-011"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.43,
+          "top5": [
+            "A:E:01-001",
+            "A:E:01-010",
+            "A:E:01-009",
+            "A:E:01-046",
+            "A:E:08-001"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 60.1,
+          "top5": [
+            "A:E:01-001",
+            "A:E:01-010",
+            "A:SEC:22",
+            "A:E:02-011",
+            "A:E:02-032"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 18.83,
+          "top5": [
+            "A:E:01-001",
+            "A:E:23-002",
+            "A:E:01-010",
+            "A:E:02-015",
+            "A:E:02-011"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C002",
+      "module": "A",
+      "kind": "citation",
+      "query": "新生儿打乙肝疫苗防肝癌，是哪一项长期随访得出的结论",
+      "expected": "A:E:01-014",
+      "expectedAny": [],
+      "note": "启东 30 年试验，学术文献（doi.org）",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 22.2,
+          "top5": [
+            "A:E:01-014",
+            "A:E:20-002",
+            "A:E:02-046",
+            "A:E:27-003",
+            "A:E:16-011"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 45.6,
+          "top5": [
+            "A:E:01-014",
+            "A:E:20-002",
+            "A:E:16-011",
+            "A:E:27-003",
+            "A:E:02-047"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 54.21,
+          "top5": [
+            "A:E:01-014",
+            "A:E:20-002",
+            "A:E:16-011",
+            "A:E:27-003",
+            "A:E:02-046"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 18.52,
+          "top5": [
+            "A:E:01-014",
+            "A:E:20-002",
+            "A:E:27-003",
+            "A:E:16-011",
+            "A:E:02-046"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C003",
+      "module": "A",
+      "kind": "citation",
+      "query": "长期每天只睡六小时，死亡风险会怎么变，有研究支撑吗",
+      "expected": "A:E:03-003",
+      "expectedAny": [],
+      "note": "睡眠荟萃，学术来源",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.13,
+          "top5": [
+            "A:E:03-003",
+            "A:E:03-011",
+            "A:E:02-035",
+            "A:E:02-013",
+            "A:E:02-011"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 41.67,
+          "top5": [
+            "A:E:02-013",
+            "A:E:03-003",
+            "A:E:02-037",
+            "A:SEC:03",
+            "A:E:03-026"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.26,
+          "top5": [
+            "A:E:03-003",
+            "A:E:02-013",
+            "A:E:02-011",
+            "A:E:02-037",
+            "A:E:02-017"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 20.37,
+          "top5": [
+            "A:E:03-003",
+            "A:E:02-013",
+            "A:E:02-011",
+            "A:E:03-011",
+            "A:E:02-035"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C004",
+      "module": "A",
+      "kind": "citation",
+      "query": "个税专项附加扣除每年什么时候办、该填些什么",
+      "expected": "A:E:05-002",
+      "expectedAny": [],
+      "note": "法规口径，来源应为 www.gov.cn",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 23.34,
+          "top5": [
+            "A:E:18-001",
+            "A:E:05-002",
+            "A:E:31-015",
+            "A:E:05-020",
+            "A:E:32-008"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.1,
+          "top5": [
+            "A:E:05-002",
+            "A:E:12-012",
+            "A:E:05-020",
+            "A:E:33-011",
+            "A:E:18-001"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.35,
+          "top5": [
+            "A:E:05-002",
+            "A:E:18-001",
+            "A:E:05-020",
+            "A:E:31-015",
+            "A:E:31-006"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 3,
+          "latency_ms": 20.88,
+          "top5": [
+            "A:E:18-001",
+            "A:E:05-002",
+            "A:E:31-015"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C005",
+      "module": "A",
+      "kind": "citation",
+      "query": "公积金除了买房还能怎么提，新条例什么时候施行",
+      "expected": "A:E:05-003",
+      "expectedAny": [],
+      "note": "2026-09-20 新条例，来源 www.gov.cn",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 24.21,
+          "top5": [
+            "A:E:05-003",
+            "A:E:15-016",
+            "A:SEC:15",
+            "A:E:15-010",
+            "A:E:25-009"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.11,
+          "top5": [
+            "A:E:05-003",
+            "A:E:15-016",
+            "A:E:25-012",
+            "A:E:15-015",
+            "A:E:15-010"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.05,
+          "top5": [
+            "A:E:05-003",
+            "A:E:15-016",
+            "A:E:15-010",
+            "A:E:15-015",
+            "A:E:25-009"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 24.46,
+          "top5": [
+            "A:E:05-003",
+            "A:E:15-016",
+            "A:E:15-010",
+            "A:E:15-011",
+            "A:SEC:15"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "A-C006",
+      "module": "A",
+      "kind": "citation",
+      "query": "低钠盐能降中风和死亡的说法来自什么研究",
+      "expected": "A:E:02-009",
+      "expectedAny": [],
+      "note": "SSaSS 试验（doi.org）",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 19.52,
+          "top5": [
+            "A:E:02-009",
+            "A:SEC:02",
+            "A:E:27-010",
+            "A:E:33-016",
+            "A:E:27-020"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.05,
+          "top5": [
+            "A:E:02-009",
+            "A:E:01-044",
+            "A:E:02-012",
+            "A:E:01-007",
+            "A:E:13-004"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.12,
+          "top5": [
+            "A:E:02-009",
+            "A:SEC:02",
+            "A:E:02-012",
+            "A:E:01-044",
+            "A:E:33-016"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 5,
+          "latency_ms": 22.11,
+          "top5": [
+            "A:E:02-009",
+            "A:E:27-010",
+            "A:E:33-016",
+            "A:E:27-020",
+            "A:SEC:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "B01",
+      "module": "B",
+      "kind": "personality_type",
+      "query": "CTRL 人格 拿捏者",
+      "expected": "B:TYPE:CTRL",
+      "expectedAny": [],
+      "note": "人格类型名 + 中文别名",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 5.04,
+          "top5": [
+            "B:TYPE:CTRL",
+            "B:TYPE:JOKE-R",
+            "B:TYPE:FAKE",
+            "B:TYPE:WOC!",
+            "B:TYPE:HHHH"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.23,
+          "top5": [
+            "B:TYPE:CTRL",
+            "B:TYPE:WOC!",
+            "B:TYPE:LOVE-R",
+            "B:TYPE:SHIT",
+            "B:TYPE:ATM-er"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.34,
+          "top5": [
+            "B:TYPE:CTRL",
+            "B:TYPE:WOC!",
+            "B:TYPE:FAKE",
+            "B:TYPE:ATM-er",
+            "B:TYPE:BOSS"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 5.03,
+          "top5": [
+            "B:TYPE:CTRL",
+            "B:ALGO:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "B02",
+      "module": "B",
+      "kind": "personality_type",
+      "query": "送钱者是什么人格",
+      "expected": "B:TYPE:ATM-er",
+      "expectedAny": [],
+      "note": "只给中文别名，不给类型代码",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 13.89,
+          "top5": [
+            "B:TYPE:ATM-er",
+            "B:TYPE:FU?K",
+            "B:TYPE:IMSB",
+            "B:TYPE:OG8K",
+            "B:TYPE:DEAD"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.23,
+          "top5": [
+            "B:TYPE:ATM-er",
+            "B:TYPE:POOR",
+            "B:TYPE:HHHH",
+            "B:TYPE:THAN-K",
+            "B:TYPE:BOSS"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 52.12,
+          "top5": [
+            "B:TYPE:ATM-er",
+            "B:TYPE:THAN-K",
+            "B:TYPE:IMSB",
+            "B:TYPE:FU?K",
+            "B:TYPE:HHHH"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 19.8,
+          "top5": [
+            "B:TYPE:ATM-er",
+            "B:TYPE:FU?K",
+            "B:ALGO:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "B03",
+      "module": "B",
+      "kind": "algorithm",
+      "query": "SBTI 怎么算",
+      "expected": "B:ALGO:001",
+      "expectedAny": [],
+      "note": "问评分算法；关键词通道可能被题目 chunk 稀释",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.16,
+          "top5": [
+            "B:ALGO:001",
+            "B:TYPE:IMSB",
+            "B:TYPE:JOKE-R",
+            "B:Q:q7",
+            "B:TYPE:MONK"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.77,
+          "top5": [
+            "B:ALGO:001",
+            "B:DIM:E2:H",
+            "B:DIM:S3:M",
+            "B:DIM:A2:L",
+            "B:DIM:A2:H"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 50.89,
+          "top5": [
+            "B:ALGO:001",
+            "B:Q:q17",
+            "B:Q:q22",
+            "B:Q:q24",
+            "B:Q:q21"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 11.34,
+          "top5": [
+            "B:ALGO:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "B04",
+      "module": "B",
+      "kind": "personality_type",
+      "query": "伪人 人格",
+      "expected": "B:TYPE:FAKE",
+      "expectedAny": [],
+      "note": "中文别名 + 类型词",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 3.79,
+          "top5": [
+            "B:TYPE:FAKE",
+            "B:TYPE:JOKE-R",
+            "B:TYPE:WOC!",
+            "B:TYPE:HHHH",
+            "B:TYPE:FU?K"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.72,
+          "top5": [
+            "B:TYPE:FAKE",
+            "B:TYPE:OH-NO",
+            "B:TYPE:MALO",
+            "B:TYPE:IMSB",
+            "B:TYPE:Dior-s"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.07,
+          "top5": [
+            "B:TYPE:FAKE",
+            "B:TYPE:HHHH",
+            "B:TYPE:JOKE-R",
+            "B:TYPE:IMSB",
+            "B:TYPE:THIN-K"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 4.49,
+          "top5": [
+            "B:TYPE:FAKE",
+            "B:TYPE:JOKE-R",
+            "B:ALGO:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "B05",
+      "module": "B",
+      "kind": "dimension_level",
+      "query": "自尊心低",
+      "expected": "B:DIM:S1:L",
+      "expectedAny": [],
+      "note": "否定/低档语义：关键词和向量都容易把 S1-M/H 排前面；规则重排应把 L 提到首位",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 2.32,
+          "top5": [
+            "B:DIM:S1:L",
+            "B:DIM:S1:M",
+            "B:DIM:S1:H",
+            "B:TYPE:IMFW"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 39.4,
+          "top5": [
+            "B:DIM:S1:H",
+            "B:DIM:S1:L",
+            "B:DIM:S1:M",
+            "B:TYPE:OG8K",
+            "B:TYPE:POOR"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 43.13,
+          "top5": [
+            "B:DIM:S1:L",
+            "B:DIM:S1:H",
+            "B:DIM:S1:M",
+            "B:TYPE:IMFW",
+            "B:TYPE:OG8K"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 2.8,
+          "top5": [
+            "B:DIM:S1:L",
+            "B:DIM:S1:M",
+            "B:ALGO:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C01",
+      "module": "C",
+      "kind": "duanyu",
+      "query": "八字 正官 事业",
+      "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+      "expectedAny": [
+        "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+        "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000"
+      ],
+      "note": "十神断语；旧版与 V2 同题，任一命中都算对",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 12.34,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:007",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:008"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.51,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:007",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:007"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 49.18,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:007",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:007",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 10.55,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:007",
+            "C:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "module": "C",
+      "kind": "duanyu",
+      "query": "八字 偏印 事业",
+      "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+      "expectedAny": [],
+      "note": "十神断语",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 8.62,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:008",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:008"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.58,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:008",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:004"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 50.82,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:008",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:004"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 11.2,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "module": "C",
+      "kind": "duanyu",
+      "query": "八字 正财 事业",
+      "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+      "expectedAny": [],
+      "note": "十神断语",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 16.5,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_GE_JU_RULES:01"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 36.0,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:004",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:009"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 52.83,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:005"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 16.62,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:005",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "module": "C",
+      "kind": "duanyu",
+      "query": "八字 七杀 事业",
+      "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+      "expectedAny": [],
+      "note": "十神断语",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 9.56,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:006",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:008",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:007"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.09,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:006",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:007"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 48.62,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:006",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:002",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:007",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:003"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 10.95,
+          "top5": [
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000",
+            "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:006",
+            "C:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "D01",
+      "module": "D",
+      "kind": "wuxing_star",
+      "query": "紫微星 五行",
+      "expected": "D:STAR:01",
+      "expectedAny": [],
+      "note": "十四主星属性",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 14.4,
+          "top5": [
+            "D:STAR:01",
+            "D:STAR:04",
+            "D:STAR:05",
+            "D:STAR:10",
+            "D:STAR:11"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.8,
+          "top5": [
+            "D:STAR:01",
+            "D:STAR:11",
+            "D:STAR:13",
+            "D:STAR:08",
+            "D:STAR:03"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.46,
+          "top5": [
+            "D:STAR:01",
+            "D:STAR:11",
+            "D:STAR:13",
+            "D:STAR:05",
+            "D:STAR:04"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 3.48,
+          "top5": [
+            "D:STAR:01",
+            "D:STAR:04",
+            "D:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "D02",
+      "module": "D",
+      "kind": "palace",
+      "query": "紫微斗数 财帛宫",
+      "expected": "D:PALACE:05",
+      "expectedAny": [],
+      "note": "十二宫位",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 1.95,
+          "top5": [
+            "D:PALACE:05",
+            "D:STAR:01",
+            "D:PALACE:01",
+            "D:PALACE:10",
+            "D:PALACE:03"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.24,
+          "top5": [
+            "D:PALACE:05",
+            "D:PALACE:09",
+            "D:PALACE:03",
+            "D:PALACE:04",
+            "D:PALACE:11"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.49,
+          "top5": [
+            "D:PALACE:05",
+            "D:PALACE:03",
+            "D:PALACE:01",
+            "D:PALACE:04",
+            "D:PALACE:10"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 2.85,
+          "top5": [
+            "D:PALACE:05",
+            "D:STAR:01",
+            "D:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "D03",
+      "module": "D",
+      "kind": "geomancy",
+      "query": "地理五要 龙",
+      "expected": "D:GEO:01",
+      "expectedAny": [],
+      "note": "地理五要分项",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 7,
+          "latency_ms": 4.79,
+          "top5": [
+            "D:GEO:01",
+            "D:CAP:001",
+            "D:GEO:02",
+            "D:GEO:03",
+            "D:GEO:04"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.15,
+          "top5": [
+            "D:GEO:01",
+            "D:GEO:03",
+            "D:GEO:04",
+            "D:GEO:02",
+            "D:GEO:05"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 43.59,
+          "top5": [
+            "D:GEO:01",
+            "D:GEO:03",
+            "D:GEO:02",
+            "D:CAP:001",
+            "D:GEO:04"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 5.12,
+          "top5": [
+            "D:GEO:01",
+            "D:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "D04",
+      "module": "D",
+      "kind": "geomancy",
+      "query": "龙穴砂水",
+      "expected": "D:GEO:01",
+      "expectedAny": [
+        "D:GEO:01",
+        "D:GEO:02",
+        "D:GEO:03",
+        "D:GEO:04"
+      ],
+      "note": "四字合称，龙/穴/砂/水任一分项都算相关；观察语义通道能否补关键词",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 3.58,
+          "top5": [
+            "D:CAP:001",
+            "D:GEO:02",
+            "D:GEO:03",
+            "D:GEO:04",
+            "D:STAR:05"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.77,
+          "top5": [
+            "D:GEO:03",
+            "D:GEO:02",
+            "D:GEO:01",
+            "D:GEO:04",
+            "D:NOTE:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.13,
+          "top5": [
+            "D:GEO:03",
+            "D:GEO:02",
+            "D:GEO:04",
+            "D:CAP:001",
+            "D:GEO:01"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 2,
+          "latency_ms": 4.48,
+          "top5": [
+            "D:CAP:001",
+            "D:GEO:02"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "E01",
+      "module": "E",
+      "kind": "gate",
+      "query": "八门 开门",
+      "expected": "E:GATE:01",
+      "expectedAny": [],
+      "note": "八门总述与单门竞争",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 5.76,
+          "top5": [
+            "E:SHENGKE:GATE",
+            "E:GATE:01",
+            "E:CONCEPT:04",
+            "E:GATE:05",
+            "E:YONGSHEN:02"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.01,
+          "top5": [
+            "E:GATE:01",
+            "E:CONCEPT:04",
+            "E:GATE:08",
+            "E:GATE:05",
+            "E:GATE:06"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 54.55,
+          "top5": [
+            "E:GATE:01",
+            "E:CONCEPT:04",
+            "E:GATE:05",
+            "E:SHENGKE:GATE",
+            "E:GATE:04"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 4,
+          "latency_ms": 6.9,
+          "top5": [
+            "E:SHENGKE:GATE",
+            "E:GATE:01",
+            "E:CONCEPT:04",
+            "E:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "E02",
+      "module": "E",
+      "kind": "star",
+      "query": "天蓬星",
+      "expected": "E:STAR:01",
+      "expectedAny": [],
+      "note": "九星单星",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 2.9,
+          "top5": [
+            "E:STAR:01",
+            "E:SHENGKE:STAR",
+            "E:CONCEPT:05"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 43.94,
+          "top5": [
+            "E:STAR:01",
+            "E:CONCEPT:05",
+            "E:STAR:06",
+            "E:STAR:08",
+            "E:STAR:05"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 42.12,
+          "top5": [
+            "E:STAR:01",
+            "E:CONCEPT:05",
+            "E:SHENGKE:STAR",
+            "E:STAR:06",
+            "E:STAR:08"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 5.34,
+          "top5": [
+            "E:STAR:01",
+            "E:SHENGKE:STAR",
+            "E:CONCEPT:05",
+            "E:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "E03",
+      "module": "E",
+      "kind": "concept",
+      "query": "值符值使",
+      "expected": "E:CONCEPT:10",
+      "expectedAny": [],
+      "note": "值符同时也是八神条目，存在同名竞争",
+      "results": {
+        "keyword": {
+          "rank": 3,
+          "hit_count": 10,
+          "latency_ms": 8.03,
+          "top5": [
+            "E:SPIRIT:01",
+            "E:ALGO:001",
+            "E:CONCEPT:10",
+            "E:DUANGUA:01",
+            "E:GEJU:庚戊"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 3,
+          "hit_count": 10,
+          "latency_ms": 36.08,
+          "top5": [
+            "E:SPIRIT:01",
+            "E:GEJU:S03",
+            "E:CONCEPT:10",
+            "E:DUANGUA:01",
+            "E:YONGSHEN:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 41.33,
+          "top5": [
+            "E:SPIRIT:01",
+            "E:CONCEPT:10",
+            "E:DUANGUA:01",
+            "E:GEJU:S03",
+            "E:YONGSHEN:02"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 3,
+          "hit_count": 4,
+          "latency_ms": 4.92,
+          "top5": [
+            "E:SPIRIT:01",
+            "E:ALGO:001",
+            "E:CONCEPT:10",
+            "E:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "E04",
+      "module": "E",
+      "kind": "yongshen",
+      "query": "奇门 求财 用神 含义",
+      "expected": "E:YONGSHEN:01",
+      "expectedAny": [],
+      "note": "奇门口语映射到用神速查；带「含义」避免被当成起局请求",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.54,
+          "top5": [
+            "E:YONGSHEN:01",
+            "E:GEJU:癸戊",
+            "E:YONGSHEN:11",
+            "E:GATE:03",
+            "E:GEJU:戊乙"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.06,
+          "top5": [
+            "E:YONGSHEN:01",
+            "E:CONCEPT:06",
+            "E:YONGSHEN:10",
+            "E:CONCEPT:07",
+            "E:GEJU:乙戊"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 58.74,
+          "top5": [
+            "E:YONGSHEN:01",
+            "E:YONGSHEN:11",
+            "E:CONCEPT:04",
+            "E:CONCEPT:06",
+            "E:YONGSHEN:10"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 7,
+          "latency_ms": 40.64,
+          "top5": [
+            "E:YONGSHEN:01",
+            "E:GEJU:癸戊",
+            "E:YONGSHEN:11",
+            "E:CAP:001",
+            "C:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "E05",
+      "module": "E",
+      "kind": "gate",
+      "query": "生门",
+      "expected": "E:GATE:03",
+      "expectedAny": [],
+      "note": "单门短查询",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 6,
+          "latency_ms": 1.57,
+          "top5": [
+            "E:GATE:03",
+            "E:SHENGKE:GATE",
+            "E:CONCEPT:04",
+            "E:YONGSHEN:01",
+            "E:YONGSHEN:11"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 35.65,
+          "top5": [
+            "E:GATE:03",
+            "E:GATE:07",
+            "E:SHENGKE:GATE",
+            "E:GATE:02",
+            "E:GATE:08"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.75,
+          "top5": [
+            "E:GATE:03",
+            "E:SHENGKE:GATE",
+            "E:GATE:07",
+            "E:CONCEPT:04",
+            "E:YONGSHEN:01"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 4,
+          "latency_ms": 3.64,
+          "top5": [
+            "E:GATE:03",
+            "E:SHENGKE:GATE",
+            "E:CONCEPT:04",
+            "E:CAP:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "F01",
+      "module": "F",
+      "kind": "sign",
+      "query": "双鱼座",
+      "expected": "F:SIGN:双鱼座",
+      "expectedAny": [],
+      "note": "星座实体硬约束",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 13.07,
+          "top5": [
+            "F:SIGN:双鱼座"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.29,
+          "top5": [
+            "F:SIGN:双鱼座",
+            "F:SIGN:双子座",
+            "F:MODE:3",
+            "F:SIGN:巨蟹座",
+            "F:SIGN:射手座"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 51.23,
+          "top5": [
+            "F:SIGN:双鱼座",
+            "F:SIGN:双子座",
+            "F:MODE:3",
+            "F:SIGN:巨蟹座",
+            "F:SIGN:射手座"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 14.9,
+          "top5": [
+            "F:SIGN:双鱼座",
+            "F:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "F02",
+      "module": "F",
+      "kind": "element",
+      "query": "火象星座",
+      "expected": "F:ELEMENT:1",
+      "expectedAny": [],
+      "note": "四象",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 25.31,
+          "top5": [
+            "F:ELEMENT:1"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.36,
+          "top5": [
+            "F:ELEMENT:1",
+            "F:ELEMENT:2",
+            "F:SIGN:狮子座",
+            "F:SIGN:白羊座",
+            "F:SIGN:射手座"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 60.99,
+          "top5": [
+            "F:ELEMENT:1",
+            "F:ELEMENT:2",
+            "F:SIGN:狮子座",
+            "F:SIGN:白羊座",
+            "F:SIGN:射手座"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 25.89,
+          "top5": [
+            "F:ELEMENT:1",
+            "F:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "F03",
+      "module": "F",
+      "kind": "mode",
+      "query": "变动星座",
+      "expected": "F:MODE:3",
+      "expectedAny": [],
+      "note": "三模式",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 23.74,
+          "top5": [
+            "F:MODE:3"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 34.09,
+          "top5": [
+            "F:MODE:3",
+            "F:SIGN:射手座",
+            "F:MODE:2",
+            "F:MODE:1",
+            "F:SIGN:天蝎座"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 59.98,
+          "top5": [
+            "F:MODE:3",
+            "F:SIGN:射手座",
+            "F:MODE:2",
+            "F:MODE:1",
+            "F:SIGN:天蝎座"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 26.07,
+          "top5": [
+            "F:MODE:3",
+            "F:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "G01",
+      "module": "G",
+      "kind": "day",
+      "query": "2026-10-21 宜忌",
+      "expected": "G:DAY:2026-10-21",
+      "expectedAny": [],
+      "note": "显式日期硬约束",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 51.19,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 51.83,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 83.98,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 34.38,
+          "top5": [
+            "G:DAY:2026-10-21",
+            "G:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "G02",
+      "module": "G",
+      "kind": "day",
+      "query": "2026-10-30 吉时",
+      "expected": "G:DAY:2026-10-30",
+      "expectedAny": [],
+      "note": "显式日期 + 吉时",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 35.68,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 60.21,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 93.19,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 34.71,
+          "top5": [
+            "G:DAY:2026-10-30",
+            "G:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "G03",
+      "module": "G",
+      "kind": "day",
+      "query": "下周五 搬家",
+      "expected": "G:DAY:2026-10-30",
+      "expectedAny": [],
+      "note": "评测固定今天为 2026-10-21；下周五应为 10-30",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 27.8,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 51.04,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 76.99,
+          "top5": [
+            "G:DAY:2026-10-30"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 25.45,
+          "top5": [
+            "G:DAY:2026-10-30",
+            "G:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "G04",
+      "module": "G",
+      "kind": "day",
+      "query": "今天 宜忌",
+      "expected": "G:DAY:2026-10-21",
+      "expectedAny": [],
+      "note": "评测固定今天为 2026-10-21",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 25.91,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 54.2,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 75.3,
+          "top5": [
+            "G:DAY:2026-10-21"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 24.86,
+          "top5": [
+            "G:DAY:2026-10-21",
+            "G:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "H01",
+      "module": "H",
+      "kind": "hexagram",
+      "query": "乾为天",
+      "expected": "H:GUA:01",
+      "expectedAny": [],
+      "note": "卦名全称",
+      "results": {
+        "keyword": {
+          "rank": 3,
+          "hit_count": 5,
+          "latency_ms": 7.14,
+          "top5": [
+            "H:WING:說卦:1",
+            "H:TRIGRAM:乾",
+            "H:GUA:01",
+            "H:WING:繫辭下:2",
+            "H:WING:繫辭上:2"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 36.51,
+          "top5": [
+            "H:TRIGRAM:乾",
+            "H:GUA:01",
+            "H:WING:繫辭上:1",
+            "H:GUA:02",
+            "H:WING:繫辭上:3"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 40.26,
+          "top5": [
+            "H:TRIGRAM:乾",
+            "H:GUA:01",
+            "H:WING:說卦:1",
+            "H:WING:繫辭上:1",
+            "H:WING:繫辭下:2"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 1.8,
+          "top5": [
+            "H:GUA:01",
+            "H:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "module": "H",
+      "kind": "hexagram",
+      "query": "第3卦 屯",
+      "expected": "H:GUA:03",
+      "expectedAny": [],
+      "note": "卦序硬约束",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 18.68,
+          "top5": [
+            "H:GUA:03",
+            "H:GUA:58",
+            "H:GUA:21",
+            "H:GUA:46",
+            "H:GUA:19"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.9,
+          "top5": [
+            "H:GUA:03",
+            "H:GUA:43",
+            "H:GUA:47",
+            "H:GUA:33",
+            "H:GUA:35"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 51.25,
+          "top5": [
+            "H:GUA:03",
+            "H:GUA:33",
+            "H:GUA:46",
+            "H:GUA:17",
+            "H:GUA:21"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 1.34,
+          "top5": [
+            "H:GUA:03",
+            "H:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "module": "H",
+      "kind": "hexagram",
+      "query": "潜龙勿用",
+      "expected": "H:GUA:01",
+      "expectedAny": [],
+      "note": "爻辞原文",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 4.11,
+          "top5": [
+            "H:GUA:01",
+            "H:GUA:44",
+            "H:GUA:27",
+            "H:GUA:04",
+            "H:GUA:07"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 34.93,
+          "top5": [
+            "H:GUA:01",
+            "H:GUA:44",
+            "H:GUA:33",
+            "H:WING:繫辭上:2",
+            "H:GUA:45"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.11,
+          "top5": [
+            "H:GUA:01",
+            "H:GUA:44",
+            "H:GUA:33",
+            "H:GUA:62",
+            "H:GUA:07"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 5.88,
+          "top5": [
+            "H:GUA:01",
+            "H:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "module": "H",
+      "kind": "hexagram",
+      "query": "乾卦 卦辞",
+      "expected": "H:GUA:01",
+      "expectedAny": [],
+      "note": "卦名 + 卦辞",
+      "results": {
+        "keyword": {
+          "rank": 2,
+          "hit_count": 10,
+          "latency_ms": 2.31,
+          "top5": [
+            "H:TRIGRAM:乾",
+            "H:GUA:01",
+            "H:WING:說卦:1",
+            "H:GUA:58",
+            "H:GUA:21"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 9,
+          "hit_count": 10,
+          "latency_ms": 34.99,
+          "top5": [
+            "H:WING:繫辭下:1",
+            "H:GUA:12",
+            "H:GUA:57",
+            "H:GUA:30",
+            "H:GUA:43"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 40.94,
+          "top5": [
+            "H:GUA:01",
+            "H:GUA:23",
+            "H:GUA:21",
+            "H:WING:說卦:1",
+            "H:GUA:57"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 2,
+          "hit_count": 3,
+          "latency_ms": 3.16,
+          "top5": [
+            "H:TRIGRAM:乾",
+            "H:GUA:01",
+            "H:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "I01",
+      "module": "I",
+      "kind": "chapter",
+      "query": "上善若水",
+      "expected": "I:CH:08",
+      "expectedAny": [],
+      "note": "名句原文",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 7.94,
+          "top5": [
+            "I:CH:08"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.29,
+          "top5": [
+            "I:CH:08",
+            "I:CH:27",
+            "I:CH:41",
+            "I:CH:15",
+            "I:CH:45"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.84,
+          "top5": [
+            "I:CH:08",
+            "I:CH:27",
+            "I:CH:41",
+            "I:CH:15",
+            "I:CH:45"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 4.78,
+          "top5": [
+            "I:CH:08",
+            "I:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "I02",
+      "module": "I",
+      "kind": "chapter",
+      "query": "道可道非常道",
+      "expected": "I:CH:01",
+      "expectedAny": [],
+      "note": "名句原文",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 2.8,
+          "top5": [
+            "I:CH:01"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.62,
+          "top5": [
+            "I:CH:01",
+            "I:CH:32",
+            "I:CH:53",
+            "I:CH:41",
+            "I:CH:16"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.49,
+          "top5": [
+            "I:CH:01",
+            "I:CH:32",
+            "I:CH:53",
+            "I:CH:41",
+            "I:CH:16"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 2.88,
+          "top5": [
+            "I:CH:01",
+            "I:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "I03",
+      "module": "I",
+      "kind": "chapter",
+      "query": "道德经 第一章",
+      "expected": "I:CH:01",
+      "expectedAny": [],
+      "note": "书名 + 章序；agent 有精确章节解析",
+      "results": {
+        "keyword": {
+          "rank": null,
+          "hit_count": 10,
+          "latency_ms": 17.59,
+          "top5": [
+            "I:USAGE:001",
+            "I:CH:40",
+            "I:CH:18",
+            "I:CH:06",
+            "I:CH:71"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.06,
+          "top5": [
+            "I:CH:01",
+            "I:CH:53",
+            "I:CH:41",
+            "I:CH:10",
+            "I:CH:51"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 5,
+          "hit_count": 10,
+          "latency_ms": 55.08,
+          "top5": [
+            "I:CH:17",
+            "I:CH:18",
+            "I:CH:09",
+            "I:CH:53",
+            "I:CH:01"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 2.07,
+          "top5": [
+            "I:CH:01",
+            "I:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "J01",
+      "module": "J",
+      "kind": "chapter",
+      "query": "知己知彼百战不殆",
+      "expected": "J:CH:03",
+      "expectedAny": [],
+      "note": "名句原文",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 7.73,
+          "top5": [
+            "J:CH:03",
+            "J:CH:10"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.29,
+          "top5": [
+            "J:CH:03",
+            "J:CH:06",
+            "J:CH:01",
+            "J:CH:04",
+            "J:CH:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 44.32,
+          "top5": [
+            "J:CH:03",
+            "J:CH:10",
+            "J:CH:06",
+            "J:CH:01",
+            "J:CH:04"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 3.41,
+          "top5": [
+            "J:CH:03",
+            "J:CH:10",
+            "J:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "J02",
+      "module": "J",
+      "kind": "chapter",
+      "query": "始计篇",
+      "expected": "J:CH:01",
+      "expectedAny": [],
+      "note": "篇名",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 8.29,
+          "top5": [
+            "J:CH:01",
+            "J:CAP:001",
+            "J:USAGE:001",
+            "J:CH:08",
+            "J:CH:12"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 37.19,
+          "top5": [
+            "J:CH:01",
+            "J:CH:13",
+            "J:CH:03",
+            "J:CH:02",
+            "J:CH:05"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.46,
+          "top5": [
+            "J:CH:01",
+            "J:CAP:001",
+            "J:CH:13",
+            "J:CH:03",
+            "J:CH:08"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 2.48,
+          "top5": [
+            "J:CH:01",
+            "J:CH:08",
+            "J:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "J03",
+      "module": "J",
+      "kind": "chapter",
+      "query": "孙子兵法 谋攻",
+      "expected": "J:CH:03",
+      "expectedAny": [],
+      "note": "书名 + 篇名",
+      "results": {
+        "keyword": {
+          "rank": 3,
+          "hit_count": 10,
+          "latency_ms": 8.95,
+          "top5": [
+            "J:CAP:001",
+            "J:USAGE:001",
+            "J:CH:03",
+            "J:CH:08",
+            "J:CH:04"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 42.22,
+          "top5": [
+            "J:CH:03",
+            "J:CH:01",
+            "J:CH:12",
+            "J:CH:06",
+            "J:CH:02"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.48,
+          "top5": [
+            "J:CH:03",
+            "J:CH:01",
+            "J:CH:12",
+            "J:CH:08",
+            "J:USAGE:001"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 3.81,
+          "top5": [
+            "J:CH:03",
+            "J:CH:08",
+            "J:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "K01",
+      "module": "K",
+      "kind": "selected",
+      "query": "苏秦始将连横",
+      "expected": "K:SEL:秦:苏秦始将连横",
+      "expectedAny": [],
+      "note": "精读篇名",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 10.71,
+          "top5": [
+            "K:SEL:秦:苏秦始将连横",
+            "K:PIAN:秦一:02:1",
+            "K:PIAN:魏一:11:1",
+            "K:PIAN:齐一:17:1",
+            "K:PIAN:燕一:01:1"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.1,
+          "top5": [
+            "K:SEL:秦:苏秦始将连横",
+            "K:PIAN:魏一:11:1",
+            "K:PIAN:赵二:03:1",
+            "K:PIAN:赵二:01:2",
+            "K:SEL:西周:苏厉谓周君（百发百中）"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 44.55,
+          "top5": [
+            "K:SEL:秦:苏秦始将连横",
+            "K:PIAN:魏一:11:1",
+            "K:PIAN:秦一:02:1",
+            "K:PIAN:赵二:03:1",
+            "K:PIAN:燕一:01:1"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 3,
+          "latency_ms": 4.23,
+          "top5": [
+            "K:SEL:秦:苏秦始将连横",
+            "K:PIAN:秦一:02:1",
+            "K:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "K02",
+      "module": "K",
+      "kind": "selected",
+      "query": "狐假虎威",
+      "expected": "K:SEL:楚:狐假虎威（荆宣王问群臣）",
+      "expectedAny": [],
+      "note": "成语出处",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 1,
+          "latency_ms": 2.78,
+          "top5": [
+            "K:SEL:楚:狐假虎威（荆宣王问群臣）"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 39.62,
+          "top5": [
+            "K:SEL:楚:狐假虎威（荆宣王问群臣）",
+            "K:PIAN:楚一:03:1",
+            "K:PIAN:赵三:21:1",
+            "K:PIAN:齐一:13:1",
+            "K:PIAN:魏二:17:1"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 41.03,
+          "top5": [
+            "K:SEL:楚:狐假虎威（荆宣王问群臣）",
+            "K:PIAN:楚一:03:1",
+            "K:PIAN:赵三:21:1",
+            "K:PIAN:齐一:13:1",
+            "K:PIAN:魏二:17:1"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 3.79,
+          "top5": [
+            "K:SEL:楚:狐假虎威（荆宣王问群臣）",
+            "K:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "K03",
+      "module": "K",
+      "kind": "selected",
+      "query": "画蛇添足",
+      "expected": "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+      "expectedAny": [],
+      "note": "成语出处",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 7.78,
+          "top5": [
+            "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+            "K:PIAN:齐二:04:1"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 36.32,
+          "top5": [
+            "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+            "K:PIAN:齐二:04:1",
+            "K:PIAN:东周:23:1",
+            "K:PIAN:赵四:13:1",
+            "K:PIAN:东周:01:1"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 44.86,
+          "top5": [
+            "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+            "K:PIAN:齐二:04:1",
+            "K:PIAN:东周:23:1",
+            "K:PIAN:赵四:13:1",
+            "K:PIAN:东周:01:1"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 9.68,
+          "top5": [
+            "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+            "K:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "K04",
+      "module": "K",
+      "kind": "selected",
+      "query": "邹忌讽齐王纳谏",
+      "expected": "K:SEL:齐:邹忌讽齐王纳谏",
+      "expectedAny": [],
+      "note": "精读篇名",
+      "results": {
+        "keyword": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 21.72,
+          "top5": [
+            "K:SEL:齐:邹忌讽齐王纳谏",
+            "K:PIAN:燕一:10:1",
+            "K:SEL:齐:颜斶说齐王",
+            "K:PIAN:齐一:08:1",
+            "K:PIAN:齐一:11:1"
+          ],
+          "error": null
+        },
+        "vector": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 38.1,
+          "top5": [
+            "K:SEL:齐:邹忌讽齐王纳谏",
+            "K:PIAN:齐一:12:1",
+            "K:PIAN:齐一:11:1",
+            "K:PIAN:齐一:08:1",
+            "K:PIAN:齐一:10:1"
+          ],
+          "error": null
+        },
+        "hybrid": {
+          "rank": 1,
+          "hit_count": 10,
+          "latency_ms": 58.02,
+          "top5": [
+            "K:SEL:齐:邹忌讽齐王纳谏",
+            "K:PIAN:齐一:11:1",
+            "K:PIAN:齐一:08:1",
+            "K:PIAN:齐一:10:1",
+            "K:PIAN:齐一:12:1"
+          ],
+          "error": null
+        },
+        "agent": {
+          "rank": 1,
+          "hit_count": 2,
+          "latency_ms": 19.48,
+          "top5": [
+            "K:SEL:齐:邹忌讽齐王纳谏",
+            "K:USAGE:001"
+          ],
+          "error": null
+        }
+      }
+    }
+  ]
+}

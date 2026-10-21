@@ -47,6 +47,8 @@ class RagRegression(unittest.TestCase):
         self.assertEqual(rag_search.route_query("紫微斗数 命宫"), ["D"])
         self.assertEqual(rag_search.route_query("天蓬星"), ["E"])
         self.assertEqual(rag_search.route_query("生门"), ["E"])
+        self.assertEqual(rag_search.route_query("生门代表什么"), ["E"])
+        self.assertEqual(rag_search.route_query("自尊心低"), ["B"])
         self.assertEqual(rag_search.route_query("你好", "奇门师傅"), ["A"])
 
     def test_default_search_is_a_c(self):
@@ -84,6 +86,17 @@ class RagRegression(unittest.TestCase):
             "2026-10-21 宜忌", module="G", top_k=1)
         self.assertTrue(hits)
         self.assertEqual(hits[0]["chunk_id"], "G:DAY:2026-10-21")
+
+    def test_b_dimension_negation_rerank(self):
+        expected = "B:DIM:S1:L"
+        hits = rag_search.search(
+            "自尊心低", module="B", kind="dimension_level", top_k=1)
+        self.assertTrue(hits)
+        self.assertEqual(hits[0]["chunk_id"], expected)
+        eng = mini_agent.MiniEngine()
+        evidence = eng._gather("自尊心低", {})[3]
+        self.assertTrue(evidence)
+        self.assertEqual(evidence[0]["id"], expected)
 
     def test_qimen_time_parser(self):
         today = date.today().strftime("%Y-%m-%d")

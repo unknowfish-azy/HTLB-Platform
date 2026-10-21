@@ -1,0 +1,333 @@
+[
+  {
+    "id": "B01",
+    "module": "B",
+    "kind": "personality_type",
+    "query": "CTRL 人格 拿捏者",
+    "expected": "B:TYPE:CTRL",
+    "note": "人格类型名 + 中文别名"
+  },
+  {
+    "id": "B02",
+    "module": "B",
+    "kind": "personality_type",
+    "query": "送钱者是什么人格",
+    "expected": "B:TYPE:ATM-er",
+    "note": "只给中文别名，不给类型代码"
+  },
+  {
+    "id": "B03",
+    "module": "B",
+    "kind": "algorithm",
+    "query": "SBTI 怎么算",
+    "expected": "B:ALGO:001",
+    "note": "问评分算法；关键词通道可能被题目 chunk 稀释"
+  },
+  {
+    "id": "B04",
+    "module": "B",
+    "kind": "personality_type",
+    "query": "伪人 人格",
+    "expected": "B:TYPE:FAKE",
+    "note": "中文别名 + 类型词"
+  },
+  {
+    "id": "B05",
+    "module": "B",
+    "kind": "dimension_level",
+    "query": "自尊心低",
+    "expected": "B:DIM:S1:L",
+    "note": "否定/低档语义：关键词和向量都容易把 S1-M/H 排前面；规则重排应把 L 提到首位"
+  },
+
+  {
+    "id": "C01",
+    "module": "C",
+    "kind": "duanyu",
+    "query": "八字 正官 事业",
+    "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+    "expectedAny": [
+      "C:TBL:bazi_pan_skill_DUAN_YU_KU:000",
+      "C:TBL:bazi_pan_skill_DUAN_YU_KU_V2:000"
+    ],
+    "note": "十神断语；旧版与 V2 同题，任一命中都算对"
+  },
+  {
+    "id": "C02",
+    "module": "C",
+    "kind": "duanyu",
+    "query": "八字 偏印 事业",
+    "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:003",
+    "note": "十神断语"
+  },
+  {
+    "id": "C03",
+    "module": "C",
+    "kind": "duanyu",
+    "query": "八字 正财 事业",
+    "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:004",
+    "note": "十神断语"
+  },
+  {
+    "id": "C04",
+    "module": "C",
+    "kind": "duanyu",
+    "query": "八字 七杀 事业",
+    "expected": "C:TBL:bazi_pan_skill_DUAN_YU_KU:001",
+    "note": "十神断语"
+  },
+
+  {
+    "id": "D01",
+    "module": "D",
+    "kind": "wuxing_star",
+    "query": "紫微星 五行",
+    "expected": "D:STAR:01",
+    "note": "十四主星属性"
+  },
+  {
+    "id": "D02",
+    "module": "D",
+    "kind": "palace",
+    "query": "紫微斗数 财帛宫",
+    "expected": "D:PALACE:05",
+    "note": "十二宫位"
+  },
+  {
+    "id": "D03",
+    "module": "D",
+    "kind": "geomancy",
+    "query": "地理五要 龙",
+    "expected": "D:GEO:01",
+    "note": "地理五要分项"
+  },
+  {
+    "id": "D04",
+    "module": "D",
+    "kind": "geomancy",
+    "query": "龙穴砂水",
+    "expected": "D:GEO:01",
+    "expectedAny": [
+      "D:GEO:01",
+      "D:GEO:02",
+      "D:GEO:03",
+      "D:GEO:04"
+    ],
+    "note": "四字合称，龙/穴/砂/水任一分项都算相关；观察语义通道能否补关键词"
+  },
+
+  {
+    "id": "E01",
+    "module": "E",
+    "kind": "gate",
+    "query": "八门 开门",
+    "expected": "E:GATE:01",
+    "note": "八门总述与单门竞争"
+  },
+  {
+    "id": "E02",
+    "module": "E",
+    "kind": "star",
+    "query": "天蓬星",
+    "expected": "E:STAR:01",
+    "note": "九星单星"
+  },
+  {
+    "id": "E03",
+    "module": "E",
+    "kind": "concept",
+    "query": "值符值使",
+    "expected": "E:CONCEPT:10",
+    "note": "值符同时也是八神条目，存在同名竞争"
+  },
+  {
+    "id": "E04",
+    "module": "E",
+    "kind": "yongshen",
+    "query": "奇门 求财 用神 含义",
+    "expected": "E:YONGSHEN:01",
+    "note": "奇门口语映射到用神速查；带「含义」避免被当成起局请求"
+  },
+  {
+    "id": "E05",
+    "module": "E",
+    "kind": "gate",
+    "query": "生门",
+    "expected": "E:GATE:03",
+    "note": "单门短查询"
+  },
+
+  {
+    "id": "F01",
+    "module": "F",
+    "kind": "sign",
+    "query": "双鱼座",
+    "expected": "F:SIGN:双鱼座",
+    "note": "星座实体硬约束"
+  },
+  {
+    "id": "F02",
+    "module": "F",
+    "kind": "element",
+    "query": "火象星座",
+    "expected": "F:ELEMENT:1",
+    "note": "四象"
+  },
+  {
+    "id": "F03",
+    "module": "F",
+    "kind": "mode",
+    "query": "变动星座",
+    "expected": "F:MODE:3",
+    "note": "三模式"
+  },
+
+  {
+    "id": "G01",
+    "module": "G",
+    "kind": "day",
+    "query": "2026-10-21 宜忌",
+    "expected": "G:DAY:2026-10-21",
+    "note": "显式日期硬约束"
+  },
+  {
+    "id": "G02",
+    "module": "G",
+    "kind": "day",
+    "query": "2026-10-30 吉时",
+    "expected": "G:DAY:2026-10-30",
+    "note": "显式日期 + 吉时"
+  },
+  {
+    "id": "G03",
+    "module": "G",
+    "kind": "day",
+    "query": "下周五 搬家",
+    "expected": "G:DAY:2026-10-30",
+    "note": "评测固定今天为 2026-10-21；下周五应为 10-30"
+  },
+  {
+    "id": "G04",
+    "module": "G",
+    "kind": "day",
+    "query": "今天 宜忌",
+    "expected": "G:DAY:2026-10-21",
+    "note": "评测固定今天为 2026-10-21"
+  },
+
+  {
+    "id": "H01",
+    "module": "H",
+    "kind": "hexagram",
+    "query": "乾为天",
+    "expected": "H:GUA:01",
+    "note": "卦名全称"
+  },
+  {
+    "id": "H02",
+    "module": "H",
+    "kind": "hexagram",
+    "query": "第3卦 屯",
+    "expected": "H:GUA:03",
+    "note": "卦序硬约束"
+  },
+  {
+    "id": "H03",
+    "module": "H",
+    "kind": "hexagram",
+    "query": "潜龙勿用",
+    "expected": "H:GUA:01",
+    "note": "爻辞原文"
+  },
+  {
+    "id": "H04",
+    "module": "H",
+    "kind": "hexagram",
+    "query": "乾卦 卦辞",
+    "expected": "H:GUA:01",
+    "note": "卦名 + 卦辞"
+  },
+
+  {
+    "id": "I01",
+    "module": "I",
+    "kind": "chapter",
+    "query": "上善若水",
+    "expected": "I:CH:08",
+    "note": "名句原文"
+  },
+  {
+    "id": "I02",
+    "module": "I",
+    "kind": "chapter",
+    "query": "道可道非常道",
+    "expected": "I:CH:01",
+    "note": "名句原文"
+  },
+  {
+    "id": "I03",
+    "module": "I",
+    "kind": "chapter",
+    "query": "道德经 第一章",
+    "expected": "I:CH:01",
+    "note": "书名 + 章序；agent 有精确章节解析"
+  },
+
+  {
+    "id": "J01",
+    "module": "J",
+    "kind": "chapter",
+    "query": "知己知彼百战不殆",
+    "expected": "J:CH:03",
+    "note": "名句原文"
+  },
+  {
+    "id": "J02",
+    "module": "J",
+    "kind": "chapter",
+    "query": "始计篇",
+    "expected": "J:CH:01",
+    "note": "篇名"
+  },
+  {
+    "id": "J03",
+    "module": "J",
+    "kind": "chapter",
+    "query": "孙子兵法 谋攻",
+    "expected": "J:CH:03",
+    "note": "书名 + 篇名"
+  },
+
+  {
+    "id": "K01",
+    "module": "K",
+    "kind": "selected",
+    "query": "苏秦始将连横",
+    "expected": "K:SEL:秦:苏秦始将连横",
+    "note": "精读篇名"
+  },
+  {
+    "id": "K02",
+    "module": "K",
+    "kind": "selected",
+    "query": "狐假虎威",
+    "expected": "K:SEL:楚:狐假虎威（荆宣王问群臣）",
+    "note": "成语出处"
+  },
+  {
+    "id": "K03",
+    "module": "K",
+    "kind": "selected",
+    "query": "画蛇添足",
+    "expected": "K:SEL:齐:昭阳为楚伐魏（画蛇添足）",
+    "note": "成语出处"
+  },
+  {
+    "id": "K04",
+    "module": "K",
+    "kind": "selected",
+    "query": "邹忌讽齐王纳谏",
+    "expected": "K:SEL:齐:邹忌讽齐王纳谏",
+    "note": "精读篇名"
+  }
+]
