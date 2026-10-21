@@ -1,0 +1,24 @@
+﻿CMD: "E:\Tools\dotnet\dotnet.exe" "build" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj" "-c" "Release" "--nologo"
+EXIT: 0  elapsed 25.5s
+===== STDOUT =====
+  姝ｅ湪纭畾瑕佽繕鍘熺殑椤圭洰鈥?
+  鎵€鏈夐」鐩潎鏄渶鏂扮殑锛屾棤娉曡繕鍘熴€?
+  -- Configuring done (0.6s)
+  -- Generating done (1.6s)
+  -- Build files have been written to: E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/builddir
+  [100%] Built target CUE4Parse-Natives
+  Install the project...
+  -- Install configuration: "Release"
+  -- Up-to-date: E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/bin/Release/CUE4Parse-Natives.dll
+  CUE4Parse -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\bin\Release\net10.0\CUE4Parse.dll
+  CUE4Parse-Conversion -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\bin\Release\net10.0\CUE4Parse-Conversion.dll
+  GMTalkerExport -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll
+
+宸叉垚鍔熺敓鎴愩€?
+    0 涓鍛?
+    0 涓敊璇?
+
+宸茬敤鏃堕棿 00:00:21.48
+
+===== STDERR =====
+

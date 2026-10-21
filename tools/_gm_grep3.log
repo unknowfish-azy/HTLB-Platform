@@ -1,0 +1,113 @@
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\ExportSession.cs:93
+     91|         // the exporter stays in _roots but we won't process it, it's fine because nothing actually relies on _roots.Count
+     92|         if (IsRunning || !_paths.TryRemove(objectPath, out _))
+     93|             return false;
+     94| 
+     95|         Interlocked.Decrement(ref _totalQueued);
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Dto\ComponentDto.cs:143
+    141|                 return true;
+    142| 
+    143|         return false;
+    144|     }
+    145| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs:119
+    117| 
+    118|         if (LayerIdx < 0) {
+    119|             return false;
+    120|         }
+    121| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs:123
+    121| 
+    122|         if (componentWeightmapLayerAllocations[LayerIdx].WeightmapTextureIndex >= componentWeightmapTextures.Length) {
+    123|             return false;
+    124|         }
+    125| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs:127
+    125| 
+    126|         if (componentWeightmapLayerAllocations[LayerIdx].WeightmapTextureChannel >= 4) {
+    127|             return false;
+    128|         }
+    129| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs:143
+    141| 
+    142|             if (!GetWeightmapTextureData(index, out _)) {
+    143|                 return false;
+    144|             }
+    145|         }
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Exporters\EmbeddedFilesExporter.cs:32
+     30|         {
+     31|             Log.Error(ex, "Failed to export embedded files");
+     32|             return ExportResult.Failure(ObjectPath, ex);
+     33|         }
+     34|     }
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Exporters\ExporterBase.cs:84
+     82|         {
+     83|             Log.Error(ex, "Failed to export");
+     84|             return ExportResult.Failure(ObjectPath, ex);
+     85|         }
+     86|     }
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Formats\Materials\UsdMaterialFormat.cs:131
+    129|         }
+    130|         path = string.Empty;
+    131|         return false;
+    132|     }
+    133| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Legacy\PoseAssetConverter.cs:13
+     11|         convertedPoseAsset = new CPoseAsset();
+     12| 
+     13|         if (!poseAsset.bAdditivePose) return false;
+     14| 
+     15|         var poseContainer = poseAsset.PoseContainer;
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Legacy\PoseAssetConverter.cs:17
+     15|         var poseContainer = poseAsset.PoseContainer;
+     16|         var poseDatas = poseContainer.Poses;
+     17|         if (poseDatas is null || poseDatas.Length == 0) return false;
+     18| 
+     19|         var poseNames = poseContainer.GetPoseNames().ToArray();
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Legacy\PoseAssetConverter.cs:20
+     18| 
+     19|         var poseNames = poseContainer.GetPoseNames().ToArray();
+     20|         if (poseNames.Length == 0) return false;
+     21| 
+     22|         var boneTrackNames = poseContainer.Tracks;
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Legacy\PoseAssetConverter.cs:23
+     21| 
+     22|         var boneTrackNames = poseContainer.Tracks;
+     23|         if (boneTrackNames.Length == 0) return false;
+     24| 
+     25|         convertedPoseAsset.CurveNames = [..poseAsset.PoseContainer.Curves.Select(curve => curve.CurveName.Text)];
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Legacy\PoseAssetConverter.cs:40
+     38|         if (poseContainer.TrackPoseInfluenceIndices is { } trackBoneInfluences)
+     39|         {
+     40|             if (boneTrackNames.Length != trackBoneInfluences.Length) return false;
+     41| 
+     42|             for (var boneIndex = 0; boneIndex < trackBoneInfluences.Length; boneIndex++)
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Textures\CubemapConverter.cs:335
+    333|             if (Math.Abs(value - i / 6.0) <= boundary)
+    334|                 return true;
+    335|         return false;
+    336|     }
+    337| 
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Textures\BC\DetexHelper.cs:100
+     98|         {
+     99|             Log.Warning(ex, "Uncaught exception while loading Detex DLL");
+    100|             return false;
+    101|         }
+    102|     }
+
+total hits: 16

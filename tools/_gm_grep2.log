@@ -1,0 +1,29 @@
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\ExportResult.cs:7
+      5| public readonly record struct ExportFile(string Extension, byte[] Data, string? NameSuffix = null);
+      6| 
+      7| public sealed record ExportResult(bool Success, string ObjectPath, IReadOnlyList<string>? DiskFilePaths = null, Exception? Error = null)
+      8| {
+      9|     public static ExportResult Failure(string objectPath, Exception ex) => new(false, objectPath, null, ex);
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\ExportSession.cs:26
+     24| namespace CUE4Parse_Conversion;
+     25| 
+     26| public sealed class ExportSession(Action<StreamingLevelFilterArgs, CancellationToken>? streamingLevelFilter = null) : INotifyPropertyChanged
+     27| {
+     28|     internal readonly Action<StreamingLevelFilterArgs, CancellationToken>? _streamingLevelFilter = streamingLevelFilter;
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\ExportSession.cs:110
+    108|     }
+    109| 
+    110|     public async Task<IReadOnlyList<ExportResult>> RunAsync(string baseDirectory, ExportOptions options, IProgress<ExportProgress>? progress = null, CancellationToken ct = default)
+    111|     {
+    112|         if (Interlocked.Exchange(ref _running, 1) == 1)
+
+--- E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Conversion\Textures\BC\DetexHelper.cs:94
+     92|             await stream.CopyToAsync(dllFs).ConfigureAwait(false);
+     93| 
+     94|             Log.Information("Successfully loaded Detex DLL from embedded resources to \"{DllPath}\"", dllPath);
+     95|             return true;
+     96|         }
+
+total hits: 4

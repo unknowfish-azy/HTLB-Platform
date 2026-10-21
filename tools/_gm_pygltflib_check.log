@@ -1,0 +1,20 @@
+﻿parsed ok
+  scenes=1 nodes=429 meshes=1 materials=4 skins=1
+  animations=6  accessors=3350  bufferViews=2829  textures=4  images=4
+  asset: SharpGLTF 1.0.0+5153478a209ca2e276d8092f7166ff9d7ae4974f | version 2.0
+    - daijidonghua_Anim      samplers=337  channels=337  duration=3.920s
+    - dazhaohu_Anim          samplers=350  channels=350  duration=3.920s
+    - shuohua01_Anim         samplers=357  channels=357  duration=3.920s
+    - shuohua02_Anim         samplers=349  channels=349  duration=3.920s
+    - shuohua03_Anim         samplers=349  channels=349  duration=3.960s
+    - shuohua04_Anim         samplers=349  channels=349  duration=3.920s
+    material hair_002   metallic=0.0 roughness=1.0 texture=dundun_hair_BaseColor_1001.png
+    material body_002   metallic=0.0 roughness=1.0 texture=dundun_body_BaseColor_1001.png
+    material eye_002    metallic=0.0 roughness=1.0 texture=dundun_eye_BaseColor_1001.png
+    material head_002   metallic=0.0 roughness=1.0 texture=dundun_head_BaseColor_1001.png
+
+sample anim=shuohua01_Anim node=Group path=rotation
+    (-0.70711, 0.0, 0.0, -0.70711)
+    (-0.70711, 0.0, 0.0, -0.70711)
+    (-0.70711, 0.0, 0.0, -0.70711)
+    (-0.70711, 0.0, 0.0, -0.70711)

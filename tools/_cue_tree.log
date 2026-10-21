@@ -1,0 +1,37 @@
+./ files= 9
+.github/ files= 0
+.github\workflows/ files= 2
+CUE4Parse/ files= 6
+CUE4Parse\ACL/ files= 4
+CUE4Parse\Compression/ files= 5
+CUE4Parse\Encryption/ files= 0
+CUE4Parse\FileProvider/ files= 7
+CUE4Parse\GameTypes/ files= 0
+CUE4Parse\MappingsProvider/ files= 5
+CUE4Parse\Resources/ files= 6
+CUE4Parse\UE4/ files= 1
+CUE4Parse\Utils/ files= 17
+CUE4Parse-Conversion/ files= 7
+CUE4Parse-Conversion\Dto/ files= 26
+CUE4Parse-Conversion\Exporters/ files= 18
+CUE4Parse-Conversion\Formats/ files= 1
+CUE4Parse-Conversion\Legacy/ files= 3
+CUE4Parse-Conversion\Options/ files= 7
+CUE4Parse-Conversion\Resources/ files= 3
+CUE4Parse-Conversion\Sounds/ files= 2
+CUE4Parse-Conversion\Textures/ files= 6
+CUE4Parse-Conversion\Writers/ files= 1
+CUE4Parse-Natives/ files= 3
+CUE4Parse-Natives\ACL/ files= 1
+CUE4Parse-Natives\common/ files= 2
+CUE4Parse-Natives\Oodle/ files= 1
+CUE4Parse.Example/ files= 5
+CUE4Parse.Tests/ files= 5
+CUE4Parse.Tests\Encryption/ files= 2
+CUE4Parse.Tests\Fixtures/ files= 0
+
+== sln/csproj ==
+CUE4Parse\CUE4Parse.csproj
+CUE4Parse-Conversion\CUE4Parse-Conversion.csproj
+CUE4Parse.Example\CUE4Parse.Example.csproj
+CUE4Parse.Tests\CUE4Parse.Tests.csproj

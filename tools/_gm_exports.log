@@ -1,0 +1,9 @@
+﻿
+	[   0] IsFeatureAvailable
+	[   1] nAllocate
+	[   2] nCompressedTracks_IsValid
+	[   3] nDeallocate
+	[   4] nReadACLData
+	[   6] nTracksHeader_SetDefaultScale
+
+

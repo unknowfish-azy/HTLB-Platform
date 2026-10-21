@@ -1,0 +1,22 @@
+CMD: "E:\Tools\dotnet\dotnet.exe" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll" "probe" "DeconstructionSim_UE53.usmap" "shuohua01_Anim"
+EXIT: 0  elapsed 1.0s
+===== STDOUT =====
+== GMTalker asset exporter (CUE4Parse) ==
+content : E:\Projects\GMTalker\model\cooked\DunDun\Saved\Cooked\Windows\DunDun\Content
+game    : GAME_GMTalker (ver DATA_RESOURCES)
+mappings: E:\Projects\GMTalker\model\mappings\DeconstructionSim_UE53.usmap
+files mounted: 68
+
+=== Content/DunDun/Girl_Res/Animation/shuohua01_Anim.uasset ===
+  [  0] shuohua01_Anim class=AnimSequence super=None
+        runtime type: UAnimSequence
+        [anim] Skeleton index: import#9
+        [anim] resolved object: ResolvedImportObject path=/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton
+        [anim] TryLoad<USkeleton>: False  
+        bEnableRootMotion            = False
+        RootMotionRootLock           = RefPose
+        bForceRootLock               = False
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+
+===== STDERR =====
+

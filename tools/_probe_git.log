@@ -1,0 +1,19 @@
+== git processes ==
+"映像名称","PID","会话名","会话#   ","内存使用 "
+"git.exe","50904","Console","1","9,448 K"
+"git.exe","25344","Console","1","16,988 K"
+"git.exe","13384","Console","1","13,900 K"
+"git.exe","10168","Console","1","8,852 K"
+"git.exe","53044","Console","1","10,328 K"
+"git.exe","39140","Console","1","27,088 K"
+"git.exe","776","Console","1","15,176 K"
+"git.exe","47912","Console","1","16,404 K"
+"git.exe","17500","Console","1","6,708 K"
+"git.exe","51376","Console","1","6,696 K"
+"git.exe","51244","Console","1","9,488 K"
+"git.exe","53904","Console","1","7,152 K"
+
+== github connectivity ==
+status: 200 bytes: 200000 elapsed: 1.4 s
+== codeload connectivity ==
+status: 200 first-chunk: 65536 elapsed: 1.3 s

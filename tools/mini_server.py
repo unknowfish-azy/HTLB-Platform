@@ -112,6 +112,7 @@ class Handler(BaseHTTPRequestHandler):
                     data.get("message"),
                     history=data.get("history"),
                     profile=data.get("profile"),
+                    role_name=data.get("roleName"),
                 )
                 self._send(200, result)
             except M.MiniError as exc:

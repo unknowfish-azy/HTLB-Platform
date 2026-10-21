@@ -1,0 +1,25 @@
+
+7-Zip 25.00 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-07-05
+
+Scanning the drive for archives:
+1 file, 6248336397 bytes (5959 MiB)
+
+Extracting archive: E:\Projects\GMTalker\model\DunDun.rar
+--
+Path = E:\Projects\GMTalker\model\DunDun.rar
+Type = Rar5
+Physical Size = 6248336397
+Characteristics = Locator QuickOpen:6248073512
+Encrypted = -
+Solid = -
+Blocks = 21786
+Method = v6:32M:m0:m3
+Multivolume = -
+Volumes = 1
+
+Everything is Ok
+
+Folders: 4
+Files: 68
+Size:       93669598
+Compressed: 6248336397

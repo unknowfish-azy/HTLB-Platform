@@ -1,0 +1,91 @@
+﻿CMD: "E:\Tools\dotnet\dotnet.exe" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll" "export" "DeconstructionSim_UE53.usmap"
+EXIT: 0  elapsed 52.8s
+===== STDOUT =====
+== GMTalker asset exporter (CUE4Parse) ==
+content : E:\Projects\GMTalker\model\cooked\DunDun\Saved\Cooked\Windows\DunDun
+game    : GAME_GMTalker (ver DATA_RESOURCES)
+mappings: E:\Projects\GMTalker\model\mappings\DeconstructionSim_UE53.usmap
+files mounted: 68
+QUEUE SkeletalMesh: DunDun/Content/DunDun/Girl_Res/123.123
+QUEUE SkeletalMesh: DunDun/Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.DunDun_SkeletonMesh
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/shuohua01_Anim.shuohua01_Anim
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/shuohua02_Anim.shuohua02_Anim
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/shuohua03_Anim.shuohua03_Anim
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/shuohua04_Anim.shuohua04_Anim
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.dazhaohu_Anim
+QUEUE Anim: DunDun/Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.daijidonghua_Anim
+queued: meshes=2 anims=6 skeletons(embedded)=2
+
+--- mesh session (glTF2) ---
+OK    DunDun/Content/DunDun/Girl_Res/123.123
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\123.glb (6312324 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.DunDun_SkeletonMesh
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\DunDun_SkeletonMesh.glb (6262264 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/hair_002.hair_002
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\hair_002.json (871 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/body_002.body_002
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\body_002.json (835 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/eye_002.eye_002
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\eye_002.json (830 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/head_002.head_002
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\head_002.json (871 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/hair.hair
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\hair.json (893 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/eye.eye
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\eye.json (852 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/head.head
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\head.json (893 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/body.body
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\body.json (857 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/dundun_hair_BaseColor_1001.dundun_hair_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\dundun_hair_BaseColor_1001.png (75752 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/dundun_body_BaseColor_1001.dundun_body_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\dundun_body_BaseColor_1001.png (864950 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/dundun_eye_BaseColor_1001.dundun_eye_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\dundun_eye_BaseColor_1001.png (370086 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/dundun_head_BaseColor_1001.dundun_head_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\dundun_head_BaseColor_1001.png (576707 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/dundun_hair_BaseColor_1001.dundun_hair_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_hair_BaseColor_1001.png (75752 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/dundun_eye_BaseColor_1001.dundun_eye_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_eye_BaseColor_1001.png (370086 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/dundun_head_BaseColor_1001.dundun_head_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_head_BaseColor_1001.png (576707 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Model/Mats/dundun_body_BaseColor_1001.dundun_body_BaseColor_1001
+        -> E:\Projects\GMTalker\model\gltf\DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_body_BaseColor_1001.png (864950 bytes)
+      (18 ok, 0 failed)
+
+--- animation session (ActorX) ---
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua01_Anim.shuohua01_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\shuohua01_Anim.psa (2101168 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua02_Anim.shuohua02_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\shuohua02_Anim.psa (2101168 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua03_Anim.shuohua03_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\shuohua03_Anim.psa (2121664 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua04_Anim.shuohua04_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\shuohua04_Anim.psa (2101168 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.dazhaohu_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\dazhaohu_Anim.psa (2101168 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.daijidonghua_Anim
+        -> E:\Projects\GMTalker\model\gltf\actorx\DunDun\Content\DunDun\Girl_Res\Animation\daijidonghua_Anim.psa (2101168 bytes)
+      (6 ok, 0 failed)
+
+--- animation session (UEFormat) ---
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua01_Anim.shuohua01_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\shuohua01_Anim.ueanim (224989 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua02_Anim.shuohua02_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\shuohua02_Anim.ueanim (277041 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua03_Anim.shuohua03_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\shuohua03_Anim.ueanim (241577 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/shuohua04_Anim.shuohua04_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\shuohua04_Anim.ueanim (283997 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.dazhaohu_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\dazhaohu_Anim.ueanim (180278 bytes)
+OK    DunDun/Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.daijidonghua_Anim
+        -> E:\Projects\GMTalker\model\gltf\ueformat\DunDun\Content\DunDun\Girl_Res\Animation\daijidonghua_Anim.ueanim (161074 bytes)
+      (6 ok, 0 failed)
+
+EXPORT DONE -> E:\Projects\GMTalker\model\gltf
+
+===== STDERR =====
+

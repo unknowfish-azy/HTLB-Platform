@@ -1,0 +1,16 @@
+﻿rest-pose check: maxTranslationDelta=6.912341  maxRotationDelta=1.414214  missingNodes=0
+daijidonghua_Anim        frames=100 rate=25.25 duration=3.960s
+    channels=846 (bones mapped=427)
+dazhaohu_Anim            frames=100 rate=25.25 duration=3.960s
+    channels=846 (bones mapped=427)
+shuohua01_Anim           frames=100 rate=25.25 duration=3.960s
+    channels=846 (bones mapped=427)
+shuohua02_Anim           frames=100 rate=25.25 duration=3.960s
+    channels=846 (bones mapped=427)
+shuohua03_Anim           frames=101 rate=25.25 duration=4.000s
+    channels=846 (bones mapped=427)
+shuohua04_Anim           frames=100 rate=25.25 duration=3.960s
+    channels=846 (bones mapped=427)
+
+WROTE E:\Projects\GMTalker\model\gltf\animated\DunDun_animated.glb 14929984 bytes
+  animations=6  accessors=6335  bufferViews=5810

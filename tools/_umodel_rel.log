@@ -1,0 +1,7 @@
+releases: 3
+- ue4.27
+- 64-bit-port
+    MSVCRT.zip 2.3 MB https://github.com/gildor2/UEViewer/releases/download/64-bit-port/MSVCRT.zip
+- first-public
+    BuildTools.zip 3.3 MB https://github.com/gildor2/UEViewer/releases/download/first-public/BuildTools.zip
+    MSVCRT.zip 2.6 MB https://github.com/gildor2/UEViewer/releases/download/first-public/MSVCRT.zip

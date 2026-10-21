@@ -1,0 +1,33 @@
+== fbx/obj/gltf == 109
+52.5 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.RTTI.Exceptions.Cpp20.h.obj
+52.5 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.Cpp20.h.obj
+52.4 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.Cpp17.h.obj
+36.3 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\DebugGame\SocketIOLib\Module.SocketIOLib.cpp.obj
+27.0 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\Development\SocketIOLib\Module.SocketIOLib.cpp.obj
+26.5 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealGame\Development\SocketIOLib\Module.SocketIOLib.cpp.obj
+26.3 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealGame\Shipping\SocketIOLib\Module.SocketIOLib.cpp.obj
+9.5 MB DunDun\Plugins\UEHttpGPT-832b4f318fffde6519ec197d969b47879f2a2bcb\Intermediate\Build\Win64\x64\UnrealEditor\DebugGame\HttpGPTEditorModule\Module.HttpGPTEditorModule.cpp.obj
+8.5 MB DunDun\Plugins\UEHttpGPT-832b4f318fffde6519ec197d969b47879f2a2bcb\Intermediate\Build\Win64\x64\UnrealEditor\Development\HttpGPTEditorModule\Module.HttpGPTEditorModule.cpp.obj
+8.5 MB DunDun\Plugins\RuntimeAudioImporter\Intermediate\Build\Win64\x64\UnrealEditor\Development\RuntimeAudioImporter\Module.RuntimeAudioImporter.cpp.obj
+8.3 MB DunDun\Plugins\OVRLipSync\Intermediate\Build\Win64\x64\UnrealEditor\Development\OVRLipSyncEditor\Module.OVRLipSyncEditor.cpp.obj
+6.9 MB DunDun\Plugins\RuntimeAudioImporter\Intermediate\Build\Win64\x64\UnrealGame\Development\RuntimeAudioImporter\Module.RuntimeAudioImporter.cpp.obj
+6.2 MB DunDun\Plugins\RuntimeAudioImporter\Intermediate\Build\Win64\x64\UnrealGame\Shipping\RuntimeAudioImporter\Module.RuntimeAudioImporter.cpp.obj
+5.6 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\DebugGame\SocketIOClient\Module.SocketIOClient.cpp.obj
+5.4 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\DebugGame\SIOJson\Module.SIOJson.cpp.obj
+5.2 MB DunDun\Plugins\LowEntryHttpRequest\Intermediate\Build\Win64\x64\UnrealEditor\DebugGame\LowEntryHttpRequest\LowEntryHttpRequest.cpp.obj
+5.2 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\Development\SIOJson\Module.SIOJson.cpp.obj
+5.1 MB DunDun\Plugins\LowEntryHttpRequest\Intermediate\Build\Win64\x64\UnrealEditor\Development\LowEntryHttpRequest\LowEntryHttpRequest.cpp.obj
+5.1 MB DunDun\Plugins\LowEntryHttpRequest\Intermediate\Build\Win64\x64\UnrealEditor\Development\LowEntryHttpRequest\LowEntryHttpRequest.cpp.lc.obj
+5.0 MB DunDun\Plugins\SocketIOClient\Intermediate\Build\Win64\x64\UnrealEditor\Development\SocketIOClient\Module.SocketIOClient.cpp.obj
+
+== big uasset (>1MB) == 10
+23.86 MB DunDun\Content\Public\�ֻ�������.uasset
+17.77 MB DunDun\Content\DunDun\Girl_Res\Model\DunDun_SkeletonMesh.uasset
+9.89 MB DunDun\Content\DunDun\Girl_Res\123.uasset
+1.68 MB DunDun\Content\DunDun\Girl_Res\Animation\shuohua03_Anim.uasset
+1.64 MB DunDun\Content\DunDun\Girl_Res\Animation\dazhaohu_Anim.uasset
+1.64 MB DunDun\Content\DunDun\Girl_Res\Animation\shuohua01_Anim.uasset
+1.62 MB DunDun\Content\DunDun\Girl_Res\Animation\shuohua04_Anim.uasset
+1.62 MB DunDun\Content\DunDun\Girl_Res\Animation\shuohua02_Anim.uasset
+1.16 MB DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_head_BaseColor_1001.uasset
+1.16 MB DunDun\Content\DunDun\Girl_Res\dundun_head_BaseColor_1001.uasset

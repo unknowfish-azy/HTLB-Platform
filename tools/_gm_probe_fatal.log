@@ -1,0 +1,37 @@
+CMD: "E:\Tools\dotnet\dotnet.exe" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll" "probe" "FindingFrankie_UE54.usmap" "DunDun_SkeletonMesh"  GMTALKER_FATAL= 1
+EXIT: 0  elapsed 1.1s
+===== STDOUT =====
+== GMTalker asset exporter (CUE4Parse) ==
+content : E:\Projects\GMTalker\model\cooked\DunDun\Saved\Cooked\Windows\DunDun\Content
+game    : GAME_GMTalker (ver PROPERTY_TAG_COMPLETE_TYPE_NAME)
+mappings: E:\Projects\GMTalker\model\mappings\FindingFrankie_UE54.usmap
+files mounted: 68
+
+=== Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.uasset ===
+  [150] DunDun_SkeletonMesh class=SkeletalMesh super=None
+        RESOLVE FAIL: ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        ---- inner ----
+        [0] ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+               at CUE4Parse.UE4.Assets.Package.<>c__DisplayClass37_2.<.ctor>b__8() in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Package.cs:line 222
+               at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode)
+               at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor)
+               at System.Lazy`1.CreateValue()
+               at GMTalkerExport.Program.Probe(DefaultFileProvider provider, String filter) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs:line 166
+        [1] ArgumentOutOfRangeException: Non-negative number required. (Parameter 'capacity')
+               at System.Collections.Generic.List`1..ctor(Int32 capacity)
+               at CUE4Parse.UE4.Assets.Objects.UScriptArray..ctor(FAssetArchive Ar, FPropertyTagData tagData, ReadType type, Int32 size) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Objects\UScriptArray.cs:line 67
+               at CUE4Parse.UE4.Assets.Objects.Properties.ArrayProperty..ctor(FAssetArchive Ar, FPropertyTagData tagData, ReadType type, Int32 size) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Objects\Properties\ArrayProperty.cs:line 16
+               at CUE4Parse.UE4.Assets.Objects.Properties.FPropertyTagType.ReadPropertyTagType(FAssetArchive Ar, String propertyType, FPropertyTagData tagData, ReadType type, Int32 size) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Objects\Properties\FPropertyTagType.cs:line 156
+               at CUE4Parse.UE4.Assets.Objects.FPropertyTag..ctor(FAssetArchive Ar, PropertyInfo info, ReadType type) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Objects\FPropertyTag.cs:line 124
+               at CUE4Parse.UE4.Assets.Exports.UObject.DeserializePropertiesUnversioned(List`1 properties, FAssetArchive Ar, UStruct struc) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Exports\UObject.cs:line 386
+               at CUE4Parse.UE4.Assets.Exports.UObject.Deserialize(FAssetArchive Ar, Int64 validPos) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Exports\UObject.cs:line 136
+               at CUE4Parse.UE4.Assets.Exports.SkeletalMesh.USkeletalMesh.Deserialize(FAssetArchive Ar, Int64 validPos) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\Exports\SkeletalMesh\USkeletalMesh.cs:line 27
+               at CUE4Parse.UE4.Assets.AbstractUePackage.DeserializeObject(UObject obj, FAssetArchive Ar, Int64 serialSize) in E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\UE4\Assets\AbstractUePackage.cs:line 90
+
+=== Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh_Skeleton.uasset ===
+  [  1] DunDun_SkeletonMesh_Skeleton class=Skeleton super=None
+        runtime type: USkeleton
+        BoneCount                    = 286
+
+===== STDERR =====
+

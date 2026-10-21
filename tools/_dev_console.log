@@ -1,17 +1,7 @@
-
-  [32m[1mVITE[22m v8.3.4[39m  [2mready in [0m[1m607[22m[2m[0m ms[22m
-
-  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5177[22m/[39m
-  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.56.1:[1m5177[22m/[39m    [2m以太网 2[22m
-  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.73.1:[1m5177[22m/[39m    [2mVMware Network Adap…[22m
-  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.44.1:[1m5177[22m/[39m    [2mVMware Network Adap…[22m
-  [32m➜[39m  [1mNetwork[22m: [36mhttp://192.168.233.94:[1m5177[22m/[39m  [2mWLAN[22m
-[2m17:31:07[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...
-[2m17:38:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
-[2m17:38:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
-[2m17:46:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Decisions.tsx, /src/index.css[22m
-[2m17:49:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.tsx[22m
-[2m17:49:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/components/ui/dashboard-sidebar.tsx, /src/index.css[22m
-[2m17:49:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
-[2m17:49:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/main.tsx[22m
-[2m17:49:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx, /src/index.css[22m
+[31merror when starting dev server:
+Error: Port 5177 is already in use
+    at httpServerStart (file:///E:/Projects/HTLB-Platform/htlb-console/node_modules/vite/dist/node/chunks/node.js:14706:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async startServer (file:///E:/Projects/HTLB-Platform/htlb-console/node_modules/vite/dist/node/chunks/node.js:25156:30)
+    at async Object.listen (file:///E:/Projects/HTLB-Platform/htlb-console/node_modules/vite/dist/node/chunks/node.js:24962:4)
+    at async CAC.<anonymous> (file:///E:/Projects/HTLB-Platform/htlb-console/node_modules/vite/dist/node/cli.js:725:3)[39m

@@ -1,0 +1,9 @@
+101 public string Name { get; set; } = null!;
+115 public string ExportType => Class?.Name.Text ?? GetType().Name;
+268 public string GetFullName(UObject? stopOuter = null, bool includeClassPackage = false)
+275 public void GetFullName(UObject? stopOuter, StringBuilder resultString, bool includeClassPackage = false)
+292 public string GetPathName(UObject? stopOuter = null)
+302 public void GetPathName(UObject? stopOuter, StringBuilder resultString)
+583 public virtual bool IsNameStableForNetworking() => Flags.HasFlag(EObjectFlags.RF_WasLoaded) || Flags.HasFlag(EObjectFlags.RF_DefaultSubObject) /* || I
+586 public virtual bool IsFullNameStableForNetworking()
+602 public override string ToString() => Name;

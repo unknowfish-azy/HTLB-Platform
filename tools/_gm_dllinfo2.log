@@ -1,0 +1,14 @@
+﻿=== file header ===
+
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Natives\bin\Release\CUE4Parse-Natives.dll:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x0000013b:
+HAS_RELOC, EXEC_P, HAS_DEBUG, HAS_SYMS, HAS_LOCALS, D_PAGED
+start address 0x0000000254541320
+
+
+=== DLL dependencies (import tables) ===
+  vma:            Hint    Time      Forward  DLL       First
+  DLL Name: KERNEL32.dll
+  vma:  Hint/Ord Member-Name Bound-To
+  DLL Name: msvcrt.dll
+  vma:  Hint/Ord Member-Name Bound-To

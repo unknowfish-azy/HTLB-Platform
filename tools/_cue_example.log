@@ -1,0 +1,44 @@
+== root files ==
+  .gitattributes
+  .github
+  .gitignore
+  .gitmodules
+  CUE4Parse
+  CUE4Parse-Conversion
+  CUE4Parse-Natives
+  CUE4Parse.Example
+  CUE4Parse.Tests
+  CUE4Parse.slnx
+  Directory.Build.props
+  Directory.Packages.props
+  LICENSE
+  NOTICE
+  README.md
+
+== Exporters ==
+  AnimationExporter.cs
+  BlueprintExporter.cs
+  Custom
+  DnaExporter.cs
+  EmbeddedFilesExporter.cs
+  ExporterBase.cs
+  JsonPropertiesExporter.cs
+  LandscapeMeshExporter.cs
+  MaterialExporter.cs
+  MeshExporter.cs
+  PoseAssetExporter.cs
+  RawDataExporter.cs
+  SceneExporter.cs
+  SkeletonExporter.cs
+  SkinnedAssetExporter.cs
+  SplineMeshExporter.cs
+  StaticMeshExporter.cs
+  TextureExporter.cs
+  WorldExporter.cs
+
+== Example files ==
+  CUE4Parse.Example.csproj
+  Exporter.cs
+  Exporter2.cs
+  Program.cs
+  Unpacker.cs

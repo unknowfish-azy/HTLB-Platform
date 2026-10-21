@@ -1,0 +1,20 @@
+CMD: "E:\Tools\dotnet\dotnet.exe" "build" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj" "-c" "Release" "--nologo"
+EXIT: 0  elapsed 10.1s
+===== STDOUT =====
+  正在确定要还原的项目…
+  所有项目均是最新的，无法还原。
+  'cmake' 不是内部或外部命令，也不是可运行的程序
+  或批处理文件。
+  CUE4Parse-Natives build failed. Continuing without it. ERROR: ''cmake' 不是内部或外部命令，也不是可运行的程序;或批处理文件。'
+  CUE4Parse -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\bin\Release\net10.0\CUE4Parse.dll
+  CUE4Parse-Conversion -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\bin\Release\net10.0\CUE4Parse-Conversion.dll
+  GMTalkerExport -> E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll
+
+已成功生成。
+    0 个警告
+    0 个错误
+
+已用时间 00:00:09.17
+
+===== STDERR =====
+

@@ -1,0 +1,59 @@
+lines: 320
+=== head 30 ===
+2026-10-20 20:55:52 [INF] FModel.App.OnStartup: Version 4.4.4.0 (7c86ee47ec2722152b735b7cb788686f6ea3e91a)
+2026-10-20 20:55:52 [INF] FModel.App.OnStartup: Windows 11 ��ͥ�� ���İ� (64-bit)
+2026-10-20 20:55:52 [INF] FModel.App.OnStartup: .NET 10.0.13
+2026-10-20 20:55:52 [INF] FModel.App.OnStartup: Culture zh-CN
+2026-10-20 20:56:01 [INF] FModel.ViewModels.ApiEndpoints.DynamicApiEndpoint+<GetRequestBody>d__5.MoveNext: [Get] [null(0)] 'null'
+2026-10-20 20:56:02 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetAuthAsync>d__7.MoveNext: [Post] [OK(200)] 'https://account-public-service-prod03.ol.epicgames.com/account/api/oau
+2026-10-20 20:56:03 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetManifestAsync>d__4.MoveNext: [Get] [OK(200)] 'https://launcher-public-service-prod06.ol.epicgames.com/launcher/ap
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '�����v?c�����v?c?��I��,' in FortniteGame/Content/Paks/pakchunk1008-WindowsClient.uto
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '��6
+-�k����v;?�ԛ�Y^;�B6[?����' in FortniteGame/Content/Paks/pakchunk1015-WindowsClient.utoc
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1010-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '�����+��3b~�o
+?y��(~��>�k�IM?' in FortniteGame/Content/Paks/pakchunk1017-WindowsClient.utoc
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1008-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1015-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:56:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1017-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:56:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1015-Wi
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:56:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1017-Wi
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:56:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1008-Wi
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:56:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1018-Wi
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+=== tail 25 ===
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:58:29 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk10-Wind
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:58:29 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk10ondem
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:58:29 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk100ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:58:29 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1010-Wi
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:58:29 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '��!����?��4�e��uvK��l/>$??' in FortniteGame/Content/Paks/pakchunk1009-WindowsClient
+2026-10-20 20:58:29 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1009-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:58:29 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk10ondem
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:58:29 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk10ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:58:29 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/global.utoc" has unsupported version 10
+2026-10-20 20:58:38 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk100-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:58:52 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakChunkEarly-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:59:00 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk10ondemand-epic-WindowsClient.utoc" has unsupported version 10
+=== keyword lines ===

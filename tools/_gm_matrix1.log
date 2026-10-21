@@ -1,0 +1,36 @@
+==============================================================================
+MAPPING: FindingFrankie_UE54.usmap  MODE: probe  FILTER: DunDun_SkeletonMesh
+        RESOLVE FAIL: ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [0] ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [1] ArgumentOutOfRangeException: Non-negative number required. (Parameter 'capacity')
+        runtime type: USkeleton
+        BoneCount                    = 286
+
+==============================================================================
+MAPPING: DeconstructionSim_UE53.usmap  MODE: probe  FILTER: DunDun_SkeletonMesh
+        RESOLVE FAIL: ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [0] ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [1] OverflowException: Arithmetic operation resulted in an overflow.
+        runtime type: USkeleton
+        BoneCount                    = 286
+
+==============================================================================
+MAPPING: DarkAndDarker_UE55.usmap  MODE: probe  FILTER: DunDun_SkeletonMesh
+        RESOLVE FAIL: ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [0] ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<MeshNaniteSettings> NaniteSettings
+        [2] ParserException: Failed to read FPropertyTagType ArrayProperty<StructProperty<MeshDisplacementMap>> DisplacementMaps
+        [3] ParserException: ArrayProperty element count 246298535 is larger than the remaining archive size 1699083
+        runtime type: USkeleton
+        BoneCount                    = 286
+
+==============================================================================
+MAPPING: ArkSurvivalAscended_UE55.usmap  MODE: probe  FILTER: DunDun_SkeletonMesh
+        RESOLVE FAIL: ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [0] ParserException: Could not read SkeletalMesh named DunDun_SkeletonMesh correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<MeshNaniteSettings> NaniteSettings
+        [2] ParserException: Failed to read FPropertyTagType ArrayProperty<StructProperty<MeshDisplacementMap>> DisplacementMaps
+        [3] ParserException: ArrayProperty element count 246298535 is larger than the remaining archive size 1699083
+        runtime type: USkeleton
+        BoneCount                    = 286
+

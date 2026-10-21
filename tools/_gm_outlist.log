@@ -1,0 +1,47 @@
+﻿total files: 20  total bytes: 28931068
+   6312324  Content\DunDun\Girl_Res\123.glb
+   6312324  DunDun\Content\DunDun\Girl_Res\123.glb
+   6262264  Content\DunDun\Girl_Res\Model\DunDun_SkeletonMesh.glb
+   6262264  DunDun\Content\DunDun\Girl_Res\Model\DunDun_SkeletonMesh.glb
+    864950  DunDun\Content\DunDun\Girl_Res\dundun_body_BaseColor_1001.png
+    864950  DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_body_BaseColor_1001.png
+    576707  DunDun\Content\DunDun\Girl_Res\dundun_head_BaseColor_1001.png
+    576707  DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_head_BaseColor_1001.png
+    370086  DunDun\Content\DunDun\Girl_Res\dundun_eye_BaseColor_1001.png
+    370086  DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_eye_BaseColor_1001.png
+     75752  DunDun\Content\DunDun\Girl_Res\dundun_hair_BaseColor_1001.png
+     75752  DunDun\Content\DunDun\Girl_Res\Model\Mats\dundun_hair_BaseColor_1001.png
+       893  DunDun\Content\DunDun\Girl_Res\Model\Mats\hair.json
+       893  DunDun\Content\DunDun\Girl_Res\Model\Mats\head.json
+       871  DunDun\Content\DunDun\Girl_Res\hair_002.json
+       871  DunDun\Content\DunDun\Girl_Res\head_002.json
+       857  DunDun\Content\DunDun\Girl_Res\Model\Mats\body.json
+       852  DunDun\Content\DunDun\Girl_Res\Model\Mats\eye.json
+       835  DunDun\Content\DunDun\Girl_Res\body_002.json
+       830  DunDun\Content\DunDun\Girl_Res\eye_002.json
+
+=== GLB validation ===
+123.glb
+   magic=0x46546C67 (glTF) version=2 declaredLength=6312324 actual=6312324 OK
+   meshes=1 nodes=429 materials=4 skins=1 animations=0 images=0 textures=0 accessors=1253
+   generator: SharpGLTF 1.0.0+5153478a209ca2e276d8092f7166ff9d7ae4974f
+   skin[0]: joints=427 name=None
+   mesh '123' primitives=4 targets=149
+123.glb
+   magic=0x46546C67 (glTF) version=2 declaredLength=6312324 actual=6312324 OK
+   meshes=1 nodes=429 materials=4 skins=1 animations=0 images=0 textures=0 accessors=1253
+   generator: SharpGLTF 1.0.0+5153478a209ca2e276d8092f7166ff9d7ae4974f
+   skin[0]: joints=427 name=None
+   mesh '123' primitives=4 targets=149
+DunDun_SkeletonMesh.glb
+   magic=0x46546C67 (glTF) version=2 declaredLength=6262264 actual=6262264 OK
+   meshes=1 nodes=288 materials=4 skins=1 animations=0 images=0 textures=0 accessors=1253
+   generator: SharpGLTF 1.0.0+5153478a209ca2e276d8092f7166ff9d7ae4974f
+   skin[0]: joints=286 name=None
+   mesh 'DunDun_SkeletonMesh' primitives=4 targets=149
+DunDun_SkeletonMesh.glb
+   magic=0x46546C67 (glTF) version=2 declaredLength=6262264 actual=6262264 OK
+   meshes=1 nodes=288 materials=4 skins=1 animations=0 images=0 textures=0 accessors=1253
+   generator: SharpGLTF 1.0.0+5153478a209ca2e276d8092f7166ff9d7ae4974f
+   skin[0]: joints=286 name=None
+   mesh 'DunDun_SkeletonMesh' primitives=4 targets=149

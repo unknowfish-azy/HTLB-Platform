@@ -1,0 +1,10 @@
+Collecting cmake
+  Downloading cmake-4.4.4-py3-none-win_amd64.whl.metadata (7.0 kB)
+Downloading cmake-4.4.4-py3-none-win_amd64.whl (42.3 MB)
+                                            0.3/42.3 MB ? eta -:--:--
+WARNING: Connection timed out while downloading.
+WARNING: Attempting to resume incomplete download (262 kB/42.3 MB, attempt 1)
+Resuming download cmake-4.4.4-py3-none-win_amd64.whl (262 kB/42.3 MB)
+   ---------------------------------------- 42.3/42.3 MB 84.0 kB/s  0:07:33
+Installing collected packages: cmake
+Successfully installed cmake-4.4.4

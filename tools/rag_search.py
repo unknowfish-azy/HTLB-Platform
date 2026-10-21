@@ -119,6 +119,9 @@ _ROUTE_E = (
     "奇门", "遁甲", "起局", "排盘", "排一盘", "起一盘", "看盘", "什么局",
     "值符", "值使", "八门", "九星", "八神", "九宫", "奇仪", "阴遁", "阳遁",
     "旬首", "空亡", "驿马", "算卦", "算一卦", "占卜", "问卦", "起卦",
+    # 单门问答（「生门代表什么」）不一定带「八门」；「开门」太常用，留在
+    # 下面的精确匹配里，避免「今天开门营业」被误判成奇门。
+    "休门", "生门", "伤门", "杜门", "景门", "死门", "惊门",
 )
 _ROUTE_C = (
     "八字", "四柱", "命盘", "命局", "日主", "十神", "正官", "七杀", "正印",
@@ -135,7 +138,11 @@ _ROUTE_G = (
 _ROUTE_F = SIGNS + ELEMENTS + MODES + (
     "星座", "星盘", "上升星座", "太阳星座", "月亮星座", "水逆", "守护星",
 )
-_ROUTE_B = ("SBTI", "MBTI", "人格", "性格测试", "人格类型", "维度")
+_ROUTE_B = (
+    "SBTI", "MBTI", "人格", "性格测试", "人格类型", "维度",
+    # 维度口语：用户问「自尊心低」时不一定会说「人格测试」
+    "自尊", "自信", "自卑", "自我价值", "自我清晰",
+)
 # H《易经》以全本卦爻辞为主，优先于 D 的一行卦象摘要。
 _ROUTE_H = (
     "易经", "周易", "卦辞", "爻辞", "彖传", "象传", "系辞", "说卦", "序卦",
@@ -643,6 +650,50 @@ def sign_chunk_ids(query, db_path=DB_PATH):
         con.close()
 
 
+# B 维度档位的否定语义是 BM25/向量都不擅长的部分：问「自尊心低」时
+# S1-L/M/H 三个 chunk 的标题几乎一样，排序经常把 M/H 放前面。
+# 这里只做一条可解释的规则重排：识别「维度 + 低/高」后把对应档位提到首位。
+_B_DIM_HINTS = (
+    (("自尊", "自信", "自卑"), "S1"),
+    (("自我清晰", "我是谁", "自我认知"), "S2"),
+    (("核心价值", "价值感", "人生意义"), "S3"),
+)
+_B_LOW = ("低", "差", "弱", "自卑", "不自信", "不强", "不高", "不足", "缺乏")
+_B_HIGH = ("高", "强", "自信", "充足", "很行")
+
+
+def _b_dimension_target(query):
+    """识别「自尊心低」→ B:DIM:S1:L；识别不到返回 None。"""
+    q = query or ""
+    dim = next((d for words, d in _B_DIM_HINTS if any(w in q for w in words)), None)
+    if not dim:
+        return None
+    if any(w in q for w in _B_LOW):
+        level = "L"
+    elif any(w in q for w in _B_HIGH):
+        level = "H"
+    else:
+        return None
+    return "B:DIM:%s:%s" % (dim, level)
+
+
+def _rerank_b_dimension(query, hits):
+    """B 维度否定/高低问法的规则重排；其他模块/问法原样返回。"""
+    if not hits:
+        return hits
+    target = _b_dimension_target(query)
+    if not target:
+        return hits
+    idx = next((i for i, h in enumerate(hits)
+                if h.get("chunk_id") == target), None)
+    if idx is None or idx == 0:
+        return hits
+    hits.insert(0, hits.pop(idx))
+    for i, hit in enumerate(hits, 1):
+        hit["rank"] = i
+    return hits
+
+
 def search(query, module=None, kind=None, grade=None, scope=None,
            top_k=5, db_path=DB_PATH, full=False, expand=True,
            hard_date=True, hard_entity=True):
@@ -711,7 +762,12 @@ def search(query, module=None, kind=None, grade=None, scope=None,
         ORDER BY score
         LIMIT ?
     """
-    args.append(int(top_k))
+    # 维度否定重排可能把第 3 名提到第 1 名；先多取几条，重排后再截断，
+    # 否则 top_k=1/2 时目标 chunk 根本没进候选集。
+    fetch_k = int(top_k)
+    if "B" in module and _b_dimension_target(query):
+        fetch_k += 3
+    args.append(fetch_k)
 
     con = sqlite3.connect(db_path)
     con.row_factory = sqlite3.Row
@@ -739,7 +795,7 @@ def search(query, module=None, kind=None, grade=None, scope=None,
             "license": r["license"],
             "score": round(-r["score"], 4),  # bm25 返回负值，取反便于阅读
         })
-    return hits
+    return _rerank_b_dimension(query, hits)[:int(top_k)]
 
 
 # --------------------------------------------------------------------------

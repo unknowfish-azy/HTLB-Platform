@@ -1,0 +1,24 @@
+lines: 1298
+error lines: 9
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(58,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExpo
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(64,26): error CS0103: 当前上下文中不存在名称“USkeletalMesh” [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj]
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(106,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExp
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(126,76): error CS1061: “ExportResult”未包含“Files”的定义，并且找不到可接受第一个“ExportResult”类型参数的可访问扩展方法“Files”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(58,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExpo
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(64,26): error CS0103: 当前上下文中不存在名称“USkeletalMesh” [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj]
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(106,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExp
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(126,76): error CS1061: “ExportResult”未包含“Files”的定义，并且找不到可接受第一个“ExportResult”类型参数的可访问扩展方法“Files”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+    4 个错误
+--- tail ---
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Textures\TextureEncoder.cs(401,72): warning CS8500: 这会获取托管类型(“T”)的地址、获取其大小或声明指向它的指针 [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Textures\TextureEncoder.cs(405,79): warning CS8500: 这会获取托管类型(“T”)的地址、获取其大小或声明指向它的指针 [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Textures\TextureEncoder.cs(405,37): warning CS8500: 这会获取托管类型(“T”)的地址、获取其大小或声明指向它的指针 [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs(337,19): warning CS0219: 变量“MaxValue”已被赋值，但从未使用过它的值 [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\CUE4
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Dto\LandscapeDataAccess.cs(14,27): warning CS0169: 从不使用字段“FLandscapeComponentDataInterface.bWorkOnEditingLayer” [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(58,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExpo
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(64,26): error CS0103: 当前上下文中不存在名称“USkeletalMesh” [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj]
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(106,35): error CS0246: 未能找到类型或命名空间名“FPackageIndex”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExp
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(126,76): error CS1061: “ExportResult”未包含“Files”的定义，并且找不到可接受第一个“ExportResult”类型参数的可访问扩展方法“Files”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+    640 个警告
+    4 个错误
+已用时间 00:00:42.29

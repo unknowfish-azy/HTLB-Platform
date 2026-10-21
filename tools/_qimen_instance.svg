@@ -1,0 +1,108 @@
+<svg viewBox="0 0 680 645" width="100%" role="img">
+<title>奇门遁甲排盘实例</title>
+<desc>按 MartingKing/AAAI 源码复现的奇门盘，含八神、八门、九星、天盘干、地盘干</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<text class="th" x="340" y="24" text-anchor="middle">奇门遁甲排盘 · 模型实例化</text>
+<text class="ts" x="340" y="42" text-anchor="middle">2026-10-20 20:52　四柱 丙午 戊戌 丁卯 庚戌</text>
+<rect x="40" y="56" width="600" height="96" rx="12" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text class="th" x="56" y="80" dominant-baseline="central" fill="#712B13" font-size="15">阴遁6局</text>
+<text class="ts" x="56" y="104" dominant-baseline="central" fill="#5F5E5A" font-size="12">节气 寒露 · 上元</text>
+<text class="ts" x="56" y="126" dominant-baseline="central" fill="#5F5E5A" font-size="12">由 1:1 移植 AAAI 源码算出</text>
+<text class="th" x="250" y="86" dominant-baseline="central" fill="#444441" font-size="13">旬首：壬</text>
+<text class="th" x="328" y="86" dominant-baseline="central" fill="#444441" font-size="13">值符：天芮</text>
+<text class="th" x="406" y="86" dominant-baseline="central" fill="#444441" font-size="13">值使：死门</text>
+<text class="th" x="484" y="86" dominant-baseline="central" fill="#444441" font-size="13">时柱：庚戌</text>
+<text class="th" x="562" y="86" dominant-baseline="central" fill="#444441" font-size="13">日柱：丁卯</text>
+<text class="ts" x="250" y="118" dominant-baseline="central" fill="#5F5E5A" font-size="12">地盘不动 · 天盘九星与三奇六仪随时干旋转</text>
+<text class="ts" x="250" y="138" dominant-baseline="central" fill="#5F5E5A" font-size="12">八神值符起旬首宫 · 八门值使随时旬</text>
+<rect x="40" y="168" width="196" height="128" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="54" y="188" dominant-baseline="central" fill="#085041" font-size="15">4 巽</text>
+<text class="ts" x="222" y="188" text-anchor="end" dominant-baseline="central" fill="#085041" font-size="11">XUN</text>
+<text class="ts" x="54" y="212" dominant-baseline="central" fill="#0C447C" font-size="12">太阴</text>
+<text class="th" x="54" y="238" dominant-baseline="central" fill="#854F0B" font-size="13">杜门</text>
+<text class="th" x="222" y="238" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">庚</text>
+<text class="th" x="54" y="266" dominant-baseline="central" fill="#085041" font-size="13">天辅</text>
+<text class="th" x="222" y="266" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">庚</text>
+<text class="ts" x="54" y="288" dominant-baseline="central" fill="#085041" font-size="11">木 辰巳</text>
+<rect x="240" y="168" width="196" height="128" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="th" x="254" y="188" dominant-baseline="central" fill="#712B13" font-size="15">9 离</text>
+<text class="ts" x="422" y="188" text-anchor="end" dominant-baseline="central" fill="#712B13" font-size="11">LI</text>
+<text class="ts" x="254" y="212" dominant-baseline="central" fill="#0C447C" font-size="12">腾蛇</text>
+<text class="th" x="254" y="238" dominant-baseline="central" fill="#854F0B" font-size="13">景门</text>
+<text class="th" x="422" y="238" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">丁</text>
+<text class="th" x="254" y="266" dominant-baseline="central" fill="#085041" font-size="13">天英</text>
+<text class="th" x="422" y="266" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">丁</text>
+<text class="ts" x="254" y="288" dominant-baseline="central" fill="#712B13" font-size="11">火 午</text>
+<rect x="440" y="168" width="196" height="128" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="454" y="188" dominant-baseline="central" fill="#633806" font-size="15">2 坤</text>
+<text class="ts" x="622" y="188" text-anchor="end" dominant-baseline="central" fill="#633806" font-size="11">KUN</text>
+<text class="ts" x="454" y="212" dominant-baseline="central" fill="#0C447C" font-size="12">值符</text>
+<text class="th" x="454" y="238" dominant-baseline="central" fill="#854F0B" font-size="13">死门</text>
+<text class="th" x="622" y="238" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">壬</text>
+<text class="th" x="454" y="266" dominant-baseline="central" fill="#085041" font-size="13">天芮</text>
+<text class="th" x="622" y="266" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">壬</text>
+<text class="ts" x="454" y="288" dominant-baseline="central" fill="#633806" font-size="11">土 未申</text>
+<rect x="40" y="300" width="196" height="128" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="th" x="54" y="320" dominant-baseline="central" fill="#085041" font-size="15">3 震</text>
+<text class="ts" x="222" y="320" text-anchor="end" dominant-baseline="central" fill="#085041" font-size="11">ZHEN</text>
+<text class="ts" x="54" y="344" dominant-baseline="central" fill="#0C447C" font-size="12">六合</text>
+<text class="th" x="54" y="370" dominant-baseline="central" fill="#854F0B" font-size="13">伤门</text>
+<text class="th" x="222" y="370" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">辛</text>
+<text class="th" x="54" y="398" dominant-baseline="central" fill="#085041" font-size="13">天冲</text>
+<text class="th" x="222" y="398" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">辛</text>
+<text class="ts" x="54" y="420" dominant-baseline="central" fill="#085041" font-size="11">木 卯</text>
+<rect x="240" y="300" width="196" height="128" rx="10" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text class="th" x="254" y="320" dominant-baseline="central" fill="#444441" font-size="15">5 中</text>
+<text class="ts" x="422" y="320" text-anchor="end" dominant-baseline="central" fill="#444441" font-size="11">ZHONG</text>
+<text class="th" x="338.0" y="362" text-anchor="middle" dominant-baseline="central" fill="#444441" font-size="16">中宫</text>
+<text class="ts" x="338.0" y="388" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A" font-size="12">寄坤二宫 · 天禽</text>
+<rect x="440" y="300" width="196" height="128" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="454" y="320" dominant-baseline="central" fill="#0C447C" font-size="15">7 兑</text>
+<text class="ts" x="622" y="320" text-anchor="end" dominant-baseline="central" fill="#0C447C" font-size="11">DUI</text>
+<text class="ts" x="454" y="344" dominant-baseline="central" fill="#0C447C" font-size="12">九天</text>
+<text class="th" x="454" y="370" dominant-baseline="central" fill="#854F0B" font-size="13">惊门</text>
+<text class="th" x="622" y="370" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">乙</text>
+<text class="th" x="454" y="398" dominant-baseline="central" fill="#085041" font-size="13">天柱</text>
+<text class="th" x="622" y="398" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">乙</text>
+<text class="ts" x="454" y="420" dominant-baseline="central" fill="#0C447C" font-size="11">金 酉</text>
+<rect x="40" y="432" width="196" height="128" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="th" x="54" y="452" dominant-baseline="central" fill="#633806" font-size="15">8 艮</text>
+<text class="ts" x="222" y="452" text-anchor="end" dominant-baseline="central" fill="#633806" font-size="11">GEN</text>
+<text class="ts" x="54" y="476" dominant-baseline="central" fill="#0C447C" font-size="12">白虎</text>
+<text class="th" x="54" y="502" dominant-baseline="central" fill="#854F0B" font-size="13">生门</text>
+<text class="th" x="222" y="502" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">丙</text>
+<text class="th" x="54" y="530" dominant-baseline="central" fill="#085041" font-size="13">天任</text>
+<text class="th" x="222" y="530" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">丙</text>
+<text class="ts" x="54" y="552" dominant-baseline="central" fill="#633806" font-size="11">土 丑寅</text>
+<rect x="240" y="432" width="196" height="128" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="254" y="452" dominant-baseline="central" fill="#0C447C" font-size="15">1 坎</text>
+<text class="ts" x="422" y="452" text-anchor="end" dominant-baseline="central" fill="#0C447C" font-size="11">KAN</text>
+<text class="ts" x="254" y="476" dominant-baseline="central" fill="#0C447C" font-size="12">玄武</text>
+<text class="th" x="254" y="502" dominant-baseline="central" fill="#854F0B" font-size="13">休门</text>
+<text class="th" x="422" y="502" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">癸</text>
+<text class="th" x="254" y="530" dominant-baseline="central" fill="#085041" font-size="13">天蓬</text>
+<text class="th" x="422" y="530" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">癸</text>
+<text class="ts" x="254" y="552" dominant-baseline="central" fill="#0C447C" font-size="11">水 子</text>
+<rect x="440" y="432" width="196" height="128" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text class="th" x="454" y="452" dominant-baseline="central" fill="#0C447C" font-size="15">6 乾</text>
+<text class="ts" x="622" y="452" text-anchor="end" dominant-baseline="central" fill="#0C447C" font-size="11">QIAN</text>
+<text class="ts" x="454" y="476" dominant-baseline="central" fill="#0C447C" font-size="12">九地</text>
+<text class="th" x="454" y="502" dominant-baseline="central" fill="#854F0B" font-size="13">开门</text>
+<text class="th" x="622" y="502" text-anchor="end" dominant-baseline="central" fill="#854F0B" font-size="13">戊</text>
+<text class="th" x="454" y="530" dominant-baseline="central" fill="#085041" font-size="13">天心</text>
+<text class="th" x="622" y="530" text-anchor="end" dominant-baseline="central" fill="#3C3489" font-size="13">戊</text>
+<text class="ts" x="454" y="552" dominant-baseline="central" fill="#0C447C" font-size="11">金 亥戌</text>
+<rect x="40" y="576" width="600" height="52" rx="12" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<rect x="60" y="594" width="10" height="10" rx="2" fill="#0C447C"/>
+<text class="ts" x="76" y="600" dominant-baseline="central" fill="#5F5E5A" font-size="12">蓝字=八神</text>
+<rect x="210" y="594" width="10" height="10" rx="2" fill="#854F0B"/>
+<text class="ts" x="226" y="600" dominant-baseline="central" fill="#5F5E5A" font-size="12">棕字=八门/天盘干</text>
+<rect x="360" y="594" width="10" height="10" rx="2" fill="#085041"/>
+<text class="ts" x="376" y="600" dominant-baseline="central" fill="#5F5E5A" font-size="12">绿字=九星</text>
+<rect x="510" y="594" width="10" height="10" rx="2" fill="#3C3489"/>
+<text class="ts" x="526" y="600" dominant-baseline="central" fill="#5F5E5A" font-size="12">紫字=地盘干</text>
+</svg>

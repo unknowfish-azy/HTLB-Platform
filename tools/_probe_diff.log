@@ -1,0 +1,577 @@
+=== file existence ===
+False htlb-console\src\pages\Qimin.tsx
+True htlb-console\src\pages\QiminBook.tsx
+True htlb-console\src\components\QiminAnim.tsx
+
+
+########## DIFF htlb-knowledge/src/main/java/com/htlb/knowledge/controller/HtlbEvidenceController.java ##########
+diff --git a/htlb-knowledge/src/main/java/com/htlb/knowledge/controller/HtlbEvidenceController.java b/htlb-knowledge/src/main/java/com/htlb/knowledge/controller/HtlbEvidenceController.java
+index da68c2c..da109a6 100644
+--- a/htlb-knowledge/src/main/java/com/htlb/knowledge/controller/HtlbEvidenceController.java
++++ b/htlb-knowledge/src/main/java/com/htlb/knowledge/controller/HtlbEvidenceController.java
+@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
+ import org.springframework.web.bind.annotation.RequestMapping;
+ import org.springframework.web.bind.annotation.RequestParam;
+ import org.springframework.web.bind.annotation.RestController;
+-import com.htlb.common.annotation.Anonymous;
+ import com.htlb.common.core.controller.BaseController;
+ import com.htlb.common.core.domain.AjaxResult;
+ import com.htlb.knowledge.domain.HtlbChangeEventView;
+@@ -28,7 +27,6 @@ import com.htlb.knowledge.service.IRadarService;
+  *
+  * @author htlb
+  */
+-@Anonymous
+ @RestController
+ @RequestMapping("/api/htlb")
+ public class HtlbEvidenceController extends BaseController
+@@ -50,6 +48,13 @@ public class HtlbEvidenceController extends BaseController
+         return success(list);
+     }
+ 
++    /** 按 URL 查询来源/引文核验状态（精确命中或同域汇总），供阵盘外环点亮 */
++    @GetMapping("/sources/verify")
++    public AjaxResult sourceVerify(@RequestParam String url)
++    {
++        return success(evidenceService.describeSourceVerify(url));
++    }
++
+     /** 来源登记列表（管理/调试用） */
+     @GetMapping("/sources")
+     public AjaxResult sources(@RequestParam(required = false) String status,
+@@ -74,6 +79,13 @@ public class HtlbEvidenceController extends BaseController
+         return success(evidenceService.listChanges(status, limit));
+     }
+ 
++    /** 变更事件的逐字差异：在新旧快照正文之间实时计算，只读不抓取 */
++    @GetMapping("/radar/changes/{id}/diff")
++    public AjaxResult changeDiff(@PathVariable Long id)
++    {
++        return success(radarService.snapshotDiff(id));
++    }
++
+     /** 手动检查到期来源（默认 3 个，最多 5 个） */
+     @PostMapping("/radar/check")
+     public AjaxResult check(HttpServletRequest request,
+
+
+
+########## DIFF htlb-knowledge/src/main/java/com/htlb/knowledge/service/IEvidenceService.java ##########
+diff --git a/htlb-knowledge/src/main/java/com/htlb/knowledge/service/IEvidenceService.java b/htlb-knowledge/src/main/java/com/htlb/knowledge/service/IEvidenceService.java
+index 5a746cc..9f05bf0 100644
+--- a/htlb-knowledge/src/main/java/com/htlb/knowledge/service/IEvidenceService.java
++++ b/htlb-knowledge/src/main/java/com/htlb/knowledge/service/IEvidenceService.java
+@@ -1,6 +1,7 @@
+ package com.htlb.knowledge.service;
+ 
+ import java.util.List;
++import java.util.Map;
+ import com.htlb.knowledge.domain.HtlbChangeEventView;
+ import com.htlb.knowledge.domain.HtlbEntrySourceView;
+ import com.htlb.knowledge.domain.HtlbSource;
+@@ -19,4 +20,10 @@ public interface IEvidenceService
+     List<HtlbChangeEventView> listChanges(String status, int limit);
+ 
+     void reviewChange(Long id, String status, String note, String reviewedBy);
++
++    /**
++     * 按 URL 查询来源/引文核验状态：精确命中返回来源卡 + 各核验状态数量；
++     * 未注册则退化为同域（host）汇总，供前端阵盘外环点亮。
++     */
++    Map<String, Object> describeSourceVerify(String url);
+ }
+
+
+
+########## DIFF htlb-knowledge/src/main/java/com/htlb/knowledge/service/impl/EvidenceServiceImpl.java ##########
+diff --git a/htlb-knowledge/src/main/java/com/htlb/knowledge/service/impl/EvidenceServiceImpl.java b/htlb-knowledge/src/main/java/com/htlb/knowledge/service/impl/EvidenceServiceImpl.java
+index cc75fcb..576853c 100644
+--- a/htlb-knowledge/src/main/java/com/htlb/knowledge/service/impl/EvidenceServiceImpl.java
++++ b/htlb-knowledge/src/main/java/com/htlb/knowledge/service/impl/EvidenceServiceImpl.java
+@@ -1,8 +1,13 @@
+ package com.htlb.knowledge.service.impl;
+ 
++import java.net.URI;
++import java.security.MessageDigest;
++import java.util.LinkedHashMap;
+ import java.util.List;
++import java.util.Map;
+ import org.springframework.beans.factory.annotation.Autowired;
+ import org.springframework.stereotype.Service;
++import org.springframework.util.StringUtils;
+ import com.htlb.knowledge.domain.HtlbChangeEventView;
+ import com.htlb.knowledge.domain.HtlbEntrySourceView;
+ import com.htlb.knowledge.domain.HtlbSource;
+@@ -48,4 +53,116 @@ public class EvidenceServiceImpl implements IEvidenceService
+         mapper.updateChangeStatus(id, status, note == null ? "" : note,
+                 reviewedBy == null ? "local" : reviewedBy);
+     }
++
++    @Override
++    public Map<String, Object> describeSourceVerify(String url)
++    {
++        if (!StringUtils.hasText(url))
++        {
++            throw new IllegalArgumentException("缺少 url 参数");
++        }
++        String clean = url.trim();
++        if (!clean.startsWith("http://") && !clean.startsWith("https://"))
++        {
++            throw new IllegalArgumentException("url 必须以 http(s):// 开头");
++        }
++
++        Map<String, Object> out = new LinkedHashMap<>();
++        out.put("url", clean);
++
++        HtlbSource source = mapper.selectSourceByUrlHash(sha256(clean));
++        if (source != null)
++        {
++            out.put("match", "source");
++            out.put("registered", true);
++            out.put("source", source);
++            out.put("verify", verifyMap(mapper.countVerifyBySource(source.getId())));
++            return out;
++        }
++
++        // 未精确登记：退化为同域汇总（如算账规则来源登记为 flk.npc.gov.cn 首页）
++        String domain = hostOf(clean);
++        if (!StringUtils.hasText(domain))
++        {
++            throw new IllegalArgumentException("无法解析 url 的域名");
++        }
++        out.put("match", "domain");
++        out.put("registered", false);
++        out.put("domain", domain);
++
++        Map<String, Object> domainOut = new LinkedHashMap<>();
++        int total = 0;
++        int active = 0;
++        int reachableSources = 0;
++        for (Map<String, Object> row : mapper.countStatusByDomain(domain))
++        {
++            String st = String.valueOf(row.get("status"));
++            long cnt = ((Number) row.get("cnt")).longValue();
++            total += cnt;
++            if ("active".equals(st))
++            {
++                active += cnt;
++                reachableSources += cnt;
++            }
++            domainOut.put(st, cnt);
++        }
++        domainOut.put("total", total);
++        domainOut.put("active", active);
++        out.put("domainSummary", domainOut);
++        out.put("sourceCount", total);
++        out.put("verify", verifyMap(mapper.countVerifyByDomain(domain)));
++        return out;
++    }
++
++    private static Map<String, Object> verifyMap(List<Map<String, Object>> rows)
++    {
++        Map<String, Object> m = new LinkedHashMap<>();
++        long total = 0;
++        for (Map<String, Object> row : rows)
++        {
++            String st = String.valueOf(row.get("status"));
++            long cnt = ((Number) row.get("cnt")).longValue();
++            m.put(st, cnt);
++            total += cnt;
++        }
++        m.putIfAbsent("verified", 0L);
++        m.putIfAbsent("reachable", 0L);
++        m.putIfAbsent("unverified", 0L);
++        m.putIfAbsent("disputed", 0L);
++        m.put("total", total);
++        return m;
++    }
++
++    private static String hostOf(String url)
++    {
++        try
++        {
++            URI uri = new URI(url);
++            String host = uri.getHost();
++            return host == null ? null : host.toLowerCase();
++        }
++        catch (Exception e)
++        {
++            return null;
++        }
++    }
++
++    private static String sha256(String text)
++    {
++        try
++        {
++            MessageDigest digest = MessageDigest.getInstance("SHA-256");
++            byte[] hash = digest.digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
++            StringBuilder sb = new StringBuilder(hash.length * 2);
++            for (byte b : hash)
++            {
++                sb.append(String.format("%02x", b));
++            }
++            return sb.toString();
++        }
++        catch (Exception e)
++        {
++            return "";
++        }
++    }
+ }
+
+
+
+########## DIFF htlb-knowledge/src/main/java/com/htlb/knowledge/mapper/HtlbEvidenceMapper.java ##########
+diff --git a/htlb-knowledge/src/main/java/com/htlb/knowledge/mapper/HtlbEvidenceMapper.java b/htlb-knowledge/src/main/java/com/htlb/knowledge/mapper/HtlbEvidenceMapper.java
+index c5fc8e8..6688b3c 100644
+--- a/htlb-knowledge/src/main/java/com/htlb/knowledge/mapper/HtlbEvidenceMapper.java
++++ b/htlb-knowledge/src/main/java/com/htlb/knowledge/mapper/HtlbEvidenceMapper.java
+@@ -26,6 +26,8 @@ public interface HtlbEvidenceMapper
+ 
+     HtlbSourceSnapshot selectLatestSnapshot(@Param("sourceId") Long sourceId);
+ 
++    HtlbSourceSnapshot selectSnapshotById(@Param("id") Long id);
++
+     int insertSnapshot(HtlbSourceSnapshot snapshot);
+ 
+     int updateSourceAfterCheck(@Param("id") Long id,
+@@ -46,8 +48,18 @@ public interface HtlbEvidenceMapper
+     List<HtlbChangeEventView> selectChangeEvents(@Param("status") String status,
+             @Param("limit") int limit);
+ 
++    HtlbChangeEventView selectChangeEventById(@Param("id") Long id);
++
+     int updateChangeStatus(@Param("id") Long id,
+             @Param("status") String status,
+             @Param("note") String note,
+             @Param("reviewedBy") String reviewedBy);
++
++    HtlbSource selectSourceByUrlHash(@Param("urlHash") String urlHash);
++
++    List<java.util.Map<String, Object>> countVerifyBySource(@Param("sourceId") Long sourceId);
++
++    List<java.util.Map<String, Object>> countStatusByDomain(@Param("domain") String domain);
++
++    List<java.util.Map<String, Object>> countVerifyByDomain(@Param("domain") String domain);
+ }
+
+
+
+########## DIFF htlb-knowledge/src/main/resources/mapper/knowledge/HtlbEvidenceMapper.xml ##########
+diff --git a/htlb-knowledge/src/main/resources/mapper/knowledge/HtlbEvidenceMapper.xml b/htlb-knowledge/src/main/resources/mapper/knowledge/HtlbEvidenceMapper.xml
+index 4650784..74666d6 100644
+--- a/htlb-knowledge/src/main/resources/mapper/knowledge/HtlbEvidenceMapper.xml
++++ b/htlb-knowledge/src/main/resources/mapper/knowledge/HtlbEvidenceMapper.xml
+@@ -59,6 +59,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         <result property="contentHash"  column="content_hash"/>
+         <result property="textLength"   column="text_length"/>
+         <result property="textExcerpt"  column="text_excerpt"/>
++        <result property="textBody"     column="text_body"/>
+         <result property="diffSummary"  column="diff_summary"/>
+         <result property="errorMsg"     column="error_msg"/>
+     </resultMap>
+@@ -142,11 +143,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         order by id desc limit 1
+     </select>
+ 
++    <select id="selectSnapshotById" resultMap="SnapshotResult">
++        select id, source_id, date_format(fetched_at, '%Y-%m-%d %H:%i') as fetched_at,
++               http_status, content_hash, text_length, text_excerpt, text_body, diff_summary, error_msg
++        from htlb_source_snapshot
++        where id = #{id}
++    </select>
++
+     <insert id="insertSnapshot" parameterType="HtlbSourceSnapshot" useGeneratedKeys="true" keyProperty="id">
+         insert into htlb_source_snapshot
+-            (source_id, http_status, content_hash, text_length, text_excerpt, diff_summary, error_msg)
++            (source_id, http_status, content_hash, text_length, text_excerpt, text_body, diff_summary, error_msg)
+         values
+-            (#{sourceId}, #{httpStatus}, #{contentHash}, #{textLength}, #{textExcerpt}, #{diffSummary}, #{errorMsg})
++            (#{sourceId}, #{httpStatus}, #{contentHash}, #{textLength}, #{textExcerpt}, #{textBody}, #{diffSummary}, #{errorMsg})
+     </insert>
+ 
+     <update id="updateSourceAfterCheck">
+@@ -202,6 +210,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         limit #{limit}
+     </select>
+ 
++    <select id="selectChangeEventById" resultMap="ChangeEventResult">
++        select c.id, c.source_id, c.old_snapshot_id, c.new_snapshot_id, c.severity, c.summary,
++               c.affected_entry_keys, c.status, c.note, c.reviewed_by,
++               date_format(c.reviewed_at, '%Y-%m-%d %H:%i') as reviewed_at,
++               date_format(c.created_at, '%Y-%m-%d %H:%i') as created_at,
++               s.url as source_url, s.title as source_title, s.publisher as source_publisher
++        from htlb_change_event c
++        join htlb_source s on s.id = c.source_id
++        where c.id = #{id}
++    </select>
++
+     <update id="updateChangeStatus">
+         update htlb_change_event
+         set status = #{status},
+@@ -211,4 +230,33 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+         where id = #{id}
+     </update>
+ 
++    <select id="selectSourceByUrlHash" resultMap="HtlbSourceResult">
++        select <include refid="sourceColumns"/>
++        from htlb_source
++        where url_hash = #{urlHash}
++        limit 1
++    </select>
++
++    <select id="countVerifyBySource" resultType="hashmap">
++        select verify_status as status, count(*) as cnt
++        from htlb_entry_source
++        where source_id = #{sourceId}
++        group by verify_status
++    </select>
++
++    <select id="countStatusByDomain" resultType="hashmap">
++        select s.status as status, count(distinct s.id) as cnt
++        from htlb_source s
++        where s.domain = #{domain}
++        group by s.status
++    </select>
++
++    <select id="countVerifyByDomain" resultType="hashmap">
++        select es.verify_status as status, count(*) as cnt
++        from htlb_entry_source es
++        join htlb_source s on s.id = es.source_id
++        where s.domain = #{domain}
++        group by es.verify_status
++    </select>
++
+ </mapper>
+
+
+
+########## DIFF htlb-console/src/main.tsx ##########
+diff --git a/htlb-console/src/main.tsx b/htlb-console/src/main.tsx
+index 72ceac6..61eb8e2 100644
+--- a/htlb-console/src/main.tsx
++++ b/htlb-console/src/main.tsx
+@@ -9,25 +9,46 @@ import DecisionDetail from './pages/DecisionDetail'
+ import Calculators from './pages/Calculators'
+ import Radar from './pages/Radar'
+ import Qimen from './pages/Qimen'
++import ChatPage from './pages/Chat'
++import QiminBook from './pages/QiminBook'
++import Personality from './pages/Personality'
++import Divination from './pages/Divination'
++import Zodiac from './pages/Zodiac'
+ import Placeholder from './pages/Placeholder'
++import Login from './pages/Login'
++import RequireAuth from './components/RequireAuth'
++import { ChatRoleProvider } from './context/ChatRoleContext'
++import { AuthProvider } from './context/AuthContext'
+ import './index.css'
+ 
+ createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+-    <BrowserRouter>
+-      <Routes>
+-        <Route element={<AppLayout />}>
+-          <Route path="/" element={<Home />} />
+-          <Route path="/entry/:key" element={<EntryDetail />} />
+-          <Route path="/decisions" element={<Decisions />} />
+-          <Route path="/decisions/:id" element={<DecisionDetail />} />
+-          <Route path="/calc" element={<Calculators />} />
+-          <Route path="/radar" element={<Radar />} />
+-          <Route path="/qimen" element={<Qimen />} />
+-          <Route path="/rag" element={<Placeholder title="RAG 检索" desc="面向证据条目的向量检索与问答模块，建设中。" />} />
+-          <Route path="*" element={<Home />} />
+-        </Route>
+-      </Routes>
+-    </BrowserRouter>
++    <ChatRoleProvider>
++      <AuthProvider>
++        <BrowserRouter>
++          <Routes>
++            <Route path="/login" element={<Login />} />
++            <Route element={<RequireAuth />}>
++              <Route element={<AppLayout />}>
++                <Route path="/" element={<Home />} />
++                <Route path="/entry/:key" element={<EntryDetail />} />
++                <Route path="/decisions" element={<Decisions />} />
++                <Route path="/decisions/:id" element={<DecisionDetail />} />
++                <Route path="/calc" element={<Calculators />} />
++                <Route path="/radar" element={<Radar />} />
++                <Route path="/qimen" element={<Qimen />} />
++                <Route path="/chat" element={<ChatPage />} />
++                <Route path="/book" element={<QiminBook />} />
++                <Route path="/rag" element={<Placeholder title="RAG 检索" desc="面向证据条目的向量检索与问答模块，建设中。" />} />
++                <Route path="/personality" element={<Personality />} />
++                <Route path="/divination" element={<Divination />} />
++                <Route path="/zodiac" element={<Zodiac />} />
++                <Route path="*" element={<Home />} />
++              </Route>
++            </Route>
++          </Routes>
++        </BrowserRouter>
++      </AuthProvider>
++    </ChatRoleProvider>
+   </StrictMode>,
+ )
+
+
+
+########## DIFF htlb-console/src/App.tsx ##########
+diff --git a/htlb-console/src/App.tsx b/htlb-console/src/App.tsx
+index 2a46f5a..8d41db0 100644
+--- a/htlb-console/src/App.tsx
++++ b/htlb-console/src/App.tsx
+@@ -8,7 +8,11 @@ import {
+   SidebarOpenIcon,
+   defaultBrand,
+ } from './components/ui/dashboard-sidebar'
++import { MessageDock } from './components/ui/message-dock'
++import { CHAT_ROLES, DOCK_CHARACTERS, useChatRole } from './context/ChatRoleContext'
++import { useAuth } from './context/AuthContext'
+ import AgentFab from './components/agent-fab'
++import HanYaoFuBg from './components/HanYaoFuBg'
+ 
+ // 路由 path → 侧栏导航 id（用于高亮与面包屑）
+ function routeToNavId(pathname: string): string {
+@@ -16,13 +20,20 @@ function routeToNavId(pathname: string): string {
+   if (pathname.startsWith('/calc')) return 'calculators'
+   if (pathname.startsWith('/radar')) return 'radar'
+   if (pathname.startsWith('/qimen')) return 'qimen'
++  if (pathname.startsWith('/chat')) return 'chat'
++  if (pathname.startsWith('/book')) return 'book'
+   if (pathname.startsWith('/rag')) return 'rag'
++  if (pathname.startsWith('/personality')) return 'personality'
++  if (pathname.startsWith('/divination')) return 'divination'
++  if (pathname.startsWith('/zodiac')) return 'zodiac'
+   return 'home'
+ }
+ 
+ export default function AppLayout() {
+   const location = useLocation()
+   const navigate = useNavigate()
++  const { setRole, setPending } = useChatRole()
++  const { logout } = useAuth()
+   const [isOpen, setIsOpen] = useState(true)
+   const [paletteOpen, setPaletteOpen] = useState(false)
+ 
+@@ -37,7 +48,12 @@ export default function AppLayout() {
+       calculators: '/calc',
+       radar: '/radar',
+       qimen: '/qimen',
++      chat: '/chat',
++      book: '/book',
+       rag: '/rag',
++      personality: '/personality',
++      divination: '/divination',
++      zodiac: '/zodiac',
+     }
+     if (map[id]) {
+       navigate(map[id])
+@@ -48,9 +64,10 @@ export default function AppLayout() {
+       return
+     }
+     if (id === 'logout') {
+-      // 当前为匿名本地标识，退出即清标识
++      // 清 Shiro 登录态回登录页；htlb_anon_id 是数据隔离标识，一并重置
++      logout()
+       localStorage.removeItem('htlb_anon_id')
+-      navigate('/')
++      navigate('/login')
+     }
+   }
+ 
+@@ -81,7 +98,7 @@ export default function AppLayout() {
+       </div>
+ 
+       <div className="flex-1 flex flex-col min-w-0">
+-        <header className="h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
++        <header className="relative h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
+           <div className="flex items-center gap-3">
+             <button
+               onClick={() => setIsOpen(!isOpen)}
+@@ -101,6 +118,29 @@ export default function AppLayout() {
+             </div>
+           </div>
+ 
++          {/* 头部聊天角色切换 dock：绝对定位居中，不参与 flex 布局 */}
++          <div className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 scale-[0.9]">
++            <div className="pointer-events-auto">
++              <MessageDock
++                characters={DOCK_CHARACTERS}
++                position="inline"
++                expandedWidth={440}
++                theme="light"
++                placeholder={(name) => `对 ${name} 说…`}
++                onCharacterSelect={(c) => {
++                  const r = CHAT_ROLES.find((x) => x.name === c.name)
++                  if (r) setRole(r)
++                }}
++                onMessageSend={(text, c) => {
++                  const r = CHAT_ROLES.find((x) => x.name === c.name)
++                  if (r) setRole(r)
++                  setPending(text)
++                  navigate('/chat')
++                }}
++              />
++            </div>
++          </div>
++
+           <div className="flex items-center gap-3">
+             <button
+               onClick={() => setPaletteOpen(true)}
+@@ -118,6 +158,7 @@ export default function AppLayout() {
+         </header>
+ 
+         <main className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
++          <HanYaoFuBg />
+           <Outlet />
+         </main>
+       </div>
+
+
+
+########## DIFF htlb-console/src/components/ui/dashboard-sidebar.tsx ##########
+diff --git a/htlb-console/src/components/ui/dashboard-sidebar.tsx b/htlb-console/src/components/ui/dashboard-sidebar.tsx
+index 1010558..77396fc 100644
+--- a/htlb-console/src/components/ui/dashboard-sidebar.tsx
++++ b/htlb-console/src/components/ui/dashboard-sidebar.tsx
+@@ -4,8 +4,13 @@ import {
+   ClipboardList,
+   Calculator,
+   Radar,
++  BookOpen,
+   Compass,
+   Database,
++  MessagesSquare,
++  Brain,
++  Sparkles,
++  Star,
+   Settings,
+   LogOut,
+   ChevronDown,
+@@ -43,6 +48,14 @@ export const htlbNavGroups: NavGroupData[] = [
+       { id: 'home', title: '首页检索', icon: Search, shortcut: '⌘K' },
+     ],
+   },
++  {
++    heading: '玄学娱乐',
++    items: [
++      { id: 'personality', title: '人格测试', icon: Brain },
++      { id: 'divination', title: '算卦', icon: Sparkles },
++      { id: 'zodiac', title: '星座', icon: Star },
++    ],
++  },
+   {
+     heading: '决策工具',
+     items: [
+@@ -54,6 +67,8 @@ export const htlbNavGroups: NavGroupData[] = [
+   {
+     heading: '知识库',
+     items: [
++      { id: 'book', title: '齐民要术', icon: BookOpen },
++      { id: 'chat', title: '智能对话', icon: MessagesSquare },
+       { id: 'qimen', title: '奇门排盘', icon: Compass },
+       { id: 'rag', title: 'RAG 检索', icon: Database },
+     ],
+

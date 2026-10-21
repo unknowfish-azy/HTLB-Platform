@@ -1,0 +1,3 @@
+﻿Installing collected packages: wrapt, mypy-extensions, marshmallow, typing-inspect, deprecated, dataclasses-json, pygltflib
+
+Successfully installed dataclasses-json-0.6.7 deprecated-3.0.0 marshmallow-3.26.2 mypy-extensions-1.1.0 pygltflib-1.16.5 typing-inspect-0.9.0 wrapt-2.5.1

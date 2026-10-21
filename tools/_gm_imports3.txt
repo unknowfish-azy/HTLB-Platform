@@ -1,0 +1,50 @@
+pkg: /Game/DunDun/Girl_Res/Animation/shuohua01_Anim? flags=0x80002200
+names=32@263 imports=11@1227 exports=1@1579
+name table ends at 1227 (importoff=1227) -> OK
+
+=== IMPORT TABLE (11 entries, stride=32) ===
+[  0] CP=/Script/Engine?            CN=AnimBoneCompressionSettings? Outer=-5    Obj=ACLAnimBoneCompressionSettings?    (+24)=0 (+28)=0
+[  1] CP=/Script/Engine?            CN=AnimCurveCompressionSettings? Outer=-6    Obj=DefaultAnimCurveCompressionSettings? (+24)=0 (+28)=0
+[  2] CP=/Script/Engine?            CN=AnimSequence?              Outer=-9    Obj=Default__AnimSequence?             (+24)=0 (+28)=0
+[  3] CP=/Script/CoreUObject?       CN=Class?                     Outer=-9    Obj=AnimSequence?                      (+24)=0 (+28)=0
+[  4] CP=/Script/CoreUObject?       CN=Package?                   Outer=0     Obj=/ACLPlugin/ACLAnimBoneCompressionSettings? (+24)=0 (+28)=0
+[  5] CP=/Script/CoreUObject?       CN=Package?                   Outer=0     Obj=/Engine/Animation/DefaultAnimCurveCompressionSettings? (+24)=0 (+28)=0
+[  6] CP=/Script/CoreUObject?       CN=Package?                   Outer=0     Obj=/Engine/Animation/DefaultVariableFrameStrippingSettings? (+24)=0 (+28)=0
+[  7] CP=/Script/CoreUObject?       CN=Package?                   Outer=0     Obj=/Game/DunDun/Girl_Res/123_Skeleton? (+24)=0 (+28)=0
+[  8] CP=/Script/CoreUObject?       CN=Package?                   Outer=0     Obj=/Script/Engine?                    (+24)=0 (+28)=0
+[  9] CP=/Script/Engine?            CN=Skeleton?                  Outer=-8    Obj=123_Skeleton?                      (+24)=0 (+28)=0
+[ 10] CP=/Script/Engine?            CN=VariableFrameStrippingSettings? Outer=-7    Obj=DefaultVariableFrameStrippingSettings? (+24)=0 (+28)=0
+
+=== NAMES ===
+    0  blink_L?
+    1  blink_R?
+    2  brow_innerlower_L?
+    3  brow_innerlower_R?
+    4  brow_lower_L?
+    5  brow_lower_R?
+    6  lip_up_M?
+    7  mouth_narrow_L?
+    8  mouth_narrow_R?
+    9  mouth_raiser_L?
+   10  mouth_raiser_R?
+   11  mouth_wide_M?
+   12  /ACLPlugin/ACLAnimBoneCompressionSettings?
+   13  /Engine/Animation/DefaultAnimCurveCompressionSettings?
+   14  /Engine/Animation/DefaultVariableFrameStrippingSettings?
+   15  /Game/DunDun/Girl_Res/123_Skeleton?
+   16  /Game/DunDun/Girl_Res/Animation/shuohua01_Anim?
+   17  /Script/CoreUObject?
+   18  /Script/Engine?
+   19  123_Skeleton?
+   20  ACLAnimBoneCompressionSettings?
+   21  AnimBoneCompressionSettings?
+   22  AnimCurveCompressionSettings?
+   23  AnimSequence?
+   24  Class?
+   25  Default__AnimSequence?
+   26  DefaultAnimCurveCompressionSettings?
+   27  DefaultVariableFrameStrippingSettings?
+   28  Package?
+   29  shuohua01_Anim?
+   30  Skeleton?
+   31  VariableFrameStrippingSettings?

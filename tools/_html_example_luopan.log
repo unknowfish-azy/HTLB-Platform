@@ -1,0 +1,36 @@
+[1] 拉取文件树 ...
+  仓库文件总数: 710
+  顶层目录: {'植物大战僵尸': 350, '跑酷小游戏': 20, '飞机大战': 19, '3D翻转魔方': 18, '表白': 16, '爱心表白': 15, '王校长': 15, '几何旋转特效': 14, '飞翔的鸟': 13, '3d特效': 12, '3d自转相册': 12, '动态相册': 12, '女朋友照片墙': 12, '女朋友相册': 12, '飞机大战2': 12, '3D旋转相册': 11, '允儿照片墙': 11, '表白利器': 10, '吹泡泡': 9, '碎片轮播': 9, '自传相册': 9, '表白电子相册': 9, '翻书特效': 8, '粒子矩阵特效': 7, '爱心飘落': 6}
+
+[2] 罗盘相关文件 3 个:
+    抖音罗盘/css/demo.css
+    抖音罗盘/index.html
+    抖音罗盘/js/demo.js
+
+[3] 实际下载 3 个文件 -> E:\Projects\Html-Example
+   ✓ 抖音罗盘/css/demo.css  (296 B)
+   ✓ 抖音罗盘/index.html  (322 B)
+   ✗ 抖音罗盘/js/demo.js  Remote end closed connection without response
+
+[DONE] 成功 2 / 失败 1
+
+======================================================================
+[4] 罗盘主文件预览
+
+----- 抖音罗盘/css/demo.css (296 chars) -----
+*{margin:0;padding:0}html,body{width:100%;height:100%;background-color:black;overflow:hidden}#clock{position:relative;width:100%;height:100%;background:black}.label{display:inline-block;color:#4d4d4d;text-align:center;padding:0 5px;font-size:16px;transition:left 1s,top 1s;transform-origin:0% 0%}
+
+----- 抖音罗盘/index.html (320 chars) -----
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<div id="clock"></div>
+<script src="js/demo.js"></script>
+</body>
+</html>

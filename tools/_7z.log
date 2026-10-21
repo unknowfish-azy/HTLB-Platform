@@ -1,0 +1,2 @@
+archivers: ['E:/Tools\\7-Zip\\7za.exe', 'E:/Tools\\7-Zip\\arm64\\7za.exe', 'E:/Tools\\7-Zip\\x64\\7za.exe']
+E:/Tools: ['7-Zip', '7zr.exe', 'Ghidra', 'gInk', 'hashcat', 'HashcatGUI', 'john', 'Johnny', 'OpenBoard', 'ProcessExplorer', 'uv', 'Wireshark', 'WorkBuddy-Skills', 'x64dbg', 'ZoomIt']

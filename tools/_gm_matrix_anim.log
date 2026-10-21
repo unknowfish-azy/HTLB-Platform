@@ -1,0 +1,72 @@
+==============================================================================
+MAPPING: FindingFrankie_UE54.usmap  MODE: probe  FILTER: Animation
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named daijidonghua_Anim correctly
+        [0] ParserException: Could not read AnimSequence named daijidonghua_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 79. Can't proceed with serialization (Serialized 0 properties until now)
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named dazhaohu_Anim correctly
+        [0] ParserException: Could not read AnimSequence named dazhaohu_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 79. Can't proceed with serialization (Serialized 0 properties until now)
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named shuohua01_Anim correctly
+        [0] ParserException: Could not read AnimSequence named shuohua01_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 79. Can't proceed with serialization (Serialized 0 properties until now)
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named shuohua02_Anim correctly
+        [0] ParserException: Could not read AnimSequence named shuohua02_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 79. Can't proceed with serialization (Serialized 0 properties until now)
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named shuohua03_Anim correctly
+        [0] ParserException: Could not read AnimSequence named shuohua03_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 43. Can't proceed with serialization (Serialized 0 properties until now)
+        RESOLVE FAIL: ParserException: Could not read AnimSequence named shuohua04_Anim correctly
+        [0] ParserException: Could not read AnimSequence named shuohua04_Anim correctly
+        [1] ParserException: Failed to read FPropertyTagType StructProperty<FrameRate> TargetFrameRate
+        [2] ParserException: FrameRate: Unknown property with value 79. Can't proceed with serialization (Serialized 0 properties until now)
+
+==============================================================================
+MAPPING: DeconstructionSim_UE53.usmap  MODE: probe  FILTER: Animation
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+
+==============================================================================
+MAPPING: DarkAndDarker_UE55.usmap  MODE: probe  FILTER: Animation
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+
+==============================================================================
+MAPPING: ArkSurvivalAscended_UE55.usmap  MODE: probe  FILTER: Animation
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+        runtime type: UAnimSequence
+        Skeleton                     = Skeleton'/Game/DunDun/Girl_Res/123_Skeleton.123_Skeleton'
+

@@ -1,0 +1,88 @@
+== GMTalker asset exporter (CUE4Parse) ==
+== version probe ==
+  GAME_UE5_6: FAIL VersionException: Read size is smaller than zero.
+  GAME_UE5_5: FAIL MappingException: Package has unversioned properties but mapping file is missing, can't serialize
+  GAME_UE5_4: FAIL MappingException: Package has unversioned properties but mapping file is missing, can't serialize
+  GAME_UE5_3: FAIL MappingException: Package has unversioned properties but mapping file is missing, can't serialize
+detected game version: GAME_UE5_6
+files mounted: 68
+  Content/DunDun/Girl_Res/123_PhysicsAsset.uasset
+  Content/DunDun/Girl_Res/123_PhysicsAsset.uexp
+  Content/DunDun/Girl_Res/123_Skeleton.uasset
+  Content/DunDun/Girl_Res/123_Skeleton.uexp
+  Content/DunDun/Girl_Res/123.uasset
+  Content/DunDun/Girl_Res/123.uexp
+  Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.uexp
+  Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.uexp
+  Content/DunDun/Girl_Res/Animation/shuohua01_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/shuohua01_Anim.uexp
+  Content/DunDun/Girl_Res/Animation/shuohua02_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/shuohua02_Anim.uexp
+  Content/DunDun/Girl_Res/Animation/shuohua03_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/shuohua03_Anim.uexp
+  Content/DunDun/Girl_Res/Animation/shuohua04_Anim.uasset
+  Content/DunDun/Girl_Res/Animation/shuohua04_Anim.uexp
+  Content/DunDun/Girl_Res/body_002.uasset
+  Content/DunDun/Girl_Res/body_002.uexp
+  Content/DunDun/Girl_Res/BP/BP_DunDun.uasset
+  Content/DunDun/Girl_Res/BP/BP_DunDun.uexp
+  Content/DunDun/Girl_Res/BP/Girl_new1130_Skeleton_ABP.uasset
+  Content/DunDun/Girl_Res/BP/Girl_new1130_Skeleton_ABP.uexp
+  Content/DunDun/Girl_Res/dundun_body_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/dundun_body_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/dundun_body_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/dundun_eye_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/dundun_eye_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/dundun_eye_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/dundun_hair_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/dundun_hair_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/dundun_hair_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/dundun_head_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/dundun_head_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/dundun_head_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/eye_002.uasset
+  Content/DunDun/Girl_Res/eye_002.uexp
+  Content/DunDun/Girl_Res/hair_002.uasset
+  Content/DunDun/Girl_Res/hair_002.uexp
+  Content/DunDun/Girl_Res/head_002.uasset
+  Content/DunDun/Girl_Res/head_002.uexp
+  Content/DunDun/Girl_Res/Model/DunDun_PhysicsAsset.uasset
+  Content/DunDun/Girl_Res/Model/DunDun_PhysicsAsset.uexp
+  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh_Skeleton.uasset
+  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh_Skeleton.uexp
+  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.uasset
+  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.uexp
+  Content/DunDun/Girl_Res/Model/Mats/body.uasset
+  Content/DunDun/Girl_Res/Model/Mats/body.uexp
+  Content/DunDun/Girl_Res/Model/Mats/dundun_body_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/Model/Mats/dundun_body_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/Model/Mats/dundun_body_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/Model/Mats/dundun_eye_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/Model/Mats/dundun_eye_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/Model/Mats/dundun_eye_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/Model/Mats/dundun_hair_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/Model/Mats/dundun_hair_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/Model/Mats/dundun_hair_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/Model/Mats/dundun_head_BaseColor_1001.uasset
+  Content/DunDun/Girl_Res/Model/Mats/dundun_head_BaseColor_1001.ubulk
+  Content/DunDun/Girl_Res/Model/Mats/dundun_head_BaseColor_1001.uexp
+  Content/DunDun/Girl_Res/Model/Mats/eye.uasset
+  Content/DunDun/Girl_Res/Model/Mats/eye.uexp
+  Content/DunDun/Girl_Res/Model/Mats/hair.uasset
+  Content/DunDun/Girl_Res/Model/Mats/hair.uexp
+  Content/DunDun/Girl_Res/Model/Mats/head.uasset
+  Content/DunDun/Girl_Res/Model/Mats/head.uexp
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/shuohua01_Anim
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/shuohua02_Anim
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/shuohua03_Anim
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/shuohua04_Anim
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/dazhaohu_Anim
+LOAD FAIL anim: Content/DunDun/Girl_Res/Animation/daijidonghua_Anim
+queued: meshes=0 anims=0 skeletons=0
+NOTHING TO EXPORT
+--- debug load ---
+LoadPackage('Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh') EX: VersionException: Read size is smaller than zero.
+FByteArchive Info: Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.uasset | Pos:52 Length:30247 (0.2% done)
+LoadPackage('DunDun/Girl_Res/Model/DunDun_SkeletonMesh') EX: KeyNotFoundException: There is no game file with the path "DunDun/Girl_Res/Model/DunDun_SkeletonMesh"

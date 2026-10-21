@@ -1,0 +1,7 @@
+Detected game root E:/Projects/GMTalker/model/paks (no recurse)
+Pak E:/Projects/GMTalker/model/paks/DunDun-Windows.pak: 1539 files, version 11
+Warning: utok has version 5
+******** E:/Projects/GMTalker/model/paks/DunDun-Windows.pak ********
+*** ERROR: Missing LoaderGlobalNameHashes chunk
+FIOStoreFileSystem::LoadGlobalContainer <- TokArchive <- RegisterGameFile: E:/Projects/GMTalker/model/paks/DunDun-Windows.pak <- ScanGameDirectory <- appSetRootDirectory: dir=E:/Projects/GMTalker/model/paks <- appSetRootDirectory2: E:/Projects/GMTalker/model/paks/DunDun-Windows.pak <- Main: umodel_build=1590
+

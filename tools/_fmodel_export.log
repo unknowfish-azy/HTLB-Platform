@@ -1,0 +1,1321 @@
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Version 4.4.4.0 (7c86ee47ec2722152b735b7cb788686f6ea3e91a)
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Windows 11 ¼ÒÍ¥°æ ÖÐÎÄ°æ (64-bit)
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: .NET 10.0.13
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Culture zh-CN
+2026-10-20 20:50:58 [WRN] FModel.ViewModels.ApiEndpoints.FModelApiEndpoint.CheckForUpdateEvent: A new update is available! Version 4.4.4.0 (05cfbdd1648afe2928109b70ab63880a4bc8f7b4)
+2026-10-20 20:51:00 [INF] FModel.ViewModels.ApiEndpoints.DynamicApiEndpoint+<GetRequestBody>d__5.MoveNext: [Get] [null(0)] 'null'
+2026-10-20 20:51:02 [INF] CUE4Parse.Compression.ZlibHelper+<DownloadDllAsync>d__16.MoveNext: Successfully downloaded Zlib-ng dll at E:\Tools\FModel\Output\.data\zlib-ng2.dll
+2026-10-20 20:51:28 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetAuthAsync>d__7.MoveNext: [Post] [OK(200)] 'https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token'
+2026-10-20 20:51:28 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetManifestAsync>d__4.MoveNext: [Get] [OK(200)] 'https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/public/assets/v2/platform/Windows/namespace/fn/catalogItem/4fe75bbc5a674f4f9b356b5c90567da5/app/Fortnite/label/Live'
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:27 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:31 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:33 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:35 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:36 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:37 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:39 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:40 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:42 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:43 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:44 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:45 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:46 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:46 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:47 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:48 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:48 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:50 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:51 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:51 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:52 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:53 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor(FArchive Ar, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.UE4.IO.IoStoreReader..ctor(FArchive tocStream, Func`2 openContainerStreamFunc, EIoStoreTocReadOptions readOptions)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:52:53 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpClient.Timeout of 50 seconds elapsing.
+ ---> System.TimeoutException: The operation was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: The operation was canceled.
+   at System.Net.Http.Http2Connection.Http2Stream.<>c.<WaitForDataAsync>b__88_0(Object s, CancellationToken cancellationToken)
+   at System.Threading.CancellationTokenSource.ExecuteCallbackHandlers(Boolean throwOnFirstException)
+   at System.Threading.TimerQueue.FireNextTimers()
+   at System.Threading.ThreadPoolWorkQueue.Dispatch()
+   at System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()
+   at System.Threading.Thread.StartCallback()
+--- End of stack trace from previous location ---
+   at System.Net.Http.Http2Connection.Http2Stream.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)
+   at System.Net.Http.Http2Connection.Http2Stream.ReadResponseHeadersAsync(CancellationToken cancellationToken)
+   at System.Net.Http.Http2Connection.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenSource pendingRequestsCts)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:00 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk80-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:01 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk90-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:01 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk40-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:01 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk85-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:01 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk80-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:01 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk85-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:02 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk35-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:02 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk40ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:02 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk29ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:02 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk30ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:02 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1008-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:02 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk20ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:02 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk80ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk90ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk60ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk50ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk50-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1037-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1010-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1019-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk13ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk20ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk80ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk80ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk90ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1033-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1039-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1035-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk50ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk80ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1036-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1025-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1024-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk50ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk60ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk13ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk40ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk35ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1021-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1038-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1026-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk20-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk20ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk29ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk29-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:03 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk90ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:03 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk60-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk32-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk35ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1015-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk32ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1018-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk50ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk30-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk40ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '«þ48OJ?JŸÙØ«?8OJ?JŸÙØ­r2pÒh9' in FortniteGame/Content/Paks/pakchunk1027-WindowsClient.utoc
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1027-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1028-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk11ondemand-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1017-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk32ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk32ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk35ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk20ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk30ondemand-epic-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1029-WindowsClient.pak has an unknown format
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:09 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk20-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:26 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk29-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:28 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk90ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:29 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk60ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:31 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk35ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:41 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk30ondemand-epic-WindowsClient.utoc" has unsupported version 10

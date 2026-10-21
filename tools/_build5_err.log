@@ -1,0 +1,18 @@
+lines: 14
+error lines: 7
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(68,70): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(73,66): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(113,58): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(68,70): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(73,66): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(113,58): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+    3 个错误
+--- tail ---
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(113,58): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+生成失败。
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(68,70): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(73,66): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4parse
+E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\Program.cs(113,58): error CS1061: “UObject”未包含“ObjectPath”的定义，并且找不到可接受第一个“UObject”类型参数的可访问扩展方法“ObjectPath”(是否缺少 using 指令或程序集引用?) [E:\Projects\HTLB-Platform\tools\dl\cue4pars
+    0 个警告
+    3 个错误
+已用时间 00:00:04.68

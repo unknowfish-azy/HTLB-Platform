@@ -1,0 +1,112 @@
+total lines: 21810
+2025-09-28 15:01:16 D....            0            0  DunDun\Saved
+2025-09-25 11:24:27 D....            0            0  DunDun\Source
+2025-09-25 11:24:29 D....            0            0  DunDun\Windows
+2025-09-25 16:12:13 D....            0            0  DunDun
+------------------- ----- ------------ ------------  ------------------------
+2025-09-28 15:01:16        23679952277   6245063584  19377 files, 2409 folders
+---- dirs (top-level structure) ----
+DunDun\Intermediate\Android\arm64\gradle\app\build\intermediates\javac\release\classes\com\google\android\vending\expansion\downloader\impl
+DunDun\Plugins\SocketIOClient\Source\ThirdParty\asio\asio\include\asio\generic\detail\impl
+DunDun\Saved\Cooked\Windows\Engine\Plugins\Interchange\Runtime\Content\gltf\MaterialBodies
+DunDun\Saved\Temp\Android\Engine\Plugins\Developer\Concert\ConcertSync\ConcertSyncCore\Config
+DunDun\Plugins\BlueprintWebSocket\Intermediate\Build\Android\a\UnrealGame\Development\BlueprintWebSocket
+DunDun\Plugins\LowEntryHttpRequest\Intermediate\Build\Android\a\UnrealGame\Development\LowEntryHttpRequest
+DunDun\Plugins\OVRLipSync\Intermediate\Build\Android\a\UnrealGame\Development\OVRLipSync
+DunDun\Plugins\RuntimeAudioImporter\Intermediate\Build\Android\a\UnrealGame\Development\RuntimeAudioImporter
+DunDun\Plugins\SimpleUDPTCPSocketClient\Intermediate\Build\Android\a\UnrealGame\Development\SocketClient
+DunDun\Plugins\UEHttpGPT-832b4f318fffde6519ec197d969b47879f2a2bcb\Intermediate\Build\Android\a\UnrealGame\Development\HttpGPTChatModule
+DunDun\Saved\StagedBuilds\Windows\DunDun\Plugins\OVRLipSync\ThirdParty\Lib\Win64
+DunDun\Windows\DunDun_Girl_UI\DunDun\Plugins\OVRLipSync\ThirdParty\Lib\Win64
+DunDun\Windows\DunDun_UI\DunDun\Plugins\OVRLipSync\ThirdParty\Lib\Win64
+DunDun\Intermediate\Build\Android\a\GML3\Shipping\Core
+DunDun\Windows\DunDun\Plugins\OVRLipSync\ThirdParty\Lib\Win64
+DunDun\Windows\Engine\Binaries\ThirdParty\MsQuic\v220\win64
+DunDun\Windows\GML4\Plugins\OVRLipSync\ThirdParty\Lib\Win64
+DunDun\.vs\DunDun\v17\ipch\AutoPCH\121b11e3b32fb6b
+DunDun\Build\Android\src\com\epicgames\unreal
+DunDun\Content\DunDun\Girl_Res\Model\Mats
+DunDun\Binaries\Android\DunDun_Symbols_v1\DunDunarm64
+DunDun\Content\Developers\Administrator\Collections
+DunDun\Saved\Config\CrashReportClient\UECC-Windows-0F1B487E4267BD0147CA0489F4E46D5D
+DunDun\Saved\Shaders\GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID\ShaderDebug-DunDun-GLSL_ES3_1_ANDROID-OPENGL_ES3_1_ANDROID
+DunDun\.vs\GML4\DesignTimeBuild
+DunDun\Binaries\Win64\D3D12
+DunDun\Build\Android_ASTC\FileOpenOrder
+DunDun\Build\Windows\FileOpenOrder
+DunDun\Intermediate\Config\CoalescedSourceConfigs
+DunDun\Intermediate\ShaderAutogen\PCD3D_SM5
+DunDun\Intermediate\Staging\Android
+DunDun\Intermediate\UAT\Android_ASTC
+DunDun\Samples\PixelStreaming\WebServers
+DunDun\.vs\ProjectEvaluation
+DunDun\Config\Android
+DunDun\Config\IOS
+DunDun\Config\Layouts
+DunDun\Config\Linux
+DunDun\Config\LinuxArm64
+DunDun\Content\Collections
+DunDun\Content\Public
+DunDun\DerivedDataCache\VT
+DunDun\Intermediate\ReimportCache
+DunDun\Saved\Autosaves
+DunDun\Saved\Collections
+DunDun\Saved\Logs
+DunDun\Saved\MaterialStats
+DunDun\Saved\MaterialStatsDebug
+DunDun\Saved\SourceControl
+DunDun\Source\GML3
+DunDun\.vs
+DunDun\Binaries
+DunDun\Build
+DunDun\Config
+DunDun\Content
+DunDun\DerivedDataCache
+DunDun\Intermediate
+DunDun\Plugins
+DunDun\Samples
+DunDun\Saved
+DunDun\Source
+DunDun\Windows
+DunDun
+---- big files ----
+1628.5 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.RTTI.Exceptions.Cpp20.h.pch
+1624.2 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.Cpp20.h.pch
+1595.4 MB DunDun\Intermediate\Build\Win64\x64\GML3\Shipping\Engine\SharedPCH.Engine.Cpp17.h.pch
+973.3 MB DunDun\.vs\DunDun\v17\Browse.VC.db
+826.8 MB DunDun\.vs\DunDun\CopilotIndices\17.14.1091.29919\CodeChunks.db
+806.6 MB DunDun\.vs\DunDun\v17\ipch\361d6e8f2f853a3f.ipch
+763.8 MB DunDun\.vs\DunDun\v17\ipch\87d271d80220f2ef.ipch
+554.1 MB DunDun\Binaries\Android\GML3-arm64.so
+358.4 MB DunDun\.vs\DunDun\CopilotIndices\17.14.1091.29919\SemanticSymbols.db
+351.1 MB DunDun\Windows\DunDun_UI.rar
+350.9 MB DunDun\Windows\DunDun_Girl_UE.rar
+330.4 MB DunDun\Windows\DunDun\Binaries\Win64\GML3.pdb
+330.2 MB DunDun\Windows\DunDun_UI\DunDun\Binaries\Win64\GML3.pdb
+330.0 MB DunDun\Windows\GML4\Binaries\Win64\GML3.pdb
+330.0 MB DunDun\Windows\DunDun_Girl_UI\DunDun\Binaries\Win64\GML3.pdb
+327.2 MB DunDun\Binaries\Win64\GML3.pdb
+271.2 MB DunDun\Intermediate\Android\arm64\jni\arm64-v8a\libUnreal.so
+271.2 MB DunDun\Intermediate\Android\arm64\gradle\app\src\main\jniLibs\arm64-v8a\libUnreal.so
+271.2 MB DunDun\Intermediate\Android\arm64\gradle\app\build\intermediates\merged_native_libs\release\out\lib\arm64-v8a\libUnreal.so
+271.2 MB DunDun\Intermediate\Android\arm64\gradle\app\build\intermediates\merged_jni_libs\release\out\arm64-v8a\libUnreal.so
+271.2 MB DunDun\Binaries\Android\GML3-Android-Shipping-arm64.so
+271.2 MB DunDun\Binaries\Android\DunDun_Symbols_v1\DunDunarm64\libUnreal.so
+259.9 MB DunDun\Windows\GML4\Binaries\Win64\GML3.exe
+259.9 MB DunDun\Windows\DunDun_UI\DunDun\Binaries\Win64\GML3.exe
+259.9 MB DunDun\Windows\DunDun_Girl_UI\DunDun\Binaries\Win64\GML3.exe
+259.9 MB DunDun\Windows\DunDun\Binaries\Win64\GML3.exe
+259.7 MB DunDun\Binaries\Win64\GML3.exe
+240.3 MB DunDun\Intermediate\Build\Android\a\GML3\Shipping\Engine\SharedPCH.Engine.Cpp17.h.gch
+240.0 MB DunDun\Intermediate\Build\Android\a\GML3\Shipping\Engine\SharedPCH.Engine.RTTI.Exceptions.Cpp20.h.gch
+199.7 MB DunDun\Binaries\Win64\GML3-Win64-Shipping.pdb
+195.2 MB DunDun\Intermediate\Android\arm64\gradle\app\build\intermediates\native_symbol_tables\release\out\arm64-v8a\libUnreal.so.sym
+153.4 MB DunDun\Intermediate\Build\Android\a\GML3\Shipping\Engine\SharedPCH.Engine.Cpp20.h.gch
+132.5 MB DunDun\Binaries\Android\GML3-arm64.apk
+123.1 MB DunDun\.vs\GML4\v17\Solution.VC.db
+118.4 MB DunDun\Windows\DunDun_Girl_UI\DunDun\Content\Paks\DunDun-Windows.ucas
+118.4 MB DunDun\Windows\DunDun_UI\DunDun\Content\Paks\DunDun-Windows.ucas
+116.8 MB DunDun\Windows\DunDun\Content\Paks\DunDun-Windows.ucas
+115.7 MB DunDun\.vs\GML4\v17\Browse.VC.db
+114.9 MB DunDun\Binaries\Android\main.1.com.YourCompany.DunDun.obb
+113.3 MB DunDun\Saved\StagedBuilds\Windows\DunDun\Binaries\Win64\GML3-Win64-Shipping.exe

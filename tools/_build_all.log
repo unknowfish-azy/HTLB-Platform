@@ -1,0 +1,199 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] htlb                                                               [pom]
+[INFO] htlb-common                                                        [jar]
+[INFO] htlb-system                                                        [jar]
+[INFO] htlb-framework                                                     [jar]
+[INFO] htlb-quartz                                                        [jar]
+[INFO] htlb-generator                                                     [jar]
+[INFO] htlb-knowledge                                                     [jar]
+[INFO] htlb-admin                                                         [jar]
+[INFO] 
+[INFO] ---------------------------< com.htlb:htlb >----------------------------
+[INFO] Building htlb 4.8.3                                                [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] ------------------------< com.htlb:htlb-common >------------------------
+[INFO] Building htlb-common 4.8.3                                         [2/8]
+[INFO]   from htlb-common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-common ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-common\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-common ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-common\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-common ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-common ---
+[INFO] 
+[INFO] ------------------------< com.htlb:htlb-system >------------------------
+[INFO] Building htlb-system 4.8.3                                         [3/8]
+[INFO]   from htlb-system\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-system ---
+[INFO] Copying 18 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-system ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-system ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-system\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-system ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-system ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-system ---
+[INFO] 
+[INFO] ----------------------< com.htlb:htlb-framework >-----------------------
+[INFO] Building htlb-framework 4.8.3                                      [4/8]
+[INFO]   from htlb-framework\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-framework ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-framework\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-framework ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-framework ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-framework\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-framework ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-framework ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-framework ---
+[INFO] 
+[INFO] ------------------------< com.htlb:htlb-quartz >------------------------
+[INFO] Building htlb-quartz 4.8.3                                         [5/8]
+[INFO]   from htlb-quartz\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-quartz ---
+[INFO] Copying 8 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-quartz ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-quartz ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-quartz\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-quartz ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-quartz ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-quartz ---
+[INFO] Building jar: E:\Projects\HTLB-Platform\htlb-quartz\target\htlb-quartz-4.8.3.jar
+[INFO] 
+[INFO] ----------------------< com.htlb:htlb-generator >-----------------------
+[INFO] Building htlb-generator 4.8.3                                      [6/8]
+[INFO]   from htlb-generator\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-generator ---
+[INFO] Copying 21 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-generator ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-generator ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-generator\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-generator ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-generator ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-generator ---
+[INFO] 
+[INFO] ----------------------< com.htlb:htlb-knowledge >-----------------------
+[INFO] Building htlb-knowledge 4.8.3                                      [7/8]
+[INFO]   from htlb-knowledge\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-knowledge ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-knowledge ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-knowledge ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-knowledge\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-knowledge ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-knowledge ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-knowledge ---
+[INFO] Building jar: E:\Projects\HTLB-Platform\htlb-knowledge\target\htlb-knowledge-4.8.3.jar
+[INFO] 
+[INFO] ------------------------< com.htlb:htlb-admin >-------------------------
+[INFO] Building htlb-admin 4.8.3                                          [8/8]
+[INFO]   from htlb-admin\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ htlb-admin ---
+[INFO] Copying 346 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ htlb-admin ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 37 source files with javac [debug parameters target 17] to target\classes
+[WARNING] δ�� -source 17 һ������ϵͳģ��·��
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ htlb-admin ---
+[INFO] skip non existing resourceDirectory E:\Projects\HTLB-Platform\htlb-admin\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ htlb-admin ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ htlb-admin ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ htlb-admin ---
+[INFO] Building jar: E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.0:repackage (default) @ htlb-admin ---
+[INFO] Replacing main artifact E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for htlb 4.8.3:
+[INFO] 
+[INFO] htlb ............................................... SUCCESS [  0.003 s]
+[INFO] htlb-common ........................................ SUCCESS [  1.617 s]
+[INFO] htlb-system ........................................ SUCCESS [  0.216 s]
+[INFO] htlb-framework ..................................... SUCCESS [  0.408 s]
+[INFO] htlb-quartz ........................................ SUCCESS [  1.741 s]
+[INFO] htlb-generator ..................................... SUCCESS [  0.188 s]
+[INFO] htlb-knowledge ..................................... SUCCESS [  0.287 s]
+[INFO] htlb-admin ......................................... SUCCESS [  4.703 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.501 s
+[INFO] Finished at: 2026-10-20T18:08:31+08:00
+[INFO] ------------------------------------------------------------------------

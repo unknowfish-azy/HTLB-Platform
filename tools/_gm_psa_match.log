@@ -1,0 +1,21 @@
+﻿PSA: daijidonghua_Anim.psa
+  info: {'name': 'daijidonghua_Anim', 'group': 'None', 'totalBones': 427, 'keyQuotum': 42700, 'trackTime': 100.0, 'animRate': 25.252525329589844, 'numRawFrames': 100}
+  bones parsed: 427  key chunk: (42700, 32)
+  expected keys: 42700
+  bone[0..5]: ['Group', 'DeformationSystem', 'Root_M', 'Spine1_M', 'Spine2_M', 'Chest_M']
+  bone[-3:]: ['cloth_grp', 'hair_grp', 'head_grp']
+  bone[0] ref quat: (-0.7071067690849304, 0.0, 0.0, 0.7071067690849304) pos: (0.0, 0.0, 0.0)
+
+GLB: 123.glb
+  nodes=429 skins=1 joints=427
+  psa bones=427  overlap=427  psa_only=0  glb_only=0
+  sample glb joint names: ['Group', 'Geometry', 'DunDun_mod_grp', 'head_grp', 'hair_grp', 'cloth_grp', 'body_grp', 'DeformationSystem']
+  sample psa-only: []
+  sample glb-only: []
+
+GLB: DunDun_SkeletonMesh.glb
+  nodes=288 skins=1 joints=286
+  psa bones=427  overlap=272  psa_only=155  glb_only=14
+  sample glb joint names: ['Group', 'Geometry', 'DunDun_mod_grp', 'body_grp', 'hand_geo', 'cloth_grp', 'cloth_04_geo', 'cloth_03_geo']
+  sample psa-only: ['ElbowmiddleSlider0_L_end', 'ElbowmiddleSlider0_R_end', 'ElbowmiddleSlider2_L_end', 'ElbowmiddleSlider2_R_end', 'EyeJoint_L_end', 'EyeJoint_R_end', 'HeadEnd_M_end', 'IndexFinger1middleSlider0_L_end']
+  sample glb-only: ['brow_geo', 'cloth_01_geo', 'cloth_02_geo', 'cloth_03_geo', 'cloth_04_geo', 'eye_L_geo', 'eye_R_geo', 'eyelash_geo']

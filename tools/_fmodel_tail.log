@@ -1,0 +1,73 @@
+lines: 1316
+--- head 30 ---
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Version 4.4.4.0 (7c86ee47ec2722152b735b7cb788686f6ea3e91a)
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Windows 11 ��ͥ�� ���İ� (64-bit)
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: .NET 10.0.13
+2026-10-20 20:50:50 [INF] FModel.App.OnStartup: Culture zh-CN
+2026-10-20 20:50:58 [WRN] FModel.ViewModels.ApiEndpoints.FModelApiEndpoint.CheckForUpdateEvent: A new update is available! Version 4.4.4.0 (05cfbdd1648afe2928109b70ab63880a4bc8f7b4)
+2026-10-20 20:51:00 [INF] FModel.ViewModels.ApiEndpoints.DynamicApiEndpoint+<GetRequestBody>d__5.MoveNext: [Get] [null(0)] 'null'
+2026-10-20 20:51:02 [INF] CUE4Parse.Compression.ZlibHelper+<DownloadDllAsync>d__16.MoveNext: Successfully downloaded Zlib-ng dll at E:\Tools\FModel\Output\.data\zlib-ng2.dll
+2026-10-20 20:51:28 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetAuthAsync>d__7.MoveNext: [Post] [OK(200)] 'https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token'
+2026-10-20 20:51:28 [INF] FModel.ViewModels.ApiEndpoints.EpicApiEndpoint+<GetManifestAsync>d__4.MoveNext: [Get] [OK(200)] 'https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/public/a
+2026-10-20 20:52:25 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: System.Threading.Tasks.TaskCanceledException: The request was canceled due to the configured HttpC
+ ---> System.TimeoutException: A task was canceled.
+ ---> System.Threading.Tasks.TaskCanceledException: A task was canceled.
+   at System.Threading.Tasks.TaskCompletionSourceWithCancellation`1.WaitWithCancellationAsync(CancellationToken cancellationToken)
+   at System.Net.Http.HttpConnectionPool.SendWithVersionDetectionAndRetryAsync(HttpRequestMessage request, Boolean async, Boolean doRequestAuth, CancellationToken cancellationToken)
+   at System.Net.Http.RedirectHandler.SendAsync(HttpRequestMessage request, Boolean async, CancellationToken cancellationToken)
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pen
+   --- End of inner exception stack trace ---
+   --- End of inner exception stack trace ---
+   at System.Net.Http.HttpClient.HandleFailure(Exception e, Boolean telemetryStarted, HttpResponseMessage response, CancellationTokenSource cts, CancellationToken cancellationToken, CancellationTokenS
+   at System.Net.Http.HttpClient.<SendAsync>g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pen
+   at EpicManifestParser.UE.FChunkInfo.ReadDataAsync(Byte[] buffer, Int32 offset, Int32 count, Int32 chunkPartOffset, FBuildPatchAppManifest manifest, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAtAsync(Int64 position, Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.ReadAsync(Byte[] buffer, Int32 offset, Int32 count, CancellationToken cancellationToken)
+   at EpicManifestParser.FFileManifestStream.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FRandomAccessStreamArchive.Read(Byte[] buffer, Int32 offset, Int32 count)
+   at CUE4Parse.UE4.Readers.FArchive.ReadBytes(Int32 length)
+   at CUE4Parse.UE4.Readers.FArchive.Serialize(Byte* ptr, Int32 length)
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+--- tail 40 ---
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk30-WindowsClient.
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk40ondemand-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.Objects.FIoStoreTocResource..ctor: Unknown compression method '��48OJ?J��ث?8OJ?J��حr2p�h9' in FortniteGame/Content/Paks/pakchunk1027-WindowsClient.utoc
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk1027-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1028-WindowsClien
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk11ondemand-Window
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1017-WindowsClien
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk32ondemand-epic-W
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk32ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk35ondemand-epic-W
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk20ondemand-epic-WindowsClient.utoc" has unsupported version 10
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk30ondemand-epic-W
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:04 [WRN] CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs: CUE4Parse.UE4.Exceptions.ParserException: File FortniteGame/Content/Paks/pakchunk1029-WindowsClien
+   at CUE4Parse.UE4.Pak.Objects.FPakInfo.ReadFPakInfo(FArchive Ar)
+   at CUE4Parse.UE4.Pak.PakFileReader..ctor(FArchive Ar)
+   at CUE4Parse.FileProvider.Vfs.AbstractVfsFileProvider.RegisterRandomAccessVfs(FArchive pakOrUtocArchive, RandomAccessStream utocStream, Func`2 openContainerStreamFunc)
+2026-10-20 20:53:09 [WRN] CUE4Parse.UE4.IO.IoStoreReader..ctor: Io Store "FortniteGame/Content/Paks/pakchunk20-WindowsClient.utoc" has unsupported version 10

@@ -1,0 +1,28 @@
+== root ==
+  CUE4Parse-Conversion.csproj 
+  CUE4Parse-Conversion.csproj.DotSettings 
+  Constants.cs 
+  Dto (dir)
+  ExportResult.cs 
+  ExportSession.cs 
+  Exporters (dir)
+  Formats (dir)
+  Globals.cs 
+  Legacy (dir)
+  Options (dir)
+  Resources (dir)
+  Sounds (dir)
+  StreamingLevelFilterArgs.cs 
+  Textures (dir)
+  Writers (dir)
+
+== Exporters/Custom ==
+  HoudiniStaticMeshExporter.cs
+  IRMeshExporter.cs
+
+== Writers ==
+  ActorX
+  BoneScaleExtensions.cs
+  Gltf
+  UEFormat
+  USD

@@ -3,9 +3,9 @@
 HTLB Mini 冒烟测试（无需本地模型即可跑大部分断言）。
 
 覆盖：
-  1. 工具注册表形态（MCP 形状、web_search 默认禁用）
+  1. 工具注册表形态（MCP 形状、web_search 默认禁用，含 qimen）
   2. MiniEngine.status() 返回结构
-  3. _gather 上下文装配：排盘 + 检索引用都能产出，且引用字段完整
+  3. _gather 上下文装配：排盘 + 奇门盘 + 检索引用都能产出，且引用字段完整
   4. _compose 预算守卫：引用按预算截断
   5. clean/ expand 查询扩展不报错
   6. 若本地模型在线，则跑一次真实 chat 校验端到端
@@ -36,10 +36,10 @@ def check(name, cond, detail=""):
 def main():
     print("== 1) 工具注册表 ==")
     tools = M.list_tools()
-    check("返回 3 个工具", len(tools) == 3, "实际 %d" % len(tools))
+    check("返回 4 个工具", len(tools) == 4, "实际 %d" % len(tools))
     names = {t["name"] for t in tools}
-    check("含 paipan / rag_search / web_search",
-          {"paipan", "rag_search", "web_search"} <= names)
+    check("含 paipan / qimen / rag_search / web_search",
+          {"paipan", "qimen", "rag_search", "web_search"} <= names)
     web = next(t for t in tools if t["name"] == "web_search")
     check("web_search 默认禁用", web.get("enabled") is False)
     paipan = next(t for t in tools if t["name"] == "paipan")
@@ -53,7 +53,7 @@ def main():
     print("== 3) _gather 上下文装配 ==")
     engine = M.MiniEngine()
     profile = {"birth": "1990-05-15 14:30", "gender": "male", "longitude": 116.4}
-    pan_text, chart, ev, wx = engine._gather("今年适合换工作吗", profile)
+    pan_text, qtext, chart, ev, wx = engine._gather("今年适合换工作吗", profile)
     check("给了出生信息则产出命盘文本", bool(pan_text), "len=%d" % len(pan_text or ""))
     check("产出命盘摘要 chart", isinstance(chart, dict))
     check("产出五行人格 wuxing", isinstance(wx, dict) and wx.get("day_master_wuxing"),
@@ -63,14 +63,23 @@ def main():
     check("引用字段完整", all(need <= set(c.keys()) for c in ev))
     check("引用模块在 A/B/C 内", all(c["module"] in ("A", "B", "C") for c in ev))
 
-    # 不给出生信息：不应有命盘与五行人格，但人生策略检索仍在
-    pan2, chart2, ev2, wx2 = engine._gather("财运怎么样", None)
+    # 不给出生信息：不应有命盘与五行人格，但检索引用仍在
+    pan2, qtext2, chart2, ev2, wx2 = engine._gather("财运怎么样", None)
     check("无出生信息则无命盘", not pan2 and chart2 is None)
     check("无出生信息则无五行人格", wx2 is None)
-    check("无出生信息仍有 A 模块引用", any(c["module"] == "A" for c in ev2))
+    check("无出生信息仍有检索引用", len(ev2) > 0, "%d 条" % len(ev2))
+
+    # 奇门分支：带起局词时 _gather 应产出奇门盘文本与盘面引用
+    try:
+        _, qt3, _, ev3, _ = engine._gather("算一卦，看看现在该不该换工作", profile)
+        check("起局问法产出奇门盘文本", bool(qt3), "len=%d" % len(qt3 or ""))
+        check("奇门盘面引用进证据", any(c["module"] == "E" for c in ev3),
+              "E 模块 %d 条" % sum(1 for c in ev3 if c["module"] == "E"))
+    except M.MiniError as e:
+        check("奇门装配不抛非预期错误", False, "[%d] %s" % (e.code, e.message))
 
     print("== 4) _compose 预算守卫 ==")
-    msgs, kept = engine._compose("今年适合换工作吗", [], pan_text, ev, wuxing=wx)
+    msgs, kept = engine._compose("今年适合换工作吗", [], pan_text, None, ev, wuxing=wx)
     check("至少含 system + 资料 + 提问", len(msgs) >= 3)
     ctx = "\n".join(m["content"] for m in msgs)
     check("上下文含五行人格段", "五行人格" in ctx)

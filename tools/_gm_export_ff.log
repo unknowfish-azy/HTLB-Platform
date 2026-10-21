@@ -1,0 +1,33 @@
+CMD: "E:\Tools\dotnet\dotnet.exe" "E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll" "export" "FindingFrankie_UE54.usmap"
+EXIT: 0  elapsed 1.3s
+===== STDOUT =====
+== GMTalker asset exporter (CUE4Parse) ==
+content : E:\Projects\GMTalker\model\cooked\DunDun\Saved\Cooked\Windows\DunDun\Content
+game    : GAME_GMTalker (ver PROPERTY_TAG_COMPLETE_TYPE_NAME)
+mappings: E:\Projects\GMTalker\model\mappings\FindingFrankie_UE54.usmap
+files mounted: 68
+QUEUE SkeletalMesh: Content/DunDun/Girl_Res/123.123
+QUEUE Skeleton: Content/DunDun/Girl_Res/123_Skeleton.123_Skeleton
+QUEUE SkeletalMesh: Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.DunDun_SkeletonMesh
+QUEUE Skeleton: Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh_Skeleton.DunDun_SkeletonMesh_Skeleton
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/shuohua01_Anim.shuohua01_Anim
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/shuohua02_Anim.shuohua02_Anim
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/shuohua03_Anim.shuohua03_Anim
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/shuohua04_Anim.shuohua04_Anim
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.dazhaohu_Anim
+QUEUE Anim: Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.daijidonghua_Anim
+queued: meshes=2 anims=6 skeletons=2
+OK  Content/DunDun/Girl_Res/123.123 -> 
+OK  Content/DunDun/Girl_Res/123_Skeleton.123_Skeleton -> 
+OK  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh.DunDun_SkeletonMesh -> 
+OK  Content/DunDun/Girl_Res/Model/DunDun_SkeletonMesh_Skeleton.DunDun_SkeletonMesh_Skeleton -> 
+OK  Content/DunDun/Girl_Res/Animation/shuohua01_Anim.shuohua01_Anim -> 
+OK  Content/DunDun/Girl_Res/Animation/shuohua02_Anim.shuohua02_Anim -> 
+OK  Content/DunDun/Girl_Res/Animation/shuohua03_Anim.shuohua03_Anim -> 
+OK  Content/DunDun/Girl_Res/Animation/shuohua04_Anim.shuohua04_Anim -> 
+OK  Content/DunDun/Girl_Res/Animation/dazhaohu_Anim.dazhaohu_Anim -> 
+OK  Content/DunDun/Girl_Res/Animation/daijidonghua_Anim.daijidonghua_Anim -> 
+EXPORT DONE: 10 results -> E:\Projects\GMTalker\model\gltf
+
+===== STDERR =====
+

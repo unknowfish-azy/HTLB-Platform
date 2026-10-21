@@ -1,0 +1,63 @@
+=== EXISTS: E:\Projects\HTLB-Platform\tools\dl\cue4parse True
+    CUE4Parse-master
+=== EXISTS: E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master True
+    .gitattributes
+    .github
+    .gitignore
+    .gitmodules
+    CUE4Parse
+    CUE4Parse-Conversion
+    CUE4Parse-Natives
+    CUE4Parse.Example
+    CUE4Parse.Tests
+    CUE4Parse.slnx
+    Directory.Build.props
+    Directory.Packages.props
+    GMTalkerExport
+    LICENSE
+    NOTICE
+    NuGet.config
+    README.md
+=== EXISTS: E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport True
+    GMTalkerExport.csproj
+    Program.cs
+    _build_export12.log
+    _build_export13.log
+    _build_export14.log
+    _dump1.log
+    _dump2.log
+    _dump3.log
+    analyze.py
+    analyze2.py
+    bin
+    obj
+    verify_all.py
+
+=== csproj count: 5
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\CUE4Parse.csproj
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\CUE4Parse-Conversion.csproj
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse.Example\CUE4Parse.Example.csproj
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse.Tests\CUE4Parse.Tests.csproj
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\GMTalkerExport.csproj
+
+=== dll count: 47
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse\bin\Release\net10.0\CUE4Parse.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\bin\Release\net10.0\CUE4Parse-Conversion.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\bin\Release\net10.0\CUE4Parse.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Resources\crunch.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Resources\Detex.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\CUE4Parse-Conversion\Resources\tegra_swizzle_x64.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\AssetRipper.TextureDecoder.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\Berrysoft.XXTea.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\Blake3.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\BouncyCastle.Cryptography.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\CommunityToolkit.HighPerformance.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\CUE4Parse-Conversion.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\CUE4Parse.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\FixedMathSharp.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\Fmod5Sharp.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GenericReader.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\GMTalkerExport.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\IndexRange.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\K4os.Compression.LZ4.dll
+    E:\Projects\HTLB-Platform\tools\dl\cue4parse\CUE4Parse-master\GMTalkerExport\bin\Release\net10.0\K4os.Compression.LZ4.Streams.dll

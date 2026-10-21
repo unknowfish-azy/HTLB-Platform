@@ -4,5 +4,26 @@
 > htlb-console@0.1.0 typecheck
 > tsc -b --noEmit
 
-src/components/agent-fab.tsx(2,10): error TS6133: 'useLocation' is declared but its value is never read.
------ exit=1 -----
+----- exit=0 -----
+
+===== npm run build =====
+
+> htlb-console@0.1.0 build
+> tsc -b && vite build
+
+[36mvite v8.3.4 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2379 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-CA6TzcPT.css   79.30 kB │ gzip:  13.04 kB
+dist/assets/index-BoVYVY_h.js   676.08 kB │ gzip: 220.86 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 1.40s[39m
+----- exit=0 -----

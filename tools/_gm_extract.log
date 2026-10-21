@@ -1,0 +1,26 @@
+7zr exists: True
+rc 0
+
+7-Zip (r) 26.04 (x86) : Igor Pavlov : Public domain : 2026-10-05
+
+Scanning the drive for archives:
+1 file, 86016589 bytes (83 MiB)
+
+Extracting archive: E:\��װ��\mingw64.7z
+--
+Path = E:\��װ��\mingw64.7z
+Type = 7z
+Physical Size = 86016589
+Headers Size = 154207
+Method = Delta LZMA2:26 BCJ
+Solid = +
+Blocks = 6
+
+Everything is Ok
+
+Folders: 581
+Files: 18639
+Size:       764774208
+Compressed: 86016589
+
+

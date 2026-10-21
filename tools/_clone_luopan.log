@@ -1,0 +1,53 @@
+======================================================================
+[CLONE] xuanxueapp  ->  E:\Projects\xuanxueapp
+  已存在，跳过克隆（如需更新请手动 pull）
+--- xuanxueapp 目录树（排除 node_modules/.git，深度 3）---
+xuanxueapp/
+  README.md
+  build.gradle
+  gradle.properties
+  gradlew
+  gradlew.bat
+  settings.gradle
+  .idea/
+    $CACHE_FILE$
+    dictionaries
+    gradle.xml
+    jarRepositories.xml
+    misc.xml
+    runConfigurations.xml
+    vcs.xml
+    .idea\codeStyles/
+      Project.xml
+  app/
+    build.gradle
+    proguard-rules.pro
+    app\src/
+      app\src\androidTest/
+      app\src\main/
+        AndroidManifest.xml
+      app\src\test/
+  gradle/
+    gradle\wrapper/
+      gradle-wrapper.jar
+      gradle-wrapper.properties
+  images/
+    1.jpg
+    10.jpeg
+    11.png
+    2.jpg
+    3.jpg
+    4.jpg
+    5.jpg
+    6.jpg
+    7.jpg
+    8.jpg
+    9.jpeg
+    pay.jpg
+
+======================================================================
+[CLONE] Html-Example  ->  E:\Projects\Html-Example
+  已存在，跳过克隆（如需更新请手动 pull）
+--- Html-Example 目录树（排除 node_modules/.git，深度 3）---
+Html-Example/
+
