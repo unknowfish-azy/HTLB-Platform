@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
+import { FileText, ChevronDown, ChevronRight } from 'lucide-react'
 import { requestApi, postApi, deleteApi, anonHeaders } from '../api'
+import { cn } from '../lib/utils'
 
-type Evidence = { id?: number; entryKey: string; grade?: string; title?: string }
+type Evidence = {
+  id?: number
+  entryKey: string
+  grade?: string
+  title?: string
+  sectionNo?: number
+  entryNo?: number
+  stance?: string
+  weight?: number
+  note?: string
+}
 type Review = {
   actualCost: number | null
   actualBenefit: number | null
@@ -10,6 +22,16 @@ type Review = {
   satisfaction: number
   note: string
   reviewedAt?: string
+}
+type SourceView = {
+  url?: string
+  title?: string
+  publisher?: string
+  domain?: string
+  docType?: string
+  verifyStatus?: string
+  locator?: string
+  effectiveDate?: string
 }
 type Decision = {
   id: number
@@ -58,6 +80,9 @@ export default function DecisionDetail() {
     satisfaction: 60,
     note: '',
   })
+  // 决策链「原始文献」懒加载：entryKey → 来源列表
+  const [srcMap, setSrcMap] = useState<Record<string, { state: 'loading' | 'done' | 'error'; list?: SourceView[]; err?: string }>>({})
+  const [openSrc, setOpenSrc] = useState<Record<string, boolean>>({})
 
   const isDue =
     !!d && d.status !== 'reviewed' && !!d.reviewAt && d.reviewAt <= new Date().toISOString().slice(0, 10)
@@ -124,6 +149,19 @@ export default function DecisionDetail() {
 
   const setR = (k: keyof Review, v: unknown) => setReview((r) => ({ ...r, [k]: v }))
 
+  const toggleSources = async (entryKey: string) => {
+    const open = !openSrc[entryKey]
+    setOpenSrc((m) => ({ ...m, [entryKey]: open }))
+    if (!open || srcMap[entryKey]) return
+    setSrcMap((m) => ({ ...m, [entryKey]: { state: 'loading' } }))
+    try {
+      const list = (await requestApi(`/api/htlb/entries/${entryKey}/sources`)) as SourceView[] | null
+      setSrcMap((m) => ({ ...m, [entryKey]: { state: 'done', list: Array.isArray(list) ? list : [] } }))
+    } catch (x) {
+      setSrcMap((m) => ({ ...m, [entryKey]: { state: 'error', err: (x as Error).message } }))
+    }
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-5 md:px-8 py-8">
       <div className="flex items-center gap-2 text-[13px] text-muted-foreground mb-4">
@@ -146,6 +184,110 @@ export default function DecisionDetail() {
           </button>
         </div>
       </div>
+
+      {/* 决策链：问题 → 证据条目（→ 原始文献）→ 选择+成本 → 收益 → 复盘 */}
+      <section className="ht-card mb-5 p-5">
+        <div className="mb-4 flex items-baseline justify-between gap-3">
+          <h2 className="text-[15px] font-semibold">决策链</h2>
+          <span className="text-[11px] text-muted-foreground">问题 → 证据 → 选择 → 收益 → 复盘</span>
+        </div>
+        <div className="relative ml-[7px] space-y-5 border-l border-border/60">
+          <ChainNode dot="bg-primary" label="问题">
+            <p className="text-[14px] font-medium leading-snug">{d.question}</p>
+            {d.contextText && <p className="ht-muted mt-1">{d.contextText}</p>}
+            <div className="mt-1.5 flex items-center gap-2">
+              <div className="h-1.5 w-28 overflow-hidden rounded-full bg-black/10 dark:bg-white/10">
+                <div className="h-full rounded-full bg-primary" style={{ width: `${d.confidence}%` }} />
+              </div>
+              <span className="text-[11px] text-muted-foreground">当时信心 {d.confidence}/100</span>
+            </div>
+          </ChainNode>
+
+          <ChainNode dot="bg-sky-500 dark:bg-sky-400" label={`证据条目（${d.evidence?.length || 0}）`}>
+            {!d.evidence?.length ? (
+              <p className="ht-muted">没有关联条目——这条决策没有书内证据支撑，复盘时值得留意。</p>
+            ) : (
+              <div className="space-y-2">
+                {d.evidence.map((ev) => (
+                  <div key={ev.entryKey} className="ht-card !shadow-none p-2.5">
+                    <div className="flex items-center gap-2">
+                      {ev.grade && <span className={`ht-grade ht-grade-${String(ev.grade).toLowerCase()}`}>{ev.grade}</span>}
+                      <Link to={'/entry/' + ev.entryKey} className="truncate text-[13px] font-medium hover:underline">
+                        {ev.title || ev.entryKey}
+                      </Link>
+                      <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">
+                        {ev.sectionNo != null && ev.entryNo != null && (
+                          <>第{ev.sectionNo}节第{ev.entryNo}条 · </>
+                        )}
+                        <span className="font-mono">{ev.entryKey}</span>
+                      </span>
+                    </div>
+                    {ev.note && <p className="ht-muted mt-1">{ev.note}</p>}
+                    <button
+                      className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground"
+                      onClick={() => toggleSources(ev.entryKey)}
+                    >
+                      <FileText size={11} />
+                      原始文献
+                      {openSrc[ev.entryKey] ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                    </button>
+                    {openSrc[ev.entryKey] && <SourceList state={srcMap[ev.entryKey]} />}
+                  </div>
+                ))}
+              </div>
+            )}
+          </ChainNode>
+
+          <ChainNode dot="bg-primary" label="选择">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[14px] font-medium">{d.chosenOption || '—'}</span>
+              {d.expectedCost !== null && <span className="ht-tag">预期成本 {money(d.expectedCost)} 元</span>}
+            </div>
+          </ChainNode>
+
+          <ChainNode dot="bg-emerald-500 dark:bg-emerald-400" label="收益">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="ht-tag">预期收益 {money(d.expectedBenefit)} 元</span>
+              {d.review?.actualBenefit != null && (
+                <span className="ht-tag">实际收益 {money(d.review.actualBenefit)} 元</span>
+              )}
+              {d.review?.actualBenefit != null && d.expectedBenefit !== null &&
+                (() => {
+                  const diff = d.review!.actualBenefit! - d.expectedBenefit!
+                  return (
+                    <span
+                      className={cn(
+                        'text-[11px] font-medium',
+                        diff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400',
+                      )}
+                    >
+                      {diff >= 0 ? '+' : ''}
+                      {money(diff)} vs 预期
+                    </span>
+                  )
+                })()}
+            </div>
+          </ChainNode>
+
+          <ChainNode
+            dot={d.status === 'reviewed' ? 'bg-emerald-500 dark:bg-emerald-400' : 'bg-amber-500 dark:bg-amber-400'}
+            label="复盘"
+          >
+            {d.review ? (
+              <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                <span className="font-medium">{outcomeLabel(d.review.outcome)}</span>
+                <span className="ht-muted">满意度 {d.review.satisfaction}/100</span>
+                {d.review.reviewedAt && <span className="ht-muted">· 复盘于 {d.review.reviewedAt}</span>}
+              </div>
+            ) : (
+              <div className="flex flex-wrap items-center gap-2 text-[13px]">
+                <span className="ht-muted">复盘日期 {d.reviewAt || '未设置'}</span>
+                {isDue && <span className="text-[11px] font-medium text-amber-600">到复盘日了，在右侧填写复盘</span>}
+              </div>
+            )}
+          </ChainNode>
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <section className="ht-card p-5">
@@ -270,6 +412,63 @@ function KV({ k, v }: { k: string; v: React.ReactNode }) {
     <div className="ht-kv">
       <span>{k}</span>
       <strong>{v}</strong>
+    </div>
+  )
+}
+
+/** 决策链节点：竖向导轨上的圆点 + 标签 + 内容 */
+function ChainNode({ dot, label, children }: { dot: string; label: string; children: React.ReactNode }) {
+  return (
+    <div className="relative pl-5">
+      <span className={cn('absolute -left-[7.5px] top-0.5 h-3.5 w-3.5 rounded-full border-2 border-background', dot)} />
+      <div className="mb-1.5 text-[11px] font-medium text-muted-foreground/80">{label}</div>
+      {children}
+    </div>
+  )
+}
+
+/** 证据条目的原始文献列表（懒加载结果） */
+function SourceList({
+  state,
+}: {
+  state?: { state: 'loading' | 'done' | 'error'; list?: SourceView[]; err?: string }
+}) {
+  if (!state || state.state === 'loading') return <div className="ht-muted mt-2 text-[12px]">加载来源中…</div>
+  if (state.state === 'error') return <div className="mt-2 text-[12px] text-red-600">来源加载失败：{state.err}</div>
+  if (!state.list?.length) return <div className="ht-muted mt-2 text-[12px]">该书条目没有登记结构化来源。</div>
+  return (
+    <div className="mt-2 space-y-1.5 border-t border-border/40 pt-2">
+      {state.list.slice(0, 5).map((s, i) => (
+        <div key={i} className="text-[12px] leading-relaxed">
+          <div className="flex items-center gap-1.5">
+            {s.verifyStatus && (
+              <span
+                className={cn(
+                  'inline-block h-1.5 w-1.5 shrink-0 rounded-full',
+                  s.verifyStatus === 'verified'
+                    ? 'bg-emerald-500'
+                    : s.verifyStatus === 'reachable'
+                      ? 'bg-sky-500'
+                      : s.verifyStatus === 'broken'
+                        ? 'bg-red-500'
+                        : 'bg-zinc-400',
+                )}
+              />
+            )}
+            {s.url ? (
+              <a href={s.url} target="_blank" rel="noreferrer" className="truncate hover:underline">
+                {s.title || s.url}
+              </a>
+            ) : (
+              <span className="truncate">{s.title || s.domain}</span>
+            )}
+          </div>
+          <div className="text-[11px] text-muted-foreground">
+            {[s.publisher, s.docType, s.locator, s.verifyStatus].filter(Boolean).join(' · ')}
+          </div>
+        </div>
+      ))}
+      {state.list.length > 5 && <div className="text-[11px] text-muted-foreground">…共 {state.list.length} 条来源</div>}
     </div>
   )
 }

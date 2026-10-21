@@ -8,21 +8,41 @@ import {
   SidebarOpenIcon,
   defaultBrand,
 } from './components/ui/dashboard-sidebar'
+import { MessageDock } from './components/ui/message-dock'
+import { CHAT_ROLES, DOCK_CHARACTERS, useChatRole } from './context/ChatRoleContext'
+import { useAuth } from './context/AuthContext'
 import AgentFab from './components/agent-fab'
+import HanYaoFuBg from './components/HanYaoFuBg'
 
 // 路由 path → 侧栏导航 id（用于高亮与面包屑）
 function routeToNavId(pathname: string): string {
+  if (pathname.startsWith('/stock/watch')) return 'stock-watch'
+  if (pathname.startsWith('/stock/tech')) return 'stock-tech'
+  if (pathname.startsWith('/stock/ai')) return 'stock-ai'
+  if (pathname.startsWith('/stock/news')) return 'stock-news'
+  if (pathname.startsWith('/stock/data')) return 'stock-data'
   if (pathname.startsWith('/decisions')) return 'decisions'
   if (pathname.startsWith('/calc')) return 'calculators'
   if (pathname.startsWith('/radar')) return 'radar'
   if (pathname.startsWith('/qimen')) return 'qimen'
+  if (pathname.startsWith('/wuxing')) return 'wuxing'
+  if (pathname.startsWith('/chat')) return 'chat'
+  if (pathname.startsWith('/book')) return 'book'
+  if (pathname.startsWith('/classics')) return 'classics'
   if (pathname.startsWith('/rag')) return 'rag'
+  if (pathname.startsWith('/personality')) return 'personality'
+  if (pathname.startsWith('/divination')) return 'divination'
+  if (pathname.startsWith('/bazi')) return 'bazi'
+  if (pathname.startsWith('/zodiac')) return 'zodiac'
+  if (pathname.startsWith('/calendar')) return 'calendar'
   return 'home'
 }
 
 export default function AppLayout() {
   const location = useLocation()
   const navigate = useNavigate()
+  const { setRole, setPending } = useChatRole()
+  const { logout } = useAuth()
   const [isOpen, setIsOpen] = useState(true)
   const [paletteOpen, setPaletteOpen] = useState(false)
 
@@ -33,11 +53,25 @@ export default function AppLayout() {
   const handleSelect = (id: string) => {
     const map: Record<string, string> = {
       home: '/',
+      'stock-watch': '/stock/watch',
+      'stock-tech': '/stock/tech',
+      'stock-ai': '/stock/ai',
+      'stock-news': '/stock/news',
+      'stock-data': '/stock/data',
       decisions: '/decisions',
       calculators: '/calc',
       radar: '/radar',
       qimen: '/qimen',
+      wuxing: '/wuxing',
+      chat: '/chat',
+      book: '/book',
+      classics: '/classics',
       rag: '/rag',
+      personality: '/personality',
+      divination: '/divination',
+      bazi: '/bazi',
+      zodiac: '/zodiac',
+      calendar: '/calendar',
     }
     if (map[id]) {
       navigate(map[id])
@@ -48,9 +82,10 @@ export default function AppLayout() {
       return
     }
     if (id === 'logout') {
-      // 当前为匿名本地标识，退出即清标识
+      // 清 Shiro 登录态回登录页；htlb_anon_id 是数据隔离标识，一并重置
+      logout()
       localStorage.removeItem('htlb_anon_id')
-      navigate('/')
+      navigate('/login')
     }
   }
 
@@ -81,7 +116,7 @@ export default function AppLayout() {
       </div>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
+        <header className="relative h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -98,6 +133,29 @@ export default function AppLayout() {
               <span className="truncate">{defaultBrand.name}</span>
               <span>/</span>
               <span className="font-medium text-foreground truncate">{title}</span>
+            </div>
+          </div>
+
+          {/* 头部聊天角色切换 dock：绝对定位居中，不参与 flex 布局 */}
+          <div className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 scale-[0.9]">
+            <div className="pointer-events-auto">
+              <MessageDock
+                characters={DOCK_CHARACTERS}
+                position="inline"
+                expandedWidth={440}
+                theme="light"
+                placeholder={(name) => `对 ${name} 说…`}
+                onCharacterSelect={(c) => {
+                  const r = CHAT_ROLES.find((x) => x.name === c.name)
+                  if (r) setRole(r)
+                }}
+                onMessageSend={(text, c) => {
+                  const r = CHAT_ROLES.find((x) => x.name === c.name)
+                  if (r) setRole(r)
+                  setPending(text)
+                  navigate('/chat')
+                }}
+              />
             </div>
           </div>
 
@@ -118,6 +176,7 @@ export default function AppLayout() {
         </header>
 
         <main className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+          <HanYaoFuBg />
           <Outlet />
         </main>
       </div>

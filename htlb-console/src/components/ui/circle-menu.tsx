@@ -162,7 +162,7 @@ const MenuTrigger = ({
   };
 
   return (
-    <motion.div animate={shakeAnimation} className="z-50">
+    <motion.div animate={shakeAnimation} className="pointer-events-auto z-50">
       <motion.button
         animate={animate}
         style={{
@@ -239,6 +239,8 @@ const CircleMenu = ({
   openIcon?: React.ReactNode;
   closeIcon?: React.ReactNode;
 }) => {
+  // 容器 250×250 远大于可视球体（48px）：收起时必须整体让出点击区域，
+  // 否则会静默吞掉右下角页面元素的点击。只有球体与展开态菜单项可交互。
   const [isOpen, setIsOpen] = useState(false);
   const animate = useAnimationControls();
 
@@ -266,7 +268,7 @@ const CircleMenu = ({
         width: CONSTANTS.containerSize,
         height: CONSTANTS.containerSize
       }}
-      className="relative flex items-center justify-center place-self-center"
+      className="pointer-events-none relative flex items-center justify-center place-self-center"
     >
       <MenuTrigger
         setIsOpen={setIsOpen}
@@ -278,7 +280,10 @@ const CircleMenu = ({
       />
       <motion.div
         animate={animate}
-        className={cn('absolute inset-0 z-0 flex items-center justify-center')}
+        className={cn(
+          'absolute inset-0 z-0 flex items-center justify-center',
+          isOpen ? 'pointer-events-auto' : 'pointer-events-none',
+        )}
       >
         {items.map((item, index) => {
           return (

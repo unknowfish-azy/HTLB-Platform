@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Compass, RefreshCw } from 'lucide-react'
 import { api } from '../api'
 import { cn } from '../lib/utils'
+import QimenAnim from '../components/QimenAnim'
 
 /**
  * 奇门遁甲排盘页
@@ -59,6 +60,9 @@ type Pan = {
 
 const METHODS = ['时家', '日家', '月家', '年家'] as const
 
+/** 三大吉门：休门(坎·北)、生门(艮·东北)、开门(乾·西北) */
+const JI_MEN = new Set(['休门', '生门', '开门'])
+
 /** Date -> "YYYY-MM-DDTHH:mm"（datetime-local 控件要求的本地时间格式） */
 function toLocalInput(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0')
@@ -112,8 +116,8 @@ export default function Qimen() {
       <section className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight">奇门遁甲排盘</h1>
         <p className="ht-muted mt-1.5">
-          确定性排盘 · 算法源自 qfdk/qimen（MIT）· 与上游逐盘比对一致（690 项 / 10 盘零差异）·
-          本页不调用大模型，杜绝「回忆遁局」式幻觉
+          四层式盘模型（地盘·天盘·人盘·神盘）· 洛书九宫上南下北 · 确定性排盘算法源自 qfdk/qimen（MIT）·
+          与上游逐盘比对一致（690 项 / 10 盘零差异）· 本页不调用大模型
         </p>
       </section>
 
@@ -176,6 +180,19 @@ function PanView({ pan }: { pan: Pan }) {
 
   return (
     <div className="flex flex-col gap-5">
+      {/* 3D 式盘演示动画（四层模型：地盘·天盘·人盘·神盘） */}
+      <QimenAnim
+        gongs={pan.gongs}
+        zhiFuXing={pan.zhi_fu_xing}
+        zhiShiMen={pan.zhi_shi_men}
+        xunShou={pan.xun_shou}
+        juFull={pan.ju_full}
+        zhiFuGongLanding={pan.zhi_fu_gong_landing || pan.zhi_fu_gong}
+        zhiShiGong={pan.zhi_shi_gong}
+        kong={kong}
+        maGong={pan.ma_gong}
+      />
+
       {/* 盘面概要 */}
       <section className="ht-card p-4">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -197,80 +214,144 @@ function PanView({ pan }: { pan: Pan }) {
         </div>
       </section>
 
-      {/* 九宫盘（洛书方位：巽离坤 / 震中兑 / 艮坎乾） */}
+      {/* 九宫八门九星式盘（四层模型：地盘·天盘·人盘·神盘） */}
       <section className="ht-card p-4">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-[14px] font-medium">九宫盘</h2>
+          <h2 className="text-[14px] font-medium">九宫八门九星式盘</h2>
           <div className="flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
             <Legend className="bg-primary/15 border-primary/40" text="值符宫" />
             <Legend className="bg-amber-100 border-amber-400/60 dark:bg-amber-500/20" text="值使宫" />
+            <Legend className="bg-amber-200/60 border-amber-500/50 dark:bg-amber-500/25" text="三吉门" />
             <Legend className="bg-zinc-200/70 border-zinc-400/60 dark:bg-zinc-500/20" text="空亡宫" />
             <Legend className="bg-emerald-100 border-emerald-400/60 dark:bg-emerald-500/20" text="驿马宫" />
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          {pan.gongs.map((g) => {
-            const isZhiFu = g.gong === (pan.zhi_fu_gong_landing || pan.zhi_fu_gong)
-            const isZhiShi = g.gong === pan.zhi_shi_gong
-            const isKong = kong.has(g.gong)
-            const isMa = !!pan.ma_gong && g.gong === pan.ma_gong
-            return (
-              <div
-                key={g.gong}
-                className={cn(
-                  'relative min-h-[112px] rounded-lg border p-2 flex flex-col gap-1',
-                  isZhiFu ? 'border-primary/40 bg-primary/[0.06]' : 'border-border/60 bg-black/[0.02] dark:bg-white/[0.02]',
-                  isZhiShi && !isZhiFu && 'border-amber-400/60 bg-amber-500/[0.06]',
-                  isKong && !isZhiFu && !isZhiShi && 'border-zinc-400/50 bg-zinc-500/[0.06]',
-                )}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-muted-foreground">
-                    {g.gong_name}·{g.gong}宫
-                  </span>
-                  <span className="flex items-center gap-1">
-                    {isMa && <span className="ht-tag ht-tag-cost">驿马</span>}
-                    {isKong && <span className="ht-tag">空</span>}
-                    {g.shen && <span className="text-[11px] font-medium">{g.shen}</span>}
-                  </span>
-                </div>
+        {/* 方位标注：上南下北，左东右西（坐北朝南） */}
+        <div className="relative">
+          <div className="absolute -top-5 left-1/2 -translate-x-1/2 text-[10px] text-muted-foreground">南</div>
+          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[10px] text-muted-foreground">北</div>
+          <div className="absolute top-1/2 -left-4 -translate-y-1/2 text-[10px] text-muted-foreground">东</div>
+          <div className="absolute top-1/2 -right-4 -translate-y-1/2 text-[10px] text-muted-foreground">西</div>
 
-                {(g.xing || g.men) && (
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {g.xing && <span className="text-[12px] font-medium text-primary">{g.xing}</span>}
-                    {g.men && <span className="text-[12px] font-medium">{g.men}</span>}
+          <div className="grid grid-cols-3 gap-2">
+            {pan.gongs.map((g) => {
+              const isZhiFu = g.gong === (pan.zhi_fu_gong_landing || pan.zhi_fu_gong)
+              const isZhiShi = g.gong === pan.zhi_shi_gong
+              const isKong = kong.has(g.gong)
+              const isMa = !!pan.ma_gong && g.gong === pan.ma_gong
+              const isJiMen = JI_MEN.has(g.men)
+              return (
+                <div
+                  key={g.gong}
+                  className={cn(
+                    'relative min-h-[128px] rounded-lg border p-2 flex flex-col gap-1',
+                    isZhiFu ? 'border-primary/40 bg-primary/[0.06]' : 'border-border/60 bg-black/[0.02] dark:bg-white/[0.02]',
+                    isZhiShi && !isZhiFu && 'border-amber-400/60 bg-amber-500/[0.06]',
+                    isKong && !isZhiFu && !isZhiShi && 'border-zinc-400/50 bg-zinc-500/[0.06]',
+                    isJiMen && 'ring-1 ring-amber-400/40',
+                  )}
+                >
+                  {/* 地盘：洛书数字 + 八卦宫名 */}
+                  <div className="flex items-center justify-between">
+                    <span className="flex items-baseline gap-1">
+                      <span className="text-[18px] font-bold leading-none text-primary/80">{g.gong}</span>
+                      <span className="text-[10px] text-muted-foreground">{g.gong_name}宫</span>
+                    </span>
+                    <span className="flex items-center gap-1">
+                      {isMa && <span className="ht-tag ht-tag-cost">驿马</span>}
+                      {isKong && <span className="ht-tag">空</span>}
+                    </span>
                   </div>
-                )}
 
-                <div className="flex items-center gap-1.5 mt-auto">
-                  <span className="text-[10px] text-muted-foreground">天</span>
-                  <span className="text-[15px] font-semibold leading-none">{g.tian_gan || '—'}</span>
-                  <span className="text-[10px] text-muted-foreground">地</span>
-                  <span className="text-[15px] font-semibold leading-none text-foreground/80">{g.di_gan || '—'}</span>
+                  {/* 神盘：八神 */}
+                  {g.shen && (
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] text-muted-foreground/70">神</span>
+                      <span className="text-[11px] font-medium text-violet-600 dark:text-violet-300">{g.shen}</span>
+                    </div>
+                  )}
+
+                  {/* 天盘：九星 */}
+                  {g.xing && (
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] text-muted-foreground/70">星</span>
+                      <span className="text-[12px] font-medium text-primary">{g.xing}</span>
+                    </div>
+                  )}
+
+                  {/* 人盘：八门（三吉门金色高亮） */}
+                  {g.men && (
+                    <div className="flex items-center gap-1">
+                      <span className="text-[9px] text-muted-foreground/70">门</span>
+                      <span
+                        className={cn(
+                          'text-[12px] font-medium',
+                          isJiMen
+                            ? 'text-amber-600 dark:text-amber-400 font-semibold'
+                            : 'text-foreground',
+                        )}
+                      >
+                        {g.men}
+                      </span>
+                      {isJiMen && <span className="ht-tag ht-tag-cost">吉</span>}
+                    </div>
+                  )}
+
+                  {/* 三奇六仪：天盘干 / 地盘干 */}
+                  <div className="flex items-center gap-1.5 mt-auto pt-1 border-t border-border/40">
+                    <span className="text-[9px] text-muted-foreground">天</span>
+                    <span className="text-[14px] font-semibold leading-none">{g.tian_gan || '—'}</span>
+                    <span className="text-[9px] text-muted-foreground">地</span>
+                    <span className="text-[14px] font-semibold leading-none text-foreground/80">{g.di_gan || '—'}</span>
+                    <span className="ml-auto text-[9px] text-muted-foreground/70">暗 {pan.an_gan?.[g.gong] || '—'}</span>
+                  </div>
+
+                  {(isZhiFu || isZhiShi) && (
+                    <span className="absolute right-1.5 bottom-1.5 flex gap-1">
+                      {isZhiFu && <span className="ht-tag ht-tag-cost">值符</span>}
+                      {isZhiShi && <span className="ht-tag">值使</span>}
+                    </span>
+                  )}
                 </div>
-
-                <div className="text-[10px] text-muted-foreground/70">暗干 {pan.an_gan?.[g.gong] || '—'}</div>
-
-                {(isZhiFu || isZhiShi) && (
-                  <span className="absolute right-1.5 bottom-1.5 flex gap-1">
-                    {isZhiFu && <span className="ht-tag ht-tag-cost">值符</span>}
-                    {isZhiShi && <span className="ht-tag">值使</span>}
-                  </span>
-                )}
-              </div>
-            )
-          })}
+              )
+            })}
+          </div>
         </div>
 
-        <p className="ht-muted mt-3 text-[11px]">
-          每宫自上而下：八神 · 九星 · 八门 · 天盘干 / 地盘干 · 暗干。九星「禽芮」为天禽寄坤二宫（天芮与天禽同宫）。
-        </p>
+        {/* 四层模型说明 */}
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 text-[11px]">
+          <div className="ht-kv">
+            <span className="text-[10px] text-muted-foreground">地盘 · 洛书九宫</span>
+            <strong className="!text-[11px] !font-normal">
+              戴九履一，左三右七，二四为肩，六八为足，五居中央。外圈锚定二十四节气与七十二候，为空间与太阳历基准。
+            </strong>
+          </div>
+          <div className="ht-kv">
+            <span className="text-[10px] text-muted-foreground">天盘 · 北斗九星</span>
+            <strong className="!text-[11px] !font-normal">
+              天蓬天任天冲天辅天英天芮禽天柱天心，随斗柄时辰流转，携三奇六仪推移一宫。
+            </strong>
+          </div>
+          <div className="ht-kv">
+            <span className="text-[10px] text-muted-foreground">人盘 · 八门开阖</span>
+            <strong className="!text-[11px] !font-normal">
+              休生伤杜景死惊开随值使运转；休门(坎)、生门(艮)、开门(乾)为三大吉门。
+            </strong>
+          </div>
+          <div className="ht-kv">
+            <span className="text-[10px] text-muted-foreground">神盘 · 八神遁甲</span>
+            <strong className="!text-[11px] !font-normal">
+              甲遁于六仪(戊己庚辛壬癸)，三奇(乙丙丁)临开休生且得吉神，为三奇得使吉格。
+            </strong>
+          </div>
+        </div>
       </section>
 
       <p className="ht-muted text-[11px] leading-relaxed">
         本盘为确定性排盘结果，算法来源 qfdk/qimen（MIT），已与上游实跑逐盘比对一致；
         盘面自校验（八门 / 八神 / 九星各 8 位唯一、天地盘三奇六仪完整）未通过时后端会直接拒绝出盘。
+        式盘遵循「坐北朝南，上南下北，左东右西」，外圈八卦八宫各领三节气共二十四节气、七十二候。
         排盘仅供参考，不构成任何决策建议。
       </p>
     </div>

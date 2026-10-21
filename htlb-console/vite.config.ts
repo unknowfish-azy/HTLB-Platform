@@ -3,8 +3,9 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// HTLB Console：React + TS + Tailwind v4（shadcn 结构），/api 复用后端 8088
-export default defineConfig({
+// dev 走根路径（5177）；构建产物由后端 8088 托管在 /console/ 下（单端口访问）
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/console/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -22,4 +23,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

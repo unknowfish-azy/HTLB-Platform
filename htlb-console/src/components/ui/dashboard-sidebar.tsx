@@ -4,8 +4,21 @@ import {
   ClipboardList,
   Calculator,
   Radar,
+  BookOpen,
   Compass,
   Database,
+  Library,
+  MessagesSquare,
+  Brain,
+  Star,
+  ScrollText,
+  CalendarDays,
+  Shapes,
+  Eye,
+  LineChart,
+  Bot,
+  Newspaper,
+  HardDriveDownload,
   Settings,
   LogOut,
   ChevronDown,
@@ -14,6 +27,7 @@ import {
   PanelLeftOpen,
   Command,
   X,
+  Sparkles,
 } from 'lucide-react';
 
 export type NavItemData = {
@@ -37,6 +51,14 @@ export type BrandData = {
 };
 
 // HTLB 主界面模块导航（默认数据，可被 props 覆盖）
+//
+// 分组依据不是「名词相近」，而是**这条链路的数据是怎么来的**——这是本项目的架构原则：
+//   ① 检索  —— 答案来自已有语料，查得到才答得出
+//   ② 测算  —— 答案由确定性算法算出来，全程不调用大模型，结果可复现
+//   ③ 工具  —— 输入参数套规则计算（金额/时效），人工校验过的公式
+//   ④ 智能体 —— 唯一会调 LLM 的一层，负责把上面三者的结果串成人话
+// 按来源分组，用户才知道「这条结论能不能信、能不能复算」。
+// 命名口径：写功能（人生指南 / 八字排盘），不写雅号（齐民要术）或口语（算卦）。
 export const htlbNavGroups: NavGroupData[] = [
   {
     items: [
@@ -44,7 +66,46 @@ export const htlbNavGroups: NavGroupData[] = [
     ],
   },
   {
-    heading: '决策工具',
+    // 股票分析：行情数据全部来自本地 Python 服务（tools/stock_server.py，5103）的
+    // 实时爬取（腾讯/东财免费公开接口），按数据来源分层排列：
+    // 爬取（自选股/爬库）→ 确定性测算（技术面/舆情标注）→ 智能体（AI 诊股）。
+    heading: '股票分析',
+    items: [
+      { id: 'stock-watch', title: '自选股', icon: Eye },
+      { id: 'stock-tech', title: '技术面研判', icon: LineChart },
+      { id: 'stock-ai', title: 'AI 智能诊股', icon: Bot },
+      { id: 'stock-news', title: '舆情速览', icon: Newspaper },
+      { id: 'stock-data', title: '行情爬库', icon: HardDriveDownload },
+    ],
+  },
+  {
+    heading: '知识检索',
+    items: [
+      // 原「齐民要术」：页面内容是《高性价比人生指南》34 节逐节浏览，
+      // 与北魏农书无关，属于雅号误作功能名，改回归属清晰的名称。
+      { id: 'book', title: '人生指南', icon: BookOpen },
+      { id: 'classics', title: '经典古籍', icon: Library },
+      // 后端已就绪（tools/rag_server.py + /api/htlb/rag/search），不再是占位
+      { id: 'rag', title: 'RAG 检索', icon: Database },
+    ],
+  },
+  {
+    // 这几个模块的共同点：后端跑确定性算法，同一输入必得同一结果，不调大模型。
+    heading: '确定性测算',
+    items: [
+      // 八字排盘是**纯确定性计算**：tools/bazi_server.py（5104）→ tianzhi-core，
+      // 同一组输入必得同一盘，全程不调大模型；要断语请去 RAG 检索。
+      { id: 'bazi', title: '八字排盘', icon: ScrollText },
+      { id: 'wuxing', title: '五行人格', icon: Shapes },
+      { id: 'qimen', title: '奇门排盘', icon: Compass },
+      { id: 'personality', title: '人格测试', icon: Brain },
+      { id: 'zodiac', title: '星座', icon: Star },
+      // 数据已在库（G 模块 1095 天），走 /api/htlb/rag/days 区间查询，不再是占位
+      { id: 'calendar', title: '日历通书', icon: CalendarDays },
+    ],
+  },
+  {
+    heading: '生活工具',
     items: [
       { id: 'decisions', title: '决策记录', icon: ClipboardList },
       { id: 'calculators', title: '算账', icon: Calculator },
@@ -52,10 +113,12 @@ export const htlbNavGroups: NavGroupData[] = [
     ],
   },
   {
-    heading: '知识库',
+    heading: '智能体',
     items: [
-      { id: 'qimen', title: '奇门排盘', icon: Compass },
-      { id: 'rag', title: 'RAG 检索', icon: Database },
+      { id: 'chat', title: '智能对话', icon: MessagesSquare },
+      // 命理问事会调 LLM：确定性排盘 + 带出处检索都只是它的输入，模型负责串成人话，
+      // 所以归智能体层而非测算层。原挂在「确定性测算」且名为「八字排盘」，属错标。
+      { id: 'divination', title: '命理问事', icon: Sparkles },
     ],
   },
 ];

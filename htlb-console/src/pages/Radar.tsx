@@ -26,6 +26,28 @@ type Change = {
   reviewedAt?: string
 }
 
+type DiffSegment = { t: 'eq' | 'del' | 'add'; v: string }
+
+type DiffBlock =
+  | { type: 'equal'; text: string }
+  | { type: 'del'; text: string }
+  | { type: 'add'; text: string }
+  | { type: 'mod'; segments: DiffSegment[] }
+
+type DiffResp = {
+  available: boolean
+  reason?: string
+  note?: string
+  mode?: string
+  truncated?: boolean
+  stats?: { added: number; removed: number; unchanged: number; modified: number }
+  blocks?: DiffBlock[]
+  oldFetchedAt?: string
+  newFetchedAt?: string
+  oldSource?: string
+  newSource?: string
+}
+
 function sourceLabel(s: Source) {
   if (s.lastHttpStatus) return 'HTTP ' + s.lastHttpStatus
   return s.lastCheckedAt ? '抓取失败' : '未检查'
@@ -50,6 +72,10 @@ export default function Radar() {
   const [err, setErr] = useState('')
   const [checkMsg, setCheckMsg] = useState('')
   const [radarToken, setRadarToken] = useState(localStorage.getItem('htlb_radar_token') || '')
+  const [diffOpen, setDiffOpen] = useState<number | null>(null)
+  const [diffs, setDiffs] = useState<Record<number, DiffResp>>({})
+  const [diffLoading, setDiffLoading] = useState(false)
+  const [diffErr, setDiffErr] = useState('')
 
   const reachableCount = sources.filter((s) => s.lastHttpStatus && s.lastHttpStatus >= 200 && s.lastHttpStatus < 300).length
   const brokenCount = sources.filter(
@@ -117,6 +143,25 @@ export default function Radar() {
       await Promise.all([loadChanges(), loadPendingCount()])
     } catch (x) {
       setErr('复核失败：' + (x as Error).message)
+    }
+  }
+
+  const toggleDiff = async (c: Change) => {
+    if (diffOpen === c.id) {
+      setDiffOpen(null)
+      return
+    }
+    setDiffOpen(c.id)
+    setDiffErr('')
+    if (diffs[c.id]) return
+    setDiffLoading(true)
+    try {
+      const resp = (await api(`/api/htlb/radar/changes/${c.id}/diff`)) as DiffResp | null
+      setDiffs((m) => ({ ...m, [c.id]: resp || { available: false, reason: '服务未返回差异数据' } }))
+    } catch (x) {
+      setDiffErr('差异加载失败：' + (x as Error).message)
+    } finally {
+      setDiffLoading(false)
     }
   }
 
@@ -234,9 +279,28 @@ export default function Radar() {
                       <button className="ht-btn ht-btn-ghost !py-1.5" onClick={() => review(c, 'dismissed')}>
                         忽略
                       </button>
+                      <button className="ht-btn ht-btn-ghost !py-1.5 ml-auto" onClick={() => toggleDiff(c)}>
+                        {diffOpen === c.id ? '收起差异' : '逐字差异'}
+                      </button>
                     </div>
                   ) : (
-                    c.reviewedAt && <p className="ht-muted mt-2">复核于 {c.reviewedAt}</p>
+                    <div className="flex items-center gap-2 mt-2">
+                      {c.reviewedAt && <p className="ht-muted">复核于 {c.reviewedAt}</p>}
+                      <button className="ht-btn ht-btn-ghost !py-1 !px-2 ml-auto" onClick={() => toggleDiff(c)}>
+                        {diffOpen === c.id ? '收起差异' : '逐字差异'}
+                      </button>
+                    </div>
+                  )}
+
+                  {diffOpen === c.id && (
+                    <div className="mt-2 border-t border-border/40 pt-2">
+                      {diffErr && <div className="text-[12px] text-red-600 mb-1.5">{diffErr}</div>}
+                      {diffLoading && !diffs[c.id] ? (
+                        <div className="ht-muted">正在计算逐字差异…</div>
+                      ) : (
+                        <DiffView resp={diffs[c.id]} />
+                      )}
+                    </div>
                   )}
                 </article>
               ))}
@@ -255,6 +319,68 @@ export default function Radar() {
           onBlur={saveToken}
         />
       </details>
+    </div>
+  )
+}
+
+function DiffView({ resp }: { resp?: DiffResp }) {
+  if (!resp) {
+    return <div className="ht-muted">尚未加载差异。</div>
+  }
+  if (!resp.available) {
+    return <div className="ht-muted">{resp.reason || '没有可对比的正文'}</div>
+  }
+  const s = resp.stats
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2 text-[11px]">
+        <span className="text-emerald-700 dark:text-emerald-400">新增 {s?.added ?? 0} 字</span>
+        <span className="text-red-600 dark:text-red-400">删除 {s?.removed ?? 0} 字</span>
+        <span className="text-muted-foreground/70">未变 {s?.unchanged ?? 0} 字</span>
+        {!!s?.modified && <span className="text-muted-foreground/70">改 {s.modified} 处</span>}
+        {resp.oldFetchedAt && (
+          <span className="ml-auto text-muted-foreground/60">
+            {resp.oldFetchedAt} → {resp.newFetchedAt}
+          </span>
+        )}
+      </div>
+      {resp.note && <div className="text-[11px] text-amber-700 dark:text-amber-400">{resp.note}</div>}
+      {resp.truncated && (
+        <div className="text-[11px] text-amber-700 dark:text-amber-400">差异过长，已截断显示</div>
+      )}
+      <div className="flex max-h-[320px] flex-col gap-1 overflow-y-auto text-[12px] leading-relaxed">
+        {(resp.blocks || []).map((b, i) => (
+          <div key={i} className="whitespace-pre-wrap break-words">
+            {b.type === 'equal' && <span className="text-muted-foreground/60">{b.text}</span>}
+            {b.type === 'del' && (
+              <span className="rounded bg-red-50 px-1 text-red-700 dark:bg-red-500/15 dark:text-red-300">
+                {b.text}
+              </span>
+            )}
+            {b.type === 'add' && (
+              <span className="rounded bg-emerald-50 px-1 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                {b.text}
+              </span>
+            )}
+            {b.type === 'mod' &&
+              b.segments.map((sg, si) => (
+                <span
+                  key={si}
+                  className={
+                    sg.t === 'del'
+                      ? 'bg-red-100 text-red-700 line-through decoration-red-400/60 dark:bg-red-500/20 dark:text-red-300'
+                      : sg.t === 'add'
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300'
+                        : 'text-muted-foreground/60'
+                  }
+                >
+                  {sg.v}
+                </span>
+              ))}
+          </div>
+        ))}
+        {!resp.blocks?.length && <div className="ht-muted">正文没有差异。</div>}
+      </div>
     </div>
   )
 }
