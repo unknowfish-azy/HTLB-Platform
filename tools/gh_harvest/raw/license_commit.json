@@ -1,0 +1,146 @@
+{
+ "licenses": {
+  "Tencent/WeKnora": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE",
+   "head": "Tencent is pleased to support the open source community by making  WeKnora available.   Copyright (C) 2026 Tencent.  All rights reserved.   The open-source software included in this distribution may have been modified by"
+  },
+  "Tencent/spring-cloud-tencent": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE",
+   "head": "Tencent is pleased to support the open source community by making spring-cloud-tencent available.  Copyright (C) 2021 Tencent.  All rights reserved.  A spring-cloud-tencent is licensed under the BSD 3-Clause License. A c"
+  },
+  "Tencent/weui": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE.txt",
+   "head": "Tencent is pleased to support the open source community by making WeUI available.   Copyright (C) 2017 THL A29 Limited, a Tencent company.  All rights reserved. If you have downloaded a copy of the WeUI binary from Tence"
+  },
+  "Tencent/secguide": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE",
+   "head": "Tencent (\"Licensor\") is pleased to support the open source community by making Secure Coding Guide available.  Secure Coding Guide is licensed under the CC-BY-SA-4.0 License, and a copy of the license is included in this"
+  },
+  "Tencent/matrix": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE",
+   "head": "Tencent is pleased to support the open source community by making wechat-matrix available.  Copyright (C) 2016 THL A29 Limited, a Tencent company.  All rights reserved.  If you have downloaded a copy of the wechat-matrix"
+  },
+  "Tencent/wwsearch": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE.TXT",
+   "head": "Tencent is pleased to support the open source community by making wwsearch-全文检索引擎 available.    Copyright (C) 2019 THL A29 Limited, a Tencent company.  All rights reserved.  wwsearch-全文检索引擎 is licensed under the Apache L"
+  },
+  "Tencent/BqLog": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE.txt",
+   "head": "Tencent is pleased to support the open source community by making BQLOG available.   Copyright (C) 2025 Tencent. All rights reserved.  BQLOG is licensed under the Apache License Version 2.0.   Terms of the Apache License"
+  },
+  "Tencent/CodeAnalysis": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE.txt",
+   "head": "Tencent is pleased to support the open source community by making 腾讯云代码分析(Tencent Cloud Code Analysis) available.   Copyright (C) 2021-2025 Tencent.  All rights reserved. The below software in this distribution may have "
+  },
+  "TencentBlueKing/bk-sops": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE.txt",
+   "head": "Tencent is pleased to support the open source community by making 蓝鲸智云PaaS平台社区版 (BlueKing PaaS Community Edition) available. Copyright (C) 2017 THL A29 Limited, a Tencent company.  All rights reserved. If you have downlo"
+  },
+  "polarismesh/polaris": {
+   "http": 200,
+   "spdx": "NOASSERTION",
+   "key": "other",
+   "name": "Other",
+   "path": "LICENSE",
+   "head": "Tencent is pleased to support the open source community by making polaris available.  Copyright (C) 2021 THL A29 Limited, a Tencent company.  All rights reserved.   A polaris is licensed under the BSD 3-Clause License. A"
+  }
+ },
+ "commits": {
+  "Tencent/WeKnora": {
+   "sha": "e18fb23ed12e24795f165c62448ad50dd71d7caa",
+   "branch": "main",
+   "date": "2026-10-21T03:02:25Z",
+   "message": "fix(datasource): enforce sync log retention policies (#4532)"
+  },
+  "Tencent/tdesign-vue-next": {
+   "sha": "1fa7f1febdffe83fff701d3f221c2232e30a1211",
+   "branch": "develop",
+   "date": "2026-10-15T11:58:18Z",
+   "message": "chore: release tdesign-vue-next 1.20.10 (#7009)"
+  },
+  "alibaba/spring-ai-alibaba": {
+   "sha": "17e26ff6fe951d605771c1845229ca3edb043634",
+   "branch": "main",
+   "date": "2026-10-07T13:48:56Z",
+   "message": "Merge pull request #4995 from zh-hanlabs/fix/readme-fullwidth-colon"
+  },
+  "alibaba/zvec": {
+   "sha": "a8e6ae356a4b80a395dc942d20d1ad6f501af854",
+   "branch": "main",
+   "date": "2026-10-21T03:22:03Z",
+   "message": "Enable RaBitQ on Linux/macOS/Android/iOS ARM64 and macOS x86_64 (#832)"
+  },
+  "baidu/lac": {
+   "sha": "3e10dbed9bfd87bea927c84a6627a167c17b5617",
+   "branch": "master",
+   "date": "2021-05-25T10:46:04Z",
+   "message": "fix description failed to render in the default format of reStructuredText"
+  },
+  "PaddlePaddle/PaddleNLP": {
+   "sha": "3f87dac9b719f75399f92f8bf634ae2ef0611832",
+   "branch": "develop",
+   "date": "2026-05-23T02:54:28Z",
+   "message": "Delete .github/workflows/distribute-v100.yml"
+  },
+  "antvis/G6": {
+   "sha": "9168b46c7db49949d9788510c0eddc8be723b99a",
+   "branch": "v5",
+   "date": "2026-10-20T04:03:30Z",
+   "message": "chore: update the styling for company module (#7693)"
+  },
+  "apache/shardingsphere-elasticjob": {
+   "sha": "6697fd0e87f8c15c63872b55cd59bc4da7d4f00e",
+   "branch": "master",
+   "date": "2026-10-13T04:14:16Z",
+   "message": "Fix indefinite blocking in sharding, leader election, and distributed-once listener wait loops (#2546)"
+  },
+  "microsoft/playwright-python": {
+   "sha": "36d698e1776181c8c7d31bc9fdc32af072cab081",
+   "branch": "main",
+   "date": "2026-10-20T23:41:40Z",
+   "message": "feat: make the port of the JS client the only implementation (#3280)"
+  },
+  "microsoft/markitdown": {
+   "sha": "69e208746aa5804087e9984d585eab21667e9b0f",
+   "branch": "main",
+   "date": "2026-10-20T23:32:29Z",
+   "message": "Bump the magika dependency (#2722)"
+  }
+ }
+}

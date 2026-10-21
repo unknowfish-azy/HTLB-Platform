@@ -1,0 +1,748 @@
+勘察：collected_at=2026-10-21T12:53:17+0800 total=1196
+
+--- 组织分布（前 15）---
+  Tencent                      160
+  bytedance                    106
+  microsoft                    100
+  facebookresearch             100
+  google                       100
+  alibaba                      86
+  TencentARC                   67
+  PaddlePaddle                 48
+  TencentCloud                 38
+  AlloyTeam                    38
+  apache                       37
+  XiaoMi                       35
+  jd-opensource                35
+  huaweicloud                  33
+  TencentBlueKing              31
+
+--- 语言分布（前 15）---
+  Python                       405
+  C++                          149
+  Java                         133
+  TypeScript                   105
+  JavaScript                   90
+  Go                           66
+  未标注                          46
+  Jupyter Notebook             42
+  C                            37
+  Objective-C                  17
+  HTML                         16
+  C#                           14
+  Vue                          11
+  Dart                         9
+  Rust                         8
+
+--- 许可证分布（前 15）---
+  Apache-2.0                   444
+  NOASSERTION                  353
+  MIT                          225
+  未标注                          104
+  BSD-3-Clause                 36
+  GPL-2.0                      11
+  CC-BY-4.0                    7
+  GPL-3.0                      5
+  BSD-2-Clause                 2
+  MPL-2.0                      2
+  LGPL-2.1                     1
+  MS-PL                        1
+  CC0-1.0                      1
+  LGPL-3.0                     1
+  AGPL-3.0                     1
+
+--- 最近推送年份 ---
+  2026  567
+  2025  154
+  2024  136
+  2023  135
+  2022  64
+  2021  45
+  2020  22
+  2019  28
+  2018  16
+  2017  11
+  2016  3
+  2015  5
+  2014  6
+  2013  2
+  2012  2
+
+archived=169 / 1196
+
+--- 命中任一能力域的仓库数：1027 / 1196 ---
+
+--- 各能力域命中数 ---
+  M1-后端框架与微服务            330
+  M2-前端UI与组件库            156
+  M3-数据可视化               231
+  M4-中文NLP与分词            212
+  M5-检索与向量               244
+  M6-爬虫与调度               59
+  M7-数据库与存储              61
+  M8-安全与鉴权               43
+  M9-可观测与质量              222
+  M10-AI与Agent           474
+  M11-基础工具库              341
+
+===== M1-后端框架与微服务  Top22 =====
+  microsoft/generative-ai-for-beginners                ★121767  Jupyter Notebook MIT          pushed=2026-10-21 | 21 Lessons, Get Started Building with Generative AI 
+  microsoft/TypeScript                                 ★111548  Go             Apache-2.0   pushed=2026-10-21 | TypeScript is a superset of JavaScript that compiles to clean JavaScri
+  microsoft/playwright                                 ★98184   TypeScript     Apache-2.0   pushed=2026-10-20 | Playwright is a framework for Web Testing and Automation. It allows te
+  microsoft/Web-Dev-For-Beginners                      ★97006   JavaScript     MIT          pushed=2026-10-20 | 24 Lessons, 12 Weeks, Get Started as a Web Developer
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  apache/superset                                      ★75235   Python         Apache-2.0   pushed=2026-10-21 | Apache Superset is a Data Visualization and Data Exploration Platform
+  google/guava                                         ★51917   Java           Apache-2.0   pushed=2026-10-20 | Google core libraries for Java
+  microsoft/qlib                                       ★49567   Python         MIT          pushed=2026-10-14 | Qlib is an AI-oriented Quant investment platform that aims to use AI t
+  apache/airflow                                       ★47237   Python         Apache-2.0   pushed=2026-10-21 | Apache Airflow - A platform to programmatically author, schedule, and 
+  google/zx                                            ★45814   JavaScript     Apache-2.0   pushed=2026-10-12 | A tool for writing better scripts
+  apache/spark                                         ★44260   Scala          Apache-2.0   pushed=2026-10-21 | Apache Spark - A unified analytics engine for large-scale data process
+  apache/dubbo                                         ★41578   Java           Apache-2.0   pushed=2026-10-21 | The java implementation of Apache Dubbo. An RPC and microservice frame
+  bytedance/UI-TARS-desktop                            ★39355   TypeScript     Apache-2.0   pushed=2026-10-09 | The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI 
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  alibaba/arthas                                       ★37582   Java           Apache-2.0   pushed=2026-10-09 | Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  facebookresearch/detectron2                          ★34937   Python         Apache-2.0   pushed=2026-10-20 | Detectron2 is a platform for object detection, segmentation and other 
+  Tencent/WeKnora                                      ★34896   Go             NOASSERTION  pushed=2026-10-21 | Open-source LLM knowledge platform: turn raw documents into a queryabl
+  apache/kafka                                         ★34100   Java           Apache-2.0   pushed=2026-10-21 | Apache Kafka - A distributed event streaming platform
+  alibaba/easyexcel                                    ★33580   Java           Apache-2.0   pushed=2024-10-29 | 快速、简洁、解决大文件内存溢出的java处理Excel工具
+  alibaba/nacos                                        ★33467   Java           Apache-2.0   pushed=2026-10-20 | an easy-to-use dynamic service discovery, configuration and service ma
+  alibaba/p3c                                          ★30847   Kotlin         Apache-2.0   pushed=2024-08-06 | Alibaba Java Coding Guidelines pmd implements and IDE plugin
+  alibaba/page-agent                                   ★29521   TypeScript     MIT          pushed=2026-10-21 | JavaScript in-page GUI agent. Control web interfaces with natural lang
+
+===== M2-前端UI与组件库  Top22 =====
+  microsoft/Web-Dev-For-Beginners                      ★97006   JavaScript     MIT          pushed=2026-10-20 | 24 Lessons, 12 Weeks, Get Started as a Web Developer
+  apache/superset                                      ★75235   Python         Apache-2.0   pushed=2026-10-21 | Apache Superset is a Data Visualization and Data Exploration Platform
+  google/material-design-lite                          ★32182   HTML           Apache-2.0   pushed=2026-05-03 | Material Design Components in HTML/CSS/JS
+  Tencent/weui                                         ★27446   HTML           NOASSERTION  pushed=2026-03-12 | A UI library by WeChat official design team, includes the most useful 
+  microsoft/winget-cli                                 ★26514   C++            MIT          pushed=2026-10-14 | WinGet is the Windows Package Manager. This project includes a CLI (Co
+  Tencent/ncnn                                         ★23984   C++            NOASSERTION  pushed=2026-10-20 | ncnn is a high-performance neural network inference framework optimize
+  alibaba/Sentinel                                     ★23148   Java           Apache-2.0   pushed=2026-05-27 | A powerful flow control component enabling reliability, resilience and
+  Tencent/wepy                                         ★22522   JavaScript     NOASSERTION  pushed=2026-03-18 | 小程序组件化开发框架 - 已归档
+  apache/mxnet                                         ★20802   C++            Apache-2.0   pushed=2023-10-25 | Lightweight, Portable, Flexible Distributed/Mobile Deep Learning with 
+  microsoft/fluentui                                   ★20333   TypeScript     NOASSERTION  pushed=2026-10-20 | Fluent UI web represents a collection of utilities, React components, 
+  Meituan-Dianping/mpvue                               ★20219   JavaScript     MIT          pushed=2022-03-02 | 基于 Vue.js 的小程序开发框架，从底层支持 Vue.js 语法和构建工具体系。
+  baidu/amis                                           ★18892   TypeScript     Apache-2.0   pushed=2026-03-18 | 前端低代码框架，通过 JSON 配置就能生成各种页面。
+  Tencent/MMKV                                         ★18763   C++            NOASSERTION  pushed=2026-10-19 | An efficient, small mobile key-value storage framework developed by We
+  alibaba/ice                                          ★18602   TypeScript     MIT          pushed=2026-04-02 | 🚀 ice.js: The Progressive App Framework Based On React（基于 React 的渐进式应用
+  alibaba/weex                                         ★18493   C++            Apache-2.0   pushed=2025-12-15 | A framework for building Mobile cross-platform UI
+  Tencent/mars                                         ★17661   C++            NOASSERTION  pushed=2025-09-11 | Mars is a cross-platform network component  developed by WeChat.
+  Tencent/tinker                                       ★17660   Java           NOASSERTION  pushed=2026-10-12 | Tinker is a hot-fix solution library for Android, it supports dex, lib
+  Tencent/vConsole                                     ★17536   TypeScript     NOASSERTION  pushed=2026-03-27 | A lightweight, extendable front-end developer tool for mobile web page
+  microsoft/react-native-windows                       ★17361   C++            NOASSERTION  pushed=2026-10-21 | A framework for building native Windows apps with React.
+  apache/answer                                        ★15701   Go             Apache-2.0   pushed=2026-10-20 | A Q&A platform software for teams at any scales. Whether it's a commun
+  Tencent/weui-wxss                                    ★15271   Less           NOASSERTION  pushed=2026-03-12 | A UI library by WeChat official design team, includes the most useful 
+  alibaba/hooks                                        ★14975   TypeScript     MIT          pushed=2026-10-08 | A high-quality & reliable React Hooks library.   https://alibaba.githu
+
+===== M3-数据可视化  Top22 =====
+  microsoft/vscode                                     ★194171  TypeScript     MIT          pushed=2026-10-21 | Visual Studio Code
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  apache/superset                                      ★75235   Python         Apache-2.0   pushed=2026-10-21 | Apache Superset is a Data Visualization and Data Exploration Platform
+  apache/echarts                                       ★67560   TypeScript     Apache-2.0   pushed=2026-10-13 | Apache ECharts is a powerful, interactive charting and data visualizat
+  apache/spark                                         ★44260   Scala          Apache-2.0   pushed=2026-10-21 | Apache Spark - A unified analytics engine for large-scale data process
+  microsoft/BitNet                                     ★41220   C++            MIT          pushed=2026-07-27 | Official inference framework for 1-bit LLMs
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  microsoft/Data-Science-For-Beginners                 ★37671   Jupyter Notebook MIT          pushed=2026-10-21 | 10 Weeks, 20 Lessons, Data Science for All!
+  microsoft/graphrag                                   ★36397   Python         MIT          pushed=2026-10-20 | A modular graph-based Retrieval-Augmented Generation (RAG) system
+  facebookresearch/detectron2                          ★34937   Python         Apache-2.0   pushed=2026-10-20 | Detectron2 is a platform for object detection, segmentation and other 
+  bilibili/ijkplayer                                   ★33217   C              GPL-2.0      pushed=2024-08-13 | Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoT
+  alibaba/canal                                        ★29734   Java           Apache-2.0   pushed=2026-07-30 | 阿里巴巴 MySQL binlog 增量订阅&消费组件 
+  TencentCloud/TencentDB-Agent-Memory                  ★29712   TypeScript     NOASSERTION  pushed=2026-10-21 | TencentDB Agent Memory is a team-level memory hub for AI Agents — turn
+  microsoft/vcpkg                                      ★27531   CMake          MIT          pushed=2026-10-21 | C++ Library Manager for Windows, Linux, and MacOS
+  Tencent/weui                                         ★27446   HTML           NOASSERTION  pushed=2026-03-12 | A UI library by WeChat official design team, includes the most useful 
+  apache/flink                                         ★26416   Java           Apache-2.0   pushed=2026-10-20 | Apache Flink
+  apache/skywalking                                    ★24975   Java           Apache-2.0   pushed=2026-10-21 | APM, Application Performance Monitoring System
+  PaddlePaddle/Paddle                                  ★24127   C++            Apache-2.0   pushed=2026-10-21 | PArallel Distributed Deep LEarning: Machine Learning Framework from In
+  Tencent/ncnn                                         ★23984   C++            NOASSERTION  pushed=2026-10-20 | ncnn is a high-performance neural network inference framework optimize
+  bilibili/flv.js                                      ★23175   JavaScript     Apache-2.0   pushed=2024-07-07 | HTML5 FLV Player
+  alibaba/Sentinel                                     ★23148   Java           Apache-2.0   pushed=2026-05-27 | A powerful flow control component enabling reliability, resilience and
+  microsoft/unilm                                      ★22238   Python         MIT          pushed=2026-09-21 | Large-scale Self-supervised Pre-training Across Tasks, Languages, and 
+
+===== M4-中文NLP与分词  Top22 =====
+  microsoft/generative-ai-for-beginners                ★121767  Jupyter Notebook MIT          pushed=2026-10-21 | 21 Lessons, Get Started Building with Generative AI 
+  microsoft/terminal                                   ★105204  C++            MIT          pushed=2026-10-21 | The new Windows Terminal and the original Windows console host, all in
+  microsoft/Web-Dev-For-Beginners                      ★97006   JavaScript     MIT          pushed=2026-10-20 | 24 Lessons, 12 Weeks, Get Started as a Web Developer
+  microsoft/ML-For-Beginners                           ★91638   Jupyter Notebook MIT          pushed=2026-10-21 | 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+  PaddlePaddle/PaddleOCR                               ★91450   Python         Apache-2.0   pushed=2026-09-16 | Turn any PDF or image document into structured data for your AI. A pow
+  microsoft/ai-agents-for-beginners                    ★77567   Jupyter Notebook MIT          pushed=2026-10-20 | 18 Lessons to Get Started Building AI Agents
+  microsoft/AI-For-Beginners                           ★70066   Jupyter Notebook MIT          pushed=2026-09-16 | 12 Weeks, 24 Lessons, AI for All!
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  microsoft/Data-Science-For-Beginners                 ★37671   Jupyter Notebook MIT          pushed=2026-10-21 | 10 Weeks, 20 Lessons, Data Science for All!
+  microsoft/graphrag                                   ★36397   Python         MIT          pushed=2026-10-20 | A modular graph-based Retrieval-Augmented Generation (RAG) system
+  facebookresearch/detectron2                          ★34937   Python         Apache-2.0   pushed=2026-10-20 | Detectron2 is a platform for object detection, segmentation and other 
+  Tencent/WeKnora                                      ★34896   Go             NOASSERTION  pushed=2026-10-21 | Open-source LLM knowledge platform: turn raw documents into a queryabl
+  TencentCloud/TencentDB-Agent-Memory                  ★29712   TypeScript     NOASSERTION  pushed=2026-10-21 | TencentDB Agent Memory is a team-level memory hub for AI Agents — turn
+  microsoft/semantic-kernel                            ★28682   C#             MIT          pushed=2026-10-21 | Integrate cutting-edge LLM technology quickly and easily into your app
+  google/python-fire                                   ★28228   Python         NOASSERTION  pushed=2026-07-01 | Python Fire is a library for automatically generating command line int
+  baidu/Unlimited-OCR                                  ★27963   Python         MIT          pushed=2026-10-12 | Unlimited OCR Works: Welcome the Era of One-shot Long-horizon Parsing.
+  facebookresearch/audiocraft                          ★23752   Jupyter Notebook MIT          pushed=2026-03-03 | Audiocraft is a library for audio processing and generation with deep 
+  alibaba/flutter-go                                   ★23621   Dart           NOASSERTION  pushed=2023-12-11 | flutter 开发者帮助 APP，包含 flutter 常用 140+ 组件的demo 演示与中文文档
+  microsoft/unilm                                      ★22238   Python         MIT          pushed=2026-09-21 | Large-scale Self-supervised Pre-training Across Tasks, Languages, and 
+  google/gvisor                                        ★19730   Go             Apache-2.0   pushed=2026-10-21 | Application Kernel for Containers
+  google/cadvisor                                      ★19486   Go             NOASSERTION  pushed=2026-10-12 | Analyzes resource usage and performance characteristics of running con
+  microsoft/agent-lightning                            ★18774   Python         MIT          pushed=2026-10-20 | The absolute trainer to light up AI agents.
+
+===== M5-检索与向量  Top22 =====
+  microsoft/generative-ai-for-beginners                ★121767  Jupyter Notebook MIT          pushed=2026-10-21 | 21 Lessons, Get Started Building with Generative AI 
+  PaddlePaddle/PaddleOCR                               ★91450   Python         Apache-2.0   pushed=2026-09-16 | Turn any PDF or image document into structured data for your AI. A pow
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  microsoft/ai-agents-for-beginners                    ★77567   Jupyter Notebook MIT          pushed=2026-10-20 | 18 Lessons to Get Started Building AI Agents
+  facebookresearch/segment-anything                    ★55040   Jupyter Notebook Apache-2.0   pushed=2024-09-18 | The repository provides code for running inference with the SegmentAny
+  microsoft/qlib                                       ★49567   Python         MIT          pushed=2026-10-14 | Qlib is an AI-oriented Quant investment platform that aims to use AI t
+  facebookresearch/faiss                               ★41179   C++            MIT          pushed=2026-10-20 | A library for efficient similarity search and clustering of dense vect
+  google/leveldb                                       ★39503   C++            BSD-3-Clause pushed=2026-10-08 | LevelDB is a fast key-value storage library written at Google that pro
+  microsoft/graphrag                                   ★36397   Python         MIT          pushed=2026-10-20 | A modular graph-based Retrieval-Augmented Generation (RAG) system
+  facebookresearch/detectron2                          ★34937   Python         Apache-2.0   pushed=2026-10-20 | Detectron2 is a platform for object detection, segmentation and other 
+  Tencent/WeKnora                                      ★34896   Go             NOASSERTION  pushed=2026-10-21 | Open-source LLM knowledge platform: turn raw documents into a queryabl
+  facebookresearch/fairseq                             ★32213   Python         MIT          pushed=2025-09-30 | Facebook AI Research Sequence-to-Sequence Toolkit written in Python.
+  TencentCloud/TencentDB-Agent-Memory                  ★29712   TypeScript     NOASSERTION  pushed=2026-10-21 | TencentDB Agent Memory is a team-level memory hub for AI Agents — turn
+  facebookresearch/fastText                            ★26521   HTML           MIT          pushed=2024-03-22 | Library for fast text representation and classification.
+  facebookresearch/Detectron                           ★26348   Python         Apache-2.0   pushed=2023-11-20 | FAIR's research platform for object detection research, implementing p
+  facebookresearch/audiocraft                          ★23752   Jupyter Notebook MIT          pushed=2026-03-03 | Audiocraft is a library for audio processing and generation with deep 
+  facebookresearch/sam2                                ★20028   Jupyter Notebook Apache-2.0   pushed=2026-05-30 | The repository provides code for running inference with the Meta Segme
+  Tencent/MMKV                                         ★18763   C++            NOASSERTION  pushed=2026-10-19 | An efficient, small mobile key-value storage framework developed by We
+  microsoft/AirSim                                     ★18563   C++            NOASSERTION  pushed=2026-09-15 | Open source simulator for autonomous vehicles built on Unreal Engine /
+  apache/brpc                                          ★17632   C++            Apache-2.0   pushed=2026-10-20 | brpc is an Industrial-grade RPC framework using C++ Language, which is
+  alibaba/zvec                                         ★16127   C++            Apache-2.0   pushed=2026-10-21 | A lightweight, lightning-fast, in-process vector database
+  apache/doris                                         ★16108   Java           Apache-2.0   pushed=2026-10-21 | Apache Doris is a real-time analytics and hybrid search database for A
+
+===== M6-爬虫与调度  Top22 =====
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  alibaba/open-code-review                             ★47753   Go             Apache-2.0   pushed=2026-10-20 | Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid arch
+  apache/airflow                                       ★47237   Python         Apache-2.0   pushed=2026-10-21 | Apache Airflow - A platform to programmatically author, schedule, and 
+  facebookresearch/detectron2                          ★34937   Python         Apache-2.0   pushed=2026-10-20 | Detectron2 is a platform for object detection, segmentation and other 
+  microsoft/unilm                                      ★22238   Python         MIT          pushed=2026-09-21 | Large-scale Self-supervised Pre-training Across Tasks, Languages, and 
+  apache/shardingsphere                                ★20812   Java           Apache-2.0   pushed=2026-10-21 | Empowering Data Intelligence with Distributed SQL for Sharding, Scalab
+  apache/mxnet                                         ★20802   C++            Apache-2.0   pushed=2023-10-25 | Lightweight, Portable, Flexible Distributed/Mobile Deep Learning with 
+  google/web-starter-kit                               ★18264   HTML           Apache-2.0   pushed=2024-04-22 | Web Starter Kit - a workflow for multi-device websites
+  microsoft/mcp-for-beginners                          ★17484   Jupyter Notebook MIT          pushed=2026-10-21 | This open-source curriculum introduces the fundamentals of Model Conte
+  apache/dolphinscheduler                              ★14526   Java           Apache-2.0   pushed=2026-10-20 | Apache DolphinScheduler is the modern data orchestration platform. Agi
+  microsoft/agent-framework                            ★14239   Python         MIT          pushed=2026-10-21 | A framework for building, orchestrating and deploying AI agents and mu
+  google/artemis                                       ★13307   Python         Apache-2.0   pushed=2026-10-01 | ARTEMIS turns natural-language instructions into reliable Android auto
+  bytedance/trae-agent                                 ★12155   Python         MIT          pushed=2026-02-05 | Trae Agent is an LLM-based agent for general purpose software engineer
+  alibaba/spring-ai-alibaba                            ★11042   Java           Apache-2.0   pushed=2026-10-07 | Agentic AI Framework for Java Developers
+  TarsCloud/Tars                                       ★10078   C++            BSD-3-Clause pushed=2026-07-18 | Tars is a high-performance RPC framework based on name service and Tar
+  PaddlePaddle/PaddleSeg                               ★9413    Python         Apache-2.0   pushed=2026-02-05 | Easy-to-use image segmentation library with awesome pre-trained model 
+  bytedance/flowgram.ai                                ★8509    TypeScript     MIT          pushed=2026-10-13 | FlowGram is an extensible workflow development framework with built-in
+  microsoft/cpprestsdk                                 ★8248    C++            NOASSERTION  pushed=2026-06-01 | The C++ REST SDK is a Microsoft project for cloud-based client-server 
+  apache/shardingsphere-elasticjob                     ★8200    Java           Apache-2.0   pushed=2026-10-13 | Distributed scheduled job
+  antvis/X6                                            ★6736    TypeScript     MIT          pushed=2026-10-21 | 🚀 JavaScript diagramming library that uses SVG and HTML for rendering.
+  PaddlePaddle/PaddleX                                 ★6279    Python         Apache-2.0   pushed=2026-10-20 | All-in-One Development Tool based on PaddlePaddle
+  facebookresearch/mmf                                 ★5636    Python         NOASSERTION  pushed=2026-10-06 | A modular framework for vision & language multimodal research from Fac
+
+===== M7-数据库与存储  Top22 =====
+  apache/superset                                      ★75235   Python         Apache-2.0   pushed=2026-10-21 | Apache Superset is a Data Visualization and Data Exploration Platform
+  alibaba/open-code-review                             ★47753   Go             Apache-2.0   pushed=2026-10-20 | Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid arch
+  apache/spark                                         ★44260   Scala          Apache-2.0   pushed=2026-10-21 | Apache Spark - A unified analytics engine for large-scale data process
+  google/leveldb                                       ★39503   C++            BSD-3-Clause pushed=2026-10-08 | LevelDB is a fast key-value storage library written at Google that pro
+  alibaba/canal                                        ★29734   Java           Apache-2.0   pushed=2026-07-30 | 阿里巴巴 MySQL binlog 增量订阅&消费组件 
+  apache/flink                                         ★26416   Java           Apache-2.0   pushed=2026-10-20 | Apache Flink
+  apache/shardingsphere                                ★20812   Java           Apache-2.0   pushed=2026-10-21 | Empowering Data Intelligence with Distributed SQL for Sharding, Scalab
+  Tencent/MMKV                                         ★18763   C++            NOASSERTION  pushed=2026-10-19 | An efficient, small mobile key-value storage framework developed by We
+  apache/brpc                                          ★17632   C++            Apache-2.0   pushed=2026-10-20 | brpc is an Industrial-grade RPC framework using C++ Language, which is
+  apache/pouchdb                                       ★17623   JavaScript     Apache-2.0   pushed=2026-10-20 | :kangaroo: - PouchDB is a pocket-sized database.
+  alibaba/zvec                                         ★16127   C++            Apache-2.0   pushed=2026-10-21 | A lightweight, lightning-fast, in-process vector database
+  apache/doris                                         ★16108   Java           Apache-2.0   pushed=2026-10-21 | Apache Doris is a real-time analytics and hybrid search database for A
+  apache/druid                                         ★14090   Java           Apache-2.0   pushed=2026-10-21 | Apache Druid: a high performance real-time analytics database.
+  apache/zookeeper                                     ★12816   Java           Apache-2.0   pushed=2026-10-21 | Apache ZooKeeper
+  microsoft/garnet                                     ★12053   C#             MIT          pushed=2026-10-21 | Garnet is a remote cache-store from Microsoft Research that offers str
+  Tencent/wcdb                                         ★11642   C              NOASSERTION  pushed=2026-10-08 | WCDB is a cross-platform database framework developed by WeChat.
+  microsoft/sql-server-samples                         ★11262   PowerShell     NOASSERTION  pushed=2026-10-21 | Azure Data SQL Samples - Official Microsoft GitHub Repository containi
+  apache/cassandra                                     ★10118   Java           Apache-2.0   pushed=2026-10-20 | Open source transactional distributed database. Linear scalability and
+  apache/seatunnel                                     ★9736    Java           Apache-2.0   pushed=2026-10-21 | SeaTunnel is a multimodal, high-performance, distributed, massive data
+  apache/datafusion                                    ★9505    Rust           Apache-2.0   pushed=2026-10-21 | Apache DataFusion SQL Query Engine
+  XiaoMi/soar                                          ★8752    Go             Apache-2.0   pushed=2023-12-15 | SQL Optimizer And Rewriter
+  apache/beam                                          ★8688    Java           Apache-2.0   pushed=2026-10-21 | Apache Beam is a unified programming model for Batch and Streaming dat
+
+===== M8-安全与鉴权  Top22 =====
+  apache/airflow                                       ★47237   Python         Apache-2.0   pushed=2026-10-21 | Apache Airflow - A platform to programmatically author, schedule, and 
+  alibaba/arthas                                       ★37582   Java           Apache-2.0   pushed=2026-10-09 | Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  apache/shardingsphere                                ★20812   Java           Apache-2.0   pushed=2026-10-21 | Empowering Data Intelligence with Distributed SQL for Sharding, Scalab
+  apache/casbin                                        ★20464   Go             Apache-2.0   pushed=2026-10-21 | Apache Casbin: an authorization library that supports access control m
+  microsoft/mcp-for-beginners                          ★17484   Jupyter Notebook MIT          pushed=2026-10-21 | This open-source curriculum introduces the fundamentals of Model Conte
+  Tencent/secguide                                     ★13442   -              NOASSERTION  pushed=2023-03-20 | 面向开发人员梳理的代码安全指南
+  alibaba/tengine                                      ★13397   C              BSD-2-Clause pushed=2026-09-07 | A high-performance web server and reverse proxy, 100% compatible with 
+  google/artemis                                       ★13307   Python         Apache-2.0   pushed=2026-10-01 | ARTEMIS turns natural-language instructions into reliable Android auto
+  google/oss-fuzz                                      ★12759   Shell          Apache-2.0   pushed=2026-10-20 | OSS-Fuzz - continuous fuzzing for open source software.
+  google/osv-scanner                                   ★11218   Go             Apache-2.0   pushed=2026-10-21 | Vulnerability scanner written in Go which uses the data provided by ht
+  google/tsunami-security-scanner                      ★8619    Java           Apache-2.0   pushed=2026-10-06 | Tsunami is a general purpose network security scanner with an extensib
+  microsoft/cpprestsdk                                 ★8248    C++            NOASSERTION  pushed=2026-06-01 | The C++ REST SDK is a Microsoft project for cloud-based client-server 
+  microsoft/Security-101                               ★6990    HTML           CC0-1.0      pushed=2026-08-24 | 8 Lessons, Kick-start Your Cybersecurity Learning.
+  Tencent/AI-Infra-Guard                               ★6923    Python         Apache-2.0   pushed=2026-10-21 | A full-stack AI Red Teaming platform securing AI ecosystems via Agent 
+  google/syzkaller                                     ★6359    Go             Apache-2.0   pushed=2026-10-20 | syzkaller is an unsupervised coverage-guided kernel fuzzer
+  google/uuid                                          ★6144    Go             BSD-3-Clause pushed=2024-11-14 | Go package for UUIDs based on RFC 4122 and DCE 1.1: Authentication and
+  google/clusterfuzz                                   ★5616    Python         Apache-2.0   pushed=2026-10-20 | Scalable fuzzing infrastructure.
+  google/google-authenticator                          ★5354    Java           Apache-2.0   pushed=2020-09-28 | Open source version of Google Authenticator (except the Android app)
+  google/google-ctf                                    ★5054    Python         Apache-2.0   pushed=2026-10-20 | Google CTF
+  facebookresearch/vissl                               ★3290    Jupyter Notebook MIT          pushed=2024-03-03 | VISSL is FAIR's library of extensible, modular and scalable components
+  baidu/openrasp                                       ★2989    C++            Apache-2.0   pushed=2025-10-02 | 🔥Open source RASP solution
+  bytedance/Elkeid                                     ★2689    Go             -            pushed=2026-05-11 | Elkeid is an open source solution that can meet the security requireme
+
+===== M9-可观测与质量  Top22 =====
+  microsoft/playwright                                 ★98184   TypeScript     Apache-2.0   pushed=2026-10-20 | Playwright is a framework for Web Testing and Automation. It allows te
+  microsoft/ML-For-Beginners                           ★91638   Jupyter Notebook MIT          pushed=2026-10-21 | 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+  PaddlePaddle/PaddleOCR                               ★91450   Python         Apache-2.0   pushed=2026-09-16 | Turn any PDF or image document into structured data for your AI. A pow
+  apache/superset                                      ★75235   Python         Apache-2.0   pushed=2026-10-21 | Apache Superset is a Data Visualization and Data Exploration Platform
+  microsoft/AI-For-Beginners                           ★70066   Jupyter Notebook MIT          pushed=2026-09-16 | 12 Weeks, 24 Lessons, AI for All!
+  alibaba/open-code-review                             ★47753   Go             Apache-2.0   pushed=2026-10-20 | Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid arch
+  apache/airflow                                       ★47237   Python         Apache-2.0   pushed=2026-10-21 | Apache Airflow - A platform to programmatically author, schedule, and 
+  microsoft/BitNet                                     ★41220   C++            MIT          pushed=2026-07-27 | Official inference framework for 1-bit LLMs
+  facebookresearch/faiss                               ★41179   C++            MIT          pushed=2026-10-20 | A library for efficient similarity search and clustering of dense vect
+  google/googletest                                    ★39654   C++            BSD-3-Clause pushed=2026-10-13 | GoogleTest - Google Testing and Mocking Framework
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  microsoft/Data-Science-For-Beginners                 ★37671   Jupyter Notebook MIT          pushed=2026-10-21 | 10 Weeks, 20 Lessons, Data Science for All!
+  alibaba/arthas                                       ★37582   Java           Apache-2.0   pushed=2026-10-09 | Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  facebookresearch/fairseq                             ★32213   Python         MIT          pushed=2025-09-30 | Facebook AI Research Sequence-to-Sequence Toolkit written in Python.
+  alibaba/canal                                        ★29734   Java           Apache-2.0   pushed=2026-07-30 | 阿里巴巴 MySQL binlog 增量订阅&消费组件 
+  alibaba/spring-cloud-alibaba                         ★29171   Java           Apache-2.0   pushed=2026-10-03 | Spring Cloud Alibaba provides a one-stop solution for application deve
+  microsoft/semantic-kernel                            ★28682   C#             MIT          pushed=2026-10-21 | Integrate cutting-edge LLM technology quickly and easily into your app
+  Tencent/weui                                         ★27446   HTML           NOASSERTION  pushed=2026-03-12 | A UI library by WeChat official design team, includes the most useful 
+  google/flatbuffers                                   ★26570   C++            Apache-2.0   pushed=2026-09-14 | FlatBuffers: Memory Efficient Serialization Library
+  apache/skywalking                                    ★24975   Java           Apache-2.0   pushed=2026-10-21 | APM, Application Performance Monitoring System
+  PaddlePaddle/Paddle                                  ★24127   C++            Apache-2.0   pushed=2026-10-21 | PArallel Distributed Deep LEarning: Machine Learning Framework from In
+  Tencent/ncnn                                         ★23984   C++            NOASSERTION  pushed=2026-10-20 | ncnn is a high-performance neural network inference framework optimize
+
+===== M10-AI与Agent  Top22 =====
+  microsoft/markitdown                                 ★191343  Python         MIT          pushed=2026-10-20 | Python tool for converting files and office documents to Markdown.
+  microsoft/generative-ai-for-beginners                ★121767  Jupyter Notebook MIT          pushed=2026-10-21 | 21 Lessons, Get Started Building with Generative AI 
+  microsoft/ML-For-Beginners                           ★91638   Jupyter Notebook MIT          pushed=2026-10-21 | 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+  PaddlePaddle/PaddleOCR                               ★91450   Python         Apache-2.0   pushed=2026-09-16 | Turn any PDF or image document into structured data for your AI. A pow
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  microsoft/ai-agents-for-beginners                    ★77567   Jupyter Notebook MIT          pushed=2026-10-20 | 18 Lessons to Get Started Building AI Agents
+  microsoft/AI-For-Beginners                           ★70066   Jupyter Notebook MIT          pushed=2026-09-16 | 12 Weeks, 24 Lessons, AI for All!
+  microsoft/autogen                                    ★61502   Python         CC-BY-4.0    pushed=2026-10-16 | A programming framework for agentic AI
+  facebookresearch/segment-anything                    ★55040   Jupyter Notebook Apache-2.0   pushed=2024-09-18 | The repository provides code for running inference with the SegmentAny
+  microsoft/VibeVoice                                  ★54904   Python         MIT          pushed=2026-10-08 | Open-Source Frontier Voice AI
+  microsoft/qlib                                       ★49567   Python         MIT          pushed=2026-10-14 | Qlib is an AI-oriented Quant investment platform that aims to use AI t
+  alibaba/open-code-review                             ★47753   Go             Apache-2.0   pushed=2026-10-20 | Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid arch
+  apache/airflow                                       ★47237   Python         Apache-2.0   pushed=2026-10-21 | Apache Airflow - A platform to programmatically author, schedule, and 
+  microsoft/BitNet                                     ★41220   C++            MIT          pushed=2026-07-27 | Official inference framework for 1-bit LLMs
+  facebookresearch/faiss                               ★41179   C++            MIT          pushed=2026-10-20 | A library for efficient similarity search and clustering of dense vect
+  google/leveldb                                       ★39503   C++            BSD-3-Clause pushed=2026-10-08 | LevelDB is a fast key-value storage library written at Google that pro
+  bytedance/UI-TARS-desktop                            ★39355   TypeScript     Apache-2.0   pushed=2026-10-09 | The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI 
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  TencentARC/GFPGAN                                    ★37703   Python         NOASSERTION  pushed=2024-07-26 | GFPGAN aims at developing Practical Algorithms for Real-world Face Res
+  alibaba/arthas                                       ★37582   Java           Apache-2.0   pushed=2026-10-09 | Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  microsoft/graphrag                                   ★36397   Python         MIT          pushed=2026-10-20 | A modular graph-based Retrieval-Augmented Generation (RAG) system
+  Tencent/WeKnora                                      ★34896   Go             NOASSERTION  pushed=2026-10-21 | Open-source LLM knowledge platform: turn raw documents into a queryabl
+
+===== M11-基础工具库  Top22 =====
+  microsoft/markitdown                                 ★191343  Python         MIT          pushed=2026-10-20 | Python tool for converting files and office documents to Markdown.
+  microsoft/PowerToys                                  ★139523  C              MIT          pushed=2026-10-21 | Microsoft PowerToys is a collection of utilities that supercharge prod
+  microsoft/playwright                                 ★98184   TypeScript     Apache-2.0   pushed=2026-10-20 | Playwright is a framework for Web Testing and Automation. It allows te
+  microsoft/ML-For-Beginners                           ★91638   Jupyter Notebook MIT          pushed=2026-10-21 | 12 weeks, 26 lessons, 52 quizzes, classic Machine Learning for all
+  PaddlePaddle/PaddleOCR                               ★91450   Python         Apache-2.0   pushed=2026-09-16 | Turn any PDF or image document into structured data for your AI. A pow
+  bytedance/deer-flow                                  ★84221   Python         MIT          pushed=2026-10-21 | An open-source long-horizon SuperAgent harness that researches, codes,
+  apache/echarts                                       ★67560   TypeScript     Apache-2.0   pushed=2026-10-13 | Apache ECharts is a powerful, interactive charting and data visualizat
+  microsoft/qlib                                       ★49567   Python         MIT          pushed=2026-10-14 | Qlib is an AI-oriented Quant investment platform that aims to use AI t
+  alibaba/open-code-review                             ★47753   Go             Apache-2.0   pushed=2026-10-20 | Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid arch
+  google/zx                                            ★45814   JavaScript     Apache-2.0   pushed=2026-10-12 | A tool for writing better scripts
+  apache/dubbo                                         ★41578   Java           Apache-2.0   pushed=2026-10-21 | The java implementation of Apache Dubbo. An RPC and microservice frame
+  facebookresearch/faiss                               ★41179   C++            MIT          pushed=2026-10-20 | A library for efficient similarity search and clustering of dense vect
+  google/leveldb                                       ★39503   C++            BSD-3-Clause pushed=2026-10-08 | LevelDB is a fast key-value storage library written at Google that pro
+  google/langextract                                   ★38980   Python         Apache-2.0   pushed=2026-10-17 | A Python library for extracting structured information from unstructur
+  alibaba/arthas                                       ★37582   Java           Apache-2.0   pushed=2026-10-09 | Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  bilibili/ijkplayer                                   ★33217   C              GPL-2.0      pushed=2024-08-13 | Android/iOS video player based on FFmpeg n3.4, with MediaCodec, VideoT
+  facebookresearch/fairseq                             ★32213   Python         MIT          pushed=2025-09-30 | Facebook AI Research Sequence-to-Sequence Toolkit written in Python.
+  microsoft/semantic-kernel                            ★28682   C#             MIT          pushed=2026-10-21 | Integrate cutting-edge LLM technology quickly and easily into your app
+  google/python-fire                                   ★28228   Python         NOASSERTION  pushed=2026-07-01 | Python Fire is a library for automatically generating command line int
+  alibaba/druid                                        ★28165   Java           Apache-2.0   pushed=2026-08-01 | 阿里云计算平台DataWorks(https://help.aliyun.com/document_detail/137663.html) 
+  microsoft/vcpkg                                      ★27531   CMake          MIT          pushed=2026-10-21 | C++ Library Manager for Windows, Linux, and MacOS
+  Tencent/weui                                         ★27446   HTML           NOASSERTION  pushed=2026-03-12 | A UI library by WeChat official design team, includes the most useful 
+
+===== 腾讯系仓库全量（396），按星标 =====
+  TencentARC/GFPGAN                                  ★37703   Python         NOASSERTION  GFPGAN aims at developing Practical Algorithms for Real-world Fa
+  Tencent/WeKnora                                    ★34896   Go             NOASSERTION  Open-source LLM knowledge platform: turn raw documents into a qu
+  TencentCloud/TencentDB-Agent-Memory                ★29712   TypeScript     NOASSERTION  TencentDB Agent Memory is a team-level memory hub for AI Agents 
+  Tencent/weui                                       ★27446   HTML           NOASSERTION  A UI library by WeChat official design team, includes the most u
+  Tencent/ncnn                                       ★23984   C++            NOASSERTION  ncnn is a high-performance neural network inference framework op
+  Tencent/wepy                                       ★22522   JavaScript     NOASSERTION  小程序组件化开发框架 - 已归档
+  Tencent/MMKV                                       ★18763   C++            NOASSERTION  An efficient, small mobile key-value storage framework developed
+  Tencent/mars                                       ★17661   C++            NOASSERTION  Mars is a cross-platform network component  developed by WeChat.
+  Tencent/tinker                                     ★17660   Java           NOASSERTION  Tinker is a hot-fix solution library for Android, it supports de
+  Tencent/vConsole                                   ★17536   TypeScript     NOASSERTION  A lightweight, extendable front-end developer tool for mobile we
+  Tencent/weui-wxss                                  ★15271   Less           NOASSERTION  A UI library by WeChat official design team, includes the most u
+  Tencent/rapidjson                                  ★15146   C++            NOASSERTION  A fast JSON parser/generator for C++ with both SAX/DOM style API
+  Tencent/QMUI_Android                               ★14482   Java           NOASSERTION  提高 Android UI 开发效率的 UI 库
+  Tencent/secguide                                   ★13442   -              NOASSERTION  面向开发人员梳理的代码安全指南
+  Tencent/omi                                        ★13276   TypeScript     NOASSERTION  Web Components Framework - Web组件框架
+  TencentCloud/CubeSandbox                           ★12986   Go             NOASSERTION  Instant, Concurrent, Secure & Lightweight Sandbox for AI Agents.
+  Tencent/matrix                                     ★12067   Java           NOASSERTION  Matrix is a plugin style, non-invasive APM system developed by W
+  Tencent/VasSonic                                   ★11847   Java           NOASSERTION  VasSonic is a lightweight and high-performance Hybrid framework 
+  Tencent/wcdb                                       ★11642   C              NOASSERTION  WCDB is a cross-platform database framework developed by WeChat.
+  TencentCloud/Octop                                 ★10513   Python         MIT          A smarter, self-hosted AI assistant — multi-user, multi-agent.
+  Tencent/xLua                                       ★10205   C              NOASSERTION  xLua is a lua programming solution for  C# ( Unity, .Net, Mono) 
+  TencentARC/PhotoMaker                              ★10091   Jupyter Notebook NOASSERTION  PhotoMaker [CVPR 2024]
+  TarsCloud/Tars                                     ★10078   C++            BSD-3-Clause Tars is a high-performance RPC framework based on name service a
+  AlloyTeam/Mars                                     ★9721    -              MIT          腾讯移动 Web 前端知识库
+  Tencent/BrowserSkill                               ★9303    TypeScript     MIT          Let AI agents use your real, logged-in browser without interrupt
+  Tencent/libco                                      ★8691    C++            NOASSERTION  libco is a coroutine library which is widely used in wechat  bac
+  Tencent/Hippy                                      ★8562    C++            Apache-2.0   Hippy is designed to easily build cross-platform dynamic apps. 👏
+  Tencent/Shadow                                     ★7788    Java           BSD-3-Clause 零反射全动态Android插件框架
+  Tencent/QMUI_iOS                                   ★7191    Objective-C    NOASSERTION  QMUI iOS——致力于提高项目 UI 开发效率的解决方案
+  Tencent/AI-Infra-Guard                             ★6923    Python         Apache-2.0   A full-stack AI Red Teaming platform securing AI ecosystems via 
+  Tencent/lemon-cleaner                              ★6341    Objective-C    NOASSERTION  腾讯柠檬清理是针对macOS系统专属制定的清理工具。主要功能包括重复文件和相似照片的识别、软件的定制化垃圾扫描、可视化的全盘空间
+  Tencent/puerts                                     ★6232    C++            NOASSERTION  PUER(普洱) Typescript. Let's write your game in UE or Unity with T
+  Tencent/libpag                                     ★5803    HTML           NOASSERTION  The official rendering library for PAG (Portable Animated Graphi
+  TencentBlueKing/bk-cmdb                            ★5757    Go             NOASSERTION  蓝鲸智云配置平台(BlueKing CMDB)
+  Tencent/teamai-cli                                 ★5589    TypeScript     NOASSERTION  Make Every Team AI Native
+  Tencent/MLeaksFinder                               ★5421    Objective-C    NOASSERTION  Find memory leaks in your iOS app at develop time.
+  Tencent/wujie                                      ★5053    TypeScript     NOASSERTION  极致的微前端框架
+  Tencent/tmagic-editor                              ★4945    TypeScript     NOASSERTION  
+  Tencent/kbone                                      ★4918    JavaScript     NOASSERTION  一个致力于微信小程序和 Web 端同构的解决方案
+  Tencent/cherry-markdown                            ★4911    JavaScript     NOASSERTION  ✨ A Markdown Editor
+  Tencent/TNN                                        ★4659    C++            NOASSERTION  TNN: developed by Tencent Youtu Lab and Guangying Lab, a uniform
+  TencentARC/InstantMesh                             ★4576    Python         Apache-2.0   InstantMesh: Efficient 3D Mesh Generation from a Single Image wi
+  Tencent/GT                                         ★4394    Java           -            GT (Great Tit) is a portable debugging tool for bug hunting and 
+  Tencent/westore                                    ★4284    JavaScript     -            小程序MVVM分层架构
+  Tencent/vap                                        ★4183    Objective-C    NOASSERTION  VAP是企鹅电竞开发，用于播放特效动画的实现方案。具有高压缩率、硬件解码等优点。同时支持 iOS,Android,Web 平台。
+  Tencent/tdesign                                    ★4114    TypeScript     MIT          Enterprise Design System
+  TencentARC/T2I-Adapter                             ★3796    Python         -            T2I-Adapter
+  AlloyTeam/AlloyFinger                              ★3436    JavaScript     MIT          Super tiny size multi-touch gestures library for the web. 　　　You
+  Tencent/phxpaxos                                   ★3380    C++            NOASSERTION  The Paxos library implemented in C++ that has been used in the W
+  TarsCloud/TarsGo                                   ★3372    Go             BSD-3-Clause A  high performance microservice  framework  in golang. A linux 
+  Tencent/spring-cloud-tencent                       ★3297    Java           NOASSERTION  Spring Cloud Tencent is a Spring Cloud based Service Governance 
+  Tencent/weui.js                                    ★3180    JavaScript     NOASSERTION  A lightweight javascript library for WeUI.
+  Tencent/Tendis                                     ★3175    C++            NOASSERTION  Tendis is a high-performance distributed storage system fully co
+  Tencent/VasDolly                                   ★3164    Java           NOASSERTION  Android V1 and V2 Signature Channel Package Plugin
+  Tencent/tencent-ml-images                          ★3064    Python         NOASSERTION  Largest multi-label image database; ResNet-101 model; 80.73% top
+  Tencent/behaviac                                   ★3050    C#             NOASSERTION  behaviac is a framework of the game AI development, and it also 
+  AlloyTeam/AlloyImage                               ★3021    JavaScript     NOASSERTION  基于HTML5的专业级图像处理开源引擎。An image processing lib based on html5.
+  Tencent/FaceDetection-DSFD                         ★2975    Python         NOASSERTION  腾讯优图高精度双分支人脸检测器
+  AlloyTeam/PhyTouch                                 ★2953    JavaScript     MIT          Smooth scrolling, rotation, pull to refresh, page transition and
+  Tencent/PhoenixGo                                  ★2920    C++            NOASSERTION  Go AI program which implements the AlphaGo Zero paper
+  Tencent/PocketFlow                                 ★2914    Python         NOASSERTION  An Automatic Model Compression (AutoMC) framework for developing
+  Tencent/UnLua                                      ★2797    C++            NOASSERTION  A feature-rich, easy-learning and highly optimized Lua scripting
+  TencentCloud/TIMSDK                                ★2754    Objective-C    -            Free Chat SDK (IM SDK) — 1,000 MAU/month free forever with push 
+  Tencent/MSEC                                       ★2730    Java           NOASSERTION  Mass Service Engine in Cluster(MSEC) is opened source by QQ team
+  Tencent/GameAISDK                                  ★2710    C++            NOASSERTION  基于图像的游戏AI自动化框架
+  Tencent/MimicMotion                                ★2676    Python         NOASSERTION  High-Quality Human Motion Video Generation with Confidence-aware
+  AlloyTeam/eslint-config-alloy                      ★2627    JavaScript     -            Progressive ESLint config for your React/Vue/TypeScript projects
+  polarismesh/polaris                                ★2567    Go             NOASSERTION  Service Discovery and Governance Platform for Microservice and D
+  TencentBlueKing/bk-ci                              ★2531    Kotlin         NOASSERTION  蓝鲸持续集成平台(蓝盾) 
+  TencentARC/Pixal3D                                 ★2511    Python         MIT          [SIGGRAPH 2026] Pixal3D: Pixel-Aligned 3D Generation from Images
+  Tencent/phxsql                                     ★2447    C++            NOASSERTION  A high availability MySQL cluster that guarantees data consisten
+  Tencent/OOMDetector                                ★2347    Objective-C++  NOASSERTION  OOMDetector is a memory monitoring component for iOS which provi
+  Tencent/MedicalNet                                 ★2275    Python         NOASSERTION  Many studies have shown that the performance on deep learning is
+  Tencent/Hardcoder                                  ★2202    C++            NOASSERTION  Hardcoder is a solution which allows Android APP and Android Sys
+  Tencent/tdesign-vue-next                           ★2200    TypeScript     MIT          A Vue3.x UI components lib for TDesign.
+  Tencent/tmt-workflow                               ★2154    CSS            NOASSERTION  A web developer workflow used by WeChat team based on Gulp, with
+  Tencent/tsf                                        ★2143    PHP            NOASSERTION  coroutine and Swoole based php server framework in tencent
+  Tencent/TscanCode                                  ★2117    C++            NOASSERTION  A static code analyzer for C++, C#, Lua
+  Tencent/InjectFix                                  ★2078    C#             NOASSERTION  InjectFix is a hot-fix solution library for Unity
+  Tencent/LKImageKit                                 ★2063    Objective-C    NOASSERTION  A high-performance image framework, including a series of capabi
+  Tencent/soter                                      ★2034    Java           NOASSERTION  A secure and quick biometric authentication standard and platfor
+  Tencent/phxrpc                                     ★2030    C++            NOASSERTION  A simple C++ based RPC framework.
+  Tencent/cloudbase-framework                        ★1996    JavaScript     NOASSERTION   腾讯云开发云原生一体化部署工具 🚀  CloudBase Framework：一键部署，不限框架语言，云端一体化开发，基于Se
+  Tencent/TubeMQ                                     ★1994    -              -            TubeMQ has been donated to the Apache Software Foundation and re
+  Tencent/sluaunreal                                 ★1988    C++            NOASSERTION  lua dev plugin for unreal engine 4 or 5
+  Tencent/ObjectDetection-OneStageDet                ★1976    Python         NOASSERTION  单阶段通用目标检测器
+  Tencent/NeuralNLP-NeuralClassifier                 ★1923    Python         NOASSERTION  An Open-source Neural Hierarchical Multi-label Text Classificati
+  Tencent/plato                                      ★1911    C++            NOASSERTION  腾讯高性能分布式图计算框架Plato
+  Tencent/phxqueue                                   ★1895    C++            NOASSERTION  A high-availability, high-throughput and highly reliable distrib
+  Tencent/CodeAnalysis                               ★1851    Python         NOASSERTION  Static Code Analysis - 静态代码分析
+  Tencent/TSW                                        ★1805    TypeScript     NOASSERTION  Tencent Server Web
+  Tencent/tdesign-miniprogram                        ★1779    Vue            MIT          Wechat MiniProgram and Uniapp UI components lib for TDesign
+  Tencent/WeMM-Embedding                             ★1776    Python         NOASSERTION  WeMM-Embedding is a family of universal multimodal embedding mod
+  Tencent/AngelSlim                                  ★1763    Python         NOASSERTION  Model compression toolkit engineered for enhanced usability, com
+  Tencent/Metis                                      ★1756    Python         NOASSERTION  Metis is a learnware platform in the field of AIOps. 
+  TencentARC/BrushNet                                ★1746    Python         NOASSERTION  [ECCV 2024] The official implementation of paper "BrushNet: A Pl
+  Tencent/paxosstore                                 ★1718    C++            NOASSERTION  PaxosStore has been deployed in WeChat production for more than 
+  Tencent/QMUI_Web                                   ★1710    JavaScript     NOASSERTION  An efficient front-end framework for developers building UI on t
+  Tencent/Biny                                       ★1681    PHP            BSD-3-Clause Biny is a tiny, high-performance PHP framework for web applicati
+  Tencent/tgfx                                       ★1595    C++            NOASSERTION  A lightweight 2D graphics library for modern GPUs, delivering hi
+  Tencent/DepthCrafter                               ★1593    Python         NOASSERTION  [CVPR 2025 Highlight] DepthCrafter: Generating Consistent Long D
+  Tencent/TurboTransformers                          ★1551    C++            NOASSERTION  a fast and user-friendly runtime for transformer inference (Bert
+  Tencent/TFace                                      ★1524    Python         Apache-2.0   A trusty face analysis research platform developed by Tencent Yo
+  TencentARC/MotionCtrl                              ★1501    Python         Apache-2.0   Official Code for MotionCtrl [SIGGRAPH 2024]
+  Tencent/nohost                                     ★1474    JavaScript     NOASSERTION  基于 Whistle 实现的多账号多环境远程配置及抓包调试平台
+  Tencent/TBase                                      ★1444    C              NOASSERTION  TBase is an enterprise-level distributed HTAP database. Through 
+  Tencent/tquic                                      ★1438    Rust           NOASSERTION  A high-performance, lightweight, and cross-platform QUIC library
+  Tencent/TencentOS-kernel                           ★1419    -              -            腾讯针对云的场景研发的服务器操作系统
+  Tencent/flare                                      ★1407    C++            NOASSERTION   Flare是广泛投产于腾讯广告后台的现代化C++开发框架，包含了基础库、RPC、各种客户端等。主要特点为易用性强、长尾延迟低。
+  Tencent/feflow                                     ★1385    TypeScript     NOASSERTION  🚀 A command line tool aims to improve front-end engineer workflo
+  Tencent/WeDemo                                     ★1383    Objective-C    NOASSERTION  WeDemo为微信团队开源项目，用于帮助微信开发者完成微信登录、微信分享等功能的接入和开发。开发者可参考源代码完成开发，也可以直
+  Tencent/GAutomator                                 ★1381    Objective-C    -             Automation for mobile games
+  Tencent/LuaPanda                                   ★1372    Lua            NOASSERTION  lua debug and code tools for VS Code
+  AlloyTeam/AlloyLever                               ★1372    JavaScript     MIT          1kb js library contains development debugging, error monitoring 
+  AlloyTeam/curvejs                                  ★1302    JavaScript     -            Made curve a dancer in HTML5 canvas - 魔幻线条
+  TencentBlueKing/bk-sops                            ★1278    Python         NOASSERTION  蓝鲸智云标准运维(SOPS)
+  AlloyTeam/CodeGuide                                ★1267    HTML           MIT          Alloyteam代码规范
+  Tencent/FeatherCNN                                 ★1229    C++            -            FeatherCNN is a high performance inference engine for convolutio
+  Tencent/tdesign-flutter                            ★1218    Dart           MIT          A Flutter UI components lib for TDesign.
+  Tencent/hpc-ops                                    ★1184    C++            NOASSERTION  High Performance LLM Inference Operator Library
+  AlloyTeam/JX                                       ★1146    JavaScript     -            JX(Javascript eXtension tools) 是腾讯AlloyTeam推出的模块化、非侵入式Web前端框架，适合
+  TencentCloudBase/CloudBase-AI-Toolkit              ★1141    TypeScript     MIT          Backend for AI coding agents on CloudBase — database, auth, func
+  Tencent/hel                                        ★1108    JavaScript     NOASSERTION  A module federation SDK for browser and node, it is unrelated to
+  Tencent/TencentPretrain                            ★1094    Python         NOASSERTION  Tencent Pre-training framework in PyTorch & Pre-trained Model Zo
+  Tencent/WeSmartFlow                                ★1061    Python         NOASSERTION  Every question can open a new path. WeSmartFlow turns learning i
+  Tencent/tdesign-vue-next-starter                   ★1039    Vue            MIT          A starter-kit for TDesign Vue Next UI components
+  Tencent/tdesign-vue                                ★1033    TypeScript     MIT          A Vue.js UI components lib for TDesign.
+  TencentARC/SEED-Voken                              ★1022    Python         Apache-2.0   SEED-Voken: A Series of Powerful Visual Tokenizers
+  Tencent/TencentKona-8                              ★1005    Java           NOASSERTION  Tencent Kona is a no-cost, production-ready distribution of the 
+  Tencent/tdesign-react                              ★973     TypeScript     MIT          A React UI components lib for TDesign.
+  Tencent/RapidView                                  ★971     Java           NOASSERTION  RapidView is an android ui and lightapp development framework
+  Tencent/openclaw-weixin                            ★964     TypeScript     NOASSERTION  
+  AlloyTeam/AlloyCrop                                ★935     JavaScript     -            The best and tiny size mobile cropping component - 做最好且最小的移动裁剪组件
+  Tencent/FAutoTest                                  ★934     Python         NOASSERTION  A UI automated testing framework for H5 and applets
+  Tencent/mxflutter                                  ★910     Dart           NOASSERTION  使用 TypeScript/JavaScript 来开发 Flutter 应用的框架。
+  Tencent/Face2FaceTranslator                        ★909     JavaScript     NOASSERTION  面对面翻译小程序是微信团队针对面对面沟通的场景开发的流式语音翻译小程序，通过微信同声传译插件提供了语音识别，文本翻译等功能。
+  AlloyTeam/Rythem                                   ★893     C++            -            a fiddler-like project using Qt
+  TencentBlueKing/legacy-bk-paas                     ★891     Python         NOASSERTION  蓝鲸智云PaaS平台（BlueKing PaaS）
+  TencentARC/SEED-Story                              ★885     Python         NOASSERTION  SEED-Story: Multimodal Long Story Generation with Large Language
+  Tencent/Pebble                                     ★871     C++            NOASSERTION  Pebble分布式开发框架
+  TencentBlueKing/bk-job                             ★869     Java           NOASSERTION  蓝鲸作业平台（Job）是一套运维基础操作管理系统，具备海量任务并发处理能力。除了支持脚本执行、文件分发、定时任务等一系列基础运维
+  Tencent/tdesign-miniprogram-starter-retail         ★868     JavaScript     MIT          TDesign - 微信小程序 - 零售行业模板
+  AlloyTeam/alloyteam.github.com                     ★847     JavaScript     -            腾讯 AlloyTeam 开源项目官网 - 我们的愿景: 成为业界卓越的Web团队！
+  TencentARC/MasaCtrl                                ★841     Python         Apache-2.0   [ICCV 2023] Consistent Image Synthesis and Editing
+  TencentBlueKing/bk-bcs                             ★839     Go             NOASSERTION  蓝鲸智云容器管理平台(BlueKing Container Service)
+  Tencent/Real-SR                                    ★825     Python         Apache-2.0   Real-World Super-Resolution via Kernel Estimation and Noise Inje
+  Tencent/LightDiffusionFlow                         ★823     JavaScript     NOASSERTION  This extension is developed for AUTOMATIC1111's Stable Diffusion
+  Tencent/PatrickStar                                ★772     Python         BSD-3-Clause PatrickStar enables Larger, Faster, Greener Pretrained Models fo
+  Tencent/YOLO-Master                                ★768     Python         AGPL-3.0     [CVPR2026]🚀🚀🚀Official code for the paper   "YOLO-Master: MOE-Acc
+  Tencent/HaboMalHunter                              ★751     Python         NOASSERTION  HaboMalHunter is a sub-project of Habo Malware Analysis System (
+  Tencent/LuaHelper                                  ★750     Go             NOASSERTION  LuaHelper is a High-performance lua VSCode plugin, Language Serv
+  TencentCloud/tencentcloud-sdk-go                   ★749     Go             Apache-2.0   Tencent Cloud API 3.0 SDK for Golang
+  Tencent/DCache                                     ★745     C++            NOASSERTION  A distributed in-memory NOSQL system based on TARS framework, su
+  TencentCloud/tencentcloud-sdk-python               ★716     Python         Apache-2.0   Tencent Cloud API 3.0 SDK for Python
+  Tencent/BqLog                                      ★701     C++            NOASSERTION  A lightweight, high-performance, industrial-grade cross-language
+  Tencent/loli_profiler                              ★700     C++            NOASSERTION  Memory instrumentation tool with CI and AI support for android a
+  Tencent/TSeer                                      ★673     C++            NOASSERTION  A high available service discovery & registration & fault-tolera
+  Tencent/AICGSecEval                                ★665     Python         NOASSERTION  A.S.E (AICGSecEval) is a repository-level AI-generated code secu
+  Tencent/WeDLM                                      ★658     Python         NOASSERTION  WeDLM: The fastest diffusion language model with standard causal
+  TencentCloudBase/cloudbase-extension-cms           ★642     TypeScript     NOASSERTION  🚀 一站式云端内容管理系统 - An open source Node.js headless cms based on Clo
+  TencentARC/VideoPainter                            ★640     Python         NOASSERTION  [SIGGRAPH2025] Official repo for paper "Any-length Video Inpaint
+  AlloyTeam/alloy-worker                             ★634     TypeScript     -            面向事务的高可用 Web Worker 通信框架
+  TencentCloud/tencentcloud-sdk-nodejs               ★599     TypeScript     Apache-2.0   Tencent Cloud API 3.0 SDK for NodeJS
+  TencentARC/ToonComposer                            ★592     Python         NOASSERTION  [ICLR 2026] Streamlining Cartoon Production with Generative Post
+  TencentARC/BrushEdit                               ★589     Python         NOASSERTION  [TPAMI] The official implementation of paper "BrushEdit: All-In-
+  TencentCloud/tencentcloud-sdk-java                 ★582     Java           Apache-2.0   Tencent Cloud API 3.0 SDK for Java
+  TencentARC/GameHorizon                             ★572     -              Apache-2.0   The official repo of GameHorizon, a unified data and evaluation 
+  TarsCloud/TarsCpp                                  ★571     C++            BSD-3-Clause C++ language framework rpc source code implementation
+  Tencent/WeVisDoc                                   ★561     Python         Apache-2.0   WeVisDoc is an end-to-end document parser for page images. Fine-
+  TencentYoutuResearch/CrowdCounting-P2PNet          ★560     Python         NOASSERTION  The official codes for the ICCV2021 Oral presentation "Rethinkin
+  Tencent/Forward                                    ★556     C++            NOASSERTION  A library for high performance deep learning inference on NVIDIA
+  Tencent/Fanvas                                     ★552     ActionScript   NOASSERTION  Fanvas，一键把swf转为html5 canvas动画。 Fanvas is a tool which can turn f
+  Tencent/KsanaLLM                                   ★551     C++            NOASSERTION  
+  Tencent/Taitank                                    ★544     C++            NOASSERTION  Taitank is a cross platform lightweight flex layout engine imple
+  Tencent/CognitiveKernel-Pro                        ★533     Python         NOASSERTION  Deep Research Agent CognitiveKernel-Pro from Tencent AI Lab. Pap
+  TencentARC/StereoCrafter                           ★532     Python         NOASSERTION  A framework to convert any 2D videos to immersive stereoscopic 3
+  TencentARC/GAE-GeometricAutoEncoder                ★528     Python         NOASSERTION  [arxiv'26] GAE: Learning a Geometry-Native Latent Space for 3D-C
+  Tencent/QTAF                                       ★524     Python         NOASSERTION  QTA test framework
+  TencentARC/LLaMA-Pro                               ★514     Python         Apache-2.0   [ACL 2024] Progressive LLaMA with Block Expansion.
+  TencentARC/WorldCrafter                            ★512     Python         NOASSERTION  [Arxiv 2026] WorldCrafter: Consistent Video World Model with Imp
+  Tencent/ScriptX                                    ★512     C++            NOASSERTION  A versatile script engine abstraction layer.
+  Tencent/wwsearch                                   ★497     C++            NOASSERTION  A full-text search engine supporting massive users, real-time up
+  Tencent/DVQA                                       ★482     Python         -            Deep learning-based Video Quality Assessment
+  Tencent/tdesign-vue-starter                        ★479     Vue            MIT          A starter-kit for TDesign Vue UI components.
+  Tencent/TAD_Sim                                    ★469     C++            NOASSERTION  腾讯自动驾驶仿真系统 TAD Sim (Tencent Autonomous Driving Simulation) 单机版是腾
+  TencentARC/ColorFlow                               ★464     Python         NOASSERTION  The official implementation of paper "ColorFlow: Retrieval-Augme
+  TencentARC/RollingForcing                          ★463     Python         NOASSERTION  [ICLR 2026] Official Repo for Rolling Forcing: Autoregressive Lo
+  Tencent/TencentKonaSMSuite                         ★461     Java           NOASSERTION  Tencent Kona SM Suite contains a set of Java security providers,
+  TencentARC/GeometryCrafter                         ★459     Python         NOASSERTION  [ICCV 2025] GeometryCrafter: Consistent Geometry Estimation for 
+  AlloyTeam/AlloyStick                               ★445     JavaScript     -            AlloyStick 骨骼动画引擎 - 腾讯 AlloyTeam
+  TencentARC/VerseCrafter                            ★442     Python         NOASSERTION  VerseCrafter: Dynamic Realistic Video World Model with 4D Geomet
+  TencentCloud/O266player                            ★437     C              GPL-2.0      
+  Tencent/tdesign-mobile-vue                         ★437     TypeScript     MIT          A Vue3.x Mobile UI components lib for TDesign.
+  TencentCloudBase/awesome-cloudbase-examples        ★433     JavaScript     -            Awesome Tencent CloudBase Examples 腾讯云开发案例
+  TencentARC/Mix-of-Show                             ★427     Python         NOASSERTION  NeurIPS 2023, Mix-of-Show: Decentralized Low-Rank Adaptation for
+  TarsCloud/TarsJava                                 ★420     Java           NOASSERTION  Java language framework rpc source code implementation
+  Tencent/workbuddy-bench                            ★413     Python         NOASSERTION  
+  Tencent/yadcc                                      ★405     C++            NOASSERTION  Yet Another Distributed C++ Compiler. yadcc是一套腾讯广告自研的分布式编译系统，用于支
+  Tencent/deepx_core                                 ★379     C++            NOASSERTION  deepx_core是一个专注于张量计算/深度学习的基础库
+  TencentARC/AnimeSR                                 ★376     Python         NOASSERTION  Codes for "AnimeSR: Learning Real-World Super-Resolution Models 
+  TencentARC/SmartEdit                               ★372     Python         -            Official code of SmartEdit [CVPR-2024 Highlight]
+  Tencent/caelus                                     ★368     Go             NOASSERTION  Set of Kubernetes solutions for reusing idle resources of nodes 
+  Tencent/Teaf                                       ★367     C++            -            Tencent Easy ACE Framework，基于ACE的高性能服务框架，有完善的监控统计，数据库访问等功能
+  TencentCloud/tencentcloud-sdk-php                  ★365     PHP            Apache-2.0   Tencent Cloud API 3.0 SDK for PHP
+  Tencent/digitalhuman                               ★365     Python         NOASSERTION  
+  Tencent/TPAT                                       ★365     Python         Apache-2.0   TensorRT Plugin Autogen Tool
+  TencentCloud/tencentcloud-sdk-dotnet               ★364     C#             Apache-2.0   Tencent Cloud API 3.0 SDK for .NET
+  Tencent/Tencent-XR-3DGen                           ★358     Python         NOASSERTION  
+  TencentARC/VQFR                                    ★354     Python         NOASSERTION  ECCV 2022, Oral, VQFR: Blind Face Restoration with Vector-Quanti
+  TencentARC/AnimeGamer                              ★353     Python         NOASSERTION  [ICCV 2025] AnimeGamer: Infinite Anime Life Simulation with Next
+  Tencent/ActionDetection-DBG                        ★353     Python         NOASSERTION  Code for AAAI2020 paper "Fast Learning of Temporal Action Propos
+  Tencent/TH_COVID19_International                   ★350     SCSS           NOASSERTION  
+  Tencent/TencentKona-11                             ★346     Java           NOASSERTION  Tencent Kona JDK11 is a no-cost, production-ready distribution o
+  TencentARC/Track4World                             ★338     Python         NOASSERTION  [ECCV 2026] Track4World: Feedforward World-centric Dense 3D Trac
+  Tencent/QT4A                                       ★333     Python         NOASSERTION  QTA driver for Android app
+  TencentARC/DiTCtrl                                 ★326     Python         NOASSERTION  [CVPR 2025] Official code of "DiTCtrl: Exploring Attention Contr
+  Tencent/Lichee                                     ★326     Python         Apache-2.0   一个多模态内容理解算法框架，其中包含数据处理、预训练模型、常见模型以及模型加速等模块。
+  AlloyTeam/StreetFighter                            ★317     JavaScript     -            街霸StreetFighter
+  Tencent/embedx                                     ★313     C++            NOASSERTION  embedx 是基于 c++ 开发的、完全自研的分布式 embedding 训练和推理框架。它目前支持 图模型、深度排序、召回模
+  TencentARC/AudioStory                              ★311     Jupyter Notebook -            AudioStory: Generating Long-Form Narrative Audio with Large Lang
+  AlloyTeam/Rosin                                    ★310     C#             MIT          A tool for web developers debug mobile page with fiddler. http:/
+  Tencent/tdesign-react-starter                      ★308     TypeScript     MIT          A starter-kit for TDesign React UI components
+  AlloyTeam/webtop                                   ★290     C++            -            HTML5 本地App开发引擎
+  TencentARC/CustomNet                               ★289     Python         Apache-2.0   
+  Tencent/AngelSpec                                  ★285     Python         NOASSERTION  A unified, torch-native training framework for MTP and block-par
+  TencentBlueKing/blueking-paas                      ★282     Python         NOASSERTION  蓝鲸智云 PaaS 平台是一个开放式的开发平台，让开发者可以方便快捷地创建、开发、部署和管理 SaaS 应用。它提供了完善的前后
+  AlloyTeam/AlloyPhoto                               ★278     JavaScript     -            
+  Tencent/WeComponents                               ★276     Vue            NOASSERTION  基于通用组件语言规范 (CLS) 实现的 Vue.js 声明式组件库
+  AlloyTeam/gopng                                    ★271     -              -            GoPng - a HTML5 css sprite generator with cool feature.
+  Tencent/VulnGym                                    ★265     -              NOASSERTION  VulnGym: A Real-World, Project-Level Vulnerability Benchmark for
+  Tencent/WeChatReading                              ★261     -              NOASSERTION  
+  Tencent/Firestorm                                  ★255     Java           NOASSERTION  Firestorm is a Remote Shuffle Service, and provides the capabili
+  AlloyTeam/sodajs                                   ★254     JavaScript     -            Light weight but powerful template engine for JavaScript
+  TencentARC/FreeSplatter                            ★252     JavaScript     NOASSERTION  [ICCV 2025] FreeSplatter: Pose-free Gaussian Splatting for Spars
+  TencentCloud/tencentmeeting-cli                    ★248     Go             NOASSERTION  腾讯会议命令行工具（CLI），基于腾讯会议开放平台 OAuth2 授权，支持会议管理、录制管理、参会报告等功能。
+  TencentARC/ARC-Hunyuan-Video-7B                    ★243     Python         NOASSERTION  Structured Video Comprehension of Real-World Shorts
+  Tencent/wave-mcp                                   ★243     Python         NOASSERTION  Open-source, license-free MCP server for RTL waveform debug: rea
+  Tencent/CenseoQoE                                  ★240     Python         NOASSERTION  image and video quality assessment
+  TencentARC/UMT                                     ★239     Python         NOASSERTION  UMT is a unified and flexible framework which can handle differe
+  Tencent/OpenSourceTalent                           ★237     -              -            
+  TencentARC/TokLIP                                  ★236     Python         NOASSERTION  [IJCV🎉] TokLIP: Marry Visual Tokens to CLIP for Multimodal Compr
+  TencentCloud/serverless                            ★234     Python         -            TencentCloud Serverless
+  TencentCloud/chat-uikit-vue                        ★217     Vue            Apache-2.0   Free Chat UIKit for React — 1,000 MAU/month free forever with pu
+  TencentARC/SCoPE                                   ★215     Python         NOASSERTION  SCoPE: Sightline-Coordinate Positional Encoding for 3D-Aware Vid
+  Tencent/QT4i                                       ★213     Python         NOASSERTION  QTA driver for iOS app
+  TarsCloud/TarsFramework                            ★208     C++            BSD-3-Clause Tars Basic service framework
+  TencentCloudBase/cloudbase-templates               ★208     JavaScript     Apache-2.0   云开发工程模板示例，可通过 CloudBaseFramework 一键创建和部署
+  Tencent/QMUI_Web_Desktop                           ★205     JavaScript     NOASSERTION  The desktop app that streamlines projects based on QMUI Web.
+  TencentYoutuResearch/FaceAttribute-FAN             ★204     Python         Apache-2.0   
+  AlloyTeam/AlloyTimer                               ★201     JavaScript     -            AlloyTimer定时器 - 番茄工作法的时间管理应用
+  AlloyTeam/tslint-config-alloy                      ★200     JavaScript     -            AlloyTeam TSLint 规则
+  TencentCloud/chat-uikit-flutter                    ★199     Dart           BSD-3-Clause A powerful Flutter chat UI component library and business logic 
+  TencentYoutuResearch/T2I-L2P                       ★199     Python         -            Code for "L2P: Unlocking Latent Potential for Pixel Generation"
+  AlloyTeam/JXAnimate                                ★193     CSS            -            基于CSS3的并行动画、声音引擎 - JX.Animate
+  TencentARC/MotionCrafter                           ★189     Python         NOASSERTION  [CVPR 2026 Highlight🔥] MotionCrafter: Dense Geometry and Motion 
+  TencentARC/ViT-Lens                                ★189     Python         NOASSERTION  [CVPR 2024] ViT-Lens: Towards Omni-modal Representations
+  TencentARC/Player-1                                ★186     -              NOASSERTION  Player-1: Learning to Play from Synthetic Experience
+  TencentARC/TimeLens                                ★185     Python         NOASSERTION  [CVPR 2026] TimeLens: Rethinking Video Temporal Grounding with M
+  TencentYoutuResearch/ActionDetection-AFSD          ★184     Python         NOASSERTION   Code for CVPR2021 paper "Learning Salient Boundary Feature for 
+  TencentCloudBase/OpenVibeCoding                    ★182     TypeScript     NOASSERTION  Open vibecoding template with cloudbase.
+  TencentARC/Moto                                    ★181     Python         NOASSERTION  [ICCV2025 Oral] Latent Motion Token as the Bridging Language for
+  TencentBlueKing/bk-itsm                            ★181     Python         MIT          ITSM-流程服务管理，通过可自定义设计的流程管理，同时关联蓝鲸智云的基础平台、公共组件，以满足IT服务的管理活动和场景需要。帮
+  TencentCloud/httpdns-sdk-android                   ★179     Kotlin         -            Tencent Cloud HTTPDNS SDK
+  TencentARC/MM-RealSR                               ★179     Python         BSD-3-Clause Codes for "Metric Learning based Interactive Modulation for Real
+  TarsCloud/TarsDocs                                 ★178     -              BSD-3-Clause The documentations of TARS
+  AlloyTeam/JMUI                                     ★178     JavaScript     -            移动Web开发UI组件库
+  AlloyTeam/AlloyViewer                              ★177     JavaScript     -            H5图片查看器—Imageview component built with react 
+  TencentCloud/chat-uikit-uniapp                     ★175     Vue            Apache-2.0   腾讯云 IM 的 uniapp UI 组件库，支持 vue2/vue3，在几分钟内即可构建应用内聊天、音视频通话和直播功能。
+  TencentCloudBase/tcb-demo-basic                    ★171     JavaScript     -            小程序·云开发系列教程——基础能力DEMO
+  TencentBlueKing/bamboo-engine                      ★171     Python         MIT          A event-driven workflow engine for Python
+  TencentARC/IC-Custom                               ★163     Python         NOASSERTION  [ICLR'26] IC-Custom: Diverse Image Customization via In-Context 
+  TencentYoutuResearch/3DFaceReconstruction-LAP      ★162     Python         NOASSERTION  The code of paper 'Learning to Aggregate and Personalize 3D Face
+  TencentCloud/tencentcloud-monitor-grafana-app      ★161     TypeScript     Apache-2.0   Tencent Cloud Monitor App Plugin for Grafana
+  polarismesh/polaris-java                           ★161     Java           NOASSERTION  Lightweight Java SDK used as Proxyless Service Governance
+  TencentARC/ST-LLM                                  ★156     Python         Apache-2.0   [ECCV 2024🔥] Official implementation of the paper "ST-LLM: Large
+  TencentARC/GenCompositor                           ★156     Python         NOASSERTION  [ICLR 2026] GenCompositor: Generative Video Compositing with Dif
+  polarismesh/polaris-go                             ★154     Go             NOASSERTION  Lightweight Go SDK used as Proxyless Service Governance
+  TencentCloud/httpdns-sdk-ios                       ★153     Objective-C    -            智营防劫持SDK
+  TencentBlueKing/best-practices                     ★144     -              NOASSERTION  腾讯蓝鲸团队 多年的编程最佳实践总结，包括 Python \ Golang 等多个语言及其相关领域
+  TencentARC/DeSRA                                   ★143     Python         -            Official codes for DeSRA (ICML 2023)
+  TencentARC/DI-PCG                                  ★141     Python         NOASSERTION  Code release of our paper "DI-PCG: Diffusion-based Efficient Inv
+  TencentARC/MCQ                                     ★141     Python         -            Official code for "Bridging Video-text Retrieval with Multiple C
+  TencentARC/MindOmni                                ★140     Python         NOASSERTION  [NeurIPS2025] The official implementation of MindOmni: Unleashin
+  TarsCloud/TarsWeb                                  ★140     JavaScript     BSD-3-Clause TARS Projects Dashboard
+  AlloyTeam/JM                                       ★140     JavaScript     -            面向Mobile的极致JavaScript库
+  TencentCloud/chat-demo-flutter                     ★139     C              Apache-2.0   The sample app showcasing Tencent Cloud Chat integration with Fl
+  TencentCloud/tencentcloud-cli                      ★136     Python         Apache-2.0   Tencent Cloud API 3.0 Command Line Interface
+  AlloyTeam/AlloyDesigner                            ★136     -              -            AlloyDesigner是一款致力于提高前端生产效率的浏览器内运行工具，AlloyDesigner + Chrome F12(
+  TencentARC/CubeComposer                            ★135     Python         NOASSERTION  [CVPR 2026] Spatio-Temporal Autoregressive 4K 360° Video Generat
+  TencentARC/NVComposer                              ★132     Python         NOASSERTION  [CVPR 2025] Boosting Generative Novel View Synthesis with Sparse
+  AlloyTeam/omi-cli                                  ★126     JavaScript     -            Create website with no build configuration - 创建网站无需任何配置
+  TencentBlueKing/blueking-dbm                       ★122     Python         MIT          DBM，数据库管理，集成了MySQL、Redis、ES、Kafka、HDFS、InfluxDB、Pulsar等多种数据库组件的全
+  TencentBlueKing/bk-log                             ★122     Python         NOASSERTION  蓝鲸日志平台是为了解决运维场景中查询日志难的问题而推出的一款SaaS，基于业界主流的全文检索引擎，通过蓝鲸智云的专属agent进
+  TencentARC/FAIG                                    ★120     Python         NOASSERTION  NeurIPS 2021, Spotlight, Finding Discriminative Filters for Spec
+  AlloyTeam/AlloyPullRefresh                         ★118     JavaScript     -            
+  TencentYoutuResearch/NeRF-Loc                      ★116     Python         NOASSERTION  Code for ICRA2023 paper "NeRF-Loc: Visual Localization with Cond
+  AlloyTeam/Spirit                                   ★115     CSS            -            腾讯移动Web整体解决方案
+  AlloyTeam/CodeTank                                 ★115     -              -            CodeTank（代码坦克）是全世界首款 Javascript 程序员的游戏, 由腾讯 AlloyTeam 用 HTML5、Ja
+  TencentYoutuResearch/AdaMatcher                    ★114     Python         NOASSERTION   Code for CVPR2023 paper:Adaptive Assignment for Geometry Aware 
+  TencentYoutuResearch/SceneSegmentation-SCRL        ★113     Python         NOASSERTION  Code for CVPR 2022 paper "Scene Consistency Representation Learn
+  TencentBlueKing/BKDocs                             ★110     Awk            -            蓝鲸文档中心
+  TencentCloud/octop-harness                         ★109     Python         MIT          A production-grade agent runtime engineered from the Harness Eng
+  TencentARC/FluxKits                                ★109     Python         Apache-2.0   
+  AlloyTeam/AlloyClip                                ★108     JavaScript     -            A PC & Mobile Image Clip Kit based on AlloyImage
+  TencentARC/ArcNerf                                 ★107     Jupyter Notebook NOASSERTION  Nerf and extensions in all
+  TencentCloudBase/cloudbase-action                  ★106     Shell          -            云开发 Tencent CloudBase Github Action 可以将 Github 项目自动部署到云开发环境，基于 C
+  TencentYoutuResearch/FaceAlignment-FHR             ★104     Lua            Apache-2.0   
+  TencentARC/Multics                                 ★102     Python         Apache-2.0   Multics: Generative Multi-Player World Model with Hierarchical C
+  TencentCloud/cosbrowser                            ★101     -              -            腾讯云 COS 客户端
+  TencentARC/Video-Holmes                            ★101     Python         Apache-2.0   [ECCV 2026] Video-Holmes: Can MLLM Think Like Holmes for Complex
+  TencentARC/SEED-Bench-R1                           ★101     Python         Apache-2.0   
+  AlloyTeam/MLogger                                  ★99      JavaScript     -            一个浮在页面上的日志查看工具
+  TencentYoutuResearch/Classification-SemiCLS        ★99      Python         NOASSERTION  Code for CVPR 2022 paper “Class-Aware Contrastive Semi-Supervise
+  TencentCloud/tencentcloud-speech-sdk-js            ★98      JavaScript     -            
+  TencentCloudBase/cloudbase-agent-ui                ★98      JavaScript     MIT          腾讯云开发 Agent UI ，微信小程序/React AI 对话组件
+  TencentYoutuResearch/AnomalyDetection-SoftPatch    ★97      Python         -            Code for NeurIPS 2022 paper "SoftKernel: Unsupervised Anomaly De
+  TencentARC/mllm-npu                                ★95      Python         Apache-2.0   mllm-npu: training multimodal large language models on Ascend NP
+  TencentBlueKing/bk-monitor                         ★93      Python         NOASSERTION  监控平台是蓝鲸智云官方推出的一款业务观测产品，具有丰富的数据采集能力，大数据处理能力，强大的平台扩展能力。依托于蓝鲸 PaaS，
+  TencentYoutuResearch/CrowdCounting-SASNet          ★91      Python         NOASSERTION  Official implementation in PyTorch of SASNet as described in "To
+  TencentYoutuResearch/ImageMatching-OETR            ★89      Python         NOASSERTION  This is the official implementation in PyTorch for AAAI2022 pape
+  TencentARC/Divot                                   ★87      Python         NOASSERTION  Diffusion Powers Video Tokenizer for Comprehension and Generatio
+  TencentCloud/chat-uikit-react                      ★84      TypeScript     Apache-2.0   Free Chat UIKit for React — 1,000 MAU/month free forever with pu
+  TencentARC/GRPO-CARE                               ★84      Python         Apache-2.0   [ACL2026 Findings] GRPO-CARE: Consistency-Aware Reinforcement Le
+  TencentCloud/tc-iot-sdk-embedded-for-esp8266       ★83      C              NOASSERTION  
+  TencentCloud/tencentcloud-cloud-controller-manager ★83      Go             Apache-2.0   tencentcloud cloud controller manager for kubernetes
+  TencentBlueKing/bk-iam                             ★83      Go             NOASSERTION  BK-IAM is a centralized permission management service provided b
+  TarsCloud/TarsDocker                               ★82      Shell          BSD-3-Clause Tars Docker  images
+  TencentCloud/chat-uikit-wechat                     ★81      JavaScript     Apache-2.0   腾讯云即时通信 IM，基于微信小程序原生的开源 UI 组件
+  TencentYoutuResearch/Palm-Infra                    ★81      C++            Apache-2.0   Palm on-device acceleration capabilities.
+  TencentARC/DSR_Suite                               ★80      Jupyter Notebook Apache-2.0   
+  TencentARC/SurfelNeRF                              ★78      -              Apache-2.0   SurfelNeRF: Neural Surfel Radiance Fields for Online Photorealis
+  TencentCloudBase/skills                            ★78      -              MIT          Production Ready Backend Development （CloudBase）Agent Skills
+  TencentYoutuResearch/Adv-Makeup                    ★77      Python         NOASSERTION  This project is an implementation of our IJCAI 2021 paper "Adv-M
+  TencentCloud/scf-node-debug                        ★76      JavaScript     MIT          
+  TencentYoutuResearch/PersonReID-YouReID            ★76      Python         NOASSERTION  A Simple, High-efficiency, Strong framework for person re-Identi
+  TencentARC/RepSR                                   ★75      -              -            Codes for "RepSR: Training Efficient VGG-style Super-Resolution 
+  TencentYoutuResearch/OpenWorld-DeepFakeAttribution ★75      Python         NOASSERTION  Code for IJCV 2025 paper "Rethinking open-world deepfake attribu
+  TencentCloud/octop-gateway                         ★74      Python         MIT          Multi-platform IM channel bridge with unified message abstractio
+  TencentCloud/octop-memory                          ★74      Python         MIT          Help your agent remember what matters. Keep preferences, carry c
+  TencentCloud/trtc-education-electron               ★74      TypeScript     MIT          教育场景化解决方案App，包含基础的实时音视频通信和即时通信功能，支持丰富的课堂互动（举手、点名/签到等）和教育白板。 技术栈：
+  TencentBlueKing/bk-user                            ★74      Python         MIT          蓝鲸用户管理是蓝鲸智云提供的企业组织架构和用户管理解决方案，为企业统一登录提供认证源服务。
+  TencentCloud/tencentcloud-speech-sdk-python        ★73      Python         Apache-2.0   
+  TencentCloud/libtquic-sdk                          ★73      Objective-C    BSD-2-Clause 腾讯TQUIC-跨平台通用QUIC网络库
+  TencentBlueKing/bk-hcm                             ★71      Go             NOASSERTION  蓝鲸云管理平台（BK-HCM）
+  TencentCloud/kubernetes-csi-tencentcloud           ★69      Go             Apache-2.0   kubernetes csi volume plugin for tencentcloud
+  TencentARC/HOSNeRF                                 ★69      Python         Apache-2.0   HOSNeRF: Dynamic Human-Object-Scene Neural Radiance Fields from 
+  TencentYoutuResearch/PedestrianDetection-NohNMS    ★69      Python         NOASSERTION  Code for ACM MM 2020 paper "NOH-NMS: Improving Pedestrian Detect
+  TencentCloud/tencentcloud-sdk-cpp                  ★67      C++            Apache-2.0   Tencent Cloud API 3.0 SDK for C++
+  polarismesh/polaris-controller                     ★65      Go             -            K8s Controller for K8s Service Sync and Polaris Sidecar Injectio
+  TencentBlueKing/bk-lesscode                        ★63      JavaScript     NOASSERTION  蓝鲸运维开发平台提供了前端页面在线可视化拖拽组装、配置编辑、源码生成、二次开发等能力。旨在帮助用户快速设计和开发 SaaS。
+  TencentYoutuResearch/PersonReID-NAFS               ★63      Python         NOASSERTION  Code for "Contextual Non-Local Alignment over Full-Scale Represe
+  TencentBlueKing/bk-nodeman                         ★62      Python         MIT          蓝鲸节点管理，可以对蓝鲸体系中的GSE Agent进行管理，包括状态查询、版本更新、配置管理、健康检查、进程管理等。
+  TencentBlueKing/bk-lite                            ★62      Python         NOASSERTION  BlueKing Lite is an AI first platform for ops
+  TarsCloud/TarsBenchmark                            ★61      JavaScript     BSD-3-Clause benchmark tool for tars/http service
+  TarsCloud/K8STARS                                  ★61      Go             BSD-3-Clause Native Kubernetes  Solution for TARS Services
+  TencentCloud/TPNS-Flutter-Plugin                   ★60      Dart           MIT          
+  TarsCloud/TarsTup                                  ★60      Objective-C    BSD-3-Clause Tars tup protocol
+  TencentARC/GVT                                     ★59      Python         Apache-2.0   Official code for "What Makes for Good Visual Tokenizers for Lar
+  TencentARC/FastRealVSR                             ★59      -              -            Codes for "Mitigating Artifacts in Real-World Video Super-Resolu
+  TencentCloud/octop-browser                         ★58      Python         MIT          Agent-first lightweight browser automation — direct CDP, no Play
+  TencentARC/ConMIM                                  ★58      Python         NOASSERTION  Official codes for ConMIM (ICLR 2023)
+  TencentCloudBase/cloudbase-cli                     ★58      TypeScript     ISC          The cli tool for cloudbase
+  TencentYoutuResearch/AnomalyDetection_Real-IAD     ★58      -              Apache-2.0   
+  TencentBlueKing/blueking-apigateway                ★57      Python         NOASSERTION  蓝鲸 API 网关（API Gateway），是一种高性能、高可用的 API 托管服务
+  TarsCloud/TarsGateway                              ★56      C++            BSD-3-Clause 
+  TencentBlueKing/bk-chatbot                         ★56      Python         MIT          bk-chatbot 是一款可通过可视化的界面进行任务配置，通过聊天终端软件如企业微信应用机器人进行会话交互实现任务执行的蓝鲸 
+  TencentBlueKing/bkui-vue2                          ★49      Vue            NOASSERTION  根据蓝鲸前端规范、设计规范并结合我们业务开发过程中的积累沉淀，提供一套基础组件，供开发人员使用
+  TencentYoutuResearch/EnConda-Bench                 ★49      Python         Apache-2.0   Code for paper "Process-Level Trajectory Evaluation for Environm
+  TencentCloudBase/cloudbase-js-sdk                  ★47      TypeScript     -            Cloudbase 云开发 JavaScript SDK
+  TencentCloudBase/awesome-miniprogram-skills        ★46      JavaScript     MIT          微信小程序 Skills 示例集合 —— 从简单待办到解决数据存储、支付、AI 调用，开箱即用。帮你的小程序快速接入微信小程序 
+  AlloyTeam/Abstract.js                              ★46      JavaScript     MIT          Abstract.js is a web framework for fast development
+  TencentBlueKing/bkui-vue3                          ★44      TypeScript     NOASSERTION  
+  TencentBlueKing/bkmonitor-datalink                 ★44      Go             NOASSERTION  数据链路为蓝鲸监控平台提供通用统一的数据采集、转换和存查能力。
+  TencentYoutuResearch/OCR-AEC5k                     ★43      -              CC-BY-4.0    Dataset of AAAI 2020 paper  "Accurate Structured-Text Spotting f
+  TencentYoutuResearch/APTBench                      ★42      Python         Apache-2.0   Code for "APTBench: Benchmarking Agentic Potential of Base LLMs 
+  AlloyTeam/AlloyLint                                ★41      TypeScript     MIT          apply eslint autofix but keep last author info in git blame。运行 e
+  TencentYoutuResearch/SPEAR                         ★40      Python         NOASSERTION  An RL Recipe for Building Agentic LLMs via Self-Imitation on Lon
+  TencentCloudBase/cloudbase-skills                  ★38      -              MIT          A collection of AI agent skills for building full-stack applicat
+  AlloyTeam/AlloyFlow                                ★38      JavaScript     MIT          made workflow simple
+  TencentYoutuResearch/EventExtraction-RAAT          ★36      Python         NOASSERTION    Code for NAACL 2022 paper (Main Track) "RAAT: Relation-Augment
+  TencentBlueKing/bk-iam-saas                        ★35      Vue            NOASSERTION  BK-IAM is a centralized permission management service provided b
+  TencentBlueKing/bkpaas-python-sdk                  ★35      Python         MIT          蓝鲸 PaaS 平台 Python 工具集
+  TarsCloud/TarsProtocol                             ★32      CMake          BSD-3-Clause Tars protocol files
+  TarsCloud/TarsJMeter                               ★31      Java           BSD-3-Clause The bridge connecting JMeter and Tars, it ensures that people ca
+  TencentBlueKing/bk-plugin-framework-python         ★31      Python         -            
+  TencentBlueKing/bk-aidev-agent                     ★28      Python         MIT          
+  TencentYoutuResearch/SelfSupervisedLearning-DSM    ★28      Python         NOASSERTION  code for AAAI21 paper "Enhancing Unsupervised Video Representati
+  TencentYoutuResearch/CrowdCounting-UEPNet          ★26      Python         NOASSERTION  The official codes for the ICCV2021 presentation "Uniformity in 
+  AlloyTeam/AlloyTicker                              ★25      JavaScript     MIT          The Master of Time　　　　　　　　　　ＤＥＭＯ
+  TencentYoutuResearch/FaceRestoration-sgpn          ★25      Python         NOASSERTION  Code for CVPR 2022 paper "Blind Face Restoration via Integrating
+  TencentYoutuResearch/VisualRecognition-NomMer      ★25      Python         NOASSERTION    Code for CVPR 2022 paper "NomMer: Nominate Synergistic Context
+  TencentYoutuResearch/PersonRetrieval-IVT           ★24      Python         -            Code for ECCV 2022 Workshop paper "See Finer, See More: Implicit
+  AlloyTeam/netural                                  ★23      JavaScript     MIT          JavaScript前向神经网络(推理)和反向传播(训练)的实现
+  TencentYoutuResearch/PersonReID-Pyramid            ★22      -              NOASSERTION  Code for CVPR 2019 paper “Pyramidal Person Re-IDentification via
+  TencentBlueKing/blueking-apigateway-apisix         ★21      Lua            NOASSERTION  蓝鲸 API 网关 - 数据面
+  TencentBlueKing/BKFlow                             ★21      Python         NOASSERTION  蓝鲸流程引擎服务 BKFlow 是一款基于 Python 实现的面向平台、高效灵活的流程引擎平台，旨在助力接入系统快速获取流程执

@@ -1,0 +1,556 @@
+
+====================================================================================================
+T1 中文分词/NLP  命中 21 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/terminal                             ★105204  C++           MIT          2026-10-21  arch=N     | lac
+      The new Windows Terminal and the original Windows console host, all in the same place!
+  google/sentencepiece                           ★12145   C++           Apache-2.0   2026-10-20  arch=N     | word-segmentation|natural-language-processing|tokenizer
+      Unsupervised text tokenizer for Neural Network-based text generation.
+  PaddlePaddle/ERNIE                             ★7739    Python        Apache-2.0   2026-07-24  arch=N     | ernie
+      The official repository for ERNIE 4.5 and ERNIEKit – its industrial-grade development toolkit based on PaddlePaddle.
+  PaddlePaddle/models                            ★6931    Python        Apache-2.0   2025-01-15  arch=N     | natural-language-processing
+      Officially maintained, supported by PaddlePaddle, including CV, NLP, Speech, Rec, TS, big models and so on.
+  baidu/lac                                      ★3999    C++           Apache-2.0   2021-05-25  arch=N     | lac|分词|word-segmentation|chinese-nlp
+      百度NLP：分词，词性标注，命名实体识别，词重要性
+  PaddlePaddle/FastDeploy                        ★3722    Python        Apache-2.0   2026-09-24  arch=N     | ernie
+      High-performance Inference and Deployment Toolkit for LLMs and VLMs based on PaddlePaddle
+  alibaba/EasyNLP                                ★2187    Python        Apache-2.0   2024-11-27  arch=N     | text-classification
+      EasyNLP: A Comprehensive and Easy-to-use NLP Toolkit
+  alibaba/AliceMind                              ★2036    Python        Apache-2.0   2024-03-19  arch=N     | natural-language-processing
+      ALIbaba's Collection of Encoder-decoders from MinD (Machine IntelligeNce of Damo) Lab
+  baidu/Senta                                    ★2016    Python        Apache-2.0   2024-08-20  arch=N     | natural-language-processing
+      Baidu's open-source Sentiment Analysis System.
+  PaddlePaddle/Research                          ★1770    Python        Apache-2.0   2024-08-16  arch=N     | knowledge-graph
+      novel deep learning research works with PaddlePaddle
+  PaddlePaddle/PaddleSlim                        ★1611    Python        Apache-2.0   2026-01-04  arch=N     | ernie
+      PaddleSlim is an open-source library for deep model compression and architecture search.
+  antvis/Graphin                                 ★1099    TypeScript    MIT          2025-11-18  arch=N     | knowledge-graph
+      🌌 A React toolkit for graph visualization based on G6.
+  Tencent/TencentPretrain                        ★1094    Python        NOASSERTION  2024-08-04  arch=N     | natural-language-processing
+      Tencent Pre-training framework in PyTorch & Pre-trained Model Zoo 
+  TencentARC/SEED-Voken                          ★1022    Python        Apache-2.0   2025-11-25  arch=N     | tokenizer
+      SEED-Voken: A Series of Powerful Visual Tokenizers
+  baidu/DDParser                                 ★1001    Python        Apache-2.0   2023-02-05  arch=N     | chinese-nlp
+      百度开源的依存句法分析系统
+  antvis/G6VP                                    ★962     TypeScript    Apache-2.0   2024-08-06  arch=Y     | knowledge-graph
+      G6VP is an online visual analysis tool for graphs and a low-code platform for building graph applications.
+  bytedance/ibot                                 ★778     Jupyter Notebook Apache-2.0   2022-04-14  arch=Y     | tokenizer
+      iBOT :robot:: Image BERT Pre-Training with Online Tokenizer (ICLR 2022)
+  baidu/ERNIE-Image                              ★516     Python        Apache-2.0   2026-04-17  arch=N     | ernie
+      ERNIE-Image is an open text-to-image generation model developed by the ERNIE-Image team at Baidu. It is built on a single-stream Diffusion Transformer
+  PaddlePaddle/ERNIE-SDK                         ★373     Jupyter Notebook Apache-2.0   2024-08-20  arch=N     | ernie
+      ERNIE Bot Agent is a Large Language Model (LLM) Agent Framework, powered by the advanced capabilities of ERNIE Bot and the platform resources of Baidu
+  jd-opensource/arkdecompiler                    ★205     C++           Apache-2.0   2026-07-23  arch=N     | lac
+      HarmonyOS NEXT Decompiler(纯血鸿蒙反编译器)
+  TencentARC/Divot                               ★87      Python        NOASSERTION  2025-02-27  arch=N     | tokenizer
+      Diffusion Powers Video Tokenizer for Comprehension and Generation (CVPR 2025)
+
+====================================================================================================
+T2 向量与检索  命中 26 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/graphrag                             ★36397   Python        MIT          2026-10-20  arch=N     | retrieval
+      A modular graph-based Retrieval-Augmented Generation (RAG) system
+  Tencent/WeKnora                                ★34896   Go            NOASSERTION  2026-10-21  arch=N     | embedding|rerank
+      Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.
+  TencentCloud/TencentDB-Agent-Memory            ★29712   TypeScript    NOASSERTION  2026-10-21  arch=N     | embedding
+      TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory,
+  alibaba/zvec                                   ★16127   C++           Apache-2.0   2026-10-21  arch=N     | faiss|zvec|vector database|vector-database
+      A lightweight, lightning-fast, in-process vector database
+  apache/doris                                   ★16108   Java          Apache-2.0   2026-10-21  arch=N     | hybrid search
+      Apache Doris is a real-time analytics and hybrid search database for AI agents.
+  google/osv-scanner                             ★11218   Go            Apache-2.0   2026-10-21  arch=N     | ann
+      Vulnerability scanner written in Go which uses the data provided by https://osv.dev
+  apache/seatunnel                               ★9736    Java          Apache-2.0   2026-10-21  arch=N     | embedding
+      SeaTunnel is a multimodal, high-performance, distributed, massive data integration tool.
+  google/tsunami-security-scanner                ★8619    Java          Apache-2.0   2026-10-06  arch=N     | ann
+      Tsunami is a general purpose network security scanner with an extensible plugin system for detecting high severity vulnerabilities with high confidenc
+  google/flutter-desktop-embedding               ★7036    C++           Apache-2.0   2024-04-03  arch=Y     | embedding
+      Experimental plugins for Flutter for Desktop
+  Tencent/AI-Infra-Guard                         ★6923    Python        Apache-2.0   2026-10-21  arch=N     | ann
+      A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.
+  PaddlePaddle/PaddleClas                        ★5851    Python        Apache-2.0   2026-10-13  arch=N     | retrieval
+      A treasure chest for visual classification and recognition powered by PaddlePaddle
+  alibaba/Alink                                  ★3613    Java          Apache-2.0   2024-06-07  arch=N     | embedding
+      Alink is the Machine Learning algorithm platform based on Flink, developed by the PAI team of Alibaba computing platform. 
+  Tencent/VasDolly                               ★3164    Java          NOASSERTION  2023-04-07  arch=N     | ann
+      Android V1 and V2 Signature Channel Package Plugin
+  alibaba/euler                                  ★2900    C++           Apache-2.0   2023-08-19  arch=N     | embedding
+      A distributed graph deep learning framework.
+  alibaba/EasyNLP                                ★2187    Python        Apache-2.0   2024-11-27  arch=N     | retrieval
+      EasyNLP: A Comprehensive and Easy-to-use NLP Toolkit
+  Tencent/WeMM-Embedding                         ★1776    Python        NOASSERTION  2026-09-20  arch=N     | embedding|retrieval
+      WeMM-Embedding is a family of universal multimodal embedding models by the WeChat Vision Team at Tencent, supporting multimodal understanding and retr
+  bytedance/Bernini                              ★1339    Python        Apache-2.0   2026-08-13  arch=N     | ann
+      Bernini is a unified framework for video generation and editing that combines an MLLM-based semantic planner with a DiT-based renderer.
+  PaddlePaddle/RocketQA                          ★784     Python        Apache-2.0   2023-12-19  arch=N     | retrieval
+      🚀 RocketQA, dense retrieval for information retrieval and question answering, including both Chinese and English state-of-the-art models. 
+  bilibili/drawee-text-view                      ★752     Java          Apache-2.0   2019-08-05  arch=N     | ann
+      Simple drawee spannable text view based on Fresco
+  AlloyTeam/alloy-worker                         ★634     TypeScript    -            2021-11-10  arch=N     | ann
+      面向事务的高可用 Web Worker 通信框架
+  Tencent/wwsearch                               ★497     C++           NOASSERTION  2023-04-07  arch=N     | full-text
+      A full-text search engine supporting massive users, real-time updating, fast fuzzy matching and flexible table splitting.
+  PaddlePaddle/ERNIE-SDK                         ★373     Jupyter Notebook Apache-2.0   2024-08-20  arch=N     | embedding
+      ERNIE Bot Agent is a Large Language Model (LLM) Agent Framework, powered by the advanced capabilities of ERNIE Bot and the platform resources of Baidu
+  Meituan-Dianping/octo-ns                       ★332     C++           Apache-2.0   2022-11-16  arch=N     | ann
+      OCTO-NS是美团OCTO服务治理体系服务注册发现功能的套件, 包括SDK(Java/C++)、本地服务治理代理(SgAgent), 服务缓存(NSC), 云端健康检查(Scanner)等基础组件，目前已经在全公司大规模使用
+  Tencent/embedx                                 ★313     C++           NOASSERTION  2024-05-27  arch=N     | embedding
+      embedx 是基于 c++ 开发的、完全自研的分布式 embedding 训练和推理框架。它目前支持 图模型、深度排序、召回模型和图与排序、图与召回的联合训练模型等
+  TencentARC/UMT                                 ★239     Python        NOASSERTION  2024-04-15  arch=N     | retrieval
+      UMT is a unified and flexible framework which can handle different input modality combinations, and output video moment retrieval and/or highlight det
+  TencentCloud/octop-gateway                     ★74      Python        MIT          2026-10-20  arch=N     | ann
+      Multi-platform IM channel bridge with unified message abstraction for AI agents and bots
+
+====================================================================================================
+T3 Java/后端框架  命中 47 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  google/guava                                   ★51917   Java          Apache-2.0   2026-10-20  arch=N     | guava
+      Google core libraries for Java
+  apache/dubbo                                   ★41578   Java          Apache-2.0   2026-10-21  arch=N     | rpc
+      The java implementation of Apache Dubbo. An RPC and microservice framework.
+  alibaba/arthas                                 ★37582   Java          Apache-2.0   2026-10-09  arch=N     | arthas|jvm
+      Alibaba Java Diagnostic Tool Arthas/Alibaba Java诊断利器Arthas
+  alibaba/easyexcel                              ★33580   Java          Apache-2.0   2024-10-29  arch=Y     | easyexcel
+      快速、简洁、解决大文件内存溢出的java处理Excel工具
+  alibaba/nacos                                  ★33467   Java          Apache-2.0   2026-10-20  arch=N     | spring-cloud|nacos
+      an easy-to-use dynamic service discovery, configuration and service management platform for building AI cloud native applications.
+  alibaba/p3c                                    ★30847   Kotlin        Apache-2.0   2024-08-06  arch=N     | p3c
+      Alibaba Java Coding Guidelines pmd implements and IDE plugin
+  alibaba/spring-cloud-alibaba                   ★29171   Java          Apache-2.0   2026-10-03  arch=N     | spring-cloud|nacos
+      Spring Cloud Alibaba provides a one-stop solution for application development for the distributed solutions of Alibaba middleware.
+  alibaba/druid                                  ★28165   Java          Apache-2.0   2026-08-01  arch=N     | druid
+      阿里云计算平台DataWorks(https://help.aliyun.com/document_detail/137663.html) 团队出品，为监控而生的数据库连接池
+  google/flatbuffers                             ★26570   C++           Apache-2.0   2026-09-14  arch=N     | rpc
+      FlatBuffers: Memory Efficient Serialization Library
+  alibaba/Sentinel                               ★23148   Java          Apache-2.0   2026-05-27  arch=N     | sentinel
+      A powerful flow control component enabling reliability, resilience and monitoring for microservices. (面向云原生微服务的高可用流控防护组件)
+  apache/shardingsphere                          ★20812   Java          Apache-2.0   2026-10-21  arch=N     | shardingsphere
+      Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
+  apache/brpc                                    ★17632   C++           Apache-2.0   2026-10-20  arch=N     | rpc
+      brpc is an Industrial-grade RPC framework using C++ Language, which is often used in high performance system such as Search, Storage, Machine learning
+  apache/druid                                   ★14090   Java          Apache-2.0   2026-10-21  arch=N     | druid
+      Apache Druid: a high performance real-time analytics database.
+  alibaba/spring-ai-alibaba                      ★11042   Java          Apache-2.0   2026-10-07  arch=N     | spring-ai
+      Agentic AI Framework for Java Developers
+  TarsCloud/Tars                                 ★10078   C++           BSD-3-Clause 2026-07-18  arch=N     | rpc
+      Tars is a high-performance RPC framework based on name service and Tars protocol, also integrated administration platform, and implemented hosting-ser
+  apache/shenyu                                  ★8897    Java          Apache-2.0   2026-10-21  arch=N     | spring-cloud|rpc
+      Apache ShenYu is a Java native API Gateway for service proxy, protocol conversion and API governance.
+  apache/shardingsphere-elasticjob               ★8200    Java          Apache-2.0   2026-10-13  arch=N     | shardingsphere
+      Distributed scheduled job
+  alibaba/jvm-sandbox                            ★6953    Java          LGPL-3.0     2026-09-09  arch=N     | jvm
+      Real - time non-invasive AOP framework container based on JVM
+  baidu/braft                                    ★4232    C++           Apache-2.0   2024-10-25  arch=N     | rpc
+      An industrial-grade C++ implementation of RAFT consensus algorithm based on brpc,  widely used inside Baidu to build highly-available distributed syst
+  TarsCloud/TarsGo                               ★3372    Go            BSD-3-Clause 2025-08-12  arch=N     | rpc
+      A  high performance microservice  framework  in golang. A linux foundation project.
+  Tencent/spring-cloud-tencent                   ★3297    Java          NOASSERTION  2026-09-10  arch=N     | spring-cloud|polaris
+      Spring Cloud Tencent is a Spring Cloud based Service Governance Framework provided by Tencent.
+  alibaba/sentinel-golang                        ★2963    Go            Apache-2.0   2026-07-02  arch=N     | sentinel
+      Sentinel Go enables reliability and resiliency for Go microservices
+  Meituan-Dianping/Zebra                         ★2766    Java          Apache-2.0   2022-12-08  arch=N     | mybatis
+      美团点评集团统一使用的MySQL数据库访问层的中间件。主要提供对业务开发透明、读写分库、分库分表能力，并提供了端到端SQL监控的集成方案。
+  Tencent/MSEC                                   ★2730    Java          NOASSERTION  2019-10-24  arch=Y     | rpc
+      Mass Service Engine in Cluster(MSEC) is opened source by QQ team from Tencent. It is a backend DEV &OPS engine, including RPC,name finding,load balanc
+  alibaba/jvm-sandbox-repeater                   ★2624    Java          Apache-2.0   2024-05-07  arch=N     | jvm
+       A Java server-side recording and playback solution based on JVM-Sandbox
+  polarismesh/polaris                            ★2567    Go            NOASSERTION  2025-10-14  arch=N     | polaris
+      Service Discovery and Governance Platform for Microservice and Distributed Architecture
+  alibaba/yalantinglibs                          ★2186    C++           Apache-2.0   2026-10-20  arch=N     | rpc
+      A collection of modern C++ libraries, include coro_http, coro_rpc, compile-time reflection, struct_pack, struct_json, struct_xml, struct_pb, easylog, 
+  baidu/sofa-pbrpc                               ★2140    C++           NOASSERTION  2023-08-24  arch=N     | rpc
+      A light-weight RPC implement of google protobuf RPC framework.
+  alibaba/dubbo-spring-boot-starter              ★2071    Java          Apache-2.0   2018-06-14  arch=Y     | spring-boot
+      Dubbo Spring Boot Starter
+  Tencent/phxrpc                                 ★2030    C++           NOASSERTION  2023-04-07  arch=N     | rpc
+      A simple C++ based RPC framework.
+
+====================================================================================================
+T4 前端UI/低代码  命中 40 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  Tencent/weui                                   ★27446   HTML          NOASSERTION  2026-03-12  arch=N     | weui
+      A UI library by WeChat official design team, includes the most useful widgets/modules in mobile web applications.
+  Tencent/wepy                                   ★22522   JavaScript    NOASSERTION  2026-03-18  arch=Y     | 小程序
+      小程序组件化开发框架 - 已归档
+  Meituan-Dianping/mpvue                         ★20219   JavaScript    MIT          2022-03-02  arch=N     | 小程序
+      基于 Vue.js 的小程序开发框架，从底层支持 Vue.js 语法和构建工具体系。
+  baidu/amis                                     ★18892   TypeScript    Apache-2.0   2026-03-18  arch=N     | lowcode
+      前端低代码框架，通过 JSON 配置就能生成各种页面。
+  alibaba/lowcode-engine                         ★15876   TypeScript    MIT          2025-03-10  arch=N     | lowcode
+      An enterprise-class low-code technology stack with scale-out design / 一套面向扩展设计的企业级低代码技术体系
+  Tencent/weui-wxss                              ★15271   Less          NOASSERTION  2026-03-12  arch=N     | weui
+      A UI library by WeChat official design team, includes the most useful widgets/modules.
+  alibaba/formily                                ★12588   TypeScript    MIT          2025-06-21  arch=N     | formily
+      📱🚀 🧩 Cross Device & High Performance Normal Form/Dynamic(JSON Schema) Form/Form Builder -- Support React/React Native/Vue 2/Vue 3
+  microsoft/fast                                 ★9679    TypeScript    NOASSERTION  2026-10-20  arch=N     | design-system
+      The adaptive interface system for modern web experiences.
+  jd-opensource/nutui                            ★6511    Vue           MIT          2026-04-02  arch=N     | 小程序
+      京东风格的移动端 Vue 组件库，支持多端小程序(A Vue.js UI Toolkit for Mobile Web)
+  Tencent/kbone                                  ★4918    JavaScript    NOASSERTION  2025-10-20  arch=N     | 小程序
+      一个致力于微信小程序和 Web 端同构的解决方案
+  jd-opensource/taro-ui                          ★4730    TypeScript    MIT          2026-09-25  arch=N     | mini-program
+      一款基于 Taro 框架开发的多端 UI 组件库
+  alibaba-fusion/next                            ★4680    TypeScript    MIT          2026-10-17  arch=N     | design-system|component library
+      🦍 A configurable component library for web built on React. 
+  Tencent/westore                                ★4284    JavaScript    -            2026-05-01  arch=N     | 小程序
+      小程序MVVM分层架构
+  Tencent/tdesign                                ★4114    TypeScript    MIT          2026-10-21  arch=N     | tdesign
+      Enterprise Design System
+  Tencent/weui.js                                ★3180    JavaScript    NOASSERTION  2025-12-05  arch=N     | weui
+      A lightweight javascript library for WeUI.
+  NetEase/tango                                  ★3138    TypeScript    MIT          2024-09-10  arch=N     | lowcode
+      A code driven low-code builder, develop low-code app on your codebase.
+  Tencent/tdesign-vue-next                       ★2200    TypeScript    MIT          2026-10-16  arch=N     | tdesign|ui component
+      A Vue3.x UI components lib for TDesign.
+  Tencent/tdesign-miniprogram                    ★1779    Vue           MIT          2026-10-20  arch=N     | tdesign|ui component
+      Wechat MiniProgram and Uniapp UI components lib for TDesign
+  jd-opensource/drip-table                       ★1652    TypeScript    MIT          2025-02-21  arch=N     | lowcode
+      A tiny and powerful enterprise-class solution for building lowcode tables. 轻量、强大的企业级表格可视化搭建解决方案。
+  antvis/wx-f2                                   ★1294    JavaScript    MIT          2021-09-03  arch=N     | 小程序
+      F2 的微信小程序
+  Tencent/tdesign-flutter                        ★1218    Dart          MIT          2026-10-21  arch=N     | tdesign|ui component
+      A Flutter UI components lib for TDesign.
+  Tencent/tdesign-vue-next-starter               ★1039    Vue           MIT          2026-10-18  arch=N     | tdesign|ui component
+      A starter-kit for TDesign Vue Next UI components
+  Tencent/tdesign-vue                            ★1033    TypeScript    MIT          2026-10-20  arch=N     | tdesign|ui component
+      A Vue.js UI components lib for TDesign.
+  Tencent/tdesign-react                          ★973     TypeScript    MIT          2026-10-20  arch=N     | tdesign|ui component
+      A React UI components lib for TDesign.
+  Tencent/Face2FaceTranslator                    ★909     JavaScript    NOASSERTION  2019-11-26  arch=N     | 小程序
+      面对面翻译小程序是微信团队针对面对面沟通的场景开发的流式语音翻译小程序，通过微信同声传译插件提供了语音识别，文本翻译等功能。
+  XiaoMi/hiui                                    ★879     TypeScript    MIT          2026-07-24  arch=N     | design-system
+      HIUI is a solution that is adequate for the fomulation and implementation of interaction and UI design standard for front, middle and backend.
+  Tencent/tdesign-miniprogram-starter-retail     ★868     JavaScript    MIT          2026-10-13  arch=N     | tdesign|小程序
+      TDesign - 微信小程序 - 零售行业模板
+  Tencent/tdesign-vue-starter                    ★479     Vue           MIT          2026-08-01  arch=N     | tdesign|ui component
+      A starter-kit for TDesign Vue UI components.
+  Tencent/tdesign-mobile-vue                     ★437     TypeScript    MIT          2026-10-21  arch=N     | tdesign|ui component
+      A Vue3.x Mobile UI components lib for TDesign.
+  antvis/gatsby-theme-antv                       ★339     TypeScript    NOASSERTION  2023-03-17  arch=Y     | antd
+      ⚛️ Polished Gatsby theme for documentation site
+
+====================================================================================================
+T5 可视化/图形  命中 30 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/TypeScript                           ★111548  Go            Apache-2.0   2026-10-21  arch=N     | superset
+      TypeScript is a superset of JavaScript that compiles to clean JavaScript output.
+  apache/superset                                ★75235   Python        Apache-2.0   2026-10-21  arch=N     | superset
+      Apache Superset is a Data Visualization and Data Exploration Platform
+  apache/echarts                                 ★67560   TypeScript    Apache-2.0   2026-10-13  arch=N     | echarts|chart|svg|canvas
+      Apache ECharts is a powerful, interactive charting and data visualization library for browser
+  antvis/G2                                      ★12638   TypeScript    MIT          2026-10-20  arch=N     | chart|svg|canvas
+      📊 The concise and progressive visualization grammar.
+  antvis/G6                                      ★12339   TypeScript    MIT          2026-10-20  arch=N     | graph-visualization
+      ♾ A Graph Visualization Framework in JavaScript.
+  bytedance/IconPark                             ★9040    TypeScript    Apache-2.0   2023-02-24  arch=Y     | svg
+      🍎Transform an SVG icon into multiple themes, and generate React icons，Vue icons，svg icons
+  bytedance/flowgram.ai                          ★8509    TypeScript    MIT          2026-10-13  arch=N     | chart|diagram|canvas
+      FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps developers build AI workflow p
+  antvis/F2                                      ★7994    JavaScript    MIT          2026-05-19  arch=N     | chart|canvas
+      📱📈An elegant, interactive and flexible charting library for mobile.
+  alibaba/x-render                               ★7849    TypeScript    -            2026-05-26  arch=N     | chart
+      🚴‍♀️ Very easy to use process form table chart solution.
+  antvis/X6                                      ★6736    TypeScript    MIT          2026-10-21  arch=N     | chart|diagram|svg
+      🚀 JavaScript diagramming library that uses SVG and HTML for rendering.
+  alibaba/BizCharts                              ★6184    TypeScript    -            2025-05-23  arch=N     | chart|canvas
+      Powerful data visualization library based on G2 and React.
+  alibaba/butterfly                              ★4644    JavaScript    MIT          2024-05-20  arch=N     | chart|diagram|svg
+      🦋Butterfly，A JavaScript/React/Vue2 Diagramming library which concentrate on flow layout field.    (基于JavaScript/React/Vue2的流程图组件)
+  antvis/mcp-server-chart                        ★4402    TypeScript    MIT          2026-08-27  arch=N     | chart
+      🤖 A visualization mcp & skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis.
+  bilibili/MagicaSakura                          ★3525    Java          Apache-2.0   2022-02-16  arch=N     | svg
+      MagicaSakura 是 Android 多主题框架。~ is an Android multi theme library which supporting both daily colorful theme and night theme. 
+  antvis/G2Plot                                  ★2653    TypeScript    MIT          2026-10-13  arch=N     | chart
+      :dango:  An interactive and responsive charting library based on G2.
+  antvis/S2                                      ★1698    TypeScript    MIT          2026-09-14  arch=N     | canvas
+      ⚡️ A practical visualization library for tabular analysis.
+  Tencent/tgfx                                   ★1595    C++           NOASSERTION  2026-10-21  arch=N     | svg
+      A lightweight 2D graphics library for modern GPUs, delivering high-performance text, image, and vector rendering across major platforms.
+  antvis/AVA                                     ★1585    TypeScript    MIT          2026-10-21  arch=N     | chart
+      👾 AI-native Visual Analytics framework build for agents.
+  AlloyTeam/curvejs                              ★1302    JavaScript    -            2019-03-22  arch=N     | canvas
+      Made curve a dancer in HTML5 canvas - 魔幻线条
+  antvis/wx-f2                                   ★1294    JavaScript    MIT          2021-09-03  arch=N     | chart
+      F2 的微信小程序
+  antvis/G                                       ★1215    TypeScript    -            2026-10-16  arch=N     | canvas
+      💥 A flexible rendering engine for visualization.
+  antvis/Graphin                                 ★1099    TypeScript    MIT          2025-11-18  arch=N     | graph-visualization
+      🌌 A React toolkit for graph visualization based on G6.
+  antvis/G6VP                                    ★962     TypeScript    Apache-2.0   2024-08-06  arch=Y     | graph-visualization
+      G6VP is an online visual analysis tool for graphs and a low-code platform for building graph applications.
+  antvis/XFlow                                   ★646     TypeScript    MIT          2026-01-04  arch=N     | chart|diagram
+      React component for building interactive diagrams.
+  baidu/NoahV                                    ★627     JavaScript    Apache-2.0   2023-03-04  arch=N     | dashboard
+      An efficient front-end application framework based on vue.js
+  Tencent/Fanvas                                 ★552     ActionScript  NOASSERTION  2019-10-24  arch=Y     | canvas
+      Fanvas，一键把swf转为html5 canvas动画。 Fanvas is a tool which can turn flash into canvas animation with just one key!
+  antvis/chart-visualization-skills              ★512     JavaScript    MIT          2026-09-22  arch=N     | chart
+      ⛏️ Turning data into a visual language for better thinking with Skills.
+  antvis/g2-react                                ★364     JavaScript    -            2017-11-20  arch=Y     | chart
+      This repo is being deprecated, check Ant Design Charts https://github.com/ant-design/ant-design-charts
+  TarsCloud/TarsWeb                              ★140     JavaScript    BSD-3-Clause 2026-07-18  arch=N     | dashboard
+      TARS Projects Dashboard
+  mindspore-ai/mindinsight                       ★101     Vue           Apache-2.0   2026-05-05  arch=N     | dashboard
+      A visual dashboard for model tuning.
+
+====================================================================================================
+T6 调度与工作流  命中 28 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  bytedance/deer-flow                            ★84221   Python        MIT          2026-10-21  arch=N     | workflow
+      An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and 
+  apache/airflow                                 ★47237   Python        Apache-2.0   2026-10-21  arch=N     | airflow|workflow|scheduler|dag
+      Apache Airflow - A platform to programmatically author, schedule, and monitor workflows
+  apache/mxnet                                   ★20802   C++           Apache-2.0   2023-10-25  arch=Y     | scheduler
+      Lightweight, Portable, Flexible Distributed/Mobile Deep Learning with Dynamic, Mutation-aware Dataflow Dep Scheduler; for Python, R, Julia, Scala, Go,
+  google/web-starter-kit                         ★18264   HTML          Apache-2.0   2024-04-22  arch=Y     | workflow
+      Web Starter Kit - a workflow for multi-device websites
+  apache/dolphinscheduler                        ★14526   Java          Apache-2.0   2026-10-20  arch=N     | dolphinscheduler|airflow|workflow|scheduler
+      Apache DolphinScheduler is the modern data orchestration platform. Agile to create high performance workflow with low-code
+  microsoft/agent-framework                      ★14239   Python        MIT          2026-10-21  arch=N     | workflow|orchestration
+      A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.
+  google/ax                                      ★14010   Go            Apache-2.0   2026-10-21  arch=N     | orchestration
+      Agent Executor (AX) is Google's open agentic orchestration runtime
+  google/artemis                                 ★13307   Python        Apache-2.0   2026-10-01  arch=N     | workflow
+      ARTEMIS turns natural-language instructions into reliable Android automation. It automates end-to-end workflows, captures logs, and integrates seamles
+  alibaba/spring-ai-alibaba                      ★11042   Java          Apache-2.0   2026-10-07  arch=N     | workflow
+      Agentic AI Framework for Java Developers
+  bytedance/flowgram.ai                          ★8509    TypeScript    MIT          2026-10-13  arch=N     | workflow
+      FlowGram is an extensible workflow development framework with built-in canvas, form, variable, and materials that helps developers build AI workflow p
+  apache/shardingsphere-elasticjob               ★8200    Java          Apache-2.0   2026-10-13  arch=N     | elasticjob|quartz|cron
+      Distributed scheduled job
+  antvis/X6                                      ★6736    TypeScript    MIT          2026-10-21  arch=N     | dag
+      🚀 JavaScript diagramming library that uses SVG and HTML for rendering.
+  alibaba/butterfly                              ★4644    JavaScript    MIT          2024-05-20  arch=N     | dag
+      🦋Butterfly，A JavaScript/React/Vue2 Diagramming library which concentrate on flow layout field.    (基于JavaScript/React/Vue2的流程图组件)
+  Tencent/tmt-workflow                           ★2154    CSS           NOASSERTION  2020-07-30  arch=N     | workflow
+      A web developer workflow used by WeChat team based on Gulp, with cross-platform supported and solutions prepared.
+  Tencent/QMUI_Web                               ★1710    JavaScript    NOASSERTION  2023-04-27  arch=N     | workflow
+      An efficient front-end framework for developers building UI on the web.
+  Tencent/feflow                                 ★1385    TypeScript    NOASSERTION  2026-04-21  arch=N     | workflow
+      🚀 A command line tool aims to improve front-end engineer workflow and standard, powered by TypeScript.
+  TencentBlueKing/bk-sops                        ★1278    Python        NOASSERTION  2026-10-19  arch=N     | workflow
+      蓝鲸智云标准运维(SOPS)
+  PaddlePaddle/Serving                           ★925     C++           Apache-2.0   2026-10-09  arch=Y     | dag
+      A flexible, high-performance carrier for machine learning models（『飞桨』服务化部署框架）
+  Tencent/LightDiffusionFlow                     ★823     JavaScript    NOASSERTION  2025-07-15  arch=N     | workflow
+      This extension is developed for AUTOMATIC1111's Stable Diffusion web UI that provides import/export options for parameters.
+  bytedance/comfyui-lumi-batcher                 ★652     TypeScript    GPL-3.0      2026-10-10  arch=N     | workflow
+      ComfyUI Lumi Batcher is a batch processing extension plugin designed for ComfyUI, aiming to improve workflow debugging efficiency. Traditional debuggi
+  antvis/XFlow                                   ★646     TypeScript    MIT          2026-01-04  arch=N     | dag
+      React component for building interactive diagrams.
+  jd-opensource/JoySafeter                       ★314     Python        Apache-2.0   2026-10-20  arch=N     | orchestration
+      🚀 JoySafeter: An enterprise AI Agent Platform—Not just chatting. building、running、testing, and tracing autonomous Agent Teams with visual orchestratio
+  jd-opensource/jd-easyflow                      ★267     JavaScript    NOASSERTION  2026-10-17  arch=N     | workflow
+      A Smart Extensible Powerful Flow Engine
+  Tencent/QMUI_Web_Desktop                       ★205     JavaScript    NOASSERTION  2023-04-07  arch=N     | workflow
+      The desktop app that streamlines projects based on QMUI Web.
+  TencentBlueKing/bamboo-engine                  ★171     Python        MIT          2026-10-20  arch=N     | workflow|bamboo-engine
+      A event-driven workflow engine for Python
+  XiaoMi/thain                                   ★81      TypeScript    Apache-2.0   2023-04-10  arch=N     | scheduler|cron
+      Thain is a distributed flow schedule platform.
+  AlloyTeam/AlloyFlow                            ★38      JavaScript    MIT          2016-11-28  arch=N     | workflow
+      made workflow simple
+  TencentBlueKing/BKFlow                         ★21      Python        NOASSERTION  2026-10-20  arch=N     | bkflow
+      蓝鲸流程引擎服务 BKFlow 是一款基于 Python 实现的面向平台、高效灵活的流程引擎平台，旨在助力接入系统快速获取流程执行能力。
+
+====================================================================================================
+T7 爬虫与采集  命中 9 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/playwright                           ★98184   TypeScript    Apache-2.0   2026-10-20  arch=N     | playwright
+      Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. 
+  microsoft/playwright-mcp                       ★38446   TypeScript    Apache-2.0   2026-10-19  arch=N     | playwright
+      Playwright MCP server
+  microsoft/playwright-python                    ★15057   Python        Apache-2.0   2026-10-20  arch=N     | playwright
+      Python version of the Playwright testing and automation library.
+  microsoft/playwright-cli                       ★14431   TypeScript    Apache-2.0   2026-10-19  arch=N     | playwright
+      CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots.
+  alibaba/loongcollector                         ★2207    C++           Apache-2.0   2026-10-21  arch=N     | collector
+      Fast and Lightweight Observability Data Collector
+  TencentBlueKing/bk-log                         ★122     Python        NOASSERTION  2024-06-27  arch=Y     | 采集
+      蓝鲸日志平台是为了解决运维场景中查询日志难的问题而推出的一款SaaS，基于业界主流的全文检索引擎，通过蓝鲸智云的专属agent进行日志采集，无需登录各台机器，集中管理所有日志。
+  TencentBlueKing/bk-monitor                     ★93      Python        NOASSERTION  2026-10-21  arch=N     | 采集
+      监控平台是蓝鲸智云官方推出的一款业务观测产品，具有丰富的数据采集能力，大数据处理能力，强大的平台扩展能力。依托于蓝鲸 PaaS，在整个蓝鲸生态中可以形成完整的观测的闭环能力，帮助业务真正建立覆盖CI-CD-CO的业务运营体系。
+  TencentCloud/octop-browser                     ★58      Python        MIT          2026-10-08  arch=N     | playwright
+      Agent-first lightweight browser automation — direct CDP, no Playwright, more accurate and more reliable.
+  TencentBlueKing/bkmonitor-datalink             ★44      Go            NOASSERTION  2026-10-20  arch=N     | 采集
+      数据链路为蓝鲸监控平台提供通用统一的数据采集、转换和存查能力。
+
+====================================================================================================
+T8 安全与鉴权  命中 12 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  apache/casbin                                  ★20464   Go            Apache-2.0   2026-10-21  arch=N     | casbin|rbac|permission|authentication
+      Apache Casbin: an authorization library that supports access control models like ACL, RBAC, ABAC.
+  Tencent/secguide                               ★13442   -             NOASSERTION  2023-03-20  arch=N     | secguide
+      面向开发人员梳理的代码安全指南
+  microsoft/cpprestsdk                           ★8248    C++           NOASSERTION  2026-06-01  arch=Y     | oauth
+      The C++ REST SDK is a Microsoft project for cloud-based client-server communication in native code using a modern asynchronous C++ API design. This pr
+  Tencent/AI-Infra-Guard                         ★6923    Python        Apache-2.0   2026-10-21  arch=N     | red team
+      A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.
+  google/uuid                                    ★6144    Go            BSD-3-Clause 2024-11-14  arch=N     | authentication
+      Go package for UUIDs based on RFC 4122 and DCE 1.1: Authentication and Security Services.
+  baidu/openrasp                                 ★2989    C++           Apache-2.0   2025-10-02  arch=N     | openrasp|rasp
+      🔥Open source RASP solution
+  bytedance/Elkeid                               ★2689    Go            -            2026-05-11  arch=N     | elkeid|rasp
+      Elkeid is an open source solution that can meet the security requirements of various workloads such as hosts, containers and K8s, and serverless. It i
+  Tencent/soter                                  ★2034    Java          NOASSERTION  2025-11-26  arch=N     | authentication
+      A secure and quick biometric authentication standard and platform in Android held by Tencent.
+  TencentCloud/tencentmeeting-cli                ★248     Go            NOASSERTION  2026-10-20  arch=N     | oauth
+      腾讯会议命令行工具（CLI），基于腾讯会议开放平台 OAuth2 授权，支持会议管理、录制管理、参会报告等功能。
+  TencentBlueKing/bk-iam                         ★83      Go            NOASSERTION  2026-10-09  arch=N     | permission
+      BK-IAM is a centralized permission management service provided by The Tencent BlueKing; based on ABAC
+  TencentCloudBase/cloudbase-skills              ★38      -             MIT          2026-10-19  arch=N     | authentication
+      A collection of AI agent skills for building full-stack applications with Tencent CloudBase. This skill gives your coding agent deep knowledge of Clou
+  TencentBlueKing/bk-iam-saas                    ★35      Vue           NOASSERTION  2026-10-09  arch=N     | permission
+      BK-IAM is a centralized permission management service provided by The Tencent BlueKing; based on ABAC
+
+====================================================================================================
+T9 可观测与质量  命中 36 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/playwright                           ★98184   TypeScript    Apache-2.0   2026-10-20  arch=N     | playwright
+      Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. 
+  alibaba/open-code-review                       ★47753   Go            Apache-2.0   2026-10-20  arch=N     | code-review
+      Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-lev
+  google/googletest                              ★39654   C++           BSD-3-Clause 2026-10-13  arch=N     | googletest
+      GoogleTest - Google Testing and Mocking Framework
+  microsoft/playwright-mcp                       ★38446   TypeScript    Apache-2.0   2026-10-19  arch=N     | playwright
+      Playwright MCP server
+  apache/skywalking                              ★24975   Java          Apache-2.0   2026-10-21  arch=N     | skywalking|prometheus|tracing|apm
+      APM, Application Performance Monitoring System
+  alibaba/Sentinel                               ★23148   Java          Apache-2.0   2026-05-27  arch=N     | monitoring
+      A powerful flow control component enabling reliability, resilience and monitoring for microservices. (面向云原生微服务的高可用流控防护组件)
+  apache/doris                                   ★16108   Java          Apache-2.0   2026-10-21  arch=N     | observability
+      Apache Doris is a real-time analytics and hybrid search database for AI agents.
+  microsoft/playwright-python                    ★15057   Python        Apache-2.0   2026-10-20  arch=N     | playwright
+      Python version of the Playwright testing and automation library.
+  microsoft/playwright-cli                       ★14431   TypeScript    Apache-2.0   2026-10-19  arch=N     | playwright
+      CLI for common Playwright actions. Record and generate Playwright code, inspect selectors and take screenshots.
+  google/oss-fuzz                                ★12759   Shell         Apache-2.0   2026-10-20  arch=N     | fuzz
+      OSS-Fuzz - continuous fuzzing for open source software.
+  Tencent/matrix                                 ★12067   Java          NOASSERTION  2024-07-23  arch=N     | apm
+      Matrix is a plugin style, non-invasive APM system developed by WeChat.
+  microsoft/promptflow                           ★11253   Python        MIT          2026-10-20  arch=N     | monitoring
+      Build high-quality LLM apps - from prototyping, testing to production deployment and monitoring.
+  alibaba/transmittable-thread-local             ★8312    Java          Apache-2.0   2026-06-18  arch=N     | tracing|apm
+      📌 a missing Java std lib(simple & 0-dependency) for framework/middleware, provide an enhanced InheritableThreadLocal that transmits values between thr
+  google/glog                                    ★7380    C++           BSD-3-Clause 2025-05-17  arch=Y     | logging
+      C++ implementation of the Google logging module
+  google/perfetto                                ★6680    C++           Apache-2.0   2026-10-21  arch=N     | tracing
+      Production-grade client-side tracing, profiling, and analysis for complex software systems.
+  google/syzkaller                               ★6359    Go            Apache-2.0   2026-10-20  arch=N     | fuzz
+      syzkaller is an unsupervised coverage-guided kernel fuzzer
+  Meituan-Dianping/Logan                         ★6011    C             MIT          2026-01-02  arch=N     | logging
+      Logan is a lightweight case logging system based on mobile platform.
+  google/clusterfuzz                             ★5616    Python        Apache-2.0   2026-10-20  arch=N     | fuzz
+      Scalable fuzzing infrastructure.
+  XiaoMi/open-falcon                             ★3020    -             -            2018-07-05  arch=N     | monitoring
+      A Distributed and High-Performance Monitoring System
+  Tencent/MSEC                                   ★2730    Java          NOASSERTION  2019-10-24  arch=Y     | monitoring
+      Mass Service Engine in Cluster(MSEC) is opened source by QQ team from Tencent. It is a backend DEV &OPS engine, including RPC,name finding,load balanc
+  bytedance/btrace                               ★2550    C++           NOASSERTION  2026-06-09  arch=N     | tracing
+      🔥🔥 btrace (AKA RheaTrace) is a high-performance Android & iOS tracing tool built on Perfetto. It not only times your methods but also reveals why they
+  Tencent/OOMDetector                            ★2347    Objective-C++ NOASSERTION  2023-02-21  arch=N     | monitoring
+      OOMDetector is a memory monitoring component for iOS which provides you with OOM monitoring, memory allocation monitoring, memory leak detection and o
+  alibaba/loongcollector                         ★2207    C++           Apache-2.0   2026-10-21  arch=N     | apm|observability
+      Fast and Lightweight Observability Data Collector
+  Tencent/CodeAnalysis                           ★1851    Python        NOASSERTION  2025-11-03  arch=N     | code-review
+      Static Code Analysis - 静态代码分析
+  Tencent/TSW                                    ★1805    TypeScript    NOASSERTION  2026-04-17  arch=N     | observability
+      Tencent Server Web
+  AlloyTeam/AlloyLever                           ★1372    JavaScript    MIT          2018-08-02  arch=N     | monitoring
+      1kb js library contains development debugging, error monitoring and reporting, user problem localization features - 1KB代码搞定开发调试发布，错误监控上报，用户问题定位
+  baidu/CUP                                      ★949     Python        Apache-2.0   2026-06-26  arch=N     | monitoring|logging
+      CUP, common useful python-lib.  (Currently, Most popular python lib in baidu).  Python 开发底层库, 涵盖util、service(threadpool/generator/executor/cache等等)、lo
+  Tencent/BqLog                                  ★701     C++           NOASSERTION  2026-10-20  arch=N     | logging
+      A lightweight, high-performance, industrial-grade cross-language logging library (C++/Java/C#/Kotlin/TS/Python/Go), battle-tested in Honor of Kings.
+  baidu/Curve                                    ★533     JavaScript    Apache-2.0   2020-12-24  arch=Y     | monitoring
+      An Integrated Experimental Platform for time series data anomaly detection.
+  Tencent/wwsearch                               ★497     C++           NOASSERTION  2023-04-07  arch=N     | fuzz
+      A full-text search engine supporting massive users, real-time updating, fast fuzzy matching and flexible table splitting.
+
+====================================================================================================
+T10 Agent/LLM 工程  命中 37 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  microsoft/markitdown                           ★191343  Python        MIT          2026-10-20  arch=N     | autogen|markitdown
+      Python tool for converting files and office documents to Markdown.
+  bytedance/deer-flow                            ★84221   Python        MIT          2026-10-21  arch=N     | deer-flow|harness|skill
+      An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and 
+  microsoft/autogen                              ★61502   Python        CC-BY-4.0    2026-10-16  arch=N     | autogen
+      A programming framework for agentic AI
+  alibaba/open-code-review                       ★47753   Go            Apache-2.0   2026-10-20  arch=N     | harness|skill
+      Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-lev
+  bytedance/UI-TARS-desktop                      ★39355   TypeScript    Apache-2.0   2026-10-09  arch=N     | mcp
+      The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra
+  microsoft/playwright-mcp                       ★38446   TypeScript    Apache-2.0   2026-10-19  arch=N     | mcp
+      Playwright MCP server
+  microsoft/graphrag                             ★36397   Python        MIT          2026-10-20  arch=N     | graphrag
+      A modular graph-based Retrieval-Augmented Generation (RAG) system
+  Tencent/WeKnora                                ★34896   Go            NOASSERTION  2026-10-21  arch=N     | weknora
+      Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.
+  alibaba/nacos                                  ★33467   Java          Apache-2.0   2026-10-20  arch=N     | mcp|skill
+      an easy-to-use dynamic service discovery, configuration and service management platform for building AI cloud native applications.
+  TencentCloud/TencentDB-Agent-Memory            ★29712   TypeScript    NOASSERTION  2026-10-21  arch=N     | skill
+      TencentDB Agent Memory is a team-level memory hub for AI Agents — turning conversations, docs, and code into four reusable memory assets (Chat Memory,
+  alibaba/page-agent                             ★29521   TypeScript    MIT          2026-10-21  arch=N     | mcp
+      JavaScript in-page GUI agent. Control web interfaces with natural language.
+  microsoft/semantic-kernel                      ★28682   C#            MIT          2026-10-21  arch=N     | semantic-kernel
+      Integrate cutting-edge LLM technology quickly and easily into your apps
+  google/skills                                  ★21452   Python        Apache-2.0   2026-10-20  arch=N     | skill
+      Agent Skills for Google products and technologies
+  microsoft/SkillOpt                             ★18593   Python        MIT          2026-10-18  arch=N     | skill
+      SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gate
+  alibaba/zvec                                   ★16127   C++           Apache-2.0   2026-10-21  arch=N     | skill
+      A lightweight, lightning-fast, in-process vector database
+  microsoft/agent-framework                      ★14239   Python        MIT          2026-10-21  arch=N     | agent-framework
+      A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET.
+  alibaba/spring-ai-alibaba                      ★11042   Java          Apache-2.0   2026-10-07  arch=N     | spring-ai
+      Agentic AI Framework for Java Developers
+  microsoft/magentic-ui                          ★10097   Python        MIT          2026-09-23  arch=N     | autogen
+      MagenticLite is an experimental agent that works across the browser and local file system
+  Tencent/BrowserSkill                           ★9303    TypeScript    MIT          2026-10-21  arch=N     | skill
+      Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agen
+  google/adk-go                                  ★8884    Go            Apache-2.0   2026-10-20  arch=N     | mcp
+      An open-source, code-first Go toolkit for building, evaluating, and deploying sophisticated AI agents with flexibility and control.
+  Tencent/AI-Infra-Guard                         ★6923    Python        Apache-2.0   2026-10-21  arch=N     | mcp|skill
+      A full-stack AI Red Teaming platform securing AI ecosystems via Agent Scan, Skills Scan, MCP scan, AI Infra scan and LLM jailbreak evaluation.
+  google/agents-cli                              ★6122    Python        Apache-2.0   2026-10-20  arch=N     | skill
+      The CLI and skills that turn any coding assistant into an expert at creating, evaluating, and deploying AI agents on Google Cloud.
+  antvis/mcp-server-chart                        ★4402    TypeScript    MIT          2026-08-27  arch=N     | mcp|skill
+      🤖 A visualization mcp & skills contains 25+ visual charts using @antvis. Using for chart generation and data analysis.
+  TencentCloudBase/CloudBase-AI-Toolkit          ★1141    TypeScript    MIT          2026-10-21  arch=N     | mcp|skill
+      Backend for AI coding agents on CloudBase — database, auth, functions via Plugin, Skills & MCP.
+  antvis/chart-visualization-skills              ★512     JavaScript    MIT          2026-09-22  arch=N     | skill
+      ⛏️ Turning data into a visual language for better thinking with Skills.
+  Tencent/TPAT                                   ★365     Python        Apache-2.0   2023-04-07  arch=N     | autogen
+      TensorRT Plugin Autogen Tool
+  jd-opensource/JoySafeter                       ★314     Python        Apache-2.0   2026-10-20  arch=N     | mcp|skill
+      🚀 JoySafeter: An enterprise AI Agent Platform—Not just chatting. building、running、testing, and tracing autonomous Agent Teams with visual orchestratio
+  NetEase/skills                                 ★251     Python        -            2026-03-31  arch=N     | skill
+      agent skills
+  TencentCloud/tencentmeeting-cli                ★248     Go            NOASSERTION  2026-10-20  arch=N     | skill
+      腾讯会议命令行工具（CLI），基于腾讯会议开放平台 OAuth2 授权，支持会议管理、录制管理、参会报告等功能。
+  Tencent/wave-mcp                               ★243     Python        NOASSERTION  2026-10-20  arch=N     | mcp
+      Open-source, license-free MCP server for RTL waveform debug: reads FST waveforms (VCD/FSDB auto-convert) plus a SystemVerilog netlist, with 34 tools c
+
+====================================================================================================
+T11 数据库/存储  命中 10 条（已剔除教学/awesome/论文代码噪声）
+====================================================================================================
+  google/leveldb                                 ★39503   C++           BSD-3-Clause 2026-10-08  arch=N     | leveldb|key-value
+      LevelDB is a fast key-value storage library written at Google that provides an ordered mapping from string keys to string values.
+  alibaba/canal                                  ★29734   Java          Apache-2.0   2026-07-30  arch=N     | canal|binlog
+      阿里巴巴 MySQL binlog 增量订阅&消费组件 
+  Tencent/MMKV                                   ★18763   C++           NOASSERTION  2026-10-19  arch=N     | mmkv|key-value
+      An efficient, small mobile key-value storage framework developed by WeChat. Works on Android, iOS, macOS, Windows, POSIX, and OHOS.
+  apache/doris                                   ★16108   Java          Apache-2.0   2026-10-21  arch=N     | olap
+      Apache Doris is a real-time analytics and hybrid search database for AI agents.
+  apache/zookeeper                               ★12816   Java          Apache-2.0   2026-10-21  arch=N     | key-value
+      Apache ZooKeeper
+  microsoft/garnet                               ★12053   C#            MIT          2026-10-21  arch=N     | cache-store|key-value
+      Garnet is a remote cache-store from Microsoft Research that offers strong performance (throughput and latency), scalability, storage, recovery, cluste
+  Tencent/wcdb                                   ★11642   C             NOASSERTION  2026-10-08  arch=N     | wcdb
+      WCDB is a cross-platform database framework developed by WeChat.
+  apache/datafusion                              ★9505    Rust          Apache-2.0   2026-10-21  arch=N     | olap
+      Apache DataFusion SQL Query Engine
+  Tencent/Tendis                                 ★3175    C++           NOASSERTION  2026-10-19  arch=N     | kvstore
+      Tendis is a high-performance distributed storage system fully compatible with the Redis protocol. 
+  alibaba/tair                                   ★2314    C++           GPL-2.0      2019-11-19  arch=N     | key-value
+      A distributed key-value storage system developed by Alibaba Group

@@ -1,0 +1,1061 @@
+{
+ "generated_at": "2026-10-21T12:53:17+0800",
+ "pool_size": 1196,
+ "picks": [
+  {
+   "module": "A1-后端与服务治理",
+   "name": "Tencent/spring-cloud-tencent",
+   "upstream": {
+    "url": "https://github.com/Tencent/spring-cloud-tencent",
+    "license_api": "NOASSERTION",
+    "license_actual": "BSD 3-Clause",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 3297,
+    "forks": 509,
+    "open_issues": 12,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-09-10T04:00:03Z",
+    "days_since_push": 41,
+    "size_kb": 9909,
+    "topics": [
+     "java",
+     "microservice",
+     "microservices",
+     "polarismesh",
+     "service-governance",
+     "spring",
+     "spring-cloud",
+     "springcloud"
+    ]
+   },
+   "relevance": "腾讯官方 Spring Cloud 服务治理框架（底座为 Polaris）。本项目后端是改造的若依单体 Spring Boot 4.1 + Java 21；若走微服务化，这是腾讯侧等价方案。"
+  },
+  {
+   "module": "A1-后端与服务治理",
+   "name": "polarismesh/polaris",
+   "upstream": {
+    "url": "https://github.com/polarismesh/polaris",
+    "license_api": "NOASSERTION",
+    "license_actual": "BSD 3-Clause",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 2567,
+    "forks": 403,
+    "open_issues": 111,
+    "language": "Go",
+    "archived": false,
+    "pushed_at": "2025-10-14T07:20:00Z",
+    "days_since_push": 371,
+    "size_kb": 50684,
+    "topics": [
+     "authenticate",
+     "circuit-break",
+     "fault-tolerance",
+     "health-check",
+     "load-balance",
+     "microservice",
+     "polaris",
+     "polarismesh",
+     "rate-limit",
+     "service-discover",
+     "service-governance",
+     "service-register",
+     "servicemesh",
+     "traffic-control"
+    ]
+   },
+   "relevance": "服务发现与治理平台，是 spring-cloud-tencent 的注册/配置中心底座，也可独立部署使用。"
+  },
+  {
+   "module": "A2-前端UI",
+   "name": "Tencent/weui",
+   "upstream": {
+    "url": "https://github.com/Tencent/weui",
+    "license_api": "NOASSERTION",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 27446,
+    "forks": 6270,
+    "open_issues": 64,
+    "language": "HTML",
+    "archived": false,
+    "pushed_at": "2026-03-12T12:23:29Z",
+    "days_since_push": 222,
+    "size_kb": 12651,
+    "topics": [
+     "mobile-web",
+     "style",
+     "wechat",
+     "weui"
+    ]
+   },
+   "relevance": "微信官方 UI 库（Web 端，非 Vue 组件）。若本项目做移动端 H5 / 公众号页面可用，注意与 TDesign 是两套体系。"
+  },
+  {
+   "module": "A2-前端UI",
+   "name": "Tencent/tdesign",
+   "upstream": {
+    "url": "https://github.com/Tencent/tdesign",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 4114,
+    "forks": 346,
+    "open_issues": 37,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-10-21T04:05:37Z",
+    "days_since_push": 0,
+    "size_kb": 246297,
+    "topics": [
+     "miniapp",
+     "react",
+     "tdesign",
+     "vue"
+    ]
+   },
+   "relevance": "企业级设计体系源头（设计 token / 规范），改 htlb-ui 视觉风格时作对齐基准。"
+  },
+  {
+   "module": "A2-前端UI",
+   "name": "Tencent/tdesign-vue-next",
+   "upstream": {
+    "url": "https://github.com/Tencent/tdesign-vue-next",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": "1fa7f1febdffe83fff701d3f221c2232e30a1211",
+    "branch": "develop"
+   },
+   "stats": {
+    "stars": 2200,
+    "forks": 650,
+    "open_issues": 649,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-10-16T10:06:52Z",
+    "days_since_push": 4,
+    "size_kb": 80362,
+    "topics": [
+     "less",
+     "pc",
+     "tdesign",
+     "typescript",
+     "vue",
+     "vue3"
+    ]
+   },
+   "relevance": "本项目前端为 htlb-ui（Vue3 + Vite，端口 5176）。TDesign Vue Next 是腾讯官方 Vue3 组件库，技术栈完全一致；阵盘、决策链、雷达页目前是手写 SVG，若要组件化改造，这是腾讯官方路径。"
+  },
+  {
+   "module": "A2-前端UI",
+   "name": "Tencent/tdesign-miniprogram",
+   "upstream": {
+    "url": "https://github.com/Tencent/tdesign-miniprogram",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 1779,
+    "forks": 347,
+    "open_issues": 194,
+    "language": "Vue",
+    "archived": false,
+    "pushed_at": "2026-10-20T09:13:32Z",
+    "days_since_push": 0,
+    "size_kb": 24063,
+    "topics": [
+     "miniprogram",
+     "tdesign",
+     "uniapp",
+     "wechat"
+    ]
+   },
+   "relevance": "微信小程序端组件库。上游已有小程序版作为直接对照物，若本项目要补多端入口即用此库。"
+  },
+  {
+   "module": "A3-知识库与RAG",
+   "name": "Tencent/WeKnora",
+   "upstream": {
+    "url": "https://github.com/Tencent/WeKnora",
+    "license_api": "NOASSERTION",
+    "license_actual": "MIT（第三方组件含 Apache-2.0）",
+    "commit": "e18fb23ed12e24795f165c62448ad50dd71d7caa",
+    "branch": "main"
+   },
+   "stats": {
+    "stars": 34897,
+    "forks": 4664,
+    "open_issues": 740,
+    "language": "Go",
+    "archived": false,
+    "pushed_at": "2026-10-21T03:02:25Z",
+    "days_since_push": 0,
+    "size_kb": 217677,
+    "topics": [
+     "agent",
+     "agentic",
+     "ai",
+     "chatbot",
+     "dsh-plugin",
+     "embeddings",
+     "evaluation",
+     "generative-ai",
+     "golang",
+     "knowledge-base",
+     "llm",
+     "multi-tenant",
+     "ollama",
+     "openai",
+     "question-answering",
+     "rag",
+     "reranking",
+     "semantic-search",
+     "vector-search",
+     "wiki"
+    ]
+   },
+   "relevance": "与本项目几乎同构：原始文档 → 可查询 RAG → 自主推理 Agent → 自维护 Wiki。本项目现状是 765 条知识库 + keyword/vector/hybrid/agent 四通道（hybrid 已 Recall@5=1.000 / Top1=0.943）。其中「自维护 Wiki」正对 README 后续里「雷达变更事件 → 自动回写条目」的下一步方向。实测 MIT，协议兼容。"
+  },
+  {
+   "module": "A3-知识库与RAG",
+   "name": "Tencent/wwsearch",
+   "upstream": {
+    "url": "https://github.com/Tencent/wwsearch",
+    "license_api": "NOASSERTION",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 497,
+    "forks": 89,
+    "open_issues": 7,
+    "language": "C++",
+    "archived": false,
+    "pushed_at": "2023-04-07T11:38:34Z",
+    "days_since_push": 1292,
+    "size_kb": 21864,
+    "topics": []
+   },
+   "relevance": "腾讯全文检索引擎：海量用户、实时更新、快速模糊匹配、灵活分表。本项目当前检索是 MySQL ngram 全文索引（keyword 通道 ≈15ms、Recall@5=0.977）。作算法与架构对照，不建议作为直接依赖（已停更）。"
+  },
+  {
+   "module": "A4-安全",
+   "name": "Tencent/secguide",
+   "upstream": {
+    "url": "https://github.com/Tencent/secguide",
+    "license_api": "NOASSERTION",
+    "license_actual": "待确认（腾讯自有模板，未取正文）",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 13442,
+    "forks": 1940,
+    "open_issues": 40,
+    "language": null,
+    "archived": false,
+    "pushed_at": "2023-03-20T09:57:37Z",
+    "days_since_push": 1310,
+    "size_kb": 245,
+    "topics": [
+     "guide",
+     "security"
+    ]
+   },
+   "relevance": "腾讯面向开发人员的代码安全指南。对应 README 后续第 5 条「生产化：登录与多用户、令牌轮换、抓取队列与失败重试、审计日志」的落地规范参考。内容型仓库，推送停滞影响较小。"
+  },
+  {
+   "module": "A4-安全",
+   "name": "Tencent/AI-Infra-Guard",
+   "upstream": {
+    "url": "https://github.com/Tencent/AI-Infra-Guard",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 6923,
+    "forks": 669,
+    "open_issues": 22,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-10-21T02:51:56Z",
+    "days_since_push": 0,
+    "size_kb": 169921,
+    "topics": [
+     "agent",
+     "agent-security",
+     "agentic-ai",
+     "ai-infra",
+     "ai-red-teaming",
+     "ai-safety",
+     "ai-security",
+     "llm",
+     "llm-evaluation",
+     "llm-jailbreak",
+     "llm-security",
+     "mcp-scan",
+     "openclaw-security",
+     "prompt-injection",
+     "prompt-security",
+     "scanner",
+     "security",
+     "security-tools",
+     "skill-scanner",
+     "vulnerability"
+    ]
+   },
+   "relevance": "AI 红队平台，含 Agent Scan / Skills Scan / MCP scan / LLM 越狱评测。本项目 agent 通道走 _gather() 与 8 条引用预算，若对外开放，其 Agent 安全扫描思路可直接借鉴。"
+  },
+  {
+   "module": "A5-可观测",
+   "name": "Tencent/matrix",
+   "upstream": {
+    "url": "https://github.com/Tencent/matrix",
+    "license_api": "NOASSERTION",
+    "license_actual": "BSD 3-Clause",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 12067,
+    "forks": 1925,
+    "open_issues": 408,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2024-07-23T10:46:08Z",
+    "days_since_push": 819,
+    "size_kb": 199709,
+    "topics": [
+     "android",
+     "apm-client",
+     "wechat"
+    ]
+   },
+   "relevance": "微信 APM，插件式非侵入，含 Java 侧能力，可用于本项目后端 8088 的性能监控。"
+  },
+  {
+   "module": "A5-可观测",
+   "name": "Tencent/CodeAnalysis",
+   "upstream": {
+    "url": "https://github.com/Tencent/CodeAnalysis",
+    "license_api": "NOASSERTION",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 1851,
+    "forks": 304,
+    "open_issues": 199,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2025-11-03T03:15:24Z",
+    "days_since_push": 352,
+    "size_kb": 699136,
+    "topics": [
+     "code-analysis",
+     "code-quality",
+     "code-quality-analyzer",
+     "code-review",
+     "program-analysis",
+     "python37"
+    ]
+   },
+   "relevance": "腾讯云静态代码分析。本项目有 6 个 Maven 模块（admin/system/framework/generator/quartz/knowledge），可接入 CI 做静态检查。"
+  },
+  {
+   "module": "A5-可观测",
+   "name": "Tencent/BqLog",
+   "upstream": {
+    "url": "https://github.com/Tencent/BqLog",
+    "license_api": "NOASSERTION",
+    "license_actual": "待确认（腾讯自有模板，未取正文）",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 701,
+    "forks": 59,
+    "open_issues": 0,
+    "language": "C++",
+    "archived": false,
+    "pushed_at": "2026-10-20T01:40:38Z",
+    "days_since_push": 1,
+    "size_kb": 607488,
+    "topics": [
+     "cpp",
+     "cross-platform",
+     "csharp",
+     "encryption",
+     "go",
+     "harmonyos",
+     "high-performance",
+     "homebrew",
+     "ios",
+     "java",
+     "linux",
+     "logging",
+     "macos",
+     "nodejs",
+     "nuget",
+     "python",
+     "typescript",
+     "unity",
+     "unreal",
+     "vcpkg"
+    ]
+   },
+   "relevance": "跨语言高性能日志库（C++/Java/C#/Kotlin/TS/Python/Go），王者荣耀实战验证。含 Java 绑定，可对接后端日志。"
+  },
+  {
+   "module": "A6-调度与工作流",
+   "name": "TencentBlueKing/bk-sops",
+   "upstream": {
+    "url": "https://github.com/TencentBlueKing/bk-sops",
+    "license_api": "NOASSERTION",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 1278,
+    "forks": 415,
+    "open_issues": 217,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-10-19T08:23:51Z",
+    "days_since_push": 1,
+    "size_kb": 80075,
+    "topics": [
+     "blueking",
+     "bpmn",
+     "bpmn-engine",
+     "bpmn2",
+     "devops-tools",
+     "flow",
+     "flowengine",
+     "pipeline",
+     "python",
+     "workflow",
+     "workflow-engine"
+    ]
+   },
+   "relevance": "蓝鲸标准运维：任务编排与调度。本项目「政策过期雷达」目前是 Spring @Scheduled 单机 cron（每天 04:30，最多检查 5 个来源，1900+ 来源仍为 unverified）。bk-sops 提供可视化编排 + 失败重试的工程参考。"
+  },
+  {
+   "module": "B1-中文NLP与分词",
+   "name": "PaddlePaddle/PaddleNLP",
+   "upstream": {
+    "url": "https://github.com/PaddlePaddle/PaddleNLP",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "3f87dac9b719f75399f92f8bf634ae2ef0611832",
+    "branch": "develop"
+   },
+   "stats": {
+    "stars": 12980,
+    "forks": 3024,
+    "open_issues": 327,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-05-23T02:54:28Z",
+    "days_since_push": 151,
+    "size_kb": 117713,
+    "topics": [
+     "bert",
+     "compression",
+     "distributed-training",
+     "document-intelligence",
+     "embedding",
+     "ernie",
+     "information-extraction",
+     "llama",
+     "llm",
+     "neural-search",
+     "nlp",
+     "paddlenlp",
+     "pretrained-models",
+     "question-answering",
+     "search-engine",
+     "semantic-analysis",
+     "sentiment-analysis",
+     "transformers",
+     "uie"
+    ]
+   },
+   "relevance": "飞桨 NLP 库，含中文预训练模型、检索与向量能力，维护活跃度远高于 lac（151 天前推送）。作为中文 NLP 底座是比 lac 更现实的选择，代价是体量大、依赖重。"
+  },
+  {
+   "module": "B1-中文NLP与分词",
+   "name": "baidu/lac",
+   "upstream": {
+    "url": "https://github.com/baidu/lac",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "3e10dbed9bfd87bea927c84a6627a167c17b5617",
+    "branch": "master"
+   },
+   "stats": {
+    "stars": 3999,
+    "forks": 592,
+    "open_issues": 158,
+    "language": "C++",
+    "archived": false,
+    "pushed_at": "2021-05-25T10:46:36Z",
+    "days_since_push": 1974,
+    "size_kb": 66706,
+    "topics": [
+     "chinese-nlp",
+     "chinese-word-segmentation",
+     "java",
+     "lexical-analysis",
+     "named-entity-recognition",
+     "part-of-speech-tagger",
+     "python",
+     "word-segmentation"
+    ]
+   },
+   "relevance": "百度 NLP：分词、词性标注、命名实体识别、词重要性。**直接对症本项目已知限制**——README 明载「检索端按空格分词、无中文分词器，用户原样整句零结果率 87.5%」。引入前务必评估：已停更近 5 年半，建议先作对照实现再决定是否依赖。"
+  },
+  {
+   "module": "B10-可观测",
+   "name": "apache/skywalking",
+   "upstream": {
+    "url": "https://github.com/apache/skywalking",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 24975,
+    "forks": 6633,
+    "open_issues": 30,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-10-21T03:44:49Z",
+    "days_since_push": 0,
+    "size_kb": 181763,
+    "topics": [
+     "apm",
+     "dapper",
+     "distributed-tracing",
+     "ebpf",
+     "logging",
+     "metrics",
+     "observability",
+     "open-telemetry",
+     "prometheus",
+     "service-mesh",
+     "skywalking",
+     "telegraf",
+     "web-performance",
+     "zabbix"
+    ]
+   },
+   "relevance": "Java APM，链路追踪与性能观测，用于本项目后端 8088 的生产可观测性。"
+  },
+  {
+   "module": "B2-可视化",
+   "name": "apache/echarts",
+   "upstream": {
+    "url": "https://github.com/apache/echarts",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 67560,
+    "forks": 19846,
+    "open_issues": 1483,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-10-13T09:27:20Z",
+    "days_since_push": 7,
+    "size_kb": 271263,
+    "topics": [
+     "apache",
+     "canvas",
+     "charting-library",
+     "charts",
+     "data-visualization",
+     "data-viz",
+     "echarts",
+     "svg",
+     "visualization"
+    ]
+   },
+   "relevance": "起源于百度、现为 Apache 顶级项目。**直接承载本项目两块手写可视化**：「算账器阵盘」（纯黑底金线 SVG 圆盘、外环刻度与出处）与「决策链」暗盘链条图。雷达图/关系图/自定义系列可替代手绘 SVG，并带来交互与响应式能力。"
+  },
+  {
+   "module": "B2-可视化",
+   "name": "antvis/G6",
+   "upstream": {
+    "url": "https://github.com/antvis/G6",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": "9168b46c7db49949d9788510c0eddc8be723b99a",
+    "branch": "v5"
+   },
+   "stats": {
+    "stars": 12339,
+    "forks": 1650,
+    "open_issues": 336,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-10-20T04:04:31Z",
+    "days_since_push": 1,
+    "size_kb": 84161,
+    "topics": [
+     "data-visualization",
+     "graph",
+     "graph-analytics",
+     "graph-drawing",
+     "graph-visualization",
+     "hacktoberfest",
+     "network",
+     "tree",
+     "visual-analytics",
+     "visualization"
+    ]
+   },
+   "relevance": "图可视化框架。**精准对应本项目决策链可视化**：建立（信心弧）→ 选定（证据星形分支，点击跳条目详情）→ 复盘（满意度弧、按结果着色）。图元、布局、交互都在 G6 的能力范围内。"
+  },
+  {
+   "module": "B2-可视化",
+   "name": "antvis/X6",
+   "upstream": {
+    "url": "https://github.com/antvis/X6",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 6736,
+    "forks": 1895,
+    "open_issues": 153,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-10-21T02:42:23Z",
+    "days_since_push": 0,
+    "size_kb": 97876,
+    "topics": [
+     "antv",
+     "dag",
+     "diagram",
+     "diagramming",
+     "erd",
+     "erdiagram",
+     "flowchart",
+     "graph",
+     "graph-editor",
+     "javascript",
+     "javascript-diagramming-library",
+     "svg",
+     "typescript",
+     "uml-diagram"
+    ]
+   },
+   "relevance": "SVG + HTML 图编辑器，适合可拖拽流程图 / DAG，如把雷达抓取流水线做成可视化编排。"
+  },
+  {
+   "module": "B2-可视化",
+   "name": "antvis/mcp-server-chart",
+   "upstream": {
+    "url": "https://github.com/antvis/mcp-server-chart",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 4402,
+    "forks": 421,
+    "open_issues": 6,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-08-27T01:50:14Z",
+    "days_since_push": 55,
+    "size_kb": 376,
+    "topics": [
+     "antv",
+     "llm",
+     "mcp",
+     "mcp-server",
+     "skills",
+     "visualization"
+    ]
+   },
+   "relevance": "25+ 图表的 MCP server。若 agent 通道需要「按数据自动出图」，可以 MCP 工具形式直接接入。"
+  },
+  {
+   "module": "B3-向量检索",
+   "name": "facebookresearch/faiss",
+   "upstream": {
+    "url": "https://github.com/facebookresearch/faiss",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 41179,
+    "forks": 4562,
+    "open_issues": 351,
+    "language": "C++",
+    "archived": false,
+    "pushed_at": "2026-10-20T18:30:34Z",
+    "days_since_push": 0,
+    "size_kb": 289846,
+    "topics": []
+   },
+   "relevance": "稠密向量相似度检索与聚类，业界事实标准。与 zvec 是「库 vs 引擎」的选型对照。"
+  },
+  {
+   "module": "B3-向量检索",
+   "name": "alibaba/zvec",
+   "upstream": {
+    "url": "https://github.com/alibaba/zvec",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "a8e6ae356a4b80a395dc942d20d1ad6f501af854",
+    "branch": "main"
+   },
+   "stats": {
+    "stars": 16127,
+    "forks": 1014,
+    "open_issues": 84,
+    "language": "C++",
+    "archived": false,
+    "pushed_at": "2026-10-21T03:22:11Z",
+    "days_since_push": 0,
+    "size_kb": 11234,
+    "topics": [
+     "agent-skills",
+     "db",
+     "embedded",
+     "faiss",
+     "fts",
+     "fulltext-search",
+     "hnsw",
+     "llm-memory",
+     "local",
+     "rag",
+     "search-engine",
+     "semantic-search",
+     "similarity-search",
+     "vector-database",
+     "vector-db"
+    ]
+   },
+   "relevance": "进程内（in-process）轻量向量数据库。本项目 vector 通道延迟 ≈33ms；zvec 不需要独立部署向量服务，比 Milvus 这类外部服务更适合单机形态的本项目。"
+  },
+  {
+   "module": "B4-调度与爬虫",
+   "name": "microsoft/playwright-python",
+   "upstream": {
+    "url": "https://github.com/microsoft/playwright-python",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "36d698e1776181c8c7d31bc9fdc32af072cab081",
+    "branch": "main"
+   },
+   "stats": {
+    "stars": 15057,
+    "forks": 1250,
+    "open_issues": 4,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-10-20T23:44:13Z",
+    "days_since_push": 0,
+    "size_kb": 16272,
+    "topics": [
+     "chromium",
+     "firefox",
+     "playwright",
+     "webkit"
+    ]
+   },
+   "relevance": "**直接解决本项目引文核验的短板**：README 明载「扫描件/PDF/反爬页面只能标 reachable，不能标 verified」。当前雷达用 JDK HttpClient 抓静态页，遇到 JS 渲染页面无法核验。Playwright 可处理动态渲染，把 reachable 提升到 verified。"
+  },
+  {
+   "module": "B4-调度与爬虫",
+   "name": "apache/shardingsphere-elasticjob",
+   "upstream": {
+    "url": "https://github.com/apache/shardingsphere-elasticjob",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "6697fd0e87f8c15c63872b55cd59bc4da7d4f00e",
+    "branch": "master"
+   },
+   "stats": {
+    "stars": 8200,
+    "forks": 3246,
+    "open_issues": 114,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-10-13T04:14:16Z",
+    "days_since_push": 8,
+    "size_kb": 46161,
+    "topics": [
+     "cron",
+     "database",
+     "elasticjob",
+     "job",
+     "job-management",
+     "middleware",
+     "quartz",
+     "scheduled-jobs",
+     "shard"
+    ]
+   },
+   "relevance": "Java 分布式定时任务。**对应本项目已知限制第 2 条**：雷达目前是单机 @Scheduled，只启用 20 个来源、1900+ 来源仍 unverified。ElasticJob 分片后可横向扩展抓取能力，且是 Java 栈、无需引入新语言。"
+  },
+  {
+   "module": "B5-Java后端增强",
+   "name": "alibaba/druid",
+   "upstream": {
+    "url": "https://github.com/alibaba/druid",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 28165,
+    "forks": 8547,
+    "open_issues": 2350,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-08-01T11:32:54Z",
+    "days_since_push": 80,
+    "size_kb": 94025,
+    "topics": []
+   },
+   "relevance": "数据库连接池。若依默认即使用 Druid，此处用于核对版本与生产参数配置，而非新引入依赖。"
+  },
+  {
+   "module": "B5-Java后端增强",
+   "name": "alibaba/spring-ai-alibaba",
+   "upstream": {
+    "url": "https://github.com/alibaba/spring-ai-alibaba",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": "17e26ff6fe951d605771c1845229ca3edb043634",
+    "branch": "main"
+   },
+   "stats": {
+    "stars": 11042,
+    "forks": 2454,
+    "open_issues": 171,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-10-07T13:48:56Z",
+    "days_since_push": 13,
+    "size_kb": 232026,
+    "topics": [
+     "agentic",
+     "artificial-intelligence",
+     "context-engineering",
+     "graph",
+     "java",
+     "multi-agent",
+     "reactagent",
+     "spring-ai",
+     "workflow"
+    ]
+   },
+   "relevance": "Java 版 Agentic AI 框架。本项目后端是 Java 21，若 agent 通道要在 Java 侧实现（而非现在的外部编排），这是 Spring 生态下的官方路径。"
+  },
+  {
+   "module": "B6-低代码与表单",
+   "name": "baidu/amis",
+   "upstream": {
+    "url": "https://github.com/baidu/amis",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 18892,
+    "forks": 2729,
+    "open_issues": 1714,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2026-03-18T14:07:40Z",
+    "days_since_push": 216,
+    "size_kb": 192406,
+    "topics": [
+     "admin",
+     "frontend",
+     "frontend-framework",
+     "json",
+     "low-code",
+     "low-code-development-platform",
+     "lowcode",
+     "no-code"
+    ]
+   },
+   "relevance": "前端低代码框架，JSON 配置生成页面。**正对 README 后续第 4 条**：「管理台增加来源/TTL/规则参数的编辑页，不再依赖 SQL」。"
+  },
+  {
+   "module": "B6-低代码与表单",
+   "name": "alibaba/formily",
+   "upstream": {
+    "url": "https://github.com/alibaba/formily",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 12588,
+    "forks": 1599,
+    "open_issues": 143,
+    "language": "TypeScript",
+    "archived": false,
+    "pushed_at": "2025-06-21T01:46:14Z",
+    "days_since_push": 487,
+    "size_kb": 28905,
+    "topics": [
+     "ant-design",
+     "designable",
+     "form",
+     "form-builder",
+     "fusion",
+     "json-schema",
+     "json-schema-form",
+     "low-code",
+     "no-code",
+     "observable",
+     "react",
+     "react-form",
+     "react-native",
+     "reactive",
+     "schema-form",
+     "validator",
+     "vue",
+     "vue-form",
+     "vue3"
+    ]
+   },
+   "relevance": "JSON Schema 驱动的高性能动态表单。与 amis 互补——amis 出整页，formily 出复杂表单（如算账器参数表单、决策记录表单）。"
+  },
+  {
+   "module": "B7-Agent与LLM工程",
+   "name": "microsoft/markitdown",
+   "upstream": {
+    "url": "https://github.com/microsoft/markitdown",
+    "license_api": "MIT",
+    "license_actual": "MIT",
+    "commit": "69e208746aa5804087e9984d585eab21667e9b0f",
+    "branch": "main"
+   },
+   "stats": {
+    "stars": 191346,
+    "forks": 14248,
+    "open_issues": 732,
+    "language": "Python",
+    "archived": false,
+    "pushed_at": "2026-10-20T23:32:33Z",
+    "days_since_push": 0,
+    "size_kb": 5962,
+    "topics": [
+     "autogen",
+     "autogen-extension",
+     "langchain",
+     "markdown",
+     "microsoft-office",
+     "openai",
+     "pdf"
+    ]
+   },
+   "relevance": "文件/Office 文档转 Markdown。**作用于本项目数据流起点**：现在 tools/import_book.py 只吃 E:\\Projects\\HowToLiveBetter\\book\\*.md。接入后可将 PDF/Office 等来源纳入同一条导入 pipeline。"
+  },
+  {
+   "module": "B8-安全与鉴权",
+   "name": "apache/casbin",
+   "upstream": {
+    "url": "https://github.com/apache/casbin",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 20464,
+    "forks": 1763,
+    "open_issues": 38,
+    "language": "Go",
+    "archived": false,
+    "pushed_at": "2026-10-21T00:39:29Z",
+    "days_since_push": 0,
+    "size_kb": 6819,
+    "topics": [
+     "abac",
+     "access-control",
+     "acl",
+     "apache",
+     "auth",
+     "authentication",
+     "authn",
+     "authorization",
+     "authz",
+     "cas",
+     "casbin",
+     "iam",
+     "oauth",
+     "oidc",
+     "permission",
+     "rbac",
+     "saml",
+     "sso"
+    ]
+   },
+   "relevance": "授权库，支持 ACL / RBAC / ABAC。**对应本项目已知限制第 1 条与后续第 5 条**：当前只有浏览器匿名 ID 隔离、Shiro 鉴权，要做「登录与多用户」，Casbin 是成熟选项。"
+  },
+  {
+   "module": "B9-数据库与存储",
+   "name": "alibaba/canal",
+   "upstream": {
+    "url": "https://github.com/alibaba/canal",
+    "license_api": "Apache-2.0",
+    "license_actual": "Apache-2.0",
+    "commit": null,
+    "branch": null
+   },
+   "stats": {
+    "stars": 29734,
+    "forks": 7615,
+    "open_issues": 1260,
+    "language": "Java",
+    "archived": false,
+    "pushed_at": "2026-07-30T07:40:52Z",
+    "days_since_push": 82,
+    "size_kb": 24261,
+    "topics": []
+   },
+   "relevance": "MySQL binlog 增量订阅与消费，Java 栈。本项目 htlb_* 表若要做变更审计，或要把条目变更实时同步到向量索引，canal 是标准方案。"
+  }
+ ]
+}

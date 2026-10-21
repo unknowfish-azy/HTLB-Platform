@@ -1,0 +1,205 @@
+{
+  "exportedAt": "2026-10-21T08:09:55",
+  "tables": {
+    "htlb_rule": [
+      {
+        "id": 1,
+        "rule_key": "severance_cn",
+        "name": "经济补偿金（N / N+1）",
+        "jurisdiction": "CN",
+        "effective_from": "2008-01-01",
+        "effective_to": null,
+        "formula": "N = 工作年限折算：每满 1 年计 1；6 个月以上不满 1 年计 1；不满 6 个月计 0.5。月工资高于用人单位所在直辖市、设区的市级人民政府公布的本地区上年度职工月平均工资 3 倍的，按 3 倍封顶，且年限最高 12 年。N+1 = 经济补偿 + 1 个月代通知金（未提前 30 日书面通知时）。",
+        "source_title": "《中华人民共和国劳动合同法》第四十条、第四十七条",
+        "source_url": "https://flk.npc.gov.cn/",
+        "disclaimer": "结果基于公开法条与用户输入推算，不构成法律意见；经济补偿的基数、封顶口径与特殊情形（医疗期、工伤、协商解除等）以当地最新规定和裁判口径为准。",
+        "version": "v1",
+        "status": "active"
+      },
+      {
+        "id": 2,
+        "rule_key": "work_injury_cn",
+        "name": "一次性伤残补助金（1–10 级）",
+        "jurisdiction": "CN",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "formula": "一次性伤残补助金 = 本人工资 × 对应月数。月数：一级 27、二级 25、三级 23、四级 21、五级 18、六级 16、七级 13、八级 11、九级 9、十级 7。",
+        "source_title": "《工伤保险条例》第三十五条、第三十六条、第三十七条",
+        "source_url": "https://flk.npc.gov.cn/",
+        "disclaimer": "结果仅为一次性伤残补助金的简单估算；本人工资口径、上下限、其他待遇（伤残津贴、一次性工伤医疗补助金/伤残就业补助金等）与地方标准有关，请以当地社保经办机构和最新规定为准。",
+        "version": "v1",
+        "status": "active"
+      },
+      {
+        "id": 3,
+        "rule_key": "rent_deposit_cn",
+        "name": "租房押金 / 违约金参考",
+        "jurisdiction": "CN",
+        "effective_from": "2021-01-01",
+        "effective_to": null,
+        "formula": "押金退还 = 押金 − 欠租 − 损坏赔偿 − 违约金。约定的违约金超过实际损失 30% 的部分，法院或仲裁机构可能认定“过分高于损失”并酌减。",
+        "source_title": "《中华人民共和国民法典》第五百八十五条",
+        "source_url": "https://flk.npc.gov.cn/",
+        "disclaimer": "押金与违约金的处理需要看合同约定、实际损失和证据，各地裁判口径不同；本结果为参考口径，不构成法律意见。",
+        "version": "v1",
+        "status": "active"
+      }
+    ],
+    "htlb_rule_param": [
+      {
+        "id": 1,
+        "rule_key": "severance_cn",
+        "param_key": "cap_multiplier",
+        "param_value": "3",
+        "unit": "倍",
+        "effective_from": "2008-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "月工资高于当地上年度职工月平均工资的倍数上限"
+      },
+      {
+        "id": 2,
+        "rule_key": "severance_cn",
+        "param_key": "cap_years",
+        "param_value": "12",
+        "unit": "年",
+        "effective_from": "2008-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "适用 3 倍封顶时，补偿年限最高 12 年"
+      },
+      {
+        "id": 3,
+        "rule_key": "severance_cn",
+        "param_key": "half_year_months",
+        "param_value": "6",
+        "unit": "月",
+        "effective_from": "2008-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "满 6 个月不满 1 年按 1 年计"
+      },
+      {
+        "id": 4,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_1",
+        "param_value": "27",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "一级伤残"
+      },
+      {
+        "id": 5,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_2",
+        "param_value": "25",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "二级伤残"
+      },
+      {
+        "id": 6,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_3",
+        "param_value": "23",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "三级伤残"
+      },
+      {
+        "id": 7,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_4",
+        "param_value": "21",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "四级伤残"
+      },
+      {
+        "id": 8,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_5",
+        "param_value": "18",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "五级伤残"
+      },
+      {
+        "id": 9,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_6",
+        "param_value": "16",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "六级伤残"
+      },
+      {
+        "id": 10,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_7",
+        "param_value": "13",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "七级伤残"
+      },
+      {
+        "id": 11,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_8",
+        "param_value": "11",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "八级伤残"
+      },
+      {
+        "id": 12,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_9",
+        "param_value": "9",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "九级伤残"
+      },
+      {
+        "id": 13,
+        "rule_key": "work_injury_cn",
+        "param_key": "months_10",
+        "param_value": "7",
+        "unit": "月",
+        "effective_from": "2011-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "十级伤残"
+      },
+      {
+        "id": 14,
+        "rule_key": "rent_deposit_cn",
+        "param_key": "penalty_over_loss_pct",
+        "param_value": "30",
+        "unit": "%",
+        "effective_from": "2021-01-01",
+        "effective_to": null,
+        "source_url": "https://flk.npc.gov.cn/",
+        "note": "违约金超过实际损失 30% 可能被酌减（参考口径）"
+      }
+    ]
+  }
+}

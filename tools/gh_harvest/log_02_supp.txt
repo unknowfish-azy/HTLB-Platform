@@ -1,0 +1,15 @@
+loaded existing=1026
+START 2026-10-21 12:52:19
+[q] org:TencentBlueKing stars:>20  page=1
+   total=31 got=31 new=31 cum=1057
+[q] org:AlloyTeam stars:>20  page=1
+   total=38 got=38 new=38 cum=1095
+[q] org:polarismesh stars:>50  page=1
+   total=4 got=4 new=4 cum=1099
+[q] org:TencentYoutuResearch stars:>20  page=1
+   total=31 got=31 new=31 cum=1130
+[q] org:Tencent stars:>200  page=2
+   total=160 got=60 new=60 cum=1190
+[q] org:bytedance stars:>300  page=2
+   total=106 got=6 new=6 cum=1196
+DONE total=1196

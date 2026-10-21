@@ -1,0 +1,37 @@
+待解析协议的仓库：10
+
+=== (a) NOASSERTION 协议解析 ===
+  Tencent/WeKnora                          -> NOASSERTION    (LICENSE)
+       Tencent is pleased to support the open source community by making  WeKnora available.   Copyright (C) 2026 Tencent.  All rights reserved.   The open-s
+  Tencent/spring-cloud-tencent             -> NOASSERTION    (LICENSE)
+       Tencent is pleased to support the open source community by making spring-cloud-tencent available.  Copyright (C) 2021 Tencent.  All rights reserved.  
+  Tencent/weui                             -> NOASSERTION    (LICENSE.txt)
+       Tencent is pleased to support the open source community by making WeUI available.   Copyright (C) 2017 THL A29 Limited, a Tencent company.  All rights
+  Tencent/secguide                         -> NOASSERTION    (LICENSE)
+       Tencent ("Licensor") is pleased to support the open source community by making Secure Coding Guide available.  Secure Coding Guide is licensed under t
+  Tencent/matrix                           -> NOASSERTION    (LICENSE)
+       Tencent is pleased to support the open source community by making wechat-matrix available.  Copyright (C) 2016 THL A29 Limited, a Tencent company.  Al
+  Tencent/wwsearch                         -> NOASSERTION    (LICENSE.TXT)
+       Tencent is pleased to support the open source community by making wwsearch-全文检索引擎 available.    Copyright (C) 2019 THL A29 Limited, a Tencent company.
+  Tencent/BqLog                            -> NOASSERTION    (LICENSE.txt)
+       Tencent is pleased to support the open source community by making BQLOG available.   Copyright (C) 2025 Tencent. All rights reserved.  BQLOG is licens
+  Tencent/CodeAnalysis                     -> NOASSERTION    (LICENSE.txt)
+       Tencent is pleased to support the open source community by making 腾讯云代码分析(Tencent Cloud Code Analysis) available.   Copyright (C) 2021-2025 Tencent.  
+  TencentBlueKing/bk-sops                  -> NOASSERTION    (LICENSE.txt)
+       Tencent is pleased to support the open source community by making 蓝鲸智云PaaS平台社区版 (BlueKing PaaS Community Edition) available. Copyright (C) 2017 THL A2
+  polarismesh/polaris                      -> NOASSERTION    (LICENSE)
+       Tencent is pleased to support the open source community by making polaris available.  Copyright (C) 2021 THL A29 Limited, a Tencent company.  All righ
+
+=== (b) Top10 HEAD commit 证据 ===
+  Tencent/WeKnora                        main  e18fb23ed12e  2026-10-21
+  Tencent/tdesign-vue-next               develop  1fa7f1febdff  2026-10-15
+  alibaba/spring-ai-alibaba              main  17e26ff6fe95  2026-10-07
+  alibaba/zvec                           main  a8e6ae356a4b  2026-10-21
+  baidu/lac                              master  3e10dbed9bfd  2021-05-25
+  PaddlePaddle/PaddleNLP                 develop  3f87dac9b719  2026-05-23
+  antvis/G6                              v5  9168b46c7db4  2026-10-20
+  apache/shardingsphere-elasticjob       master  6697fd0e87f8  2026-10-13
+  microsoft/playwright-python            main  36d698e17761  2026-10-20
+  microsoft/markitdown                   main  69e208746aa5  2026-10-20
+
+core quota remaining = 8

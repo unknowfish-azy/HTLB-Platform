@@ -1,0 +1,58 @@
+START 2026-10-21 12:46:55
+queries=24
+[01/24] org:Tencent stars:>200
+   total=160 got=100 cum_unique=100
+[02/24] org:TencentCloud stars:>50
+   total=38 got=38 cum_unique=138
+[03/24] org:TencentARC stars:>50
+   total=67 got=67 cum_unique=205
+[04/24] org:Tencent-BlueKing stars:>30
+  ! HTTP 422 Unprocessable Entity | {"message":"Validation Failed","errors":[{"message":"The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.","resource":"Search","field":"q","code":"invalid"}],"documentation_url":"https://docs.github.com/v3/search/"
+[05/24] org:TarsCloud stars:>30
+   total=14 got=14 cum_unique=219
+[06/24] org:TencentAlloyTeam stars:>30
+  ! HTTP 422 Unprocessable Entity | {"message":"Validation Failed","errors":[{"message":"The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.","resource":"Search","field":"q","code":"invalid"}],"documentation_url":"https://docs.github.com/v3/search/"
+[07/24] org:TencentCloudBase stars:>30
+   total=13 got=13 cum_unique=232
+[08/24] org:alibaba stars:>2000
+   total=86 got=86 cum_unique=318
+[09/24] org:antvis stars:>300
+   total=22 got=22 cum_unique=340
+[10/24] org:alibaba-fusion stars:>100
+   total=2 got=2 cum_unique=342
+[11/24] org:baidu stars:>500
+   total=28 got=28 cum_unique=370
+[12/24] org:PaddlePaddle stars:>300
+   total=48 got=48 cum_unique=418
+[13/24] org:bytedance stars:>300
+   total=106 got=100 cum_unique=518
+[14/24] org:Meituan-Dianping stars:>100
+   total=19 got=19 cum_unique=537
+[15/24] org:jd-opensource stars:>50
+  ! HTTP 403 rate limit exceeded | {"message":"API rate limit exceeded for 219.154.140.207. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)","documentation_url":"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"}
+
+   total=35 got=35 cum_unique=572
+[16/24] org:huaweicloud stars:>30
+   total=33 got=33 cum_unique=605
+[17/24] org:mindspore-ai stars:>50
+   total=14 got=14 cum_unique=619
+[18/24] org:NetEase stars:>100
+  ! HTTP 403 rate limit exceeded | {"message":"API rate limit exceeded for 219.154.140.207. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)","documentation_url":"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"}
+
+  ! HTTP 403 rate limit exceeded | {"message":"API rate limit exceeded for 219.154.140.207. (But here's the good news: Authenticated requests get a higher rate limit. Check out the documentation for more details.)","documentation_url":"https://docs.github.com/rest/overview/resources-in-the-rest-api#rate-limiting"}
+
+   total=11 got=11 cum_unique=630
+[19/24] org:XiaoMi stars:>50
+   total=35 got=35 cum_unique=665
+[20/24] org:bilibili stars:>200
+   total=24 got=24 cum_unique=689
+[21/24] org:apache stars:>8000
+   total=37 got=37 cum_unique=726
+[22/24] org:facebookresearch stars:>1000
+   total=151 got=100 cum_unique=826
+[23/24] org:google stars:>3000
+   total=159 got=100 cum_unique=926
+[24/24] org:microsoft stars:>3000
+   total=199 got=100 cum_unique=1026
+DONE unique=1026
+WROTE raw/bigtech_raw.json count=1026

@@ -1,0 +1,29 @@
+### gh-where
+$ where gh
+rc=1
+STDOUT:
+
+STDERR:
+��Ϣ: ���ṩ��ģʽ�޷��ҵ��ļ���
+
+### gh-auth-status
+$ gh auth status
+rc=1
+STDOUT:
+
+STDERR:
+'gh' �����ڲ����ⲿ���Ҳ���ǿ����еĳ���
+���������ļ���
+
+### rate-limit
+core={"limit": 60, "remaining": 60, "reset": 1792561453, "used": 0}
+search={"limit": 10, "remaining": 10, "reset": 1792557913, "used": 0}
+
+### desktop
+path=C:\Users\33908\Desktop exists=True
+
+listdir=["1", "Access 2016.lnk", "Adobe After Effects 2025.lnk", "Adobe Premiere Pro.exe - 快捷方式.lnk", "Apipost.lnk", "CC Switch.lnk", "Cherry Studio.lnk", "Cisco Packet Tracer.lnk", "Claude.lnk", "CodeBuddy CN.lnk", "Codex.lnk", "Cursor.lnk", "DeepSeek Harness.lnk", "desktop.ini", "devcpp.exe - 快捷方式.lnk", "DingtalkLauncher.exe - 快捷方式.lnk", "Docker Desktop.lnk", "DOSBox.exe - 快捷方式.lnk", "Doubao.exe - 快捷方式.lnk", "Dreamweaver.exe - 快捷方式.lnk", "EVCapture.exe - 快捷方式.lnk", "Excel 2016.lnk", "FinalShell.lnk", "Firefox.exe", "Ghidra.lnk", "gInk 屏幕画笔.lnk", "GitHub_EpicPen与屏幕标注工具_实测清单.md", "GitHub热点_rea_逆向工程MCP_深度拆解.md", "GitHub相关开源项目数据集.md", "Google Chrome.lnk", "Hashcat GUI.lnk", "HowToLiveBetter-仓库逆向拆解.md", "HTLB-GitHub框架调研-2026-10-20", "IDLE (Python 3.14 64-bit) (2).lnk", "IntelliJ IDEA 2025.1.1.1.lnk", "johnny.lnk", "Keil uVision5.LNK", "Kimi.lnk", "life-scene-cv-advisor-仓库说明.md", "logisim-ita-cn-20200118.exe"]
+
+### summary
+gh_ok=False core_remaining=60 search_remaining=10 desktop=C:\Users\33908\Desktop
+

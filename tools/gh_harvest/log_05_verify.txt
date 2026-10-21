@@ -1,0 +1,109 @@
+core quota remaining = 60
+
+=== V1 逐仓核验（32 条）===
+  [01] Tencent/WeKnora                            ★34897   Go             NOASSERTION  ok=True
+  [02] Tencent/tdesign-vue-next                   ★2200    TypeScript     MIT          ok=True
+  [03] Tencent/tdesign                            ★4114    TypeScript     MIT          ok=True
+  [04] Tencent/tdesign-miniprogram                ★1779    Vue            MIT          ok=True
+  [05] Tencent/spring-cloud-tencent               ★3297    Java           NOASSERTION  ok=True
+  [06] Tencent/weui                               ★27446   HTML           NOASSERTION  ok=True
+  [07] Tencent/secguide                           ★13442   -              NOASSERTION  ok=True
+  [08] Tencent/matrix                             ★12067   Java           NOASSERTION  ok=True
+  [09] Tencent/AI-Infra-Guard                     ★6923    Python         Apache-2.0   ok=True
+  [10] Tencent/wwsearch                           ★497     C++            NOASSERTION  ok=True
+  [11] Tencent/BqLog                              ★701     C++            NOASSERTION  ok=True
+  [12] Tencent/CodeAnalysis                       ★1851    Python         NOASSERTION  ok=True
+  [13] TencentBlueKing/bk-sops                    ★1278    Python         NOASSERTION  ok=True
+  [14] polarismesh/polaris                        ★2567    Go             NOASSERTION  ok=True
+  [15] baidu/lac                                  ★3999    C++            Apache-2.0   ok=True
+  [16] PaddlePaddle/PaddleNLP                     ★12980   Python         Apache-2.0   ok=True
+  [17] alibaba/spring-ai-alibaba                  ★11042   Java           Apache-2.0   ok=True
+  [18] alibaba/zvec                               ★16127   C++            Apache-2.0   ok=True
+  [19] facebookresearch/faiss                     ★41179   C++            MIT          ok=True
+  [20] apache/echarts                             ★67560   TypeScript     Apache-2.0   ok=True
+  [21] antvis/G6                                  ★12339   TypeScript     MIT          ok=True
+  [22] antvis/X6                                  ★6736    TypeScript     MIT          ok=True
+  [23] antvis/mcp-server-chart                    ★4402    TypeScript     MIT          ok=True
+  [24] apache/shardingsphere-elasticjob           ★8200    Java           Apache-2.0   ok=True
+  [25] microsoft/playwright-python                ★15057   Python         Apache-2.0   ok=True
+  [26] microsoft/markitdown                       ★191346  Python         MIT          ok=True
+  [27] baidu/amis                                 ★18892   TypeScript     Apache-2.0   ok=True
+  [28] alibaba/formily                            ★12588   TypeScript     MIT          ok=True
+  [29] apache/casbin                              ★20464   Go             Apache-2.0   ok=True
+  [30] alibaba/canal                              ★29734   Java           Apache-2.0   ok=True
+  [31] apache/skywalking                          ★24975   Java           Apache-2.0   ok=True
+  [32] alibaba/druid                              ★28165   Java           Apache-2.0   ok=True
+
+=== V2 协议可判定 ===
+  明确协议 22 / 32
+  NOASSERTION（需人工核对仓库内 LICENSE）10：
+     - Tencent/WeKnora
+     - Tencent/spring-cloud-tencent
+     - Tencent/weui
+     - Tencent/secguide
+     - Tencent/matrix
+     - Tencent/wwsearch
+     - Tencent/BqLog
+     - Tencent/CodeAnalysis
+     - TencentBlueKing/bk-sops
+     - polarismesh/polaris
+  空值 0：[]
+  ⚠️ GPL 系（与本项目 MIT 声明不兼容）0：[]
+
+=== V3 活跃度（距采集日天数）===
+  baidu/lac                                  2021-05-25   1974 天前
+  Tencent/secguide                           2023-03-20   1310 天前
+  Tencent/wwsearch                           2023-04-07   1292 天前
+  Tencent/matrix                             2024-07-23    819 天前
+  alibaba/formily                            2025-06-21    487 天前
+  polarismesh/polaris                        2025-10-14    371 天前
+  Tencent/CodeAnalysis                       2025-11-03    352 天前
+  Tencent/weui                               2026-03-12    222 天前
+  baidu/amis                                 2026-03-18    216 天前
+  PaddlePaddle/PaddleNLP                     2026-05-23    151 天前
+  alibaba/canal                              2026-07-30     82 天前
+  alibaba/druid                              2026-08-01     80 天前
+  antvis/mcp-server-chart                    2026-08-27     55 天前
+  Tencent/spring-cloud-tencent               2026-09-10     41 天前
+  alibaba/spring-ai-alibaba                  2026-10-07     13 天前
+  apache/shardingsphere-elasticjob           2026-10-13      8 天前
+  apache/echarts                             2026-10-13      7 天前
+  Tencent/tdesign-vue-next                   2026-10-16      4 天前
+  TencentBlueKing/bk-sops                    2026-10-19      1 天前
+  Tencent/BqLog                              2026-10-20      1 天前
+  antvis/G6                                  2026-10-20      1 天前
+  Tencent/tdesign-miniprogram                2026-10-20      0 天前
+  facebookresearch/faiss                     2026-10-20      0 天前
+  microsoft/markitdown                       2026-10-20      0 天前
+  microsoft/playwright-python                2026-10-20      0 天前
+  apache/casbin                              2026-10-21      0 天前
+  antvis/X6                                  2026-10-21      0 天前
+  Tencent/AI-Infra-Guard                     2026-10-21      0 天前
+  Tencent/WeKnora                            2026-10-21      0 天前
+  alibaba/zvec                               2026-10-21      0 天前
+  apache/skywalking                          2026-10-21      0 天前
+  Tencent/tdesign                            2026-10-21      0 天前
+
+=== V4 大厂归属校验 ===
+  非白名单归属：无（全部通过）
+
+=== V5 能力域映射完整性 ===
+  A1-后端与服务治理           2 项
+  A2-前端UI              4 项
+  A3-知识库与RAG           2 项
+  A4-安全                2 项
+  A5-可观测               3 项
+  A6-调度与工作流            1 项
+  B1-中文NLP与分词          2 项
+  B10-可观测              1 项
+  B2-可视化               4 项
+  B3-向量检索              2 项
+  B4-调度与爬虫             2 项
+  B5-Java后端增强          2 项
+  B6-低代码与表单            2 项
+  B7-Agent与LLM工程       1 项
+  B8-安全与鉴权             1 项
+  B9-数据库与存储            1 项
+  覆盖能力域 16 个
+
+core quota remaining after verify = 28
