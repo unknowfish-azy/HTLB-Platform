@@ -22,7 +22,7 @@ import com.htlb.common.core.controller.BaseController;
  * @author htlb
  */
 @Controller
-@RequestMapping("/captcha")
+@RequestMapping({"/captcha", "/api/captcha"})
 public class SysCaptchaController extends BaseController
 {
     @Resource(name = "captchaProducer")

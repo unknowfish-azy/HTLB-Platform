@@ -113,6 +113,34 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         </where>
     </select>
 
+    <!-- 单字兜底：索引是 2-gram，「钱」「癌」这类单字 MATCH 必然零命中。
+         这里退化成 LIKE 子串扫描，过滤条件与 searchEntries 保持一致，
+         限 50 条避免全表扫描拖垮响应。 -->
+    <select id="searchLikeShort" resultMap="HtlbEntryResult">
+        select e.id, e.section_no, e.section_title, e.entry_no, e.entry_key, e.title,
+               e.cost_label, e.cost_money, e.cost_time, e.cost_will, e.ratio, e.scope,
+               e.audience, e.cost_text, e.plain, e.grade, e.is_dispute,
+               0 as score,
+               e.synced_at
+        from htlb_entry e
+        <where>
+            (e.title like concat('%', #{kw}, '%')
+             or e.plain like concat('%', #{kw}, '%')
+             or e.gain like concat('%', #{kw}, '%')
+             or e.note like concat('%', #{kw}, '%'))
+            <if test="query.sectionNo != null"> and e.section_no = #{query.sectionNo}</if>
+            <if test="query.grade != null and query.grade != ''"> and e.grade = #{query.grade}</if>
+            <if test="query.costMoney != null and query.costMoney != ''"> and e.cost_money = #{query.costMoney}</if>
+            <if test="query.costTime != null and query.costTime != ''"> and e.cost_time = #{query.costTime}</if>
+            <if test="query.costWill != null and query.costWill != ''"> and e.cost_will = #{query.costWill}</if>
+            <if test="query.ratio != null and query.ratio != ''"> and e.ratio = #{query.ratio}</if>
+            <if test="query.scope != null and query.scope != ''"> and e.scope = #{query.scope}</if>
+            <if test="query.audience != null and query.audience != ''"> and e.audience like concat('%', #{query.audience}, '%')</if>
+        </where>
+        order by field(e.grade, 'A', 'B', 'C'), e.section_no, e.entry_no
+        limit 50
+    </select>
+
     <select id="selectEntryById" resultMap="HtlbEntryResult">
         select e.*
         from htlb_entry e

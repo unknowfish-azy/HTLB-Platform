@@ -22,6 +22,9 @@ public class MiniChatRequest implements Serializable
     /** 可选：出生信息，提供后才会触发确定性排盘 */
     private Profile profile;
 
+    /** 可选：聊天角色名（如「奇门师傅」），影响智能体自称、检索路由与奇门起局先验 */
+    private String roleName;
+
     public String getMessage()
     {
         return message;
@@ -50,6 +53,16 @@ public class MiniChatRequest implements Serializable
     public void setProfile(Profile profile)
     {
         this.profile = profile;
+    }
+
+    public String getRoleName()
+    {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName)
+    {
+        this.roleName = roleName;
     }
 
     /** 历史中的单条消息 */
@@ -98,6 +111,12 @@ public class MiniChatRequest implements Serializable
         /** 出生城市，未提供经度时按城市估算 */
         private String city;
 
+        /** 奇门起局时间，如 2026-10-21 14:30；留空则用当前时间或问句里的时间 */
+        private String qimenTime;
+
+        /** 奇门起局法：时家 / 日家 / 月家 / 年家，默认时家 */
+        private String qimenMethod;
+
         public String getBirth()
         {
             return birth;
@@ -136,6 +155,26 @@ public class MiniChatRequest implements Serializable
         public void setCity(String city)
         {
             this.city = city;
+        }
+
+        public String getQimenTime()
+        {
+            return qimenTime;
+        }
+
+        public void setQimenTime(String qimenTime)
+        {
+            this.qimenTime = qimenTime;
+        }
+
+        public String getQimenMethod()
+        {
+            return qimenMethod;
+        }
+
+        public void setQimenMethod(String qimenMethod)
+        {
+            this.qimenMethod = qimenMethod;
         }
     }
 }

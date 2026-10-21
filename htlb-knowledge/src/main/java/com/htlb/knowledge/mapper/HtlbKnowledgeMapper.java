@@ -27,6 +27,12 @@ public interface HtlbKnowledgeMapper
     /** 全文检索命中的总条数 */
     public long countSearchEntries(@Param("q") String q, HtlbEntry query);
 
+    /**
+     * 单字兜底检索：ngram 索引是 2-gram，单字查询走 MATCH 必然空结果，
+     * 改用 LIKE 子串扫描。限 50 条——兜底路径只求「有得看」，不承担精确分页。
+     */
+    public List<HtlbEntry> searchLikeShort(@Param("kw") String kw, HtlbEntry query);
+
     /** 按主键取单条 */
     public HtlbEntry selectEntryById(@Param("id") Long id);
 

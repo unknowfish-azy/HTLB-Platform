@@ -18,6 +18,7 @@ public class HtlbSourceSnapshot implements Serializable
     private String contentHash;
     private Integer textLength;
     private String textExcerpt;
+    private String textBody;
     private String diffSummary;
     private String errorMsg;
 
@@ -89,6 +90,16 @@ public class HtlbSourceSnapshot implements Serializable
     public void setTextExcerpt(String textExcerpt)
     {
         this.textExcerpt = textExcerpt;
+    }
+
+    public String getTextBody()
+    {
+        return textBody;
+    }
+
+    public void setTextBody(String textBody)
+    {
+        this.textBody = textBody;
     }
 
     public String getDiffSummary()

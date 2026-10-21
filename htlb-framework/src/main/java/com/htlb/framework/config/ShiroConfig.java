@@ -291,15 +291,29 @@ public class ShiroConfig
         filterChainDefinitionMap.put("/ajax/**", "anon");
         filterChainDefinitionMap.put("/js/**", "anon");
         filterChainDefinitionMap.put("/htlb/**", "anon");
+        // React 控制台（htlb-console）单端口托管在 /console/** 下：
+        // 前端有自己的 /login 页与 RequireAuth 路由守卫，这里只放行静态壳，
+        // 否则未登录访问会被 /** 的 user 过滤器 302 到 RuoYi 的 /login 模板页
+        filterChainDefinitionMap.put("/console", "anon");
+        filterChainDefinitionMap.put("/console/**", "anon");
         filterChainDefinitionMap.put("/captcha/captchaImage**", "anon");
+        // Console 前端（/api 前缀）验证码别名放行
+        filterChainDefinitionMap.put("/api/captcha/captchaImage**", "anon");
         // 匿名访问不鉴权注解列表
         permitAllUrl.getUrls().forEach(url -> filterChainDefinitionMap.put(url, "anon"));
         // 退出 logout地址，shiro去清除session
         filterChainDefinitionMap.put("/logout", "logout");
+        // Console 前端（/api 前缀）登出
+        filterChainDefinitionMap.put("/api/logout", "logout");
         // 不需要拦截的访问
         filterChainDefinitionMap.put("/login", "anon,captchaValidate");
+        // Console 前端（/api 前缀）登录
+        filterChainDefinitionMap.put("/api/login", "anon,captchaValidate");
         // 注册相关
         filterChainDefinitionMap.put("/register", "anon,captchaValidate");
+        // HTLB 本地工具台接口免登录：htlb-* 控制器不依赖登录用户，
+        // 会话过期也不再把 API 请求 302 到 /login（避免浏览器跨源 fetch ERR_FAILED）
+        filterChainDefinitionMap.put("/api/htlb/**", "anon");
         // 系统权限列表
         // filterChainDefinitionMap.putAll(SpringUtils.getBean(IMenuService.class).selectPermsAll());
 

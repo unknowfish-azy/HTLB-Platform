@@ -26,6 +26,8 @@ public interface HtlbEvidenceMapper
 
     HtlbSourceSnapshot selectLatestSnapshot(@Param("sourceId") Long sourceId);
 
+    HtlbSourceSnapshot selectSnapshotById(@Param("id") Long id);
+
     int insertSnapshot(HtlbSourceSnapshot snapshot);
 
     int updateSourceAfterCheck(@Param("id") Long id,
@@ -46,8 +48,18 @@ public interface HtlbEvidenceMapper
     List<HtlbChangeEventView> selectChangeEvents(@Param("status") String status,
             @Param("limit") int limit);
 
+    HtlbChangeEventView selectChangeEventById(@Param("id") Long id);
+
     int updateChangeStatus(@Param("id") Long id,
             @Param("status") String status,
             @Param("note") String note,
             @Param("reviewedBy") String reviewedBy);
+
+    HtlbSource selectSourceByUrlHash(@Param("urlHash") String urlHash);
+
+    List<java.util.Map<String, Object>> countVerifyBySource(@Param("sourceId") Long sourceId);
+
+    List<java.util.Map<String, Object>> countStatusByDomain(@Param("domain") String domain);
+
+    List<java.util.Map<String, Object>> countVerifyByDomain(@Param("domain") String domain);
 }

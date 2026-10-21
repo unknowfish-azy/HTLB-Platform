@@ -1,9 +1,64 @@
 @echo off
-REM HTLB-Platform ä¸€é”®å¯åŠ¨:åç«¯ 8088 (JDK21) + å‰ç«¯ 5176
+REM ÅÌËãÌ¨£¨HTLB-Platform£©Ò»¼üÆô¶¯
+REM   ºó¶Ë 8088 (JDK21) + React ¿ØÖÆÌ¨ htlb-console 5177 + Áù¸ö±¾µØ Python Î¢·şÎñ
+REM
+REM ÎªÊ²Ã´ÕâÀïÒªÀ­Æğ Python ·şÎñ£º×ó²à²Ëµ¥µÄ¡¸ÖªÊ¶¼ìË÷ / È·¶¨ĞÔ²âËã / ¹ÉÆ±·ÖÎö / ÖÇÄÜÌå¡¹
+REM ¼¸×éÒ³ÃæµÄÊı¾İ¶¼À´×ÔÕâĞ©»Ø»··şÎñ£¨Ö»¼àÌı 127.0.0.1£©¡£È±ÄÄ¸ö£¬ÄÄ¸öÒ³Ãæ¾ÍÏÔÊ¾
+REM ¡¸·şÎñÀëÏß¡¹£¬µã½øÈ¥ÊÇ¿ÕµÄ¡ª¡ª²»ÊÇÒ³ÃæµÄ bug£¬ÊÇÊı¾İÔ´Ã»Æğ¡£
 set JAVA_HOME=C:\Users\33908\scoop\apps\openjdk21\current
 set PATH=%JAVA_HOME%\bin;%PATH%
 
-start "htlb-backend-8088" cmd /k "%JAVA_HOME%\bin\java.exe -jar E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar"
-start "htlb-frontend-5176" cmd /k "cd /d E:\Projects\HTLB-Platform\htlb-ui && npm run dev"
+REM ---- ±¾µØ Python Î¢·şÎñ£º¶Ë¿ÚÒÑÔÚ¼àÌı¾ÍÌø¹ı£¬±ÜÃâÖØ¸´Æô¶¯ÇÀ¶Ë¿Ú ----
+call :ensure 5099 tools\mini_server.py   "htlb-mini-5099"
+call :ensure 5100 tools\qimen_server.py  "htlb-qimen-5100"
+call :ensure 5101 tools\rag_server.py    "htlb-rag-5101"
+call :ensure 5102 tools\wuxing_server.py "htlb-wuxing-5102"
+call :ensure 5103 tools\stock_server.py  "htlb-stock-5103"
+call :ensure 5104 tools\bazi_server.py   "htlb-bazi-5104"
 
-echo åç«¯: http://localhost:8088  å‰ç«¯: http://localhost:5176
+REM ---- ºó¶Ë ----
+REM ×¢Òâ: ±ØĞëÏÔÊ½´øÉÏ --server.port=8088
+REM ·ñÔò»·¾³±äÁ¿»á°Ñ¶Ë¿Ú½Ù³Öµ½ 64160, ¸Ã¶Ë¿ÚÒÑ±»ÆäËü½ø³ÌÕ¼ÓÃ, ºó¶ËÆğ²»À´
+netstat -ano | findstr ":8088 " >nul
+if %errorlevel%==0 (
+  echo   8088 ºó¶ËÒÑÔÚÔËĞĞ, Ìø¹ı
+) else (
+  start "htlb-backend-8088" cmd /k "%JAVA_HOME%\bin\java.exe -jar E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar --server.port=8088"
+)
+
+REM ---- React ¿ØÖÆÌ¨ ----
+netstat -ano | findstr ":5177 " >nul
+if %errorlevel%==0 (
+  echo   5177 ¿ØÖÆÌ¨ÒÑÔÚÔËĞĞ, Ìø¹ı
+) else (
+  start "htlb-console-5177" cmd /k "cd /d E:\Projects\HTLB-Platform\htlb-console && npm run dev"
+)
+
+echo.
+echo   ºó¶Ë½Ó¿Ú   http://localhost:8088
+echo   ¿ØÖÆÌ¨¿ª·¢ http://localhost:5177/
+echo   ¿ØÖÆÌ¨µ¥¿Ú http://localhost:8088/console/
+echo              (ĞèÏÈÔÚ htlb-console ÏÂÖ´ĞĞ npm run build)
+echo.
+echo   ±¾µØÎ¢·şÎñ 5099 ÖÇÄÜÌå / 5100 ÆæÃÅ / 5101 ÖªÊ¶¿âRAG / 5102 ÎåĞĞ / 5103 ĞĞÇé / 5104 °Ë×Ö
+echo   Ê×´ÎÊ¹ÓÃÇëÏÈ mvn -DskipTests package ´ò¹ı jar; Ã»×° python µÄ»°ÉÏÊöÎ¢·şÎñ»áÆğ²»À´
+echo.
+echo   ¾É Vue ½çÃæ htlb-ui ÒÑ²»ÔÙÊÇÄ¬ÈÏÈë¿Ú, ´úÂë±£Áô
+echo   ĞèÒªÊ±ÊÖ¶¯: cd htlb-ui ºó npm run dev, ¶Ë¿Ú 5176
+echo.
+pause
+exit /b
+
+REM ============================================================
+REM :ensure <¶Ë¿Ú> <½Å±¾Ïà¶ÔÂ·¾¶> <´°¿Ú±êÌâ>
+REM ¶Ë¿ÚÒÑÔÚ¼àÌı -> Ìø¹ı; ·ñÔòĞÂ¿ª´°¿ÚÅÜ¶ÔÓ¦µÄ Python ·şÎñ
+REM ============================================================
+:ensure
+netstat -ano | findstr ":%~1 " >nul
+if %errorlevel%==0 (
+  echo   %~1 ÒÑÔÚÔËĞĞ, Ìø¹ı
+) else (
+  start "%~3" cmd /k "cd /d E:\Projects\HTLB-Platform && python -X utf8 %~2"
+  echo   %~1 Æô¶¯ÖĞ ^(%~2^)
+)
+exit /b

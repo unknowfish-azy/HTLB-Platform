@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.controller.BaseController;
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.knowledge.service.ICalcService;
@@ -20,7 +19,6 @@ import com.htlb.knowledge.service.ICalcService;
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb/calc")
 public class HtlbCalcController extends BaseController

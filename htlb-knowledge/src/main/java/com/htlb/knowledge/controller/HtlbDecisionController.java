@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.controller.BaseController;
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.knowledge.domain.HtlbDecisionRequest;
@@ -23,7 +22,6 @@ import com.htlb.knowledge.service.IDecisionService;
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb/decisions")
 public class HtlbDecisionController extends BaseController

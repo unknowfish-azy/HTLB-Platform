@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.knowledge.mini.dto.MiniChatRequest;
 import com.htlb.knowledge.mini.dto.MiniChatResponse;
@@ -18,12 +17,10 @@ import com.htlb.knowledge.mini.dto.MiniTool;
 /**
  * Mini 微型算卦智能体 API（薄代理到本地 Python 服务）。
  *
- * <p>路由与 HtlbCalcController 对齐：{@code /api/htlb/mini/*}。
- * 端点匿名开放（@Anonymous），便于体验页直接调用。</p>
+ * <p>路由与 HtlbCalcController 对齐：{@code /api/htlb/mini/*}。</p>
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb/mini")
 public class MiniAgentController

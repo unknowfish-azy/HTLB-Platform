@@ -141,6 +141,8 @@ public class MiniChatResponse implements Serializable
         private String kind;
         private String title;
         private String source;
+        /** A 模块「出处」里的首条可点击 URL（其余模块可为空） */
+        private String sourceUrl;
         private String license;
         private String cite;
         private String grade;
@@ -205,6 +207,16 @@ public class MiniChatResponse implements Serializable
         public void setSource(String source)
         {
             this.source = source;
+        }
+
+        public String getSourceUrl()
+        {
+            return sourceUrl;
+        }
+
+        public void setSourceUrl(String sourceUrl)
+        {
+            this.sourceUrl = sourceUrl;
         }
 
         public String getLicense()

@@ -29,6 +29,14 @@
             <artifactId>mybatis-spring-boot-starter</artifactId>
         </dependency>
 
+        <!-- PDF 正文提取（Apache-2.0）：雷达来源里有政府 PDF，
+             光靠 HttpClient 只能拿到二进制，引文永远无法逐字核验 -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+            <version>3.0.5</version>
+        </dependency>
+
     </dependencies>
 
 </project>

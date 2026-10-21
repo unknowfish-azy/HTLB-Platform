@@ -147,6 +147,63 @@ public class RagService
     }
 
     /**
+     * 按日期区间查日历日课（G 模块），供日历页整月渲染。
+     *
+     * <p>日期是确定值，不该交给 BM25 排序——检索通道查日历会出现
+     * 「问 2026-10-28 返回 2026-11-03」的漂移，所以这里单独走区间查询。
+     *
+     * @param from 起始日期 YYYY-MM-DD（含），可空
+     * @param to   结束日期 YYYY-MM-DD（含），可空
+     * @param full 是否附带正文与出处（单日详情用，整月不要开）
+     * @return 日课列表；服务离线时抛 503
+     */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> days(String from, String to, boolean full)
+    {
+        if (!enabled)
+        {
+            throw new RagException(503, "RAG 检索未启用");
+        }
+        StringBuilder url = new StringBuilder(baseUrl).append("/v1/days?");
+        if (from != null && !from.trim().isEmpty())
+        {
+            url.append("from=").append(from.trim()).append("&");
+        }
+        if (to != null && !to.trim().isEmpty())
+        {
+            url.append("to=").append(to.trim()).append("&");
+        }
+        if (full)
+        {
+            url.append("full=1&");
+        }
+        try
+        {
+            Map<String, Object> res = rest.getForObject(url.toString(), Map.class);
+            if (res == null)
+            {
+                throw new RagException(503, "RAG 本地服务无响应");
+            }
+            return res;
+        }
+        catch (HttpClientErrorException | HttpServerErrorException e)
+        {
+            String msg = extractMessage(e.getResponseBodyAsString());
+            throw new RagException(e.getStatusCode().value(),
+                    (msg != null) ? msg : ("RAG 本地服务返回 " + e.getStatusCode().value()));
+        }
+        catch (ResourceAccessException e)
+        {
+            throw new RagException(503,
+                    "无法连接 RAG 本地服务（请先启动 tools/rag_server.py）：" + e.getMessage());
+        }
+        catch (RestClientException e)
+        {
+            throw new RagException(502, "RAG 本地服务调用异常：" + e.getMessage());
+        }
+    }
+
+    /**
      * 健康检查：本地服务是否在线。
      */
     public boolean available()

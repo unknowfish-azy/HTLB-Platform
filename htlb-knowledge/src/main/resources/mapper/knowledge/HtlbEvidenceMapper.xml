@@ -59,6 +59,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="contentHash"  column="content_hash"/>
         <result property="textLength"   column="text_length"/>
         <result property="textExcerpt"  column="text_excerpt"/>
+        <result property="textBody"     column="text_body"/>
         <result property="diffSummary"  column="diff_summary"/>
         <result property="errorMsg"     column="error_msg"/>
     </resultMap>
@@ -142,11 +143,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         order by id desc limit 1
     </select>
 
+    <select id="selectSnapshotById" resultMap="SnapshotResult">
+        select id, source_id, date_format(fetched_at, '%Y-%m-%d %H:%i') as fetched_at,
+               http_status, content_hash, text_length, text_excerpt, text_body, diff_summary, error_msg
+        from htlb_source_snapshot
+        where id = #{id}
+    </select>
+
     <insert id="insertSnapshot" parameterType="HtlbSourceSnapshot" useGeneratedKeys="true" keyProperty="id">
         insert into htlb_source_snapshot
-            (source_id, http_status, content_hash, text_length, text_excerpt, diff_summary, error_msg)
+            (source_id, http_status, content_hash, text_length, text_excerpt, text_body, diff_summary, error_msg)
         values
-            (#{sourceId}, #{httpStatus}, #{contentHash}, #{textLength}, #{textExcerpt}, #{diffSummary}, #{errorMsg})
+            (#{sourceId}, #{httpStatus}, #{contentHash}, #{textLength}, #{textExcerpt}, #{textBody}, #{diffSummary}, #{errorMsg})
     </insert>
 
     <update id="updateSourceAfterCheck">
@@ -202,6 +210,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         limit #{limit}
     </select>
 
+    <select id="selectChangeEventById" resultMap="ChangeEventResult">
+        select c.id, c.source_id, c.old_snapshot_id, c.new_snapshot_id, c.severity, c.summary,
+               c.affected_entry_keys, c.status, c.note, c.reviewed_by,
+               date_format(c.reviewed_at, '%Y-%m-%d %H:%i') as reviewed_at,
+               date_format(c.created_at, '%Y-%m-%d %H:%i') as created_at,
+               s.url as source_url, s.title as source_title, s.publisher as source_publisher
+        from htlb_change_event c
+        join htlb_source s on s.id = c.source_id
+        where c.id = #{id}
+    </select>
+
     <update id="updateChangeStatus">
         update htlb_change_event
         set status = #{status},
@@ -210,5 +229,34 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             reviewed_at = now()
         where id = #{id}
     </update>
+
+    <select id="selectSourceByUrlHash" resultMap="HtlbSourceResult">
+        select <include refid="sourceColumns"/>
+        from htlb_source
+        where url_hash = #{urlHash}
+        limit 1
+    </select>
+
+    <select id="countVerifyBySource" resultType="hashmap">
+        select verify_status as status, count(*) as cnt
+        from htlb_entry_source
+        where source_id = #{sourceId}
+        group by verify_status
+    </select>
+
+    <select id="countStatusByDomain" resultType="hashmap">
+        select s.status as status, count(distinct s.id) as cnt
+        from htlb_source s
+        where s.domain = #{domain}
+        group by s.status
+    </select>
+
+    <select id="countVerifyByDomain" resultType="hashmap">
+        select es.verify_status as status, count(*) as cnt
+        from htlb_entry_source es
+        join htlb_source s on s.id = es.source_id
+        where s.domain = #{domain}
+        group by es.verify_status
+    </select>
 
 </mapper>

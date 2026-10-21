@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.controller.BaseController;
 import com.htlb.common.core.domain.AjaxResult;
 
@@ -29,7 +28,6 @@ import com.htlb.common.core.domain.AjaxResult;
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb/qimen")
 public class HtlbQimenController extends BaseController

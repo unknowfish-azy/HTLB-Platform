@@ -11,16 +11,26 @@ import java.security.MessageDigest;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import com.htlb.knowledge.domain.HtlbChangeEventView;
 import com.htlb.knowledge.domain.HtlbEntrySourceView;
@@ -29,13 +39,16 @@ import com.htlb.knowledge.domain.HtlbSourceSnapshot;
 import com.htlb.knowledge.mapper.HtlbEvidenceMapper;
 import com.htlb.knowledge.service.IRadarService;
 import com.htlb.knowledge.util.HtmlText;
+import com.htlb.knowledge.util.PdfText;
+import com.htlb.knowledge.util.TextDiff;
 import com.htlb.knowledge.util.UrlSafety;
 
 /**
  * 时效雷达实现。
  *
- * P0 采用“抓取正文 → SHA-256 → 与上一快照比对 → 生成变更事件”的最小闭环；
- * 不做全文 diff 存储（只存 4000 字摘要），后续可接入 changedetection.io 的完整 diff 视图。
+ * 采用“抓取正文 → SHA-256 → 与上一快照比对 → 生成变更事件”的最小闭环；
+ * 快照保留分段规范化正文（text_body），变更事件的逐字差异由
+ * {@link TextDiff} 在新旧快照之间实时计算，读接口不触发任何抓取。
  *
  * @author htlb
  */
@@ -45,6 +58,8 @@ public class RadarServiceImpl implements IRadarService
     private static final Logger log = LoggerFactory.getLogger(RadarServiceImpl.class);
     private static final int MAX_BYTES = 2 * 1024 * 1024;
     private static final int EXCERPT_CHARS = 4000;
+    /** 逐字 diff 的正文基线上限，避免快照表被超长页面撑爆 */
+    private static final int MAX_BODY_CHARS = 300_000;
     private static final Pattern CHARSET = Pattern.compile("charset=([A-Za-z0-9_-]+)", Pattern.CASE_INSENSITIVE);
 
     private final HttpClient httpClient = buildHttpClient();
@@ -119,6 +134,81 @@ public class RadarServiceImpl implements IRadarService
         return checkOne(source);
     }
 
+    @Override
+    public Map<String, Object> snapshotDiff(Long changeId)
+    {
+        HtlbChangeEventView event = mapper.selectChangeEventById(changeId);
+        if (event == null)
+        {
+            throw new IllegalArgumentException("变更事件不存在：" + changeId);
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("changeId", event.getId());
+        result.put("sourceId", event.getSourceId());
+        result.put("sourceTitle", event.getSourceTitle());
+        result.put("sourceUrl", event.getSourceUrl());
+        result.put("severity", event.getSeverity());
+        result.put("createdAt", event.getCreatedAt());
+
+        if (event.getNewSnapshotId() == null)
+        {
+            return unavailable(result, "该变更事件没有关联的新快照");
+        }
+        HtlbSourceSnapshot current = mapper.selectSnapshotById(event.getNewSnapshotId());
+        if (current == null)
+        {
+            return unavailable(result, "新快照已不存在（可能被清理）");
+        }
+        result.put("newSnapshotId", current.getId());
+        result.put("newFetchedAt", current.getFetchedAt());
+        result.put("newLength", current.getTextLength());
+
+        if (event.getOldSnapshotId() == null)
+        {
+            return unavailable(result, "首次抓取，没有可对比的历史快照");
+        }
+        HtlbSourceSnapshot previous = mapper.selectSnapshotById(event.getOldSnapshotId());
+        if (previous == null)
+        {
+            return unavailable(result, "历史快照已不存在（可能被清理）");
+        }
+        result.put("oldSnapshotId", previous.getId());
+        result.put("oldFetchedAt", previous.getFetchedAt());
+        result.put("oldLength", previous.getTextLength());
+
+        boolean oldFull = hasText(previous.getTextBody());
+        boolean newFull = hasText(current.getTextBody());
+        String oldText = oldFull ? previous.getTextBody() : previous.getTextExcerpt();
+        String newText = newFull ? current.getTextBody() : current.getTextExcerpt();
+        if (!hasText(newText))
+        {
+            return unavailable(result, "新快照没有可对比的正文（抓取失败或非文本内容）");
+        }
+
+        result.put("oldSource", oldFull ? "full" : "excerpt");
+        result.put("newSource", newFull ? "full" : "excerpt");
+        result.put("available", true);
+        result.putAll(TextDiff.diff(oldText, newText));
+        if (!oldFull || !newFull)
+        {
+            result.put("note", "该快照早于逐字 diff 版本，只保存了 4000 字摘要，差异范围以摘要为限");
+        }
+        return result;
+    }
+
+    private static Map<String, Object> unavailable(Map<String, Object> result, String reason)
+    {
+        result.put("available", false);
+        result.put("reason", reason);
+        return result;
+    }
+
+    private static boolean hasText(String value)
+    {
+        return value != null && !value.isEmpty();
+    }
+
     private Map<String, Object> checkOne(HtlbSource source)
     {
         HtlbSourceSnapshot previous = mapper.selectLatestSnapshot(source.getId());
@@ -150,7 +240,9 @@ public class RadarServiceImpl implements IRadarService
                 raw = Arrays.copyOf(raw, MAX_BYTES);
             }
             String contentType = response.headers().firstValue("Content-Type").orElse("");
-            String text = contentToText(raw, contentType);
+            String html = decodeBody(raw, contentType);
+            String text = HtmlText.toText(html);
+            String body = HtmlText.excerpt(HtmlText.toParagraphText(html), MAX_BODY_CHARS);
             String hash = sha256(raw);
             boolean ok = status >= 200 && status < 300;
             boolean previousValid = previous != null && previous.getContentHash() != null
@@ -180,6 +272,7 @@ public class RadarServiceImpl implements IRadarService
             snapshot.setContentHash(hash);
             snapshot.setTextLength(text.length());
             snapshot.setTextExcerpt(HtmlText.excerpt(text, EXCERPT_CHARS));
+            snapshot.setTextBody(body);
             snapshot.setDiffSummary(diff);
             snapshot.setErrorMsg(ok ? "" : "HTTP " + status);
             mapper.insertSnapshot(snapshot);
@@ -232,6 +325,7 @@ public class RadarServiceImpl implements IRadarService
         snapshot.setContentHash("");
         snapshot.setTextLength(0);
         snapshot.setTextExcerpt("");
+        snapshot.setTextBody("");
         snapshot.setDiffSummary("");
         snapshot.setErrorMsg(error);
         mapper.insertSnapshot(snapshot);
@@ -292,7 +386,7 @@ public class RadarServiceImpl implements IRadarService
         }
     }
 
-    private String contentToText(byte[] raw, String contentType)
+    private String decodeBody(byte[] raw, String contentType)
     {
         String type = contentType == null ? "" : contentType.toLowerCase();
         if (type.contains("application/pdf") || type.startsWith("image/") || type.contains("octet-stream"))
@@ -312,8 +406,7 @@ public class RadarServiceImpl implements IRadarService
                 charset = StandardCharsets.UTF_8;
             }
         }
-        String html = new String(raw, charset);
-        return HtmlText.toText(html);
+        return new String(raw, charset);
     }
 
     private static String severity(Integer oldLength, int newLength)

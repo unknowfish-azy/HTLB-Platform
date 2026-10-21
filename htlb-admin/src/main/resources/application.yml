@@ -24,6 +24,9 @@ htlb:
     model: ${HTLB_MINI_MODEL:qwen3:1.7b}
     connect-timeout-ms: ${HTLB_MINI_CONNECT_TIMEOUT:2000}
     read-timeout-ms: ${HTLB_MINI_READ_TIMEOUT:120000}
+  # React 控制台（htlb-console）构建产物目录，由 /console/** 直接托管（单端口访问）
+  console:
+    dist: ${HTLB_CONSOLE_DIST:E:/Projects/HTLB-Platform/htlb-console/dist}
   # 奇门遁甲排盘薄代理（计算在本地 Python 服务 tools/qimen_server.py 完成）
   qimen:
     enabled: ${HTLB_QIMEN_ENABLED:true}
@@ -45,6 +48,21 @@ htlb:
     token: ${HTLB_WUXING_TOKEN:}
     connect-timeout-ms: ${HTLB_WUXING_CONNECT_TIMEOUT:2000}
     read-timeout-ms: ${HTLB_WUXING_READ_TIMEOUT:30000}
+  # 股票分析薄代理（行情爬取/指标/舆情/诊股在本地 Python 服务 tools/stock_server.py 完成）
+  stock:
+    enabled: ${HTLB_STOCK_ENABLED:true}
+    url: ${HTLB_STOCK_URL:http://127.0.0.1:5103}
+    token: ${HTLB_STOCK_TOKEN:}
+    connect-timeout-ms: ${HTLB_STOCK_CONNECT_TIMEOUT:2000}
+    # 诊股（analyze）要等本地 Ollama 生成完整报告，超时放宽到 130s
+    read-timeout-ms: ${HTLB_STOCK_READ_TIMEOUT:130000}
+  # 八字排盘薄代理（排盘在本地 Python 服务 tools/bazi_server.py 完成，底层 tianzhi-core）
+  bazi:
+    enabled: ${HTLB_BAZI_ENABLED:true}
+    url: ${HTLB_BAZI_URL:http://127.0.0.1:5104}
+    token: ${HTLB_BAZI_TOKEN:}
+    connect-timeout-ms: ${HTLB_BAZI_CONNECT_TIMEOUT:2000}
+    read-timeout-ms: ${HTLB_BAZI_READ_TIMEOUT:30000}
 
 # 开发环境配置
 server:
@@ -126,7 +144,7 @@ shiro:
     # 首页地址
     indexUrl: /index
     # 验证码开关
-    captchaEnabled: false
+    captchaEnabled: true
     # 验证码类型 math 数字计算 char 字符验证
     captchaType: math
   cookie:

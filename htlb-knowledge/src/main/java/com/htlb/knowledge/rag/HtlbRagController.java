@@ -72,6 +72,22 @@ public class HtlbRagController extends BaseController
                 str(body.get("mode"))));
     }
 
+    /**
+     * 日历日课区间查询（G 模块）。
+     *
+     * <pre>
+     * GET /api/htlb/rag/days?from=2026-10-01&amp;to=2026-10-31
+     * GET /api/htlb/rag/days?from=2026-10-21&amp;to=2026-10-21&amp;full=1
+     * </pre>
+     */
+    @GetMapping("/days")
+    public AjaxResult days(@RequestParam(required = false) String from,
+            @RequestParam(required = false) String to,
+            @RequestParam(required = false, defaultValue = "false") boolean full)
+    {
+        return success(service.days(from, to, full));
+    }
+
     /** 本地 RAG 服务是否在线 */
     @GetMapping("/status")
     public AjaxResult status()

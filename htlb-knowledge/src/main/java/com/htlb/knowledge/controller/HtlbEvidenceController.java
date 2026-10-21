@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import com.htlb.common.annotation.Anonymous;
 import com.htlb.common.core.controller.BaseController;
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.knowledge.domain.HtlbChangeEventView;
@@ -28,7 +27,6 @@ import com.htlb.knowledge.service.IRadarService;
  *
  * @author htlb
  */
-@Anonymous
 @RestController
 @RequestMapping("/api/htlb")
 public class HtlbEvidenceController extends BaseController
@@ -48,6 +46,13 @@ public class HtlbEvidenceController extends BaseController
     {
         List<HtlbEntrySourceView> list = evidenceService.listEntrySources(entryKey);
         return success(list);
+    }
+
+    /** 按 URL 查询来源/引文核验状态（精确命中或同域汇总），供阵盘外环点亮 */
+    @GetMapping("/sources/verify")
+    public AjaxResult sourceVerify(@RequestParam String url)
+    {
+        return success(evidenceService.describeSourceVerify(url));
     }
 
     /** 来源登记列表（管理/调试用） */
@@ -72,6 +77,13 @@ public class HtlbEvidenceController extends BaseController
             @RequestParam(defaultValue = "50") int limit)
     {
         return success(evidenceService.listChanges(status, limit));
+    }
+
+    /** 变更事件的逐字差异：在新旧快照正文之间实时计算，只读不抓取 */
+    @GetMapping("/radar/changes/{id}/diff")
+    public AjaxResult changeDiff(@PathVariable Long id)
+    {
+        return success(radarService.snapshotDiff(id));
     }
 
     /** 手动检查到期来源（默认 3 个，最多 5 个） */
