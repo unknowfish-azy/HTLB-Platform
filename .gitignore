@@ -42,6 +42,16 @@ datasets/raw/
 *.log.bak
 *.err
 
+# CUE4Parse 第三方源码解压物（2336 个文件）：由 tools/_dl_cue4parse.py 按
+# tools/dl/cue4parse.tar.gz 重新下载解压，不入库
+tools/dl/
+
+# 144MB，超过 GitHub 单文件 100MB 上限；抽帧产物 data/media/xhs_frames/ 与封面已入库
+data/media/xhs_video.mp4
+
+# 根目录沙箱残留
+notify.log
+
 # ---------- 本地配置与密钥 ----------
 application-local.yml
 application-local.yaml

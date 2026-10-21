@@ -12,8 +12,9 @@
 让 LLM「回忆」阴遁几局、八门怎么排，必然产生幻觉 —— 与八字层同构。
 
 ```
-浏览器 (htlb-ui/src/views/Qimen.vue)
+浏览器 (htlb-console/src/pages/Qimen.tsx / Divination.tsx)
     │  GET /api/htlb/qimen/pan?when=...&method=时家
+    │  POST /api/htlb/mini/chat（卦题 + 起局时间）
     ▼
 Java 薄代理 (htlb-knowledge/qimen/QimenService.java)
     │  POST http://127.0.0.1:5100/v1/pan
@@ -26,6 +27,10 @@ Python 排盘引擎 (tools/qimen_api.py)
 
 Java 侧**不持有任何排盘算法**，只做转发与降级；与 `MiniAgentService` 同一模式。
 
+聊天侧由 `mini_agent` 调用 `qimen` 工具排盘，再按盘面取 E 模块的
+值符星/值使门/用神/关键宫格局。**这是「盘面 + 检索」的拼装，不是断卦规则引擎**：
+应期、用神旺衰、宫位生克等仍需人工判断或后续规则层。
+
 ---
 
 ## 二、组件清单
@@ -37,7 +42,8 @@ Java 侧**不持有任何排盘算法**，只做转发与降级；与 `MiniAgent
 | Java 服务 | `htlb-knowledge/.../qimen/QimenService.java` | 薄代理 + 降级 |
 | Java 异常 | `htlb-knowledge/.../qimen/QimenException.java` | 带 HTTP 状态码的业务异常 |
 | Java 控制器 | `htlb-knowledge/.../qimen/HtlbQimenController.java` | `/api/htlb/qimen/{pan,pan-post,status}` |
-| 前端 | `htlb-ui/src/views/Qimen.vue` | 九宫盘面展示 |
+| 前端 | `htlb-console/src/pages/Qimen.tsx` | 九宫盘面展示 |
+| 聊天装配 | `tools/mini_agent.py` → `qimen` 工具 | 盘面 + E 模块引用，不实现断卦规则 |
 | 配置 | `htlb-admin/.../application.yml` | `htlb.qimen.*` |
 
 ---
@@ -173,5 +179,7 @@ python tools/_qimen_compare.py
 ## 八、协议与归属
 
 - 引擎算法：**qfdk/qimen，MIT**（github.com/qfdk/qimen）
-- 历法底座：**lunar-python**（寿星天文历）
+- 历法底座：**lunar-python**（寿星天文历）；当前验证版本 `1.4.8`，
+  安装：`pip install "lunar-python==1.4.8"`。未安装时奇门工具返回可读错误，
+  其他模块不受影响。
 - 本模块代码：HTLB-Platform 内部实现，随项目 LICENSE

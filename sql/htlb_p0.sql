@@ -61,6 +61,7 @@ create table if not exists htlb_source_snapshot (
   content_hash  char(64)     default '',
   text_length   int          default 0,
   text_excerpt  mediumtext,
+  text_body     mediumtext                          comment '分段规范化正文（逐字 diff 的对比基线，截断至 30 万字符）',
   diff_summary  varchar(1000) default '',
   error_msg     varchar(500) default '',
   primary key (id),
