@@ -2,7 +2,7 @@
 """
 HTLB RAG 索引构建器
 ==================
-把 datasets/normalized/*.json 的 A–K 十一个模块切成检索单元，写入
+把 datasets/normalized/*.json 的 A–L 十二个模块切成检索单元，写入
 SQLite + FTS5（中文 bigram）；末尾调用 embed_build 重算向量，并补写溯源元数据。
 
 设计要点
@@ -27,6 +27,8 @@ ROOT = r"E:\Projects\HTLB-Platform"
 NORM = os.path.join(ROOT, "datasets", "normalized")
 OUT_DIR = os.path.join(ROOT, "datasets", "rag")
 DB_PATH = os.path.join(OUT_DIR, "htlb_rag.sqlite")
+# 齐民要术是唯一直接从原始 txt 切块的模块（不经过 datasets/normalized/*.json）
+QIMIN_TXT = os.path.join(ROOT, "datasets", "qimin-yaoshu", "qimin-yaoshu.txt")
 
 # ---------------------------------------------------------------- 工具函数
 
@@ -920,6 +922,85 @@ def _split_para(text, limit=1400):
     return out
 
 
+def build_L(data):
+    """齐民要术（北魏·贾思勰）：10 卷 92 篇 + 卷首序/杂说。
+
+    数据源 datasets/qimin-yaoshu/qimin-yaoshu.txt（殆知阁 daizhigev20 纯文本），
+    以「●卷X」分卷、「●篇名」分篇。单篇可能数千字，按句末标点切到 ≤900 字，
+    保证检索命中后引用的是具体段落，而不是整篇塞进上下文。
+    原文为北魏农法，只作引证材料，不得当作现代农技规范或产量承诺。
+    """
+    chunks = []
+    src = "齐民要术（北魏·贾思勰，殆知阁古代文献 daizhigev20 录入）"
+    lic = "原文公共领域；录入自殆知阁 daizhigev20"
+
+    def add(cid, kind, title, body, meta):
+        chunks.append({"chunk_id": cid, "module": "L", "kind": kind, "source": src,
+                       "license": lic, "title": title, "body": body, "meta": meta})
+
+    if not os.path.exists(QIMIN_TXT):
+        add("L:CAP:001", "capability", "齐民要术知识模块能力清单",
+            "数据文件缺失：datasets/qimin-yaoshu/qimin-yaoshu.txt", {"missing": True})
+        return chunks
+
+    with open(QIMIN_TXT, "r", encoding="utf-8-sig") as f:
+        lines = [ln.strip() for ln in f.read().splitlines()]
+
+    # 解析成 [{volume, title, lines}]：卷名在遇到「●卷X」时切换，序/杂说归卷首
+    pieces, vol, cur = [], "卷首", None
+    for ln in lines:
+        if not ln or ln.startswith("齐民要术"):
+            continue
+        if ln.startswith("●"):
+            t = ln[1:].strip()
+            if re.fullmatch(r"卷[一二三四五六七八九十]+", t):
+                # 换卷前必须收尾上一卷末篇，否则每卷会丢一篇（实测少 10 篇）
+                if cur:
+                    pieces.append(cur)
+                vol = t
+                cur = None
+            else:
+                if cur:
+                    pieces.append(cur)
+                cur = {"volume": vol, "title": t, "lines": []}
+        elif cur is not None:
+            cur["lines"].append(ln)
+    if cur:
+        pieces.append(cur)
+
+    n_piece = 0
+    for idx, p in enumerate(pieces, 1):
+        body = "\n".join(p["lines"]).strip()
+        if not body:
+            continue
+        is_pre = p["title"] in ("序", "杂说")
+        if not is_pre:
+            n_piece += 1
+        head = (f"齐民要术·{p['volume']}·{p['title']}" if p["volume"] != "卷首"
+                else f"齐民要术·{p['title']}")
+        parts = _split_para(body, 900)
+        for j, seg in enumerate(parts, 1):
+            # 序与杂说都属卷首，用各自篇序号区分，避免 PRE:01 撞车
+            cid = "L:%s:%02d" % (f"PRE{idx:02d}" if is_pre else f"P{n_piece:03d}", j)
+            title = head + (f"（{j}/{len(parts)}）" if len(parts) > 1 else "")
+            add(cid, "preface" if is_pre else "piece", title, seg,
+                {"volume": p["volume"], "title": p["title"],
+                 "piece_no": 0 if is_pre else n_piece, "part": j})
+
+    add("L:CAP:001", "capability", "齐民要术知识模块能力清单",
+        f"覆盖：北魏贾思勰《齐民要术》全本 10 卷 {n_piece} 篇（含卷首序、杂说），"
+        "内容为北方旱作农法：耕田、收种、谷物豆麻、蔬果、林木嫁接、蚕桑、"
+        "畜牧、酿造（酒/醋/酱/豉）、食品加工与储藏。引用格式「齐民要术·卷X·篇名」。",
+        {"volumes": 10, "pieces": n_piece})
+
+    add("L:USAGE:001", "usage", "齐民要术模块的用法与边界",
+        "用法：回答种植/养殖/酿造/储藏类问题时，先引原文再解释，标明卷与篇名。\n"
+        "边界：原书是北魏时期北方旱作经验，作物品种、工具与气候已变，"
+        "只能作为传统农法参照，不得直接当作现代种植规范、产量或收益承诺。",
+        {"era": "北魏", "region": "北方旱作"})
+    return chunks
+
+
 # ---------------------------------------------------------------- 建库
 
 SCHEMA = """
@@ -976,17 +1057,21 @@ def main():
         ("I", "I_daodejing.json", build_I, "道德经（王弼本 81 章）"),
         ("J", "J_sunzi.json", build_J, "孙子兵法（十三篇）"),
         ("K", "K_zhanguoce.json", build_K, "战国策（33 卷全文 + 精读篇）"),
+        ("L", None, build_L, "齐民要术（10 卷 92 篇 + 序/杂说）"),
     ]
 
     all_chunks = []
     for mod, fn, builder, desc in loaders:
-        p = os.path.join(NORM, fn)
-        if not os.path.exists(p):
-            log.append(f"!! 缺少 {fn}")
-            continue
-        with open(p, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        cs = builder(data)
+        if fn is None:
+            cs = builder({})
+        else:
+            p = os.path.join(NORM, fn)
+            if not os.path.exists(p):
+                log.append(f"!! 缺少 {fn}")
+                continue
+            with open(p, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            cs = builder(data)
         all_chunks.extend(cs)
         by_kind = {}
         for c in cs:

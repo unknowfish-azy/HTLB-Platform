@@ -96,19 +96,20 @@ const CSS = `
 .qa3d-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .qa3d-star{position:absolute;border-radius:9999px;background:#fef3c7;animation:qa3d-twinkle 4s ease-in-out infinite}
 .qa3d-gold{animation:qa3d-gold 1.7s ease-in-out infinite}
+.qa3d-grainwrap{transform-style:preserve-3d;animation:qa3d-spin linear infinite}
+@keyframes qa3d-spin{to{transform:rotate(360deg)}}
 @keyframes qa3d-pulse{0%,100%{box-shadow:0 0 18px rgba(251,191,36,.3),inset 0 0 14px rgba(251,191,36,.12)}
   50%{box-shadow:0 0 42px 10px rgba(252,211,77,.55),inset 0 0 22px rgba(252,211,77,.25)}}
 @keyframes qa3d-twinkle{0%,100%{opacity:.15}50%{opacity:.8}}
 @keyframes qa3d-gold{0%,100%{box-shadow:0 0 6px 1px rgba(251,191,36,.5)}50%{box-shadow:0 0 22px 7px rgba(251,191,36,.95)}}
 @keyframes qa3d-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.qa3d-star{animation:none}.qa3d-seal{animation:none}}
+@media (prefers-reduced-motion:reduce){.qa3d-star{animation:none}.qa3d-seal{animation:none}.qa3d-grainwrap{animation:none}}
 @media (max-width:640px){.qa3d-scene{height:360px}.qa3d-world{transform:rotateX(64deg) scale(.68)}
   .qa3d-title-main{font-size:12px;letter-spacing:.18em}}
 `
 
 export default function QiminAnim() {
   const [stage, setStage] = useState(0)
-  const [azm, setAzm] = useState(128.4)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // 自动播放 + 循环（各阶段停留肉眼可辨）
@@ -127,11 +128,6 @@ export default function QiminAnim() {
   useEffect(() => {
     const t = setTimeout(() => setStage(1), 400)
     return () => clearTimeout(t)
-  }, [])
-
-  useEffect(() => {
-    const t = setInterval(() => setAzm((a) => (a + 0.4) % 360), 140)
-    return () => clearInterval(t)
   }, [])
 
   const stars = useMemo(
@@ -159,12 +155,7 @@ export default function QiminAnim() {
         <span className="qa3d-corner" style={{ right: 10, top: 10, borderRightWidth: 1, borderTopWidth: 1 }} />
         <span className="qa3d-corner" style={{ left: 10, bottom: 10, borderLeftWidth: 1, borderBottomWidth: 1 }} />
         <span className="qa3d-corner" style={{ right: 10, bottom: 10, borderRightWidth: 1, borderBottomWidth: 1 }} />
-        <div
-          className="qa3d-mono"
-          style={{ position: 'absolute', left: 36, top: 26, fontSize: 9, letterSpacing: '.14em', color: 'rgba(253,230,138,.55)', zIndex: 5 }}
-        >
-          QIMIN YAOSHU · EVIDENCE COMPENDIUM · AZM {azm.toFixed(1)}°
-        </div>
+        <AzmHud />
 
         {/* 星空 */}
         {stars.map((s, i) => (
@@ -200,13 +191,26 @@ export default function QiminAnim() {
             />
           ))}
 
-          {/* 五谷金点公转 */}
-          {stage >= 3 &&
-            GRAINS.map((g, i) => (
-              <div key={g.glyph} className="qa3d-orbitdot">
-                <GrainOrbit r={g.r} period={g.period} offset={i * 72} glyph={g.glyph} />
+          {/* 五谷金点公转：常驻 + opacity 显隐，纯 CSS 动画（GPU 合成），循环时位置连续 */}
+          {GRAINS.map((g, i) => (
+            <div
+              key={g.glyph}
+              className="qa3d-orbitdot"
+              style={{ opacity: stage >= 3 ? 1 : 0, transition: 'opacity 1s' }}
+            >
+              <div
+                className="qa3d-grainwrap"
+                style={{
+                  animationDuration: `${g.period}s`,
+                  animationDelay: `${-((i * 72) / 360) * g.period}s`,
+                }}
+              >
+                <div style={{ transform: `translateX(${g.r}px)`, transformStyle: 'preserve-3d' }}>
+                  <div className="qa3d-grain">{g.glyph}</div>
+                </div>
               </div>
-            ))}
+            </div>
+          ))}
 
           {/* 八枚竹简（立于盘后，阶段 II 逐枚列阵） */}
           {SLIPS.map((s, i) => (
@@ -242,16 +246,27 @@ export default function QiminAnim() {
   )
 }
 
-/** 五谷金点：绕盘公转，椭圆来自世界 rotateX(64°) */
-function GrainOrbit({ r, period, offset, glyph }: { r: number; period: number; offset: number; glyph: string }) {
-  const [deg, setDeg] = useState(offset % 360)
+/** 方位角 HUD：独立小组件自更新（300ms 步进），避免高频 setState 重渲染整个场景 */
+function AzmHud() {
+  const [azm, setAzm] = useState(128.4)
   useEffect(() => {
-    const t = setInterval(() => setDeg((d) => (d + 360 / (period * 7)) % 360), 140)
+    const t = setInterval(() => setAzm((a) => (a + 1.2) % 360), 300)
     return () => clearInterval(t)
-  }, [period])
+  }, [])
   return (
-    <div style={{ transform: `rotate(${deg}deg) translateX(${r}px)`, transformStyle: 'preserve-3d' }}>
-      <div className="qa3d-grain">{glyph}</div>
+    <div
+      className="qa3d-mono"
+      style={{
+        position: 'absolute',
+        left: 36,
+        top: 26,
+        fontSize: 9,
+        letterSpacing: '.14em',
+        color: 'rgba(253,230,138,.55)',
+        zIndex: 5,
+      }}
+    >
+      QIMIN YAOSHU · EVIDENCE COMPENDIUM · AZM {azm.toFixed(1)}°
     </div>
   )
 }

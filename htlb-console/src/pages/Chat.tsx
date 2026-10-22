@@ -3,7 +3,7 @@ import { Send, Eraser } from 'lucide-react'
 import { api, postApi } from '../api'
 import { cn } from '../lib/utils'
 import { CHAT_ROLES, useChatRole, type ChatRole } from '../context/ChatRoleContext'
-import DunDun3D from '../components/DunDun3D'
+import RoleAvatar3D from '../components/RoleAvatar3D'
 
 /**
  * 智能体对话页（/chat）
@@ -42,22 +42,31 @@ type ChatMsg = {
   error?: boolean
 }
 
-/** 角色形象动作状态（DunDun3D 内部处理动画，此处仅作类型定义） */
+/** 角色形象动作状态（RoleAvatar3D 按此切换动作动画） */
 type AvatarMood = 'idle' | 'wave' | 'talk'
 
-const AVATAR_CSS = `
-@keyframes ch-float{0%,100%{transform:translateY(0) scale(1.12)}50%{transform:translateY(-4px) scale(1.12)}}
-@keyframes ch-wave{0%,100%{transform:scale(1.12) rotate(-4deg)}50%{transform:scale(1.12) rotate(4deg)}}
-@keyframes ch-talk{0%,100%{transform:scale(1.12) translateY(0)}50%{transform:scale(1.12) translateY(-3px)}}
-.ch-idle{animation:ch-float 3.2s ease-in-out infinite}
-.ch-wave{animation:ch-wave .9s ease-in-out infinite}
-.ch-talk{animation:ch-talk .7s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.ch-idle,.ch-wave,.ch-talk{animation:none}}
-`
-
 const THREADS_KEY = 'htlb_chat_threads_v1'
+const PROFILE_KEY = 'htlb_chat_profile_v1'
 const HISTORY_LIMIT = 12
 const STORE_LIMIT = 50
+
+/** 只在需要排盘的角色下显示生辰条：其余角色带上生日没有意义 */
+const BIRTH_ROLES = new Set(['bazi', 'wuxing'])
+
+type BirthProfile = { birth: string; gender: 'male' | 'female' }
+
+function loadProfile(): BirthProfile {
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY)
+    if (raw) {
+      const p = JSON.parse(raw) as Partial<BirthProfile>
+      return { birth: p.birth || '', gender: p.gender === 'female' ? 'female' : 'male' }
+    }
+  } catch {
+    /* 忽略损坏的持久化数据 */
+  }
+  return { birth: '', gender: 'male' }
+}
 
 function loadThreads(): Record<string, ChatMsg[]> {
   try {
@@ -76,6 +85,8 @@ function greetingMsg(role: ChatRole): ChatMsg {
 export default function ChatPage() {
   const { role, setRole, pending, setPending } = useChatRole()
   const [threads, setThreads] = useState<Record<string, ChatMsg[]>>(loadThreads)
+  const [profile, setProfile] = useState<BirthProfile>(loadProfile)
+  const needBirth = BIRTH_ROLES.has(role.id)
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [avatar, setAvatar] = useState<AvatarMood>('idle')
@@ -93,6 +104,11 @@ export default function ChatPage() {
   useEffect(() => {
     localStorage.setItem(THREADS_KEY, JSON.stringify(threads))
   }, [threads])
+
+  // 生辰只存在本地：用户填过一次，后续进八字/五行角色自动带上
+  useEffect(() => {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  }, [profile])
 
   // 进入页面时探测智能体运行时状态
   useEffect(() => {
@@ -132,7 +148,18 @@ export default function ChatPage() {
         .filter((m) => !m.error)
         .slice(-HISTORY_LIMIT)
         .map((m) => ({ role: m.role, content: m.content }))
-      const resp = (await postApi('/api/htlb/mini/chat', { message: q, history, roleName: role.name })) as MiniChatResp | null
+      // roleId 是协议键（路由/职责表），roleName 只用于智能体自称
+      const payload: Record<string, unknown> = {
+        message: q,
+        history,
+        roleId: role.id,
+        roleName: role.name,
+      }
+      // 生辰条填了就直接排盘；没填则后端仍会从消息正文里兜底提取
+      if (needBirth && profile.birth) {
+        payload.profile = { birth: profile.birth.replace('T', ' '), gender: profile.gender }
+      }
+      const resp = (await postApi('/api/htlb/mini/chat', payload)) as MiniChatResp | null
       const assistantMsg: ChatMsg = {
         role: 'assistant',
         content: resp?.content || '（智能体没有返回内容，请换个问法试试）',
@@ -226,7 +253,6 @@ export default function ChatPage() {
       </div>
 
       {/* 消息区 */}
-      <style>{AVATAR_CSS}</style>
       <div
         ref={listRef}
         className="relative flex-1 overflow-y-auto px-1 pb-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
@@ -315,8 +341,13 @@ export default function ChatPage() {
         )}
       >
         <div className="relative">
-          {/* DunDun 3D 数字人：GMTalker UE 导出的 glTF，按 avatar 状态切动画 clip */}
-          <DunDun3D mood={avatar} size={msgs.length <= 1 ? 128 : 80} />
+          {/* 角色 3D 数字人：随角色切换而换人，随消息状态做待机/打招呼/说话动作 */}
+          <RoleAvatar3D
+            src={role.avatar3d}
+            name={role.name}
+            mood={avatar}
+            size={msgs.length <= 1 ? 190 : 132}
+          />
           <span
             className={cn(
               'absolute bottom-0.5 right-0.5 h-2.5 w-2.5 rounded-full border-2 border-background transition-colors',
@@ -332,12 +363,55 @@ export default function ChatPage() {
         )}
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 border-t border-border/50 py-3">
-        <img
-          src={role.avatarImg}
-          alt={role.name}
-          className="h-8 w-8 shrink-0 rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10 scale-[1.12]"
-        />
+      {needBirth && (
+        <div className="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-border/50 pt-2.5 text-[11px] text-muted-foreground">
+          <span className="shrink-0">生辰（可选，填了直接排盘）</span>
+          <input
+            type="datetime-local"
+            value={profile.birth}
+            onChange={(e) => setProfile((p) => ({ ...p, birth: e.target.value }))}
+            className="ht-input !h-7 !px-2 !py-0 text-[12px]"
+            style={{ width: 'auto' }}
+          />
+          <select
+            value={profile.gender}
+            onChange={(e) =>
+              setProfile((p) => ({ ...p, gender: e.target.value === 'female' ? 'female' : 'male' }))
+            }
+            aria-label="性别"
+            className="ht-input !h-7 !px-2 !py-0 text-[12px]"
+            style={{ width: 'auto' }}
+          >
+            <option value="male">男</option>
+            <option value="female">女</option>
+          </select>
+          {profile.birth && (
+            <button
+              type="button"
+              onClick={() => setProfile((p) => ({ ...p, birth: '' }))}
+              className="shrink-0 underline underline-offset-2 hover:text-foreground"
+            >
+              清除
+            </button>
+          )}
+        </div>
+      )}
+
+      <div
+        className={cn(
+          'flex shrink-0 items-center gap-2 py-3',
+          !needBirth && 'border-t border-border/50',
+        )}
+      >
+        <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-muted/40 ring-1 ring-black/5 dark:ring-white/10">
+          <img
+            src={role.avatar3d}
+            alt={role.name}
+            draggable={false}
+            className="h-full w-full object-cover"
+            style={{ transform: 'scale(2.05)', transformOrigin: '50% 20%' }}
+          />
+        </span>
         <input
           value={input}
           maxLength={2000}

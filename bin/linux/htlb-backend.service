@@ -1,0 +1,20 @@
+[Unit]
+Description=HTLB backend (Spring Boot 4.1, port 8088)
+After=network.target mysqld.service
+# 宝塔的 MySQL 服务名可能是 mysqld 或 mysql，用 systemctl list-units | grep -i mysql 确认
+
+[Service]
+Type=simple
+User=root
+Environment=JAVA_HOME=/usr/local/java
+# 前端构建产物目录：由后端 ConsoleViewController 直接托管，改前端不用重启
+Environment=HTLB_CONSOLE_DIST=/home/htlb/htlb-platform/htlb-console/dist
+WorkingDirectory=/home/htlb/htlb-platform
+ExecStart=/usr/local/java/bin/java -Xms256m -Xmx768m -XX:MaxMetaspaceSize=256m -jar htlb-admin/target/htlb-admin.jar --server.port=8088 --logging.level.com.htlb=info
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/htlb/logs/admin.log
+StandardError=append:/home/htlb/logs/admin.log
+
+[Install]
+WantedBy=multi-user.target

@@ -14,6 +14,7 @@ import {
   ScrollText,
   CalendarDays,
   Shapes,
+  Sprout,
   Eye,
   LineChart,
   Bot,
@@ -75,6 +76,7 @@ export const htlbNavGroups: NavGroupData[] = [
       { id: 'stock-tech', title: '技术面研判', icon: LineChart },
       { id: 'stock-ai', title: 'AI 智能诊股', icon: Bot },
       { id: 'stock-news', title: '舆情速览', icon: Newspaper },
+      { id: 'stock-agent', title: 'AI 选股 Agent', icon: Sparkles },
       { id: 'stock-data', title: '行情爬库', icon: HardDriveDownload },
     ],
   },
@@ -85,6 +87,8 @@ export const htlbNavGroups: NavGroupData[] = [
       // 与北魏农书无关，属于雅号误作功能名，改回归属清晰的名称。
       { id: 'book', title: '人生指南', icon: BookOpen },
       { id: 'classics', title: '经典古籍', icon: Library },
+      // 《齐民要术》全文（殆知阁 daizhigev20 开源数据集）：纯前端阅读与全文检索，不调后端
+      { id: 'yaoshu', title: '齐民要术', icon: Sprout },
       // 后端已就绪（tools/rag_server.py + /api/htlb/rag/search），不再是占位
       { id: 'rag', title: 'RAG 检索', icon: Database },
     ],

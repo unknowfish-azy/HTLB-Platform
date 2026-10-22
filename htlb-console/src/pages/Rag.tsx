@@ -17,7 +17,7 @@ import { cn } from '../lib/utils'
  * 纯关键词，不报错但召回变差，这个差别必须让用户看得见。
  */
 
-/** 知识模块：A–K 共 11 个，与检索库 module 字段一致 */
+/** 知识模块：A–L 共 12 个，与检索库 module 字段一致 */
 const MODULES = [
   { value: '', label: '全部模块' },
   { value: 'A', label: 'A 人生指南' },
@@ -31,6 +31,7 @@ const MODULES = [
   { value: 'I', label: 'I 道德经' },
   { value: 'J', label: 'J 孙子兵法' },
   { value: 'K', label: 'K 战国策' },
+  { value: 'L', label: 'L 齐民要术' },
 ]
 
 const MODES = [

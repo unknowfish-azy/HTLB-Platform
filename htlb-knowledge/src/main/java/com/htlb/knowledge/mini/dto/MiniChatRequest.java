@@ -22,7 +22,10 @@ public class MiniChatRequest implements Serializable
     /** 可选：出生信息，提供后才会触发确定性排盘 */
     private Profile profile;
 
-    /** 可选：聊天角色名（如「奇门师傅」），影响智能体自称、检索路由与奇门起局先验 */
+    /** 可选：聊天角色 id（如 bazi / stock），作为检索路由与职责表的协议键 */
+    private String roleId;
+
+    /** 可选：聊天角色中文名（如「奇门师傅」），仅用于智能体自称 */
     private String roleName;
 
     public String getMessage()
@@ -53,6 +56,16 @@ public class MiniChatRequest implements Serializable
     public void setProfile(Profile profile)
     {
         this.profile = profile;
+    }
+
+    public String getRoleId()
+    {
+        return roleId;
+    }
+
+    public void setRoleId(String roleId)
+    {
+        this.roleId = roleId;
     }
 
     public String getRoleName()

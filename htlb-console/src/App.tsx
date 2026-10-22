@@ -20,6 +20,7 @@ function routeToNavId(pathname: string): string {
   if (pathname.startsWith('/stock/tech')) return 'stock-tech'
   if (pathname.startsWith('/stock/ai')) return 'stock-ai'
   if (pathname.startsWith('/stock/news')) return 'stock-news'
+  if (pathname.startsWith('/stock/agent')) return 'stock-agent'
   if (pathname.startsWith('/stock/data')) return 'stock-data'
   if (pathname.startsWith('/decisions')) return 'decisions'
   if (pathname.startsWith('/calc')) return 'calculators'
@@ -28,6 +29,7 @@ function routeToNavId(pathname: string): string {
   if (pathname.startsWith('/wuxing')) return 'wuxing'
   if (pathname.startsWith('/chat')) return 'chat'
   if (pathname.startsWith('/book')) return 'book'
+  if (pathname.startsWith('/yaoshu')) return 'yaoshu'
   if (pathname.startsWith('/classics')) return 'classics'
   if (pathname.startsWith('/rag')) return 'rag'
   if (pathname.startsWith('/personality')) return 'personality'
@@ -58,6 +60,7 @@ export default function AppLayout() {
       'stock-ai': '/stock/ai',
       'stock-news': '/stock/news',
       'stock-data': '/stock/data',
+      'stock-agent': '/stock/agent',
       decisions: '/decisions',
       calculators: '/calc',
       radar: '/radar',
@@ -65,6 +68,7 @@ export default function AppLayout() {
       wuxing: '/wuxing',
       chat: '/chat',
       book: '/book',
+      yaoshu: '/yaoshu',
       classics: '/classics',
       rag: '/rag',
       personality: '/personality',

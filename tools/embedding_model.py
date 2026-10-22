@@ -35,7 +35,9 @@ import numpy as np
 import onnxruntime as ort
 from tokenizers import Tokenizer
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# 项目根：tools\ 的上一级。用动态解析而不是写死 E:\...，
+# 否则换机器 / 上 Linux 部署时模型目录会找不到。
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MODEL_DIR = os.path.join(ROOT, ".tmp", "bge-model")
 
 

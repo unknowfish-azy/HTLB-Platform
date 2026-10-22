@@ -37,6 +37,9 @@ public class HtlbEvidenceController extends BaseController
     @Autowired
     private IRadarService radarService;
 
+    @Autowired
+    private com.htlb.knowledge.radar.BrowserFetchService browserService;
+
     @Value("${htlb.radar.token:}")
     private String radarToken;
 
@@ -121,6 +124,37 @@ public class HtlbEvidenceController extends BaseController
         }
         evidenceService.reviewChange(id, status, note, "local");
         return success();
+    }
+
+    /** 浏览器 MCP 状态（enabled/running/ready/last_error），只读 */
+    @GetMapping("/radar/browser/status")
+    public AjaxResult browserStatus()
+    {
+        return success(browserService.status());
+    }
+
+    /** 浏览器 MCP 连通性自检（拉起浏览器打开 example.com），只读 */
+    @GetMapping("/radar/browser/probe")
+    public AjaxResult browserProbe()
+    {
+        return success(browserService.probe());
+    }
+
+    /** 浏览器抓取指定 URL 正文（SPA 兜底调试用），触发真实渲染需本机或令牌 */
+    @GetMapping("/radar/browser/fetch")
+    public AjaxResult browserFetch(HttpServletRequest request, @RequestParam String url,
+            @RequestParam(name = "max_chars", defaultValue = "12000") int maxChars)
+    {
+        if (!canOperate(request))
+        {
+            return error("仅允许本机访问，或提供有效的 X-Radar-Token");
+        }
+        String text = browserService.fetchText(url, maxChars);
+        java.util.Map<String, Object> out = new java.util.HashMap<>();
+        out.put("ok", text != null);
+        out.put("chars", text == null ? 0 : text.length());
+        out.put("text", text == null ? "" : (text.length() > 2000 ? text.substring(0, 2000) : text));
+        return success(out);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

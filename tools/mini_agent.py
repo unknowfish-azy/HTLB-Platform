@@ -39,6 +39,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -268,6 +269,48 @@ def _parse_qimen_when(message, profile=None):
     return dt.datetime(d.year, d.month, d.day, hour, minute)
 
 
+# 聊天页没有生辰表单：八字/五行角色允许直接从消息文本提取出生时间。
+# 「1990年5月15日下午3点20分，男」→ ("1990-05-15 15:20", "male")。
+_BIRTH_RE = re.compile(
+    r"((?:19|20)\d{2})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})\s*[日号]?"
+    r"(?:\s*(凌晨|早上|上午|中午|下午|傍晚|晚上)?\s*"
+    r"([01]?\d|2[0-3])\s*[:：点时]\s*([0-5]?\d)?\s*分?)?")
+
+
+def _extract_birth(message):
+    """从消息文本提取出生时间 -> 'YYYY-MM-DD HH:MM'；识别不到返回 None。"""
+    m = _BIRTH_RE.search(message or "")
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if not (1 <= mo <= 12 and 1 <= d <= 31):
+        return None
+    hh, mm = 12, 0                      # 没报时辰按正午排，并在职责里要求模型说明
+    if m.group(5) is not None:
+        hh = int(m.group(5))
+        mm = int(m.group(6)) if m.group(6) else 0
+        period = m.group(4) or ""
+        if period in ("下午", "傍晚", "晚上") and hh < 12:
+            hh += 12
+        elif period == "中午" and hh < 11:
+            hh += 12
+        elif period == "凌晨" and hh == 12:
+            hh = 0
+    if not (0 <= hh <= 23 and 0 <= mm <= 59):
+        return None
+    return "%04d-%02d-%02d %02d:%02d" % (y, mo, d, hh, mm)
+
+
+def _extract_gender(message):
+    """消息里的性别线索 -> 'male' / 'female' / None。识别不出由调用方给默认。"""
+    q = message or ""
+    if "坤造" in q or ("女儿" not in q and re.search(r"女(?:性|生|子|的)?(?![朋友])", q)):
+        return "female"
+    if "乾造" in q or ("男孩" not in q and re.search(r"男(?:性|生|子|的)?(?![朋友])", q)):
+        return "male"
+    return None
+
+
 def qimen_text(pan):
     """把 qimen_api 的结构化盘面转成给模型看的只读文本。"""
     q = _lazy("qimen_api")
@@ -457,15 +500,50 @@ SYSTEM_PROMPT = """你是「HTLB Mini」，一个本地微型命理与生活策�
 """
 
 
-def system_prompt(role_name=None):
+def system_prompt(role_name=None, role_id=None):
     """按聊天角色替换自称；未提供角色时回退默认「HTLB Mini」。
 
     角色名只改人设自称，不改动数据边界与引用规则。
+    功能域角色（与左侧主菜单一一对应）额外附一行职责说明，
+    告诉模型它的专长与该用哪段注入数据。职责表以 roleId 为键，
+    角色改名不会断开关联（前端只改展示名不影响路由）。
     """
-    name = (role_name or "").strip()
+    rs = _lazy("rag_search")
+    rid = rs.resolve_role_id(role_id, role_name)
+    name = (role_name or "").strip() or rs.ROLE_NAMES.get(rid, "")
     if not name:
         return SYSTEM_PROMPT
-    return SYSTEM_PROMPT.replace("「HTLB Mini」", "「%s」" % name, 1)
+    prompt = SYSTEM_PROMPT.replace("「HTLB Mini」", "「%s」" % name, 1)
+    duty = _ROLE_DUTIES.get(rid)
+    if duty:
+        prompt += "\n【角色职责】\n" + duty + "\n"
+    return prompt
+
+
+# 功能域角色的职责附言。键是前端 ChatRole.id（roleId），不是中文名。
+_ROLE_DUTIES = {
+    "stock": (
+        "你的专长是 A 股行情分析。上文若给出【行情快照】，其中的价格、涨跌幅、"
+        "技术指标与信号都是程序从本地行情服务实时抓取/计算的，必须照用，不得改写任何数字；"
+        "没有快照时按常识讲解并说明缺少实时数据。所有股票回答结尾必须声明："
+        "仅供参考，不构成投资建议。"),
+    "bazi": (
+        "你的专长是八字命理。对方提供出生时间时，上文会给出程序排好的命盘"
+        "（四柱、十神、强弱、格局、喜用神、大运流年），你负责把它讲清楚；"
+        "没有出生时间就先请对方提供，不得凭空编盘。"),
+    "wuxing": (
+        "你的专长是五行与性格禀赋。上文若给出【五行人格】，照其结论展开讲解"
+        "（日主五行、喜用、缺失、对应主星）；没有出生时间就先请对方提供。"),
+    "guji": (
+        "你的专长是经典古籍（易经、道德经、孙子兵法、战国策、齐民要术）。多引原文作答，"
+        "讲清出自哪一篇哪一章；用经典智慧解现代问题可以，但不得把原文说成对现实结果的保证。"),
+    "gua": (
+        "你的专长是起卦断事。上文若给出奇门盘，先定用神，再看用神落宫的星、门、神、"
+        "天地盘与生克，断一个倾向供对方参考；盘上没有的（如具体应期）明说没有。"),
+    "astro": (
+        "你的专长是十二星座与星象。回答以上文 F 模块星象语料为准，"
+        "语料里没有的（如具体到某天的运势）就说没有，不得编造。"),
+}
 
 
 # ------------------------------------------------------------------ 检索装配
@@ -548,6 +626,27 @@ def _to_evidence(hit, index):
     }
 
 
+def _citation_check(content, evidence):
+    """轻量校验：回答正文是否按规则标了 [n] 引用编号。
+
+    不阻断生成（小模型偶尔漏标），只把结果透到 usage.citation_check：
+    有资料却一条编号都没标时 ok=False，便于冒烟脚本/前端发现「挂着引用不标注」。
+    """
+    total = len(evidence or [])
+    nums = set()
+    for m in re.finditer(r"\[(\d{1,2})\]", content or ""):
+        n = int(m.group(1))
+        if 1 <= n <= max(total, 1):
+            nums.add(n)
+    cited = len(nums)
+    return {
+        "cited": cited,
+        "total": total,
+        # 至多要求标 2 条：小模型引用过多反而容易编造编号
+        "ok": total == 0 or cited >= min(2, total),
+    }
+
+
 def _chunk_hit(chunk, score=100.0):
     """把 get_by_id() 的原始行转成 search() 形状的命中。"""
     if not chunk:
@@ -580,12 +679,12 @@ def _lookup_hit(chunk_id, db_path):
     return _chunk_hit(rs.get_by_id(chunk_id, db_path))
 
 
-def _wants_qimen_pan(message, role_name=None):
+def _wants_qimen_pan(message, role_id=None):
     """概念问答不排盘；问「现在是什么局」或带起局词才排。"""
     q = message or ""
     explicit = any(k in q for k in _PAN_TERMS)
     if not explicit:
-        if "奇门" not in (role_name or ""):
+        if role_id not in ("qimen", "gua"):
             return False
         # 奇门角色下的运势/决策问题用当前时间起局；纯寒暄不进盘。
         if not any(k in q for k in (
@@ -716,7 +815,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-_OPENER = urllib.request.build_opener(_NoRedirect)
+_OPENER = urllib.request.build_opener(_NoRedirect, urllib.request.ProxyHandler({}))
 
 
 def _http_json(url, payload=None, timeout=10.0, max_bytes=1 << 20):
@@ -740,6 +839,192 @@ def _http_json(url, payload=None, timeout=10.0, max_bytes=1 << 20):
     if len(raw) > max_bytes:
         raise MiniError(502, "Mini 本地运行时返回内容过大")
     return code, raw
+
+
+# ------------------------------------------------------------------ 股票快照
+# 股票分析师角色的数据源：本地 stock_server(5103) 的实时抓取端点。
+# 与排盘同理——行情数字是程序抓的只读事实，模型只负责讲，不负责编。
+_STOCK_BASE = [None]          # 惰性校验后的回环地址缓存
+_STOCK_CODE_RE = re.compile(r"(?<!\d)(\d{6})(?!\d)")
+# 行情类数据给短 TTL：同一只票连续追问不必重复打上游，但过期要足够快，
+# 避免把上一分钟的涨跌当成「实时」念给用户。
+_STOCK_CACHE = {}             # path -> (过期时间, body)
+_STOCK_TTL = (
+    ("/v1/quote", 8.0),
+    ("/v1/indicators", 120.0),
+    ("/v1/agent/latest", 60.0),
+    ("/v1/lookup", 600.0),
+)
+_STOCK_AGENT_HINTS = ("选股", "荐股", "推荐", "标的", "策略", "股票池",
+                      "今天选", "持仓", "agent", "Agent")
+
+# 名称兜底：用户更常说「茅台怎么样」而不是 600519。先用口语停用词剥掉
+# 寒暄/意图词，再把剩下的中文片段交给 5103 的 /v1/lookup 反查代码。
+# 只在消息里没有 6 位代码时才启用，避免多打一次上游。
+_STOCK_NAME_STOP = (
+    "帮我看看", "帮我", "看看", "看一下", "怎么样", "怎么", "如何", "现在",
+    "今天", "最近", "行情", "走势", "技术面", "分析", "股票", "个股",
+    "值得", "能买", "可以", "适合", "建议", "价格", "多少", "一下",
+    "这只", "那只", "请问", "说说", "讲讲", "哪个好", "好不好", "怎么走",
+    "吗", "呢", "吧",
+)
+_CJK_RUN = re.compile(r"[\u4e00-\u9fff]{2,}")
+_STOCK_NAME_CACHE = {}
+
+
+def _stock_codes_from_names(q):
+    """从问句里猜股票名并反查代码；失败返回 []（静默降级，不影响聊天）。"""
+    text = q
+    for w in sorted(_STOCK_NAME_STOP, key=len, reverse=True):
+        text = text.replace(w, " ")
+    cands = []
+    for part in re.split(r"[和与跟、及,，。;；!！?？\s]+", text):
+        m = _CJK_RUN.search(part)
+        if not m:
+            continue
+        run = m.group(0)
+        # 长片段先按前 6 字试一次（口语常带尾巴），再试原片段
+        for c in ([run] if len(run) <= 6 else [run[:6], run]):
+            if 2 <= len(c) <= 8 and c not in cands:
+                cands.append(c)
+    codes = []
+    for cand in cands[:3]:
+        items = _STOCK_NAME_CACHE.get(cand)
+        if items is None:
+            data = _stock_get("/v1/lookup?name=" + urllib.parse.quote(cand), timeout=3.0)
+            items = [it for it in (data or {}).get("items") or []
+                     if isinstance(it, dict) and it.get("code")]
+            _STOCK_NAME_CACHE[cand] = items
+        for it in items:
+            name = str(it.get("name") or "")
+            # 只接受「包含」关系的命中：「茅台」→ 贵州茅台，防止随便一个词撞到无关股票
+            if cand not in name and name not in cand:
+                continue
+            code = str(it["code"]).lower()
+            num = code[2:] if code[:2] in ("sh", "sz") else code
+            if num and num not in codes:
+                codes.append(num)
+    return codes[:3]
+
+
+def _stock_base():
+    if _STOCK_BASE[0] is None:
+        try:
+            _STOCK_BASE[0] = loopback_url(
+                env("HTLB_MINI_STOCK_URL", "http://127.0.0.1:5103"), "行情服务地址")
+        except MiniError:
+            _STOCK_BASE[0] = "http://127.0.0.1:5103"
+    return _STOCK_BASE[0]
+
+
+def _stock_get(path, timeout=3.0):
+    """GET 5103 的 JSON 端点；任何失败返回 None（行情缺失不该阻断聊天）。
+
+    带短 TTL 缓存：同一次会话里连续追问同一只票不必重复打上游（quote 8s /
+    indicators 120s / agent 60s / lookup 600s）。缓存只放内存，进程重启即空。
+    """
+    ttl = 0.0
+    for prefix, sec in _STOCK_TTL:
+        if path.startswith(prefix):
+            ttl = sec
+            break
+    now = time.time()
+    if ttl > 0:
+        hit = _STOCK_CACHE.get(path)
+        if hit and hit[0] > now:
+            return hit[1]
+    try:
+        code, raw = _http_json(_stock_base() + path, timeout=timeout,
+                               max_bytes=256 << 10)
+    except MiniError:
+        return None
+    if code != 200:
+        return None
+    try:
+        body = json.loads(raw.decode("utf-8"))
+    except Exception:
+        return None
+    if not isinstance(body, dict) or not body.get("ok"):
+        return None
+    if ttl > 0:
+        _STOCK_CACHE[path] = (now + ttl, body)
+        if len(_STOCK_CACHE) > 200:  # 简单防膨胀：只清过期键
+            for k in [k for k, v in _STOCK_CACHE.items() if v[0] <= now]:
+                _STOCK_CACHE.pop(k, None)
+    return body
+
+
+def _fmt(v, suffix=""):
+    if v in (None, "", "-"):
+        return "—"
+    return "%s%s" % (v, suffix)
+
+
+def _stock_snapshot(message):
+    """识别消息里的 6 位代码 / 股票名称 / 选股关键词，拼一段只读行情文本；无命中返回 None。"""
+    q = message or ""
+    codes = []
+    for m in _STOCK_CODE_RE.finditer(q):
+        c = m.group(1)
+        # 与 stock_server.normalize_code 同口径：沪 60/68/5/9，深 00/30；北交不收
+        if c[:2] in ("60", "68", "00", "30") or c[0] in ("5", "9"):
+            if c not in codes:
+                codes.append(c)
+    if not codes:
+        # 没有代码时按名称反查（「茅台」「宁德时代」），查不到就保持原样降级
+        try:
+            codes = _stock_codes_from_names(q)
+        except Exception:
+            codes = []
+    lines = []
+    if codes:
+        data = _stock_get("/v1/quote?codes=" + ",".join(codes[:3]))
+        for it in (data or {}).get("items") or []:
+            if not isinstance(it, dict) or not it.get("name"):
+                continue
+            lines.append(
+                "- %s（%s）：现价 %s 元，涨跌 %s（%s%%）；今开 %s，最高 %s，最低 %s；"
+                "换手 %s%%，成交额 %s 万；PE(TTM) %s，PB %s，总市值 %s 亿（%s）" % (
+                    it.get("name"), it.get("code"),
+                    _fmt(it.get("price")), _fmt(it.get("change")),
+                    _fmt(it.get("change_pct")), _fmt(it.get("open")),
+                    _fmt(it.get("high")), _fmt(it.get("low")),
+                    _fmt(it.get("turnover_pct")), _fmt(it.get("amount_wan")),
+                    _fmt(it.get("pe_ttm")), _fmt(it.get("pb")),
+                    _fmt(it.get("total_mv_yi")), _fmt(it.get("time"))))
+        ind = _stock_get("/v1/indicators?code=%s&days=120" % codes[0], timeout=5.0)
+        d = (ind or {}).get("indicators") or {}
+        if d:
+            ma, macd, kdj, boll = (d.get(k) or {} for k in ("ma", "macd", "kdj", "boll"))
+            sigs = "；".join(
+                "%s：%s" % (s.get("name"), s.get("state"))
+                for s in (d.get("signals") or [])[:5] if isinstance(s, dict))
+            lines.append(
+                "- %s 技术面：MA5 %s / MA10 %s / MA20 %s / MA60 %s；"
+                "MACD DIF %s DEA %s 柱 %s；RSI14 %s；KDJ %s/%s/%s；"
+                "BOLL 中 %s 上 %s 下 %s；信号：%s" % (
+                    codes[0],
+                    _fmt(ma.get("ma5")), _fmt(ma.get("ma10")),
+                    _fmt(ma.get("ma20")), _fmt(ma.get("ma60")),
+                    _fmt(macd.get("dif")), _fmt(macd.get("dea")), _fmt(macd.get("hist")),
+                    _fmt((d.get("rsi") or {}).get("rsi14")),
+                    _fmt(kdj.get("k")), _fmt(kdj.get("d")), _fmt(kdj.get("j")),
+                    _fmt(boll.get("mid")), _fmt(boll.get("up")), _fmt(boll.get("low")),
+                    sigs or "—"))
+    if any(k in q for k in _STOCK_AGENT_HINTS):
+        latest = _stock_get("/v1/agent/latest")
+        if latest:
+            picks = [p for p in (latest.get("picks") or []) if isinstance(p, dict)]
+            names = "、".join(str(p.get("name") or p.get("code")) for p in picks[:5])
+            lines.append(
+                "- 选股 Agent 最近一轮（%s，触发：%s）：股票池 %s 只，初筛 %s 只，入选：%s" % (
+                    _fmt(latest.get("finished_at")), _fmt(latest.get("trigger")),
+                    _fmt(latest.get("pool_size")), _fmt(latest.get("screened")),
+                    names or "无"))
+    if not lines:
+        return None
+    return ("A 股行情快照（程序实时抓取，数字不得改写；仅供研究参考，不构成投资建议）：\n"
+            + "\n".join(lines))
 
 
 # ------------------------------------------------------------------ 引擎
@@ -804,17 +1089,24 @@ class MiniEngine(object):
                 "detail": "本地模型 %s 尚未安装" % self.model, "model": self.model}
 
     # -------------------------------------------------------------- 上下文
-    def _gather(self, message, profile, role_name=None):
-        """跑工具、收集证据。返回 (命盘文本, 奇门盘文本, 命盘摘要, 引用列表, 五行人格)。
+    def _gather(self, message, profile, role_id=None):
+        """跑工具、收集证据。返回 (命盘文本, 奇门盘文本, 命盘摘要, 引用列表, 五行人格, 行情快照)。
 
         引用列表在这里就已经转成对外结构，后续所有环节只读它 ——
         模型返回的任何 citation 都不会被采纳。
         """
         hits, pan_text, qimen_text, chart, wuxing = [], None, None, None, None
+        stock_text = None
         profile = profile or {}
         rs = _lazy("rag_search")
         birth = profile.get("birth")
-        route = rs.route_query(message, role_name, has_birth=bool(birth))
+        # 聊天页没有生辰表单：八字/五行角色从消息文本兜底提取出生时间与性别
+        if not birth and role_id in ("bazi", "wuxing"):
+            birth = _extract_birth(message)
+            if birth:
+                profile = dict(profile)
+                profile["gender"] = _extract_gender(message) or profile.get("gender") or "male"
+        route = rs.route_query(message, role_id, has_birth=bool(birth))
 
         # 1) 人生策略（A 模块）：口语噪声会毁掉检索，先清洗再扩展。
         #    当同时要做奇门/黄历时只取 3 条，避免 A 的长篇把盘面引用挤掉。
@@ -838,7 +1130,7 @@ class MiniEngine(object):
 
         # 2) 奇门（E 模块）：概念问题只检索；「现在是什么局 / 算一卦」才排盘
         if "E" in route:
-            if _wants_qimen_pan(message, role_name):
+            if _wants_qimen_pan(message, role_id):
                 qm = call_tool("qimen", {
                     "when": _parse_qimen_when(message, profile).strftime("%Y-%m-%d %H:%M:%S"),
                     "method": profile.get("qimenMethod") or "时家",
@@ -905,12 +1197,12 @@ class MiniEngine(object):
             if cap:
                 hits.append(cap)
 
-        # 4.1) 经典四部（H 易经 / I 道德经 / J 孙子兵法 / K 战国策）：
+        # 4.1) 经典四部（H 易经 / I 道德经 / J 孙子兵法 / K 战国策）+ L 齐民要术：
         #      各取原文 + 用法边界。经典原文是引证材料，不做命理推断。
         #      CAP/USAGE 的标题也含书名，BM25 会把它们顶到原篇前面，所以这里
         #      先按章节号/卦名做精确命中，其余情况再用 kind 把 CAP/USAGE 排除。
         q_clean = clean_question(message)
-        for mod in ("H", "I", "J", "K"):
+        for mod in ("H", "I", "J", "K", "L"):
             if mod not in route:
                 continue
             classic = []
@@ -957,6 +1249,11 @@ class MiniEngine(object):
             elif mod == "K":
                 classic = rs.search(
                     q_clean, module="K", kind=("piece", "selected"), top_k=2,
+                    db_path=self.db_path)
+            elif mod == "L":
+                # 齐民要术按段切块：只取 piece，排除 CAP/USAGE（书名会抢 BM25 前排）
+                classic = rs.search(
+                    q_clean, module="L", kind="piece", top_k=2,
                     db_path=self.db_path)
             hits.extend(_relevance_gate(_dedup(classic, 2)))
             usage = _lookup_hit("%s:USAGE:001" % mod, self.db_path)
@@ -1007,6 +1304,14 @@ class MiniEngine(object):
             if cap:
                 hits.append(cap)
 
+        # 5.5) 股票（实时行情）：股票分析师角色专属。识别 6 位代码或选股关键词，
+        #      调本地 stock_server(5103)；任何失败静默降级，不阻断聊天。
+        if role_id == "stock":
+            try:
+                stock_text = _stock_snapshot(message)
+            except Exception:
+                stock_text = None
+
         # 6) 兜底：路由只命中空模块（例如奇门寒暄）时回到 A
         if not hits:
             life_q = expand_question(clean_question(message))
@@ -1018,7 +1323,8 @@ class MiniEngine(object):
 
         picked = _dedup(hits, MAX_CITATIONS)
         return (pan_text, qimen_text, chart,
-                [_to_evidence(h, i + 1) for i, h in enumerate(picked)], wuxing)
+                [_to_evidence(h, i + 1) for i, h in enumerate(picked)], wuxing,
+                stock_text)
 
     def _chart_summary(self, raw):
         """给前端用的命盘摘要，只取 UI 需要的字段。"""
@@ -1039,9 +1345,9 @@ class MiniEngine(object):
         }
 
     def _compose(self, message, history, pan_text, qimen_text, evidence,
-                 wuxing=None, role_name=None):
+                 wuxing=None, role_name=None, role_id=None, stock_text=None):
         """在预算内拼出 messages。证据逐条贪心加入，超预算就停。"""
-        prompt = system_prompt(role_name)
+        prompt = system_prompt(role_name, role_id)
         messages = [{"role": "system", "content": prompt}]
         used = len(prompt)
 
@@ -1052,6 +1358,11 @@ class MiniEngine(object):
 
         if qimen_text:
             block = "## 奇门盘（程序计算，不可篡改）\n\n" + _prefix(qimen_text, 1_800)
+            used += len(block)
+            messages.append({"role": "user", "content": block})
+
+        if stock_text:
+            block = "## 行情快照（程序实时抓取，不可篡改）\n\n" + _prefix(stock_text, 1_500)
             used += len(block)
             messages.append({"role": "user", "content": block})
 
@@ -1123,7 +1434,7 @@ class MiniEngine(object):
         return out
 
     # -------------------------------------------------------------- 主流程
-    def chat(self, message, history=None, profile=None, role_name=None):
+    def chat(self, message, history=None, profile=None, role_name=None, role_id=None):
         started = time.time()
         if message is None or not str(message).strip():
             raise MiniError(400, "问题不能为空")
@@ -1132,6 +1443,8 @@ class MiniEngine(object):
             raise MiniError(400, "问题不能超过 %d 字" % MAX_MESSAGE_CHARS)
 
         clean_history = self._validate_history(history)
+        # 协议键统一成 roleId；旧调用方只给中文角色名时在此反查
+        rid = _lazy("rag_search").resolve_role_id(role_id, role_name)
         if not self._permit.acquire(blocking=False):
             raise MiniError(429, "Mini 正在处理上一个问题，请稍候")
 
@@ -1140,11 +1453,11 @@ class MiniEngine(object):
             if not runtime["available"]:
                 raise MiniError(503, runtime["detail"])
 
-            pan_text, qimen_text, chart, evidence, wuxing = self._gather(
-                message, profile, role_name)
+            pan_text, qimen_text, chart, evidence, wuxing, stock_text = self._gather(
+                message, profile, rid)
             messages, evidence = self._compose(
                 message, clean_history, pan_text, qimen_text, evidence,
-                wuxing=wuxing, role_name=role_name)
+                wuxing=wuxing, role_name=role_name, role_id=rid, stock_text=stock_text)
 
             payload = {
                 "model": self.model,
@@ -1171,7 +1484,8 @@ class MiniEngine(object):
                 "wuxing": wuxing,
                 "citations": evidence,
                 "tools": [s["name"] for s in list_tools() if s.get("enabled")],
-                "usage": self._usage(raw),
+                "usage": dict(self._usage(raw),
+                              citation_check=_citation_check(content, evidence)),
                 "elapsedMs": int((time.time() - started) * 1000),
             }
         finally:

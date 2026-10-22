@@ -15,7 +15,12 @@ HTLB 本地服务一键托管
     rag_server.py    5101  知识检索（RAG）
     wuxing_server.py 5102  五行人格
     stock_server.py  5103  股票行情/诊股
+    bazi_server.py   5104  八字排盘
+    radar_server.py  5105  时效雷达浏览器 MCP
     htlb-admin.jar   8088  Java 后端（JDK21 全路径启动）
+
+本脚本与 deploy/run_services.py 共用 tools/service_manifest.py 的服务清单，
+新增服务只改那份清单，两边自动保持一致。
 
 子进程以 DETACHED 方式启动，本脚本退出后服务继续存活；
 stdout/stderr 落盘 tools/_logs/<name>.log，排障直接看文件。
@@ -26,6 +31,9 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from service_manifest import SERVICES as SERVICE_MANIFEST  # noqa: E402
+
 ROOT = r"E:\Projects\HTLB-Platform"
 LOG_DIR = os.path.join(ROOT, "tools", "_logs")
 
@@ -34,15 +42,53 @@ JAVA = r"C:\Users\33908\scoop\apps\openjdk21\current\bin\java.exe"
 JAR = os.path.join(ROOT, "htlb-admin", "target", "htlb-admin.jar")
 
 SERVICES = [
-    ("mini",   5099, os.path.join(ROOT, "tools", "mini_server.py")),
-    ("qimen",  5100, os.path.join(ROOT, "tools", "qimen_server.py")),
-    ("rag",    5101, os.path.join(ROOT, "tools", "rag_server.py")),
-    ("wuxing", 5102, os.path.join(ROOT, "tools", "wuxing_server.py")),
-    ("stock",  5103, os.path.join(ROOT, "tools", "stock_server.py")),
+    (name, port, os.path.join(ROOT, "tools", module + ".py"))
+    for name, module, port, _env, _desc in SERVICE_MANIFEST
 ]
 BACKEND = ("backend", 8088)
 
 DETACHED = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+
+# Ollama 本地推理（内存优化三件套）：
+#   NUM_PARALLEL=2        并行请求数（16GB 机器实测 5 会 OOM）
+#   MAX_LOADED_MODELS=1   只驻留一个模型
+#   KV_CACHE_TYPE=q8_0    KV 缓存 8bit 量化，上下文内存省约一半
+#   FLASH_ATTENTION=1     FlashAttention，推理省显存/内存
+#   KEEP_ALIVE=10m        空闲 10 分钟自动卸载模型（省 ~500MB 常驻）
+OLLAMA_EXE = r"C:\Users\33908\AppData\Local\Programs\Ollama\ollama.exe"
+OLLAMA_PORT = 11434
+OLLAMA_ENV = {
+    "OLLAMA_NUM_PARALLEL": "2",
+    "OLLAMA_MAX_LOADED_MODELS": "1",
+    "OLLAMA_KV_CACHE_TYPE": "q8_0",
+    "OLLAMA_FLASH_ATTENTION": "1",
+    "OLLAMA_KEEP_ALIVE": "10m",
+}
+
+
+def _load_env():
+    """读取仓库根 .env（KEY=VALUE，# 注释），不覆盖已存在的环境变量。
+
+    数据库口令等敏感项只从环境注入，仓库里不存明文默认值。
+    """
+    path = os.path.join(ROOT, ".env")
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                if key and key not in os.environ:
+                    os.environ[key] = value.strip()
+    except OSError:
+        pass
+
+
+_load_env()
 
 
 def port_open(port, timeout=0.4):
@@ -133,6 +179,23 @@ def start_all():
         ok = wait_port(port, 60)
         print(f"[启动] {name:<8} {port} {'OK' if ok else '超时（看 tools/_logs/backend.log）'}")
         (started if ok else failed).append(name)
+
+    # Ollama：带内存优化环境变量拉起（模型按需加载，KEEP_ALIVE 空闲自卸载）
+    if not os.path.exists(OLLAMA_EXE):
+        print(f"[缺失] {'ollama':<8} exe 不存在: {OLLAMA_EXE}")
+    elif port_open(OLLAMA_PORT):
+        print(f"[跳过] {'ollama':<8} {OLLAMA_PORT} 已在运行（如需新环境变量请先 taskkill）")
+    else:
+        env = dict(os.environ)
+        env.update(OLLAMA_ENV)
+        os.makedirs(LOG_DIR, exist_ok=True)
+        log = open(os.path.join(LOG_DIR, "ollama.log"), "ab")
+        subprocess.Popen([OLLAMA_EXE, "serve"], cwd=ROOT, env=env,
+                         stdout=log, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, creationflags=DETACHED,
+                         close_fds=True)
+        ok = wait_port(OLLAMA_PORT, 20)
+        print(f"[启动] {'ollama':<8} {OLLAMA_PORT} {'OK' if ok else '超时（看 tools/_logs/ollama.log）'}")
 
     print("-" * 40)
     if failed:

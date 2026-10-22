@@ -93,10 +93,47 @@ public class StockService
         return get("/v1/news", Map.of("code", nullSafe(code, ""), "size", size == null ? "" : String.valueOf(size)), "新闻查询");
     }
 
-    /** 本地服务状态（Ollama 在线情况 + 爬库目录）。 */
+    /** 本地服务状态（Ollama 在线情况 + 爬库目录 + 浏览器 MCP）。 */
     public Map<String, Object> status()
     {
         return get("/v1/status", Map.of(), "状态查询");
+    }
+
+    /** 浏览器 MCP 连通性自检（拉起无头浏览器并打开一个页面）。 */
+    public Map<String, Object> browserProbe()
+    {
+        return get("/v1/browser/probe", Map.of(), "浏览器 MCP 自检");
+    }
+
+    /** 选股 Agent 状态（运行中/进度/上次结果/下次调度）。 */
+    public Map<String, Object> agentStatus()
+    {
+        return get("/v1/agent/status", Map.of(), "选股 Agent 状态查询");
+    }
+
+    /** 选股 Agent 最新一轮推荐结果（只读文件，不触发抓取）。 */
+    public Map<String, Object> agentLatest()
+    {
+        return get("/v1/agent/latest", Map.of(), "选股 Agent 结果查询");
+    }
+
+    /** 选股 Agent 历史运行清单。 */
+    public Map<String, Object> agentHistory(Integer limit)
+    {
+        return get("/v1/agent/history",
+                Map.of("limit", limit == null ? "" : String.valueOf(limit)), "选股 Agent 历史查询");
+    }
+
+    /** 选股 Agent 自学习状态（决策留痕/收益回填/滚动胜率/反思权重）。 */
+    public Map<String, Object> agentLearning()
+    {
+        return get("/v1/agent/learning", Map.of(), "选股 Agent 学习状态查询");
+    }
+
+    /** 手动触发一轮选股 Agent（后台运行，立即返回）。 */
+    public Map<String, Object> agentRun()
+    {
+        return post("/v1/agent/run", Map.of());
     }
 
     /** 爬库清单。 */

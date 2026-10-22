@@ -11,6 +11,7 @@ import Radar from './pages/Radar'
 import Qimen from './pages/Qimen'
 import ChatPage from './pages/Chat'
 import QiminBook from './pages/QiminBook'
+import Yaoshu from './pages/Yaoshu'
 import Classics from './pages/Classics'
 import Rag from './pages/Rag'
 import Personality from './pages/Personality'
@@ -23,6 +24,7 @@ import StockTech from './pages/StockTech'
 import StockAI from './pages/StockAI'
 import StockNews from './pages/StockNews'
 import StockData from './pages/StockData'
+import StockAgent from './pages/StockAgent'
 import Calendar from './pages/Calendar'
 import Login from './pages/Login'
 import RequireAuth from './components/RequireAuth'
@@ -51,6 +53,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/qimen" element={<Qimen />} />
                 <Route path="/chat" element={<ChatPage />} />
                 <Route path="/book" element={<QiminBook />} />
+                <Route path="/yaoshu" element={<Yaoshu />} />
                 <Route path="/classics" element={<Classics />} />
                 <Route path="/rag" element={<Rag />} />
                 <Route path="/bazi" element={<Bazi />} />
@@ -63,6 +66,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/stock/ai" element={<StockAI />} />
                 <Route path="/stock/news" element={<StockNews />} />
                 <Route path="/stock/data" element={<StockData />} />
+                <Route path="/stock/agent" element={<StockAgent />} />
                 <Route path="/calendar" element={<Calendar />} />
                 <Route path="*" element={<Home />} />
               </Route>

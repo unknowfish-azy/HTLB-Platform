@@ -5,7 +5,7 @@ HTLB RAG 检索接口
 关键词通道（FTS5 + 中文 bigram + BM25）。零第三方依赖，可被智能体直接 import。
 
 命令行:
-    python tools/rag_search.py "查询词" [-k 5] [--module A]  # 模块可选 A–K [--kind entry] [--grade A]
+    python tools/rag_search.py "查询词" [-k 5] [--module A]  # 模块可选 A–L [--kind entry] [--grade A]
     python tools/rag_search.py "查询词" --json
     python tools/rag_search.py --stats
 
@@ -22,13 +22,15 @@ import argparse
 import sys
 from datetime import date, timedelta
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# 项目根：tools\ 的上一级。动态解析，保证 Windows / Linux 部署行为一致
+#（可用环境变量 HTLB_ROOT 覆盖，测试时可指向别的副本）。
+ROOT = os.environ.get("HTLB_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
 
 # 不传 module 时的安全默认：人生命题 + 八字断语。
 # 原来默认全库 OR 检索会让 B 的短人格类型、E 的短格局抢占 BM25 前排
 # （「我今年运势」曾返回 B:TYPE:IMSB）。要全库检索请显式传
-# A,B,C,D,E,F,G,H,I,J,K。
+# A,C,D,E,F,G,H,I,J,K,L。
 DEFAULT_MODULES = ("A", "C")
 
 CJK = r"\u4e00-\u9fff"
@@ -192,6 +194,17 @@ _ROUTE_K = (
     "狐假虎威", "画蛇添足", "鹬蚌相争", "亡羊补牢", "奇货可居",
     "南辕北辙", "惊弓之鸟", "三人成虎", "前倨后恭", "狡兔三窟",
 )
+_ROUTE_L = (
+    "齐民要术", "贾思勰", "农书", "农学", "农事", "耕作", "耕田", "耕地",
+    "播种", "收种", "育苗", "嫁接", "扦插", "压条", "施肥", "轮作", "保墒",
+    # 具体作物用「种X/栽X」两字入口，避免「麦」「豆」这类单字误命中日常问句
+    "种麦", "种稻", "种谷", "种黍", "种豆", "种麻", "种瓜", "种葵", "种蒜",
+    "种葱", "种韭", "种姜", "种芋", "种桑", "种榆", "种枣", "种桃", "种梨",
+    "种柿", "种竹", "栽树", "插梨",
+    "养牛", "养马", "养羊", "养猪", "养鸡", "养鹅", "养鸭", "养鱼",
+    "蚕桑", "养蚕", "酿酒", "酒曲", "制曲", "酿醋", "作酱", "豆豉", "腌菜",
+    "储藏", "贮存", "脯腊", "造酒",
+)
 # D 只保留「五行卦象 / 紫微 / 阳宅」；易经由 H 接管，避免一行摘要压过全本。
 _ROUTE_D = (
     "紫微", "斗数", "阳宅", "风水", "地理五要", "龙穴砂水", "五行卦象",
@@ -204,7 +217,32 @@ _FORTUNE_HINTS = ("运势", "财运", "偏财", "正财", "事业", "官运", "�
                   "婚姻", "学业", "文昌", "健康", "贵人", "小人", "犯太岁", "破财", "寿元")
 
 
-def route_query(query, role_name=None, has_birth=False):
+# 角色 id ↔ 中文名：前端传 roleId 作为协议键，中文名只用于自称。
+# 旧调用方若只传中文名，resolve_role_id 会反查成 id，行为保持不变。
+ROLE_NAMES = {
+    "advisor": "决策参谋",
+    "calc": "算账先生",
+    "radar": "雷达员",
+    "qimen": "奇门师傅",
+    "stock": "股票分析师",
+    "bazi": "八字师傅",
+    "wuxing": "五行先生",
+    "guji": "古籍先生",
+    "gua": "卦师",
+    "astro": "星座师",
+}
+_ROLE_IDS = {v: k for k, v in ROLE_NAMES.items()}
+
+
+def resolve_role_id(role_id=None, role_name=None):
+    """把角色标识归一成 id：id 优先，中文名（含旧调用方）反查。"""
+    rid = (role_id or "").strip()
+    if rid:
+        return _ROLE_IDS.get(rid, rid)
+    return _ROLE_IDS.get((role_name or "").strip(), "")
+
+
+def route_query(query, role_id=None, has_birth=False, role_name=None):
     """按问题与聊天角色给出模块优先级，返回模块列表（如 ['E', 'G']）。
 
     这是**检索路由**，不是命理判断：只决定「去哪个库找」，不产出结论。
@@ -215,21 +253,34 @@ def route_query(query, role_name=None, has_birth=False):
     q = (query or "").strip()
     if not q:
         return ["A"]
-    role = role_name or ""
+    rid = resolve_role_id(role_id, role_name)
     mods = []
 
     def add(m):
         if m not in mods:
             mods.append(m)
 
-    # 角色先验：奇门师傅只在问题确实与奇门/运势/决策有关时进 E；
+    # 角色先验：奇门师傅/卦师只在问题确实与奇门/运势/决策有关时进 E；
     # 否则「你好」「今天几点搬家」也会被拉到奇门检索，反而挤掉 A/G。
-    if "奇门" in role and any(k in q for k in _ROUTE_E + _FORTUNE_HINTS + _LIFE_HINTS):
+    if rid in ("qimen", "gua") and any(
+            k in q for k in _ROUTE_E + _FORTUNE_HINTS + _LIFE_HINTS):
         add("E")
-    if "决策" in role:
+    if rid == "advisor":
         add("A")
-    if "星座" in role or "占星" in role:
+    if rid == "astro":
         add("F")
+    # 功能域角色（与左侧主菜单对应）：
+    # 八字师傅 / 五行先生都以命盘为入口——有 birth 时 _gather 才排盘，
+    # 这里只负责把检索路由到 C；五行概念问题仍由 _ROUTE_D 的显式词接管。
+    if rid in ("bazi", "wuxing"):
+        add("C")
+    # 古籍先生：经典四部是该角色的全部语料。命中经典术语或人生决策信号时
+    # 把 H/I/J/K 一起带上（四部互证是常态），寒暄则回退 A。
+    if rid == "guji" and any(k in q for k in (
+            _ROUTE_H + _ROUTE_I + _ROUTE_J + _ROUTE_K + _LIFE_HINTS
+            + ("经典", "古籍", "原文", "名言", "怎么理解", "什么意思", "这句话"))):
+        for _m in ("H", "I", "J", "K"):
+            add(_m)
 
     # 显式术语。E/C 放在 G 前：问「今天下午三点排一盘」时，
     # 「今天」只是起局时间，不该把问题带到黄历日课。
@@ -261,6 +312,8 @@ def route_query(query, role_name=None, has_birth=False):
         add("J")
     if any(k in q for k in _ROUTE_K):
         add("K")
+    if any(k in q for k in _ROUTE_L):
+        add("L")
     if any(k in q for k in _ROUTE_D):
         add("D")
 
@@ -1159,7 +1212,7 @@ def main():
     ap = argparse.ArgumentParser(description="HTLB RAG 检索")
     ap.add_argument("query", nargs="?", help="查询词")
     ap.add_argument("-k", "--top-k", type=int, default=5)
-    ap.add_argument("--module", help="模块过滤 A–K，逗号分隔；省略默认 A,C")
+    ap.add_argument("--module", help="模块过滤 A–L，逗号分隔；省略默认 A,C")
     ap.add_argument("--kind", help="类型过滤，如 entry / duanyu / personality_type")
     ap.add_argument("--grade", help="证据等级 A/B/C（仅模块 A）")
     ap.add_argument("--scope", help="口径：死亡率/时间/金钱/自由（仅模块 A）")

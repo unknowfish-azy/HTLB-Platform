@@ -14,6 +14,17 @@ import { loadWatch, normalizeStockCode, type WatchItem } from '../lib/stock'
  * （借鉴开源 TradingAgents 的多智能体分工），报告为 Markdown 轻量渲染。
  */
 
+type MarketItem = { name?: string; price?: number; change_pct?: number }
+type FundFlow = {
+  days?: number
+  main_today_wan?: number
+  main_sum_wan?: number
+  super_large_today_wan?: number
+  large_today_wan?: number
+  source?: string
+}
+type Profile = { industry?: string; region?: string; concepts?: string[] }
+
 type AnalyzeResp = {
   code: string
   name?: string
@@ -23,8 +34,18 @@ type AnalyzeResp = {
   snapshot?: {
     news_count?: number
     news_scope?: string | null
+    news_source?: string | null
+    news_browser_used?: number
+    market?: MarketItem[]
+    fund_flow?: FundFlow | null
+    profile?: Profile | null
+    browser?: { enabled?: boolean; ready?: boolean; last_error?: string }
   }
 }
+
+const fmtPct = (v?: number) => (typeof v === 'number' ? `${v > 0 ? '+' : ''}${v.toFixed(2)}%` : '—')
+const fmtWan = (v?: number) =>
+  typeof v === 'number' ? `${v > 0 ? '+' : ''}${Math.round(v).toLocaleString('zh-CN')}万` : '—'
 
 /** 诊股报告轻量渲染：支持 【小节】、# 标题、- 列表、**加粗**，不用毛笔字体 */
 function ReportLite({ text }: { text: string }) {
@@ -217,8 +238,48 @@ export default function StockAI() {
             )}
             <div className="ml-auto text-[11px] text-muted-foreground">
               {result.snapshot?.news_count
-                ? `参考新闻 ${result.snapshot.news_count} 条${result.snapshot.news_scope === 'market' ? '（大盘要闻）' : ''}`
+                ? `参考新闻 ${result.snapshot.news_count} 条${result.snapshot.news_scope === 'market' ? '（大盘要闻）' : ''}${result.snapshot.news_browser_used ? ` · 正文 ${result.snapshot.news_browser_used} 条` : ''}`
                 : '新闻源暂缺，仅基于行情与指标'}
+            </div>
+
+            {/* 数据来源明细：板块 / 大盘 / 资金流 / 浏览器 MCP */}
+            <div className="w-full border-t border-border/40 pt-2 text-[11px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                {result.snapshot?.profile?.industry && (
+                  <span>板块：{result.snapshot.profile.industry}</span>
+                )}
+                {!!result.snapshot?.market?.length && (
+                  <span>
+                    大盘：
+                    {result.snapshot.market
+                      .slice(0, 2)
+                      .map((m) => `${m.name} ${fmtPct(m.change_pct)}`)
+                      .join(' · ')}
+                  </span>
+                )}
+                {result.snapshot?.fund_flow && (
+                  <span>
+                    主力资金：今日 {fmtWan(result.snapshot.fund_flow.main_today_wan)} · 近
+                    {result.snapshot.fund_flow.days ?? 5}日累计{' '}
+                    {fmtWan(result.snapshot.fund_flow.main_sum_wan)}
+                  </span>
+                )}
+                {result.snapshot?.browser && (
+                  <span
+                    className={cn(
+                      result.snapshot.browser.ready && 'text-emerald-600 dark:text-emerald-400',
+                    )}
+                    title={result.snapshot.browser.last_error || 'Playwright MCP 驱动无头浏览器抓取新闻正文'}
+                  >
+                    浏览器 MCP：
+                    {result.snapshot.browser.ready
+                      ? '已接入'
+                      : result.snapshot.browser.enabled
+                        ? '待唤醒'
+                        : '未启用'}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 

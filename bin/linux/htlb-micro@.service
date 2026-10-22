@@ -1,0 +1,18 @@
+[Unit]
+Description=HTLB microservice %i (tools/%i_server.py)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+# 宝塔 Python 3.11 路径，按 `ls /www/server/python/` 实际目录名调整
+Environment=PYTHON_BIN=/www/server/python/python3.11/bin/python3
+WorkingDirectory=/home/htlb/htlb-platform/tools
+ExecStart=/www/server/python/python3.11/bin/python3 -X utf8 %i_server.py
+Restart=always
+RestartSec=5
+StandardOutput=append:/home/htlb/logs/%i.log
+StandardError=append:/home/htlb/logs/%i.log
+
+[Install]
+WantedBy=multi-user.target

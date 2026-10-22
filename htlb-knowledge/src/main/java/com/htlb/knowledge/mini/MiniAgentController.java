@@ -1,5 +1,7 @@
 package com.htlb.knowledge.mini;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.knowledge.mini.dto.MiniChatRequest;
-import com.htlb.knowledge.mini.dto.MiniChatResponse;
 import com.htlb.knowledge.mini.dto.MiniStatus;
 import com.htlb.knowledge.mini.dto.MiniTool;
 
@@ -52,7 +53,7 @@ public class MiniAgentController
         {
             return withCode(400, "问题不能超过 2000 字");
         }
-        MiniChatResponse resp = service.chat(req);
+        Map<String, Object> resp = service.chat(req);
         return AjaxResult.success(resp);
     }
 

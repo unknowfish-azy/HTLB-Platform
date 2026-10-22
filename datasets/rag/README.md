@@ -1,8 +1,8 @@
 # HTLB RAG 知识库
 
 > 八字（先天）· 人格（后天）· 人生哲学（策略）· 奇门 · 星座 · 日历（每日走势）
-> + 四部经典：易经 · 道德经 · 孙子兵法 · 战国策
-> 十一套数据的本地检索与计算底座。
+> + 五部古籍：易经 · 道德经 · 孙子兵法 · 战国策 · 齐民要术
+> 十二套数据的本地检索与计算底座。
 > 目标场景：**聊天算卦智能体**。
 
 | 模块 | 内容 | 主力用途 |
@@ -18,6 +18,7 @@
 | I | 道德经（王弼本 81 章） | 哲思引证 |
 | J | 孙子兵法（十三篇） | 策略引证 |
 | K | 战国策（33 卷 497 篇全文 + 30 精读篇） | 谋略案例引证 |
+| L | 齐民要术（10 卷 92 篇 + 序/杂说全文） | 农事、耕织、酿造引证 |
 
 ---
 
@@ -27,7 +28,7 @@
 |---|---|---|
 | 上游仓库落地 | ✅ 已完成 | `datasets/raw/`（5 个仓库） |
 | 结构化归一 | ✅ 已完成 | `datasets/normalized/*.json` |
-| 检索索引 | ✅ 已完成 | `datasets/rag/htlb_rag.sqlite`（**3224 chunk**，A–K 十一模块） |
+| 检索索引 | ✅ 已完成 | `datasets/rag/htlb_rag.sqlite`（**3435 chunk**，A–L 十二模块） |
 | 排盘工具层 | ✅ **本次新建** | `tools/fortune_api.py` |
 | 上下文装配 | ✅ **本次新建** | `tools/agent_bridge.py` |
 | 向量通道 | ✅ 已完成 | `chunk_embedding` 表（bge-small-zh-v1.5，512 维），见 `tools/embed_build.py` |
@@ -56,7 +57,8 @@
                  │ 检索层  tools/rag_search.py           │  语义、可溯源
                  │  A 人生策略 · B 人格 · C 断语库        │  必须带引用
                  │  D 卦象 · E 奇门 · F 星座 · G 日历     │  口语已映射
-                 │  H 易经 · I 道德经 · J 孙子 · K 战国策 │  经典引证
+                 │  H 易经 · I 道德经 · J 孙子            │  古籍引证
+                 │  K 战国策 · L 齐民要术                │
                  └───────────────┬──────────────────────┘
                                  ▼
                  ┌──────────────────────────────────────┐
@@ -97,7 +99,7 @@ cd E:/Projects/HTLB-Platform
 ### 1 · 重建索引
 
 ```bash
-$PY tools/rag_build.py          # 全量重建（A–K 十一个模块）+ 重算全部向量
+$PY tools/rag_build.py          # 全量重建（A–L 十二个模块）+ 重算全部向量
 $PY tools/embed_build.py        # 只重算向量（索引没重建、只换模型/池化时用）
 $PY tools/norm_qimen.py         # 只重建 E 的归一化 JSON（改奇门语料时用）
 $PY tools/norm_astro.py         # 只重建 F/G（星座 + 三年日历），改日期覆盖时用
@@ -160,6 +162,11 @@ $PY tools/rag_search.py "不战而屈人之兵" --module J -k 1
 # 战国策（模块 K）——33 卷全文 + 30 精读双层
 $PY tools/rag_search.py "唐雎不辱使命" --module K -k 2        # 精读篇带【导读】排前
 $PY tools/rag_search.py "画蛇添足" --module K -k 2
+
+# 齐民要术（模块 L）——10 卷 92 篇全文，直接从 txt 切块
+$PY tools/rag_search.py "梨树怎么嫁接" --module L -k 2
+$PY tools/rag_search.py "酿酒怎么制曲" --module L -k 2
+$PY tools/rag_search.py "养羊要注意什么" --module L -k 2
 
 $PY tools/rag_search.py --stats
 $PY tools/rag_search.py "..." --no-expand         # 关同义词扩展做对照
@@ -294,7 +301,8 @@ score(d) = Σ  1 / (k + rank_i(d))      k = 60
 | I 道德经 | 王弼本 81 章 | 83 | 一章一 chunk，标注上篇/下篇，见 4.4 |
 | J 孙子兵法 | 十三篇 | 15 | 一篇一 chunk，见 4.4 |
 | K 战国策 | 33 卷 **497 篇**全文 + 30 精读篇 | 542 | 一策一 chunk，超长按句切段；精读带【导读】，见 4.4 |
-| **合计** | | **3224** | 约 26.1 MB（不含向量表） |
+| L 齐民要术 | 10 卷 **92 篇** + 序/杂说 | 211 | 直接读原始 txt 切块，一篇多段；序/杂说单独成篇，见 4.5 |
+| **合计** | | **3435** | 约 27.2 MB（不含向量表） |
 
 ### 4.1 E 奇门遁甲模块的分类设计
 
@@ -456,6 +464,33 @@ score(d) = Σ  1 / (k + rank_i(d))      k = 60
 - `biechuyangwang/jingdian`（GitHub）——战国策 30 精读篇导读。
   ⚠️ 仓库未声明许可证，仅本地研究用，`chunks.license` 已如实标注。
 - `BYVoid/OpenCC`（GitHub）——繁简转换字典，Apache-2.0。
+
+### 4.5 L 齐民要术（唯一直读 txt 的模块）
+
+其余模块都先归一成 `datasets/normalized/*.json` 再入库，L 例外：
+`build_L` 直接读 `datasets/qimin-yaoshu/qimin-yaoshu.txt`（15.2 万字、2241 行），
+因为原始文本本身已是「`●` 标记 + 正文」的干净结构，再转一层 JSON 只是多一道易错工序。
+
+| kind | 条数 | 粒度 |
+|---|---:|---|
+| `preface` 序/杂说 | 6 | 卷首两篇各自切段，编号 `L:PRE<篇序>:<段>` |
+| `piece` 篇 | 203 | 一篇一 chunk，超长按段切（`L:P<篇序>:<段>`） |
+| `capability` / `usage` | 2 | 能力清单与用法边界 |
+
+- **卷切换前必须先收尾上一篇**：解析遇到 `●卷X` 时若直接重置当前篇，
+  每卷末尾那篇会丢（实测会从 92 篇掉到 83 篇）。现在是「先 push 再换卷」。
+- **序与杂说都属卷首**：两篇原来的 `PRE:01` 会碰撞触发 chunk_id 去重，
+  改用全局篇序 `PRE<idx>` 区分。
+- **检索只取 `kind=piece`**：`capability` 里带「齐民要术」书名，问句一提书名
+  就会把能力清单顶到前排，盖过真正的篇目原文（`mini_agent` 的 L 分支已排除）。
+- **OCR 拆字未校勘**：原文保留 `(上艹下蒦)` 这类描述式拆字 138 处，未强行补字，
+  宁可让人看到缺口，也不编一个可能是错的字。
+- **用法边界**：北魏旱作经验，可作农事思路参考，不得当作现代农技规范或产量承诺
+  （已写进 `L:USAGE:001`）。
+
+**数据来源与合规**：`datasets/qimin-yaoshu/qimin-yaoshu.txt`，
+后魏贾思勰《齐民要术》全文，**原文公共领域**（成书于 6 世纪）。
+
 
 ---
 

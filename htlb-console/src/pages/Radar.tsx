@@ -76,6 +76,15 @@ export default function Radar() {
   const [diffs, setDiffs] = useState<Record<number, DiffResp>>({})
   const [diffLoading, setDiffLoading] = useState(false)
   const [diffErr, setDiffErr] = useState('')
+  const [browser, setBrowser] = useState<{
+    enabled?: boolean
+    running?: boolean
+    ready?: boolean
+    package?: string
+    last_error?: string
+  } | null>(null)
+  const [probing, setProbing] = useState(false)
+  const [probeMsg, setProbeMsg] = useState('')
 
   const reachableCount = sources.filter((s) => s.lastHttpStatus && s.lastHttpStatus >= 200 && s.lastHttpStatus < 300).length
   const brokenCount = sources.filter(
@@ -98,9 +107,40 @@ export default function Radar() {
   const loadAll = async () => {
     setErr('')
     try {
-      await Promise.all([loadSources(), loadChanges(), loadPendingCount()])
+      await Promise.all([loadSources(), loadChanges(), loadPendingCount(), loadBrowserStatus()])
     } catch (x) {
       setErr('加载失败：' + (x as Error).message)
+    }
+  }
+
+  const loadBrowserStatus = async () => {
+    try {
+      setBrowser((await api('/api/htlb/radar/browser/status')) as typeof browser)
+    } catch {
+      setBrowser(null)
+    }
+  }
+
+  const probeBrowser = async () => {
+    setProbing(true)
+    setProbeMsg('')
+    try {
+      const r = (await api('/api/htlb/radar/browser/probe')) as {
+        ok?: boolean
+        reason?: string
+        sample?: string
+        browser?: typeof browser
+      } | null
+      setBrowser(r?.browser ?? null)
+      if (r?.ok) {
+        setProbeMsg('连通正常：浏览器已就绪')
+      } else {
+        setProbeMsg(r?.reason || '自检未通过')
+      }
+    } catch (x) {
+      setProbeMsg((x as Error).message)
+    } finally {
+      setProbing(false)
     }
   }
 
@@ -184,23 +224,44 @@ export default function Radar() {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-5">
         <Stat v={sources.length} k="雷达来源" />
         <Stat v={pendingTotal} k="待复核变更" />
         <Stat v={reachableCount} k="来源可达" />
         <Stat v={brokenCount} k="抓取失败" />
+        {/* 浏览器 MCP 连接器：SPA 空壳站点的兜底抓取能力 */}
+        <div className="ht-card p-4">
+          <div className="flex items-center justify-between">
+            <span className="ht-muted">浏览器 MCP（SPA 兜底）</span>
+            <button
+              onClick={probeBrowser}
+              disabled={probing}
+              className="text-[10px] underline decoration-dotted underline-offset-2 hover:text-foreground disabled:opacity-50"
+            >
+              {probing ? '自检中…' : '自检'}
+            </button>
+          </div>
+          <div className="mt-1 text-[15px] font-semibold">
+            {browser?.ready ? '已就绪' : browser?.enabled ? '待唤醒' : '未启用'}
+          </div>
+          {(probeMsg || browser?.last_error) && (
+            <div className="mt-1 line-clamp-2 text-[11px] leading-snug text-muted-foreground/80">
+              {probeMsg || browser?.last_error}
+            </div>
+          )}
+        </div>
       </div>
 
       {checkMsg && <div className="ht-card !shadow-none p-3 mb-3 text-[13px]">{checkMsg}</div>}
       {err && <div className="text-[13px] text-red-600 mb-3">{err}</div>}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="ht-card p-5">
+        <section className="ht-card p-5 min-w-0">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-[15px] font-semibold">来源</h2>
             <span className="ht-muted">每域名最多 2 个，避免单一站点刷屏</span>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-auto max-h-[65vh] ht-scroll">
             <table className="w-full text-[13px]">
               <thead>
                 <tr className="text-left text-muted-foreground border-b border-border/50">
@@ -234,7 +295,7 @@ export default function Radar() {
           </div>
         </section>
 
-        <section className="ht-card p-5">
+        <section className="ht-card p-5 min-w-0">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-[15px] font-semibold">变更事件</h2>
             <select className="ht-input !w-auto !py-1.5" value={changeStatus} onChange={(e) => setChangeStatus(e.target.value)}>
@@ -247,7 +308,7 @@ export default function Radar() {
           {!changes.length ? (
             <div className="ht-muted text-center py-6">这个筛选下没有变更。定时任务每天 04:30 检查最多 5 个到期来源。</div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3 max-h-[65vh] overflow-auto ht-scroll">
               {changes.map((c) => (
                 <article key={c.id} className="ht-card !shadow-none p-3">
                   <div className="flex items-center gap-2 mb-1.5">

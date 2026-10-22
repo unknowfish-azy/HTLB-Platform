@@ -101,6 +101,7 @@ export default function Divination() {
       const lng = longitude.trim() ? Number(longitude) : undefined
       const data = (await postApi('/api/htlb/mini/chat', {
         message: message || '请先看命盘，再给我今年的整体运势解读。',
+        roleId: 'qimen',
         roleName: '奇门师傅',
         profile: {
           birth: birth || undefined,

@@ -19,7 +19,6 @@ import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.htlb.knowledge.mini.dto.MiniChatRequest;
-import com.htlb.knowledge.mini.dto.MiniChatResponse;
 import com.htlb.knowledge.mini.dto.MiniStatus;
 import com.htlb.knowledge.mini.dto.MiniTool;
 import com.htlb.knowledge.mini.dto.MiniToolsResponse;
@@ -117,7 +116,14 @@ public class MiniAgentService
     }
 
     // ---------------------------------------------------------- 对话
-    public MiniChatResponse chat(MiniChatRequest req)
+    /**
+     * 直接透传 Python 的原始 JSON，不再映射到固定 DTO。
+     *
+     * <p>Python 侧新增字段（chart / wuxing / usage 等）无需再改 Java，避免 DTO
+     * 字段白名单静默丢字段。请求方向仍用 MiniChatRequest，因为要对 message 做校验。</p>
+     */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> chat(MiniChatRequest req)
     {
         if (!enabled)
         {
@@ -127,8 +133,20 @@ public class MiniAgentService
         headers.setContentType(MediaType.APPLICATION_JSON);
         try
         {
-            return rest.postForObject(baseUrl + "/v1/chat",
-                    new org.springframework.http.HttpEntity<>(req, headers), MiniChatResponse.class);
+            String raw = rest.postForObject(baseUrl + "/v1/chat",
+                    new org.springframework.http.HttpEntity<>(req, headers), String.class);
+            if (raw == null || raw.trim().isEmpty())
+            {
+                return Collections.emptyMap();
+            }
+            try
+            {
+                return objectMapper.readValue(raw, Map.class);
+            }
+            catch (Exception e)
+            {
+                throw new MiniAgentException(502, "Mini 本地服务返回格式异常：" + e.getMessage());
+            }
         }
         catch (HttpClientErrorException | HttpServerErrorException e)
         {

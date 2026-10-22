@@ -1,0 +1,25 @@
+=== 1. PDF 正文提取（nhc.gov.cn 急救指南，2.7 MB）===
+  原始字节: 2752374
+  超过旧上限 2 MB: true
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+  isPdf(Content-Type) = true
+  isPdf(URL 后缀)   = true
+  isPdf(普通 HTML)  = false
+10月 21, 2026 5:11:00 下午 org.apache.pdfbox.pdmodel.font.PDSimpleFont toUnicode
+警告: No Unicode mapping for .notdef (13) in font Times New Roman
+  提取字数: 72244   耗时: 1277 ms
+  前 260 字:
+    附件 国家基本公共卫生服务规范（第三版） 国家卫生计生委 2017 年 2 月 前 言 实施国家基本公共卫生服务项目是促进基本公共卫生服务逐步均等化的重 要内容，是我国公共卫生制度建设的重要组成部分。国家基本公共卫生服务项目 自 2009 年启动以来，在基层医疗卫生机构得到了普遍开展，取得了一定成效。 2011-2016 年，人均基本公共卫生服务经费补助标准从 25 元提高至 45 元，先后 增加了中医药健康管理服务和结核病患者健康管理服务。为进一步规范国家基本 公共卫生服务项目管理，国家卫生计生委在《国家基本公共
+  空 PDF 输入 -> ''
+
+=== 2. SPA 空壳检测 ===
+  flk_spa.html       正文字数=9        looksLikeSpaShell=true
+  gov_static.html    正文字数=7880     looksLikeSpaShell=false
+  spp_static.html    正文字数=111622   looksLikeSpaShell=false
+
+=== 3. 引文逐字核验（用 PDF 抽出的正文）===
+  构造引文: 附件国家基本公共卫生服务规范（第三版）国家卫生计生委2017年2月前言实施国家基本公共卫生服务项目是促
+  quoteMatches(引文, PDF正文) = true
+  quoteMatches(引文, 空正文)   = false

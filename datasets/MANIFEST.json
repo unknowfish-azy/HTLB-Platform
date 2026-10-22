@@ -113,6 +113,15 @@
       "records": 722,
       "files": "datasets\\raw\\classics\\{yijing,daodejing,sunzi,zhanguoce,opencc} + datasets\\normalized\\{H_yijing,I_daodejing,J_sunzi,K_zhanguoce}.json",
       "note": "tools/classics_crawl.py 抓取 → tools/norm_classics.py 归一（OpenCC 繁转简+卦名保护，剥校注/附录/页脚）→ rag_build.py 入库"
+    },
+    {
+      "module": "L",
+      "name": "齐民要术（后魏 贾思勰）",
+      "upstream": "datasets/qimin-yaoshu/qimin-yaoshu.txt（本地全文，10 卷 92 篇 + 序/杂说）",
+      "license": "原文公共领域（成书于 6 世纪）",
+      "records": 211,
+      "files": "datasets\\qimin-yaoshu\\qimin-yaoshu.txt",
+      "note": "唯一不经 normalized/*.json 的模块：rag_build.build_L 直接按「●」标记切卷/篇/段；北魏旱作经验，不作现代农技规范"
     }
   ],
   "modules": {
@@ -175,6 +184,11 @@
       "file": "normalized/K_zhanguoce.json",
       "records": "33 卷 497 篇全文 + 30 精读篇",
       "用途": "经典层：战国策谋略案例引证（精读篇带现代汉语导读）"
+    },
+    "L": {
+      "file": "qimin-yaoshu/qimin-yaoshu.txt（原始 txt 直读）",
+      "records": "10 卷 92 篇 + 序/杂说（203 篇段 + 6 卷首段 + 能力/边界 2）",
+      "用途": "古籍层：农事、耕织、酿造、储藏的经验引证（北魏旱作，不作现代农技规范）"
     }
   },
   "fusion_ready": {

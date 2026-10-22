@@ -101,11 +101,55 @@ public class HtlbStockController extends BaseController
         return success();
     }
 
-    /** 本地股票服务状态（Ollama / 爬库目录）。 */
+    /** 本地股票服务状态（Ollama / 爬库目录 / 浏览器 MCP）。 */
     @GetMapping("/status")
     public AjaxResult status()
     {
         return success(service.status());
+    }
+
+    /** 浏览器 MCP 连通性自检（临时拉起无头浏览器，耗时数秒）。 */
+    @GetMapping("/browser/probe")
+    public AjaxResult browserProbe()
+    {
+        return success(service.browserProbe());
+    }
+
+    // ---------------------------------------------------------------- AI 选股 Agent
+
+    /** 选股 Agent 状态：是否运行中、当前进度、上次结果、下次调度时间。 */
+    @GetMapping("/agent/status")
+    public AjaxResult agentStatus()
+    {
+        return success(service.agentStatus());
+    }
+
+    /** 选股 Agent 最新一轮推荐（量化初筛 + LLM 精选，只读不抓取）。 */
+    @GetMapping("/agent/latest")
+    public AjaxResult agentLatest()
+    {
+        return success(service.agentLatest());
+    }
+
+    /** 选股 Agent 历史运行清单。 */
+    @GetMapping("/agent/history")
+    public AjaxResult agentHistory(@RequestParam(required = false) Integer limit)
+    {
+        return success(service.agentHistory(limit));
+    }
+
+    /** 选股 Agent 自学习看板：决策数/回填覆盖/滚动胜率/反思权重/最近反思。 */
+    @GetMapping("/agent/learning")
+    public AjaxResult agentLearning()
+    {
+        return success(service.agentLearning());
+    }
+
+    /** 手动触发一轮选股 Agent（后台线程运行，接口立即返回）。 */
+    @PostMapping("/agent/run")
+    public AjaxResult agentRun()
+    {
+        return success(service.agentRun());
     }
 
     /** 本地服务是否在线。 */

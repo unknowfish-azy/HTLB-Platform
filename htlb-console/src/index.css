@@ -128,6 +128,16 @@
   .ht-input { @apply w-full rounded-md border border-input bg-background px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-ring/40; }
   .ht-muted { @apply text-[13px] text-muted-foreground; }
 
+  /* 迷你滚动条：双栏独立滚动区用，细窄低调 */
+  .ht-scroll { scrollbar-width: thin; scrollbar-color: rgb(0 0 0 / 0.12) transparent; }
+  .ht-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+  .ht-scroll::-webkit-scrollbar-track { background: transparent; }
+  .ht-scroll::-webkit-scrollbar-thumb { background: rgb(0 0 0 / 0.12); border-radius: 9999px; }
+  .ht-scroll:hover::-webkit-scrollbar-thumb { background: rgb(0 0 0 / 0.22); }
+  .dark .ht-scroll { scrollbar-color: rgb(255 255 255 / 0.16) transparent; }
+  .dark .ht-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.16); }
+  .dark .ht-scroll:hover::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 0.3); }
+
   /* 古风毛笔字（华文行楷为主，回退华文楷体/楷体）——算卦解读等正文 */
   .ht-brush {
     font-family: "STXingkai", "华文行楷", "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
@@ -164,4 +174,260 @@
   .ht-trace li { @apply py-1 border-b border-border/40 last:border-0; }
 
   .ht-link { @apply text-primary hover:underline; }
+}
+
+/* ===== 八字排盘（/bazi）：五行色板 ===== */
+@layer components {
+  .bz-wx-mu { --wx: #2f7a4e; color: var(--wx); }
+  .bz-wx-huo { --wx: #b23c2b; color: var(--wx); }
+  .bz-wx-tu { --wx: #966f24; color: var(--wx); }
+  .bz-wx-jin { --wx: #9c7c1e; color: var(--wx); }
+  .bz-wx-shui { --wx: #2b5c86; color: var(--wx); }
+  .dark .bz-wx-mu { --wx: #74c493; }
+  .dark .bz-wx-huo { --wx: #ef7a63; }
+  .dark .bz-wx-tu { --wx: #d3a75a; }
+  .dark .bz-wx-jin { --wx: #e0c46a; }
+  .dark .bz-wx-shui { --wx: #77b0e0; }
+
+  .bz-wx-text { color: var(--wx, currentColor); }
+  .bz-wx-bar { background: var(--wx, currentColor); }
+  .bz-wx-chip {
+    color: var(--wx, currentColor);
+    background: color-mix(in oklab, var(--wx, currentColor) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--wx, currentColor) 28%, transparent);
+  }
+
+  /* 四柱卡：符牌质感（羊皮底 + 五行灵光 + 敕令符纹 + 朱砂印） */
+  .bz-pillar {
+    position: relative;
+    border-width: 1.5px;
+    border-color: color-mix(in oklab, var(--wx) 34%, var(--border));
+    background:
+      radial-gradient(120% 80% at 50% -10%, color-mix(in oklab, var(--wx) 18%, transparent), transparent 62%),
+      repeating-linear-gradient(92deg, rgba(122, 92, 48, 0.035) 0 1px, transparent 1px 4px),
+      linear-gradient(180deg, color-mix(in oklab, var(--card) 90%, var(--wx) 10%), var(--card) 68%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 0 0 1px color-mix(in oklab, var(--wx) 10%, transparent),
+      0 2px 10px -8px color-mix(in oklab, var(--wx) 70%, transparent);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .bz-pillar::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid color-mix(in oklab, var(--wx) 20%, transparent);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .bz-pillar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    width: 34px;
+    height: 3px;
+    margin-left: -17px;
+    border-top: 1px solid color-mix(in oklab, var(--wx) 40%, transparent);
+    border-bottom: 1px solid color-mix(in oklab, var(--wx) 22%, transparent);
+    pointer-events: none;
+  }
+  .bz-pillar:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+    border-color: color-mix(in oklab, var(--wx) 55%, var(--border));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 14px 30px -18px color-mix(in oklab, var(--wx) 75%, transparent);
+  }
+  .bz-pillar-day {
+    border-color: color-mix(in oklab, var(--primary) 60%, var(--border));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent),
+      0 12px 30px -20px color-mix(in oklab, var(--primary) 80%, transparent);
+  }
+
+  .bz-talisman {
+    position: absolute;
+    left: 50%;
+    top: 24px;
+    bottom: 20px;
+    width: 64%;
+    transform: translateX(-50%);
+    opacity: 0.2;
+    color: var(--wx);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .bz-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 11px;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 40%, rgba(255, 255, 255, 0.34) 50%, transparent 60%);
+    background-size: 260% 260%;
+    background-position: 120% 0;
+    animation: bz-shine 9s ease-in-out infinite;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+  }
+  .bz-edict {
+    position: absolute;
+    left: 6px;
+    top: 42px;
+    z-index: 1;
+    writing-mode: vertical-rl;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: color-mix(in oklab, var(--wx) 55%, transparent);
+    opacity: 0.68;
+    pointer-events: none;
+  }
+  .bz-seal {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border-radius: 3px;
+    font-size: 10px;
+    line-height: 1;
+    color: #fdf8ef;
+    background: #b23c2b;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    transform: rotate(-8deg);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  .bz-day-badge { z-index: 2; }
+  .bz-pillar-rule {
+    display: block;
+    width: 32px;
+    height: 1px;
+    margin: 5px 0;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 22%, transparent), transparent);
+  }
+  .bz-gan { font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 0 12px color-mix(in oklab, currentColor 38%, transparent), 0 1px 0 rgba(255, 255, 255, 0.25); }
+  .bz-zhi { font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 0 12px color-mix(in oklab, currentColor 38%, transparent), 0 1px 0 rgba(255, 255, 255, 0.25); }
+  .bz-day-badge {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+
+  /* 大运横向时间轴 */
+  .bz-rail { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 4px; }
+  .bz-rail::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 13px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 18%, transparent) 12%, color-mix(in oklab, var(--foreground) 18%, transparent) 88%, transparent);
+  }
+  .bz-step { position: relative; flex: 0 0 auto; width: 96px; padding-top: 26px; text-align: center; }
+  .bz-dot {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    margin-left: -4.5px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in oklab, var(--foreground) 25%, transparent);
+    background: var(--background);
+  }
+  .bz-step-current .bz-dot {
+    border-color: var(--primary);
+    background: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+  .bz-step-card {
+    border-radius: 10px;
+    border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+    padding: 8px 6px 7px;
+  }
+  .bz-step-current .bz-step-card {
+    border-color: color-mix(in oklab, var(--primary) 42%, var(--border));
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
+  }
+
+  /* 折叠明细：去掉默认三角，chevron 随展开旋转 */
+  .bz-more > summary { cursor: pointer; list-style: none; }
+  .bz-more > summary::-webkit-details-marker { display: none; }
+  .bz-more .bz-chev { transition: transform 0.25s ease; }
+  .bz-more[open] .bz-chev { transform: rotate(180deg); }
+}
+
+/* ===== 八字排盘：动效（起盘仪式 / 逐级入场） ===== */
+@keyframes bz-spin { to { transform: rotate(360deg); } }
+@keyframes bz-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes bz-pulse { 0%, 100% { opacity: 0.6; transform: scale(0.97); } 50% { opacity: 1; transform: scale(1.03); } }
+@keyframes bz-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes bz-step { 0% { opacity: 0.22; } 12%, 30% { opacity: 1; } 48%, 100% { opacity: 0.22; } }
+@keyframes bz-shine { 0%, 45% { background-position: 120% 0; } 100% { background-position: -60% 0; } }
+
+.bz-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 320px;
+  overflow: hidden;
+}
+.bz-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in oklab, var(--primary) 28%, transparent);
+}
+.bz-orbit-1 { width: 250px; height: 250px; margin: -125px 0 0 -125px; animation: bz-spin 26s linear infinite; }
+.bz-orbit-2 { width: 196px; height: 196px; margin: -98px 0 0 -98px; animation: bz-spin-rev 18s linear infinite; }
+.bz-orbit-3 { width: 138px; height: 138px; margin: -69px 0 0 -69px; border-style: solid; border-color: color-mix(in oklab, var(--primary) 16%, transparent); }
+.bz-glyph-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: bz-spin 40s linear infinite; }
+.bz-glyph-ring span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 12px;
+  color: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.bz-core {
+  position: relative;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--primary);
+  animation: bz-pulse 2.8s ease-in-out infinite;
+}
+.bz-stage-title { position: relative; margin-top: 14px; font-size: 13px; letter-spacing: 0.24em; }
+.bz-steps { position: relative; display: flex; gap: 14px; margin-top: 8px; font-size: 11px; color: var(--muted-foreground); }
+.bz-steps span { animation: bz-step 3.6s ease-in-out infinite; }
+
+/* 入场动画结束后必须释放 transform，否则 fill-mode: both 会锁死最终帧，导致 :hover 上浮失效 */
+.bz-reveal { animation: bz-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-orbit, .bz-glyph-ring, .bz-core, .bz-steps span, .bz-reveal, .bz-shine { animation: none; }
+}
+
+/* 窄屏：四柱并排时隐藏敕令竖排字，避免与干支重叠 */
+@media (max-width: 480px) {
+  .bz-edict { display: none; }
+  .bz-gan, .bz-zhi { font-size: 26px; }
+  .bz-talisman { width: 76%; }
 }

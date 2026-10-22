@@ -34,6 +34,13 @@ type StatusResp = {
   model?: string
   store_dir?: string
   store_count?: number
+  browser?: {
+    enabled?: boolean
+    running?: boolean
+    ready?: boolean
+    package?: string
+    last_error?: string
+  }
 }
 
 const DAY_OPTIONS = [120, 250, 500, 800]
@@ -48,6 +55,8 @@ export default function StockData() {
   const [loading, setLoading] = useState(false)
   const [lastResult, setLastResult] = useState<CrawlResult | null>(null)
   const [err, setErr] = useState('')
+  const [probing, setProbing] = useState(false)
+  const [probeMsg, setProbeMsg] = useState('')
 
   const refreshStore = useCallback(async () => {
     setLoading(true)
@@ -93,6 +102,27 @@ export default function StockData() {
       setErr(e instanceof Error ? e.message : String(e))
     } finally {
       setCrawling(false)
+    }
+  }
+
+  const probeBrowser = async () => {
+    setProbing(true)
+    setProbeMsg('')
+    try {
+      const r = (await api('/api/htlb/stock/browser/probe')) as {
+        browser?: StatusResp['browser']
+        sample?: string
+      } | null
+      setStatus((s) => (s ? { ...s, browser: r?.browser ?? s.browser } : s))
+      setProbeMsg(
+        r?.browser?.ready
+          ? `连通正常：已打开示例页（${r?.sample?.slice(0, 18) ?? ''}…）`
+          : '已启动但未就绪',
+      )
+    } catch (e) {
+      setProbeMsg(e instanceof Error ? e.message : String(e))
+    } finally {
+      setProbing(false)
     }
   }
 
@@ -162,7 +192,7 @@ export default function StockData() {
       )}
 
       {/* 依赖状态 */}
-      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-lg border border-border/50 bg-card px-3 py-2.5">
           <div className="text-[11px] text-muted-foreground">本地服务</div>
           <div className="mt-0.5 text-sm font-medium">{status ? '在线' : '离线'}</div>
@@ -176,6 +206,29 @@ export default function StockData() {
         <div className="rounded-lg border border-border/50 bg-card px-3 py-2.5">
           <div className="text-[11px] text-muted-foreground">已入库股票</div>
           <div className="mt-0.5 text-sm font-medium">{status?.store_count ?? items.length} 只</div>
+        </div>
+        <div className="rounded-lg border border-border/50 bg-card px-3 py-2.5">
+          <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+            浏览器 MCP（新闻正文）
+            <button
+              onClick={probeBrowser}
+              disabled={probing}
+              className="ml-auto text-[10px] underline decoration-dotted underline-offset-2 hover:text-foreground disabled:opacity-50"
+            >
+              {probing ? '自检中…' : '自检'}
+            </button>
+          </div>
+          <div className="mt-0.5 text-sm font-medium">
+            {status?.browser?.ready ? '已接入' : status?.browser?.enabled ? '待唤醒' : '未启用'}
+          </div>
+          {(probeMsg || status?.browser?.last_error) && (
+            <div
+              className="mt-1 line-clamp-2 text-[10px] leading-snug text-muted-foreground/80"
+              title={probeMsg || status?.browser?.last_error}
+            >
+              {probeMsg || status?.browser?.last_error}
+            </div>
+          )}
         </div>
       </div>
 
