@@ -1,0 +1,19 @@
+[Unit]
+Description=HTLB Java Backend (memory-tuned)
+# 用 RDS 时删掉 After= 里的 mysql.service；自管 MySQL 时保留
+After=network.target
+# After=mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/htlb
+# 凭据与开关只放服务器本地文件（仓库里只有 .env.example）；文件不存在时不影响启动
+EnvironmentFile=-/opt/htlb/.env
+# 内存优化：512m 堆 / 128m 元空间 / G1GC
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -XX:MaxMetaspaceSize=128m -XX:+UseG1GC -jar /opt/htlb/htlb-admin/target/htlb-admin.jar --server.port=8088
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

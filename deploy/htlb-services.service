@@ -1,0 +1,17 @@
+[Unit]
+Description=HTLB Python Microservices (consolidated, single process)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/htlb
+Environment=HTLB_TOOLS_DIR=/opt/htlb/tools
+# 凭据与开关只放服务器本地文件（仓库里只有 .env.example）
+EnvironmentFile=-/opt/htlb/.env
+# 7 个微服务合并到单进程，省 6 份解释器开销
+ExecStart=/usr/bin/python3 /opt/htlb/deploy/run_services.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

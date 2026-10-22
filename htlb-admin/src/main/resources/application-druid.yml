@@ -4,11 +4,11 @@ spring:
         type: com.alibaba.druid.pool.DruidDataSource
         driverClassName: com.mysql.cj.jdbc.Driver
         druid:
-            # 主库数据源
+            # 主库数据源：连接信息一律由环境变量注入（本地见 .env / 生产见 systemd EnvironmentFile）
             master:
-                url: jdbc:mysql://localhost:3306/htlb_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-                username: root
-                password: password
+                url: "${HTLB_DB_URL:jdbc:mysql://localhost:3306/htlb_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8}"
+                username: "${HTLB_DB_USER:root}"
+                password: "${HTLB_DB_PASSWORD:}"
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
@@ -42,13 +42,14 @@ spring:
             webStatFilter: 
                 enabled: true
             statViewServlet:
-                enabled: true
-                # 设置白名单，不填则允许所有访问
-                allow:
+                # 生产默认关闭；要开就显式 HTLB_DRUID_ENABLED=true，并同时设白名单与账号密码
+                enabled: "${HTLB_DRUID_ENABLED:false}"
+                # 白名单，不填则允许所有访问
+                allow: "${HTLB_DRUID_ALLOW:127.0.0.1}"
                 url-pattern: /druid/*
-                # 控制台管理用户名和密码
-                login-username: htlb
-                login-password: 123456
+                # 控制台管理用户名和密码（禁止写死默认口令）
+                login-username: "${HTLB_DRUID_USER:}"
+                login-password: "${HTLB_DRUID_PASSWORD:}"
             filter:
                 stat:
                     enabled: true

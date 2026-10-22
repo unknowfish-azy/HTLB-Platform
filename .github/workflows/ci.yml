@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# 交付门禁：三条独立检查，任一失败即失败。
+# 运行期冒烟（tools/smoke_test.py，需 MySQL/Ollama）不在这里跑，发布前本机执行。
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 语法编译（零依赖）
+        run: python -m compileall -q tools deploy
+      - name: 索引完整性与模块清单
+        run: python tools/rag_search.py --stats
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: htlb-console
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: htlb-console/package-lock.json
+      - name: 安装依赖
+        run: npm ci
+      - name: 类型检查
+        run: npm run typecheck
+      - name: 角色-菜单同步自检
+        run: npm run check:roles
+      - name: 生产构建
+        run: npm run build
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: 后端打包
+        run: mvn -B -DskipTests package

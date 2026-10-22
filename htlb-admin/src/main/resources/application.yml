@@ -12,10 +12,18 @@ htlb:
   profile: E:/Projects/HTLB-Platform/uploadPath
   # 获取ip地址开关
   addressEnabled: false
-  # 时效雷达：定时抓取 + 手动触发令牌（远程调用时使用）
+  # 时效雷达：定时抓取 + 手动触发令牌（留空 = 只允许本机回环调用）
   radar:
-    token: ${HTLB_RADAR_TOKEN:htlb-local-radar}
+    token: ${HTLB_RADAR_TOKEN:}
     cron: "${HTLB_RADAR_CRON:0 30 4 * * ?}"
+    # 单轮最多检查多少个到期来源（旧值为硬编码 5，20 个启用源要 4 天才轮完一遍）
+    max-per-run: ${HTLB_RADAR_MAX_PER_RUN:20}
+    # 跨域并发度；同一域名仍然串行，避免给政府站点造成并发压力
+    parallel: ${HTLB_RADAR_PARALLEL:4}
+    # 同一域名两次请求之间的最小间隔（毫秒），0 表示不限
+    per-domain-gap-ms: ${HTLB_RADAR_GAP_MS:1200}
+    # 整轮任务的兜底超时（分钟），防止某个源卡死拖住定时任务
+    run-timeout-minutes: ${HTLB_RADAR_TIMEOUT_MIN:15}
   # Mini 微型算卦智能体：本地 Python 服务（阉割版），仅回环调用
   mini:
     enabled: ${HTLB_MINI_ENABLED:true}

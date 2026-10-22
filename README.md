@@ -78,13 +78,22 @@ npm run build
 ```yaml
 htlb:
   radar:
-    token: ${HTLB_RADAR_TOKEN:htlb-local-radar}
+    token: ${HTLB_RADAR_TOKEN:}   # 留空 = 只允许本机回环调用
     cron: "${HTLB_RADAR_CRON:0 30 4 * * ?}"
+    # 单轮最多检查多少个到期来源（旧值为硬编码 5，20 个启用源要 4 天才轮完一遍）
+    max-per-run: ${HTLB_RADAR_MAX_PER_RUN:20}
+    # 跨域并发度；同一域名仍然串行，避免给政府站点造成并发压力
+    parallel: ${HTLB_RADAR_PARALLEL:4}
+    # 同一域名两次请求之间的最小间隔（毫秒），0 表示不限
+    per-domain-gap-ms: ${HTLB_RADAR_GAP_MS:1200}
+    # 整轮任务的兜底超时（分钟），防止某个源卡死拖住定时任务
+    run-timeout-minutes: ${HTLB_RADAR_TIMEOUT_MIN:15}
 ```
 
-- 定时任务默认每天 `04:30` 检查最多 5 个到期来源；
+- 定时任务默认每天 `04:30` 检查到期来源，单轮上限默认 20（旧值硬编码 5）：20 个启用源一轮跑完，
+  轮转周期从 4 天压到 1 天；抓取按域名分组，**同域串行、跨域并发**，任何单一站点看到的仍是「一次一个请求」；
 - 手动检查：`POST /api/htlb/radar/check?limit=3`，本机直接可用；远程需请求头 `X-Radar-Token`；
-- 生产部署请通过环境变量覆盖默认令牌；
+- 令牌不再有仓库内默认值：留空时仅本机回环可调用写接口，远程调用请在 `.env` / systemd `EnvironmentFile` 里设 `HTLB_RADAR_TOKEN`；
 - Windows 上雷达 HttpClient 使用 `Windows-ROOT` 系统根证书，避免 JDK 自带 cacerts 缺少部分政府站点证书链。
 
 ## P0 能力（2026-10-20）
@@ -93,7 +102,9 @@ htlb:
 
 - `tools/seed_sources.py` 从 765 条正文中抽取 2,491 个 URL 出现，去重 1,931 个来源，建立 2,487 条条目-来源关系；
 - 每条来源记录 publisher、domain、doc_type、jurisdiction、TTL、检查频率、引文与 quote；
-- 条目详情页优先展示结构化来源卡片，带 `verified / reachable / unverified / broken` 核验状态；
+- 条目详情页优先展示结构化来源卡片，带 `verified / reachable / js_rendered / unverified / broken` 核验状态；
+  `js_rendered` 表示该页是 JS 渲染空壳（静态抓取只拿到挂载点 div），**抓到了但正文拿不到**，
+  与 `reachable`（正文拿到了、引文没对上）含义不同，不要把两者混为一谈；
 - 来源注册表不是人工编造：全部来自上游正文中已有的引用 URL。
 
 ### 2. 决策记录（Decision Trace MVP）
@@ -212,7 +223,7 @@ python -X utf8 tools/eval/run_retrieval_modes.py --with-agent
 
 ## 数据库
 
-### 本地知识库（RAG，A–K 十一模块）
+### 本地知识库（RAG，A–L 十二模块）
 
 `datasets/rag/htlb_rag.sqlite`（由 `tools/rag_build.py` 构建，Python 侧独占，Java 不直接读）：
 
@@ -223,7 +234,7 @@ python -X utf8 tools/eval/run_retrieval_modes.py --with-agent
 | C | 八字常量表与断语 | I | 道德经八十一章 |
 | D | 五行卦象 | J | 孙子兵法十三篇 |
 | E | 奇门格局/门星神 | K | 战国策 498 篇 + 30 精读 |
-| F | 星座 | | |
+| F | 星座 | L | 齐民要术 10 卷 92 篇 + 序/杂说 |
 
 - 检索走 Java 薄代理 → `tools/rag_server.py`（5101）；关键词 FTS5 bigram + BM25，
   `mode=vector/hybrid` 叠加 BGE-small-zh 向量并以 RRF 融合；模型缺失时自动降级为纯关键词并在
@@ -278,7 +289,7 @@ python -X utf8 tools/eval/run_retrieval_modes.py --with-agent
 | `POST /api/htlb/radar/check?limit=3` | 手动检查到期来源（本机或令牌） |
 | `POST /api/htlb/radar/sources/{id}/check` | 单来源检查（本机或令牌） |
 | `POST /api/htlb/radar/changes/{id}/review?status=confirmed` | 复核变更（本机或令牌） |
-| `GET /api/htlb/rag/search?q=…&module=A,K&mode=hybrid&topK=8` | RAG 检索，覆盖 A–K 十一个知识模块；`module` 逗号分隔，缺省 A+C |
+| `GET /api/htlb/rag/search?q=…&module=A,K&mode=hybrid&topK=8` | RAG 检索，覆盖 A–L 十二个知识模块；`module` 逗号分隔，缺省 A+C |
 | `GET /api/htlb/rag/days?from=2026-10-01&to=2026-10-31` | 日历日课区间（G 模块）；`full=1` 附带正文与出处 |
 | `GET /api/htlb/rag/health`、`/rag/status` | 本地检索服务在线状态与向量通道是否就绪 |
 
@@ -316,10 +327,17 @@ htlb_source_snapshot / htlb_change_event
 
 1. 决策记录只按浏览器匿名 ID 隔离，没有登录、找回或跨设备同步；
 2. 来源核验只对已抓取来源回写；P0 只启用 20 个雷达来源，其余 1,900+ 个来源仍是 `unverified`；
-3. 引文核验做归一化子串匹配，扫描件/PDF/反爬页面只能标 `reachable`，不能标 `verified`；
+3. 引文核验做归一化子串匹配。**PDF 来源已能提取正文**（2026-10-21 起走 PDFBox，卫健委那份
+   2.7 MB 规范抽出 72,244 字，此前只有 38 字的「非文本内容」标记），但**扫描件仍是图片、
+   抽不出文字**，反爬页面（实测 ifrc.org 返回 403，换任何 UA 都无效）只能标 `broken`；
+   JS 渲染页标 `js_rendered`，需要浏览器才能进一步判定；
 4. 雷达快照保存分段正文（`text_body`，上限 30 万字符）用于逐字 diff；早于该版本的旧快照只有 4000 字摘要，其差异范围以摘要为限，且还没有订阅通知；
 5. 算账器是参考口径，参数表需按当地最新标准维护；
-6. 100 条 LifeBench 查询是自动构造的检索基线，不是人工语义评测集。
+6. 100 条 LifeBench 查询是自动构造的检索基线，不是人工语义评测集；
+7. **引文原文缺失是核验率的真正瓶颈**：抽样 251 条 `htlb_entry_source` 记录，`quote` 字段只有
+   10.4% 非空，全库 `verified` 因此为 0。抓取侧能优化的（PDF、并发、渲染）都已到位，
+   但**没有引文原文就无从逐字核验**——回填 quote 是提升 verified 率的前置条件，
+   优先级高于继续优化抓取。
 
 ## 后续
 
