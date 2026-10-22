@@ -1,9 +1,0 @@
-status 200 final-url https://www.gildor.org/down/47/umodel/umodel_win32.zip
-downloaded 2.42 MB
-entries: 6
-  umodel.exe
-  umodel_64.exe
-  readme.txt
-  SDL2.dll
-  SDL2_64.dll
-  LICENSE.txt

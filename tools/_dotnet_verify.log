@@ -1,7 +1,0 @@
-9.3 KB LICENSE.txt
-77.0 KB ThirdPartyNotices.txt
-74.9 KB dotnet-install.ps1
-163.3 KB dotnet.exe
-[DIR] host
-[DIR] shared
-runtimes: ['10.0.13']

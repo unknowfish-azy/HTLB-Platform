@@ -1,6 +1,0 @@
-﻿    material eye_002    -> dundun_eye_BaseColor_1001.png (361 KB)
-    material head_002   -> dundun_head_BaseColor_1001.png (563 KB)
-
-WROTE E:\Projects\GMTalker\model\gltf\animated\DunDun_animated.glb 11919272 bytes
-  animations=6  accessors=3350  bufferViews=2829  images=4
-COPIED -> E:\Projects\HTLB-Platform\gmtalker-viewer\public\model\DunDun_animated.glb

@@ -1,2 +1,0 @@
-错误: 找不到或无法加载主类 org.codehaus.plexus.classworlds.launcher.Launcher
-原因: java.lang.ClassNotFoundException: org.codehaus.plexus.classworlds.launcher.Launcher

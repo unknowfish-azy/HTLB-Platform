@@ -1,3 +1,0 @@
-RUN: D:\RuanJianKaiFa\RuanJianKaiFa Package\apache-maven-3.9.15\bin\mvn.CMD -B -q -DskipTests package
-RC: 0
-

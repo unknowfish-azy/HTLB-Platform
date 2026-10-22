@@ -41,6 +41,12 @@ datasets/raw/
 .tmp/
 *.log.bak
 *.err
+# 下划线前缀 = 临时脚本 / 运行期日志 / 运行期目录，不是正式工具
+.playwright-mcp/
+datasets/stock/cache/
+datasets/stock_agent/
+datasets/stock_memory/
+data/*_screenshot.png
 
 # CUE4Parse 第三方源码解压物（2336 个文件）：由 tools/_dl_cue4parse.py 按
 # tools/dl/cue4parse.tar.gz 重新下载解压，不入库
@@ -51,6 +57,12 @@ data/media/xhs_video.mp4
 
 # 根目录沙箱残留
 notify.log
+
+# MCP 浏览器登录态（会存真实 Cookie，绝不入库）
+data/mcp-auth.json
+
+# agent 浏览器工具运行期截图缓存
+tools/_browse_shots/
 
 # ---------- 本地配置与密钥 ----------
 application-local.yml
@@ -99,6 +111,12 @@ Thumbs.db
 !tools/*.log
 !tools/**/*.log
 !datasets/**/*.log
+
+# ---------- 优先级高于上面的反选：临时脚本 / 运行期日志 ----------
+tools/_*
+tools/backend-*.log
+# 运行期日志目录（每次启动重写，不是取证证据）
+tools/_logs/
 
 # ---------- 保留构建后处理文件 ----------
 !*/build/*.java

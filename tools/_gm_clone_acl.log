@@ -1,37 +1,0 @@
-Cloning into 'external/acl'...
-Updating files:  11% (42/356)Updating files:  12% (43/356)Updating files:  13% (47/356)Updating files:  14% (50/356)Updating files:  15% (54/356)Updating files:  16% (57/356)Updating files:  17% (61/356)Updating files:  18% (65/356)Updating files:  19% (68/356)Updating files:  19% (71/356)Updating files:  20% (72/356)Updating files:  21% (75/356)Updating files:  22% (79/356)Updating files:  23% (82/356)Updating files:  24% (86/356)Updating files:  25% (89/356)Updating files:  26% (93/356)Updating files:  27% (97/356)Updating files:  28% (100/356)Updating files:  29% (104/356)Updating files:  30% (107/356)Updating files:  31% (111/356)Updating files:  32% (114/356)Updating files:  33% (118/356)Updating files:  34% (122/356)Updating files:  35% (125/356)Updating files:  36% (129/356)Updating files:  37% (132/356)Updating files:  38% (136/356)Updating files:  39% (139/356)Updating files:  40% (143/356)Updating files:  41% (146/356)Updating files:  42% (150/356)Updating files:  43% (154/356)Updating files:  44% (157/356)Updating files:  45% (161/356)Updating files:  46% (164/356)Updating files:  47% (168/356)Updating files:  47% (170/356)Updating files:  48% (171/356)Updating files:  49% (175/356)Updating files:  50% (178/356)Updating files:  51% (182/356)Updating files:  52% (186/356)Updating files:  53% (189/356)Updating files:  54% (193/356)Updating files:  55% (196/356)Updating files:  56% (200/356)Updating files:  57% (203/356)Updating files:  57% (204/356)Updating files:  58% (207/356)Updating files:  59% (211/356)Updating files:  60% (214/356)Updating files:  61% (218/356)Updating files:  62% (221/356)Updating files:  63% (225/356)Updating files:  64% (228/356)Updating files:  65% (232/356)Updating files:  66% (235/356)Updating files:  67% (239/356)Updating files:  68% (243/356)Updating files:  69% (246/356)Updating files:  70% (250/356)Updating files:  71% (253/356)Updating files:  72% (257/356)Updating files:  73% (260/356)Updating files:  74% (264/356)Updating files:  75% (267/356)Updating files:  76% (271/356)Updating files:  76% (272/356)Updating files:  77% (275/356)Updating files:  78% (278/356)Updating files:  79% (282/356)Updating files:  80% (285/356)Updating files:  81% (289/356)Updating files:  82% (292/356)Updating files:  83% (296/356)Updating files:  84% (300/356)Updating files:  85% (303/356)Updating files:  86% (307/356)Updating files:  87% (310/356)Updating files:  88% (314/356)Updating files:  89% (317/356)Updating files:  90% (321/356)Updating files:  91% (324/356)Updating files:  92% (328/356)Updating files:  93% (332/356)Updating files:  94% (335/356)Updating files:  95% (339/356)Updating files:  96% (342/356)Updating files:  97% (346/356)Updating files:  98% (349/356)Updating files:  99% (353/356)Updating files: 100% (356/356)Updating files: 100% (356/356), done.
-Submodule 'external/benchmark' (https://github.com/google/benchmark) registered for path 'external/benchmark'
-Submodule 'external/catch2' (https://github.com/catchorg/Catch2) registered for path 'external/catch2'
-Submodule 'external/rtm' (https://github.com/nfrechette/rtm.git) registered for path 'external/rtm'
-Submodule 'external/sjson-cpp' (https://github.com/nfrechette/sjson-cpp) registered for path 'external/sjson-cpp'
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/benchmark'...
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/catch2'...
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/rtm'...
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/sjson-cpp'...
-From https://github.com/google/benchmark
- * branch            0d98dba29d66e93259db7daa53a9327df767a415 -> FETCH_HEAD
-Submodule path 'external/benchmark': checked out '0d98dba29d66e93259db7daa53a9327df767a415'
-From https://github.com/catchorg/Catch2
- * branch            c4e3767e265808590986d5db6ca1b5532a7f3d13 -> FETCH_HEAD
-Submodule path 'external/catch2': checked out 'c4e3767e265808590986d5db6ca1b5532a7f3d13'
-From https://github.com/nfrechette/rtm
- * branch            113ca0d0c1824cd66662ff2edab4a45c56772759 -> FETCH_HEAD
-Submodule path 'external/rtm': checked out '113ca0d0c1824cd66662ff2edab4a45c56772759'
-Submodule 'external/benchmark' (https://github.com/google/benchmark) registered for path 'external/rtm/external/benchmark'
-Submodule 'external/catch2' (https://github.com/catchorg/Catch2) registered for path 'external/rtm/external/catch2'
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/rtm/external/benchmark'...
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/rtm/external/catch2'...
-From https://github.com/google/benchmark
- * branch            0d98dba29d66e93259db7daa53a9327df767a415 -> FETCH_HEAD
-Submodule path 'external/rtm/external/benchmark': checked out '0d98dba29d66e93259db7daa53a9327df767a415'
-From https://github.com/catchorg/Catch2
- * branch            c4e3767e265808590986d5db6ca1b5532a7f3d13 -> FETCH_HEAD
-Submodule path 'external/rtm/external/catch2': checked out 'c4e3767e265808590986d5db6ca1b5532a7f3d13'
-From https://github.com/nfrechette/sjson-cpp
- * branch            54b3985e8ccc5efb5f24dabf0b4b802a996366e6 -> FETCH_HEAD
-Submodule path 'external/sjson-cpp': checked out '54b3985e8ccc5efb5f24dabf0b4b802a996366e6'
-Submodule 'external/catch2' (https://github.com/catchorg/Catch2) registered for path 'external/sjson-cpp/external/catch2'
-Cloning into 'E:/Projects/HTLB-Platform/tools/dl/cue4parse/CUE4Parse-master/CUE4Parse-Natives/ACL/external/acl/external/sjson-cpp/external/catch2'...
-From https://github.com/catchorg/Catch2
- * branch            c4e3767e265808590986d5db6ca1b5532a7f3d13 -> FETCH_HEAD
-Submodule path 'external/sjson-cpp/external/catch2': checked out 'c4e3767e265808590986d5db6ca1b5532a7f3d13'
