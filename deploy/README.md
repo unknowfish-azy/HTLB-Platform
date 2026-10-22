@@ -1,8 +1,8 @@
 # HTLB-Platform 阿里云部署（内存优化 Tier 2）
 
-把运行内存压到 **2 GB 以下** 的部署方案。核心优化两点：
+把运行内存压到 **1.7 GB 以下** 的部署方案。核心优化两点：
 
-1. **JVM 调优**：`-Xmx768m -XX:MaxMetaspaceSize=256m` → `-Xms128m -Xmx512m -XX:MaxMetaspaceSize=128m -XX:+UseG1GC`
+1. **JVM 调优**：`-Xmx768m -XX:MaxMetaspaceSize=256m` → `-Xms64m -Xmx512m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=96m -XX:MaxDirectMemorySize=128m -XX:+UseSerialGC`
 2. **7 个 Python 微服务合并为单进程**：原本 7 个独立 Python 解释器（各占 30–60 MB 常驻），
    改成由 `deploy/run_services.py` 在一个进程里开 7 个 socket，行为不变，省 200–300 MB。
 
@@ -14,15 +14,19 @@
 
 | 组件 | 优化前 | 优化后 |
 |---|---|---|
-| Java 后端 (8088) | ~1.1–1.3 GB | **~0.6–0.8 GB** |
+| Java 后端 (8088) | ~1.1–1.3 GB | **~0.3–0.5 GB** |
 | 7 个 Python 微服务 | ~0.35–0.5 GB（7 进程） | **~0.1–0.2 GB（1 进程，空闲）** |
-| Ollama (mini 对话) | ~1.5 GB | ~1.5 GB（可选，不装=0） |
+| Ollama (mini 对话) | ~1.5 GB | 有 GPU 走显存；无 GPU ~1.5 GB（可选，不装=0） |
 | MySQL | 自管 ~0.5 GB | **0（用 RDS）** |
-| **不含 Ollama 合计** | ~2.4–2.6 GB（保守上界） | **≈ 0.8–1.1 GB** |
-| **含 Ollama 合计** | ~3.9–4.1 GB | **≈ 2.3–2.6 GB** |
+| **不含 Ollama 合计** | ~2.4–2.6 GB（保守上界） | **≈ 0.45–0.7 GB** |
+| **含 Ollama 合计（无 GPU）** | ~3.9–4.1 GB | **≈ 2.0–2.2 GB** |
 
-→ 不含 Ollama：ECS **4 GB** 绰绰有余（实际只用 ~1 GB，留大把余量）。
-→ 含 Ollama：4 GB 偏紧（峰值可能触 2.6 GB），建议 **8 GB**。
+> 本地实测（2026-10-23，Windows + 本机 MySQL）：Java 326 MB、7 个 Python 服务合计 126 MB、
+> Ollama 空闲 98 MB、MySQL 378 MB，全栈合计 **≈ 0.93 GB**；对话时 qwen3:1.7b 走 GPU 显存，
+> 3 分钟空闲自动卸载。已通过 `python tools/smoke_test.py` 14/14。
+
+→ 不含 Ollama：ECS **2 GB** 已够（实测 ~0.9 GB），4 GB 绰绰有余。
+→ 含 Ollama 且无 GPU：模型 ~1.5 GB 会叠加，建议 4 GB 以上；有 GPU 时走显存，不占系统内存。
 
 ## 部署步骤
 

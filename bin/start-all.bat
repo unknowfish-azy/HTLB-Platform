@@ -22,7 +22,7 @@ REM ---- ��λ��Ŀ��Ŀ¼ ----
 for %%i in ("%~dp0..") do set "ROOT=%%~fi"
 cd /d "%ROOT%"
 
-REM ---- 读取 .env（数据库口令等；格式 KEY=VALUE，# 开头为注释）----
+REM ---- load .env (KEY=VALUE; # starts a comment) ----
 if exist "%ROOT%\.env" for /f "usebackq eol=# tokens=1,* delims==" %%a in ("%ROOT%\.env") do set "%%a=%%b"
 
 echo.
@@ -68,7 +68,7 @@ if defined BUSY (
     if not defined JH (
       echo   [warn] δ�ҵ� JDK��������ˣ������� JAVA_HOME��
     ) else (
-      start "htlb-backend-8088" /min "%JH%\bin\java.exe" -Xms256m -Xmx768m -XX:MaxMetaspaceSize=256m -jar "%ROOT%\htlb-admin\target\htlb-admin.jar" --server.port=8088 --logging.level.com.htlb=info
+      start "htlb-backend-8088" /min "%JH%\bin\java.exe" -Xms64m -Xmx512m -XX:MaxMetaspaceSize=160m -XX:ReservedCodeCacheSize=96m -XX:MaxDirectMemorySize=128m -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError -jar "%ROOT%\htlb-admin\target\htlb-admin.jar" --server.port=8088 --logging.level.com.htlb=info
       echo   [start] 8088 ��������С�
     )
   )

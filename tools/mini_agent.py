@@ -62,11 +62,13 @@ DEFAULT_DB = env("HTLB_MINI_DB", os.path.join(_ROOT, "datasets", "rag", "htlb_ra
 MAX_MESSAGE_CHARS = 2_000
 MAX_HISTORY_ENTRIES = 12
 MAX_HISTORY_ENTRY_CHARS = 4_000
-MAX_PROMPT_CHARS = 6_000          # 小模型上下文按 8192 token，中文按 ~6000 字留余量
+MAX_PROMPT_CHARS = 3_500          # 上下文 4096 token（中文约 1 字 1 token），给回答留 768
 MAX_SNIPPET_CHARS = 400
 MAX_ANSWER_CHARS = 16_000
 NUM_PREDICT = 768
-NUM_CTX = 8_192
+# 上下文越大 KV 缓存越大（qwen3:1.7b 每 token 约 110KB fp16，q8_0 约减半）；
+# 4096 足够「检索片段 + 提问 + 回答」，比 8192 省约 220MB
+NUM_CTX = int(env("HTLB_MINI_NUM_CTX", "4096") or 4096)
 
 TIMEOUT_STATUS = float(env("HTLB_MINI_TIMEOUT_STATUS", "2"))
 TIMEOUT_CHAT = float(env("HTLB_MINI_TIMEOUT_CHAT", "120"))

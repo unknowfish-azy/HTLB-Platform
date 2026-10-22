@@ -17,6 +17,7 @@
     HTLB_MCP_BROWSER_PKG       默认 @playwright/mcp@0.0.83
     HTLB_MCP_BROWSER_STATE     登录态文件，默认 <project>/data/mcp-auth.json
     HTLB_MCP_TIMEOUT_MS        单次工具调用超时，默认 45000
+    HTLB_MCP_BROWSER_IDLE_SEC  空闲多少秒自动关掉浏览器子进程，默认 300；0 = 常驻
 """
 
 import json
@@ -35,6 +36,8 @@ PKG = os.environ.get("HTLB_MCP_BROWSER_PKG", "@playwright/mcp@0.0.83").strip()
 STATE = os.environ.get(
     "HTLB_MCP_BROWSER_STATE", os.path.join(ROOT, "data", "mcp-auth.json")).strip()
 CALL_TIMEOUT = int(os.environ.get("HTLB_MCP_TIMEOUT_MS", "45000") or 45000) / 1000.0
+# 浏览器子进程（npx + node cli + chromium）空闲时常驻 150–250MB，用完就关
+IDLE_SEC = float(os.environ.get("HTLB_MCP_BROWSER_IDLE_SEC", "300") or 300)
 
 _NPX_CANDIDATES = (
     os.environ.get("HTLB_MCP_BROWSER_CMD", "").strip(),
@@ -78,6 +81,7 @@ class BrowserMCP:
         self.last_error = ""
         self.last_ok = 0.0
         self.calls = 0
+        self._idle_guard = None
 
     # ---------------------------------------------------------------- 生命周期
     def status(self):
@@ -123,6 +127,23 @@ class BrowserMCP:
         self._await_result(timeout=60)
         self._notify({"jsonrpc": "2.0", "method": "notifications/initialized"})
         self._ready = True
+        self.last_ok = time.time()
+        if IDLE_SEC > 0 and not (self._idle_guard and self._idle_guard.is_alive()):
+            self._idle_guard = threading.Thread(target=self._idle_loop, daemon=True)
+            self._idle_guard.start()
+
+    def _idle_loop(self):
+        """空闲超时后关掉浏览器子进程，把 150–250MB 还给系统。"""
+        interval = max(5.0, min(60.0, IDLE_SEC / 4))
+        while True:
+            time.sleep(interval)
+            with self._lock:
+                proc = self._proc
+                if not (proc and proc.poll() is None):
+                    return
+                if time.time() - self.last_ok >= IDLE_SEC:
+                    self.close()
+                    return
 
     def _read_loop(self):
         try:

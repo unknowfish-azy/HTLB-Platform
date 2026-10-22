@@ -41,6 +41,19 @@ LOG_DIR = os.path.join(ROOT, "tools", "_logs")
 JAVA = r"C:\Users\33908\scoop\apps\openjdk21\current\bin\java.exe"
 JAR = os.path.join(ROOT, "htlb-admin", "target", "htlb-admin.jar")
 
+# 堆内存上限：本地只服务一个控制台 + 薄代理，实测堆用 ~215MB / 元空间 ~98MB。
+# 用 SerialGC 而不是 G1：单用户低并发下少十几个 GC 线程和 Remset，常驻内存更低。
+# 可用 HTLB_JAVA_OPTS 整体覆盖（空格分隔）。
+JAVA_OPTS = [
+    "-Xms64m", "-Xmx512m",
+    "-XX:MaxMetaspaceSize=160m",
+    "-XX:ReservedCodeCacheSize=96m",
+    "-XX:MaxDirectMemorySize=128m",
+    "-XX:+UseSerialGC",
+    "-XX:+ExitOnOutOfMemoryError",
+]
+JAVA_OPTS = os.environ.get("HTLB_JAVA_OPTS", "").split() or JAVA_OPTS
+
 SERVICES = [
     (name, port, os.path.join(ROOT, "tools", module + ".py"))
     for name, module, port, _env, _desc in SERVICE_MANIFEST
@@ -50,19 +63,19 @@ BACKEND = ("backend", 8088)
 DETACHED = 0x00000008 | 0x00000200  # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
 
 # Ollama 本地推理（内存优化三件套）：
-#   NUM_PARALLEL=2        并行请求数（16GB 机器实测 5 会 OOM）
+#   NUM_PARALLEL=1        单用户本地只跑一路对话；每多一路就多一份 KV 缓存
 #   MAX_LOADED_MODELS=1   只驻留一个模型
 #   KV_CACHE_TYPE=q8_0    KV 缓存 8bit 量化，上下文内存省约一半
 #   FLASH_ATTENTION=1     FlashAttention，推理省显存/内存
-#   KEEP_ALIVE=10m        空闲 10 分钟自动卸载模型（省 ~500MB 常驻）
+#   KEEP_ALIVE=3m         空闲 3 分钟自动卸载模型（省 ~1.3GB 常驻）
 OLLAMA_EXE = r"C:\Users\33908\AppData\Local\Programs\Ollama\ollama.exe"
 OLLAMA_PORT = 11434
 OLLAMA_ENV = {
-    "OLLAMA_NUM_PARALLEL": "2",
+    "OLLAMA_NUM_PARALLEL": "1",
     "OLLAMA_MAX_LOADED_MODELS": "1",
     "OLLAMA_KV_CACHE_TYPE": "q8_0",
     "OLLAMA_FLASH_ATTENTION": "1",
-    "OLLAMA_KEEP_ALIVE": "10m",
+    "OLLAMA_KEEP_ALIVE": "3m",
 }
 
 
@@ -175,7 +188,7 @@ def start_all():
         print(f"[缺失] {name:<8} JDK21 不存在: {JAVA}")
         failed.append(name)
     else:
-        spawn(name, [JAVA, "-jar", JAR])
+        spawn(name, [JAVA, *JAVA_OPTS, "-jar", JAR])
         ok = wait_port(port, 60)
         print(f"[启动] {name:<8} {port} {'OK' if ok else '超时（看 tools/_logs/backend.log）'}")
         (started if ok else failed).append(name)
