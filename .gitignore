@@ -52,8 +52,8 @@ data/*_screenshot.png
 # tools/dl/cue4parse.tar.gz 重新下载解压，不入库
 tools/dl/
 
-# 144MB，超过 GitHub 单文件 100MB 上限；抽帧产物 data/media/xhs_frames/ 与封面已入库
-data/media/xhs_video.mp4
+# 小红书调研素材（视频 144MB + 抽帧/封面截图），属一次性取证材料，不入库
+data/media/
 
 # 根目录沙箱残留
 notify.log
