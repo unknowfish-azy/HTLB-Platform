@@ -30,7 +30,12 @@ import os
 import re
 import subprocess
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RAW = os.path.join(ROOT, "datasets", "raw")
 NORM = os.path.join(ROOT, "datasets", "normalized")
 REPO = os.path.join(RAW, "nihaixia")
@@ -39,11 +44,9 @@ MODULE_FILE = os.path.join(REPO, "modules", "09_zhenjiu_bencao.md")
 
 LOG = []
 
-
 def w(s=""):
     LOG.append(str(s))
     print(str(s), flush=True)
-
 
 def git_head(repo):
     try:
@@ -53,7 +56,6 @@ def git_head(repo):
     except Exception:
         return "n/a"
 
-
 def git_time(repo):
     try:
         p = subprocess.run("git log -1 --format=%cI", cwd=repo, capture_output=True,
@@ -61,7 +63,6 @@ def git_time(repo):
         return p.stdout.strip() or "n/a"
     except Exception:
         return "n/a"
-
 
 def section(text, start_pat, end_pat):
     """取 [start_pat, end_pat) 之间的文本。用 re.M 支持多行开头的锚点。
@@ -76,7 +77,6 @@ def section(text, start_pat, end_pat):
     b = re.search(end_pat, rest, re.M)
     return text[a.start():a.end()] + (rest[:b.start()] if b else rest)
 
-
 def _gua_alias(name: str) -> str:
     """卦名 → 口语简称。
 
@@ -86,7 +86,6 @@ def _gua_alias(name: str) -> str:
     if "为" in name:
         return name[0] + "卦"
     return name[-1] + "卦"
-
 
 def parse_table_rows(seg):
     """解析 markdown 表格数据行（跳过表头与分隔行）"""
@@ -100,7 +99,6 @@ def parse_table_rows(seg):
         cells = [c.strip() for c in line.strip("|").split("|")]
         rows.append(cells)
     return rows
-
 
 def main():
     os.makedirs(NORM, exist_ok=True)
@@ -249,7 +247,6 @@ def main():
             encoding="utf-8").write("\n".join(LOG))
 
     return 1 if len(hexagrams) != 64 else 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

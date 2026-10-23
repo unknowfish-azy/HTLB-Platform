@@ -232,7 +232,7 @@ function PillarCard({
   return (
     <div
       className={cn(
-        'ht-card bz-pillar bz-reveal p-3 text-center',
+        'ht-card bz-pillar bz-reveal p-2 text-center sm:p-3',
         wx ? WX_CLS[wx] : undefined,
         isDay && 'bz-pillar-day',
       )}
@@ -514,7 +514,7 @@ export default function Bazi() {
           </div>
 
           {/* 四柱主视觉 */}
-          <div className="grid grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
             {PILLAR_LABEL.map(({ key, label, sub }, i) => (
               <PillarCard
                 key={key}

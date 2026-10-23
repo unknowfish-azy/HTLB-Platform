@@ -28,7 +28,12 @@ import time
 import urllib.parse
 import urllib.request
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 BASE = "http://localhost:8088"
 CASES = os.path.join(ROOT, "data", "eval_cases_semantic.json")
 OUT = os.path.join(ROOT, "data", "probe_mysql_v2.json")
@@ -96,13 +101,11 @@ _SYN = {
     "寿元": "长寿 寿命 死亡率 养生",
 }
 
-
 def stdout_utf8():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-
 
 def api_search(q, page_size=10):
     url = BASE + "/api/htlb/search?" + urllib.parse.urlencode(
@@ -112,7 +115,6 @@ def api_search(q, page_size=10):
         "utf-8", "replace"))
     rows = data.get("rows") or []
     return data.get("total") or 0, [r.get("entryKey") for r in rows]
-
 
 def _bigrams(text):
     text = (text or "").lower()
@@ -125,11 +127,9 @@ def _bigrams(text):
     toks.extend(re.findall(r"[a-z0-9]+", text))
     return toks
 
-
 def build_a_raw(q):
     """A：全量 bigram。"""
     return " ".join(_bigrams(q))
-
 
 def build_b_stop(q):
     """B：bigram + 虚词过滤。"""
@@ -143,18 +143,15 @@ def build_b_stop(q):
             out.append(t)
     return " ".join(out)
 
-
 def build_c_syn(q):
     """C：bigram + 虚词过滤 + 同义词扩展。"""
     extra = [v for k, v in _SYN.items() if k in q]
     text = (q + " " + " ".join(extra)) if extra else q
     return build_b_stop(text)
 
-
 def build_d_tokens_bigram(tokens):
     """D：人工 tokens 再 bigram 化（上界参考）。"""
     return build_b_stop(tokens)
-
 
 def rank_of(keys, expected):
     for i, k in enumerate(keys, 1):
@@ -162,14 +159,12 @@ def rank_of(keys, expected):
             return i
     return None
 
-
 PLANS = (
     ("A_bigram_raw", "a"),
     ("B_bigram_stop", "b"),
     ("C_bigram_syn", "c"),
     ("D_tokens_bigram", "d"),
 )
-
 
 def main():
     stdout_utf8()
@@ -244,7 +239,6 @@ def main():
               % (name, m["zeroResultRate"] * 100, m["recall@5"],
                  m["top1"], m["mrr@10"], m["avgLatencyMs"]))
     print("\n报告已写入: %s" % OUT)
-
 
 if __name__ == "__main__":
     main()

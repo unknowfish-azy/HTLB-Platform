@@ -2,7 +2,13 @@
 """勘察抓取到的三个开源数据集的实际内容与结构"""
 import os, json
 
-RAW = r"E:\Projects\HTLB-Platform\datasets\raw"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+RAW = os.path.join(ROOT, "datasets", "raw")
 out = []
 def w(s=""): out.append(str(s))
 
@@ -58,5 +64,5 @@ for name in ("tianji", "chinese-metaphysics-skills", "tianzhi-core"):
     tree(os.path.join(RAW, name), 45)
     w("")
 
-open(r"E:\Projects\HTLB-Platform\tools\_survey.log", "w", encoding="utf-8").write("\n".join(out))
+open(os.path.join(ROOT, "tools", "_survey.log"), "w", encoding="utf-8").write("\n".join(out))
 print("ok")

@@ -35,7 +35,12 @@ import time
 import urllib.error
 import urllib.request
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 TOOLS = os.path.join(ROOT, "tools")
 LOG_DIR = os.path.join(TOOLS, "logs")
 
@@ -48,14 +53,12 @@ SERVICES = [
     ("bazi", 5104, "bazi_server.py"),
 ]
 
-
 def healthy(port: int, timeout: float = 1.5) -> bool:
     try:
         r = urllib.request.urlopen("http://127.0.0.1:%d/v1/health" % port, timeout=timeout)
         return r.status == 200
     except (urllib.error.URLError, OSError):
         return False
-
 
 def start(name: str, port: int, script: str) -> bool:
     if healthy(port):
@@ -80,7 +83,6 @@ def start(name: str, port: int, script: str) -> bool:
             return True
     print("  [%s] 启动超时（:%d），请查看 logs/%s.log" % (name, port, name))
     return False
-
 
 def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -109,7 +111,6 @@ def main() -> int:
         except KeyboardInterrupt:
             pass
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

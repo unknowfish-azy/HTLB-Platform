@@ -34,7 +34,6 @@ SERVICES = [
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
-
 def listener(port, timeout=0.4):
     """端口是否有人监听（只连不读，判定占用）。"""
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -47,7 +46,6 @@ def listener(port, timeout=0.4):
     finally:
         s.close()
 
-
 def probe(port, path, timeout=2.0):
     """HTTP 健康探测，返回 (是否通, 说明)。"""
     try:
@@ -58,7 +56,6 @@ def probe(port, path, timeout=2.0):
         return True, "HTTP %d" % e.code
     except Exception as e:  # noqa: BLE001
         return False, type(e).__name__
-
 
 def main():
     print("")
@@ -75,7 +72,6 @@ def main():
         flag = "在线" if ok else "端口在但无响应"
         print("  %-7d  %-20s  %s  %s" % (port, name, flag, detail))
     print("")
-
 
 if __name__ == "__main__":
     main()

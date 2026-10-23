@@ -40,7 +40,6 @@ from tokenizers import Tokenizer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_MODEL_DIR = os.path.join(ROOT, ".tmp", "bge-model")
 
-
 class BgeEmbedder:
     """BGE-small-zh-v1.5 本地嵌入器（CLS 池化，输出已 L2 归一化）。"""
 
@@ -98,7 +97,6 @@ class BgeEmbedder:
     def cosine(self, a, b):
         """两向量的余弦相似度（已归一化 -> 点积）。"""
         return float(np.dot(a, b))
-
 
 if __name__ == "__main__":
     m = BgeEmbedder()

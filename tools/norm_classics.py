@@ -19,7 +19,12 @@ import os
 import re
 import json
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RAW = os.path.join(ROOT, "datasets", "raw", "classics")
 NORM = os.path.join(ROOT, "datasets", "normalized")
 
@@ -32,7 +37,6 @@ _PROTECT = {
     "乾": "乾",        # 卦名 qián，非「干湿」义
     "羣": "群", "覩": "睹", "歎": "叹", "彶": "及",
 }
-
 
 def load_t2s():
     d = os.path.join(RAW, "opencc")
@@ -55,9 +59,7 @@ def load_t2s():
     maxp = max((len(k) for k in phrases), default=1)
     return phrases, chars, maxp
 
-
 _PHR, _CHR, _MAXP = load_t2s()
-
 
 def t2s(text: str) -> str:
     """贪心最长匹配：词组表优先，单字表兜底。"""
@@ -74,7 +76,6 @@ def t2s(text: str) -> str:
             out.append(_CHR.get(ch, ch))
             i += 1
     return "".join(out)
-
 
 # ---------------------------------------------------------------- wikitext 清洗
 
@@ -104,7 +105,6 @@ def clean_wikitext(wt: str) -> str:
         lines.append(ln)
     return "\n".join(lines)
 
-
 def cn2num(s: str) -> int:
     """中文数字 一..九十九 → int。"""
     digit = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5,
@@ -116,11 +116,9 @@ def cn2num(s: str) -> int:
         return (digit.get(a, 1) * 10) + (digit.get(b, 0) if b else 0)
     raise ValueError(f"无法解析中文数字: {s}")
 
-
 def jload(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
-
 
 # ---------------------------------------------------------------- H 易经
 
@@ -147,7 +145,6 @@ TRIGRAMS = [
 
 WING_KEEP = {"繫辭上", "繫辭下", "說卦", "序卦", "雜卦"}   # 卦页里没有的部分，彖/象/文言已在卦内
 
-
 def _line_clean(ln: str) -> str:
     """行级清理：span/粗斜体/转换标记/列表前缀。"""
     ln = re.sub(r"<[^>\n]+>", "", ln)
@@ -158,7 +155,6 @@ def _line_clean(ln: str) -> str:
     ln = re.sub(r"-\{([^{}]*)\}-", r"\1", ln)
     ln = re.sub(r"^[*#:;]+", "", ln).strip()
     return ln
-
 
 def parse_hexagram(wt: str, no: int, name: str):
     """解析单个卦页 wikitext → 结构化卦对象。"""
@@ -208,7 +204,6 @@ def parse_hexagram(wt: str, no: int, name: str):
         "wenyan": t2s("\n".join(wenyan)),
     }
 
-
 def split_long(text, limit=1400):
     """长段落按句号切段聚合，单段不超过 limit 字（繫辭用）。"""
     paras, cur, cur_len = [], [], 0
@@ -221,7 +216,6 @@ def split_long(text, limit=1400):
     if cur:
         paras.append("\n".join(cur))
     return paras
-
 
 def norm_yijing():
     d = os.path.join(RAW, "yijing")
@@ -280,7 +274,6 @@ def norm_yijing():
                         "人生策略层面的解读另有模块 A，人事应用另有模块 D（倪海厦人间道），三者互补不互替。",
         },
     }
-
 
 # ---------------------------------------------------------------- I 道德经
 
@@ -341,7 +334,6 @@ def norm_daodejing():
         },
     }
 
-
 # ---------------------------------------------------------------- J 孙子兵法
 
 def norm_sunzi():
@@ -398,12 +390,10 @@ def norm_sunzi():
         },
     }
 
-
 # ---------------------------------------------------------------- K 战国策
 
 # 卷文件名：士礼居本 33 卷（東周/西周/秦/齊/楚/趙/魏/韓/燕/宋衛/中山 + 册次）
 _GUO_VOL = re.compile(r"^vol_(東周|西周|秦|齊|楚|趙|魏|韓|燕|宋衛|中山)(?:-([一二三四五六]))?\.txt$")
-
 
 def norm_zhanguoce():
     d = os.path.join(RAW, "zhanguoce")
@@ -501,7 +491,6 @@ def norm_zhanguoce():
         },
     }
 
-
 # ---------------------------------------------------------------- 主流程
 
 def main():
@@ -520,7 +509,6 @@ def main():
         n = len(data.get("hexagrams", [])) or len(data.get("chapters", [])) or \
             len(data.get("vols", [])) or len(data.get("selected", []))
         print(f"  写入 {p}  主体条目 {n}  ({os.path.getsize(p)/1024:.1f} KB)")
-
 
 if __name__ == "__main__":
     main()

@@ -14,11 +14,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
-
 
 with open(os.path.join(RAW, "bigtech_raw.json"), encoding="utf-8") as f:
     raw = json.load(f)
@@ -93,13 +91,11 @@ MODULES = {
                    "logger", "cli", "kit", "helper"],
 }
 
-
 def hay(r):
     d = (r.get("description") or "")
     n = (r.get("full_name") or "")
     t = " ".join(r.get("topics") or [])
     return ("%s %s %s" % (n, d, t)).lower()
-
 
 scored = []
 for r in repos:

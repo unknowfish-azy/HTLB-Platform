@@ -27,7 +27,12 @@ import argparse
 import datetime as dt
 import dataclasses
 
-RAW = r"E:\Projects\HTLB-Platform\datasets\raw"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RAW = os.path.join(ROOT, "datasets", "raw")
 TZ_SRC = os.path.join(RAW, "tianzhi-core")
 if TZ_SRC not in sys.path:
     sys.path.insert(0, TZ_SRC)
@@ -57,7 +62,6 @@ CITY_LNG = {
     "香港": 114.173, "澳门": 113.549,
 }
 
-
 # ---------------------------------------------------------------- 工具
 
 def _safe(x):
@@ -74,7 +78,6 @@ def _safe(x):
         return x
     return str(x)
 
-
 def _quad(chart) -> dict:
     """Chart -> tianzhi-core 各模块通用的 Quad（Mapping[str, (干, 支)]）。"""
     return {
@@ -83,7 +86,6 @@ def _quad(chart) -> dict:
         "day": (chart.day.gan, chart.day.zhi),
         "hour": (chart.hour.gan, chart.hour.zhi),
     }
-
 
 def _parse_birth(s):
     if isinstance(s, dt.datetime):
@@ -97,13 +99,11 @@ def _parse_birth(s):
             continue
     raise ValueError(f"无法解析出生时间：{s!r}（支持 1990-05-15 14:30 / 1990年5月15日14时30分）")
 
-
 def norm_gender(g) -> int:
     key = g if not isinstance(g, str) else g.strip().lower()
     if key in _GENDER:
         return _GENDER[key]
     raise ValueError(f"gender 只能是 男/male/0 或 女/female/1，收到 {g!r}")
-
 
 # ---------------------------------------------------------------- 主接口
 
@@ -235,7 +235,6 @@ def paipan(birth, gender=0, longitude=None, city=None, use_true_solar=True,
     res["_quad"] = {k: "".join(v) for k, v in q.items()}
     return res
 
-
 # ---------------------------------------------------------------- 输出格式
 
 def to_text(r: dict, verbose: bool = False) -> str:
@@ -363,7 +362,6 @@ def to_text(r: dict, verbose: bool = False) -> str:
                 for h in hits[:8] if isinstance(h, dict)))
     return "\n".join(L)
 
-
 def main():
     ap = argparse.ArgumentParser(description="八字排盘（确定性计算）")
     ap.add_argument("birth", help="出生时间，如 1990-05-15T14:30 或 1990年5月15日14时30分")
@@ -380,7 +378,6 @@ def main():
                use_true_solar=not a.no_true_solar, late_zi=a.late_zi)
     print(json.dumps(r, ensure_ascii=False, indent=2) if a.json
           else to_text(r, verbose=a.verbose))
-
 
 if __name__ == "__main__":
     main()

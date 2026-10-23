@@ -10,14 +10,18 @@
 """
 import os, subprocess, sys, json, shutil
 
-RAW = r"E:\Projects\HTLB-Platform\datasets\raw"
-LOG = []
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+RAW = os.path.join(ROOT, "datasets", "raw")
+LOG = []
 
 def log(s):
     LOG.append(str(s))
     print(str(s))
-
 
 def run(cmd, cwd=None):
     p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
@@ -29,10 +33,8 @@ def run(cmd, cwd=None):
         log("  ! " + p.stderr.strip().replace("\n", "\n  ! ")[:1500])
     return p.returncode
 
-
 def ensure(d):
     os.makedirs(d, exist_ok=True)
-
 
 def clone(name, url, dest):
     if os.path.isdir(os.path.join(dest, ".git")):
@@ -48,7 +50,6 @@ def clone(name, url, dest):
         return False
     log("  [OK] %s" % name)
     return True
-
 
 ensure(RAW)
 log("=" * 70)
@@ -121,6 +122,6 @@ for name in sorted(os.listdir(RAW)):
                 pass
     log("  %-32s files=%-5d size=%8.2f KB" % (name, cnt, size / 1024.0))
 
-with open(r"E:\Projects\HTLB-Platform\tools\_fetch_repos.log", "w", encoding="utf-8") as f:
+with open(os.path.join(ROOT, "tools", "_fetch_repos.log"), "w", encoding="utf-8") as f:
     f.write("\n".join(LOG))
 print("\n[LOGGED]")

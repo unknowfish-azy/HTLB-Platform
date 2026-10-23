@@ -36,7 +36,6 @@ _Q_NOISE = re.compile(
     r"|怎么样|怎么办|如何|如何是好|求解|帮我看看|看看"
     r"|吗|呢|啊|吧|呀|请问|[，。！？,.!?\s]+$)")
 
-
 def clean_query(q: str) -> str:
     """把「今年适合换工作吗」洗成「换工作」。清洗后过短则回退原句。"""
     if not q:
@@ -59,7 +58,6 @@ SYSTEM_RULES = """【回答约束 — 必须遵守】
 6. 上下文里没有的内容，不要编。宁可说「这块数据里没有」。
 """
 
-
 def _duanyu_queries(r: dict):
     """从命盘反推该去检索哪些断语。"""
     qs = []
@@ -80,7 +78,6 @@ def _duanyu_queries(r: dict):
             qs.append(v)
             break
     return qs[:4]
-
 
 def build_agent_context(birth, gender="male", lng=None, city=None,
                         question=None, topk_dy=4, topk_life=5,
@@ -195,7 +192,6 @@ def build_agent_context(birth, gender="male", lng=None, city=None,
                    "每一条判断都要能追溯到上面的编号。"])
     return pan_text, "\n".join(blocks)
 
-
 def main():
     ap = argparse.ArgumentParser(description="算卦智能体上下文装配")
     ap.add_argument("birth", help="出生时间，如 1990-05-15T14:30")
@@ -214,7 +210,6 @@ def main():
     _pan, ctx = build_agent_context(a.birth, gender=a.gender, lng=a.lng,
                                     city=a.city, question=a.question, grade=a.grade)
     print(ctx)
-
 
 if __name__ == "__main__":
     main()

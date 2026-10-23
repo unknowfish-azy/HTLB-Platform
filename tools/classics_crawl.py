@@ -29,7 +29,12 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RAW = os.path.join(ROOT, "datasets", "raw", "classics")
 
 WIKI_API = "https://zh.wikisource.org/w/api.php"
@@ -53,7 +58,6 @@ JINGDIAN_REPO = "biechuyangwang/jingdian"
 JINGDIAN_DIR = "战国策"
 JINGDIAN_BRANCH = "main"
 
-
 def fetch(url, binary=False, retries=5):
     """带指数退避的 GET。429/5xx 退避 8/20/50s。"""
     last = None
@@ -75,7 +79,6 @@ def fetch(url, binary=False, retries=5):
             time.sleep(5)
     raise last
 
-
 def wiki_wikitext(page):
     """维基文库页面 wikitext。"""
     q = urllib.parse.urlencode({
@@ -85,7 +88,6 @@ def wiki_wikitext(page):
     if "parse" not in d:
         raise RuntimeError(f"页面不存在或解析失败: {page} ({d.get('error',{}).get('info')})")
     return d["parse"]["wikitext"]
-
 
 def wiki_wikitext_batch(pages, batch=40):
     """批量取多页 wikitext（action=query&prop=revisions），大幅降低请求数。
@@ -112,7 +114,6 @@ def wiki_wikitext_batch(pages, batch=40):
         time.sleep(WIKI_DELAY)
     return out
 
-
 def save(path, text, refresh=False):
     if os.path.exists(path) and not refresh:
         print(f"  跳过（已存在）{os.path.relpath(path, RAW)}")
@@ -122,7 +123,6 @@ def save(path, text, refresh=False):
         f.write(text)
     print(f"  已保存 {os.path.relpath(path, RAW)}  ({len(text)} 字)")
     return True
-
 
 def opencc_dicts():
     """确保 OpenCC 字典在本地（爬取器职责之一）。"""
@@ -138,7 +138,6 @@ def opencc_dicts():
             print(f"  已下载 {fn} ({len(data)} bytes)")
     else:
         print("  OpenCC 字典已就位")
-
 
 # ---------------------------------------------------------------- H 易经
 
@@ -187,7 +186,6 @@ def crawl_yijing(refresh=False):
         save(os.path.join(out, f"wing_{w}.txt"), wt, refresh)
     return len(gua_pages), len(wing_pages)
 
-
 # ---------------------------------------------------------------- I 道德经
 
 def crawl_daodejing(refresh=False):
@@ -197,7 +195,6 @@ def crawl_daodejing(refresh=False):
     save(os.path.join(out, "wangbi.txt"), t, refresh)
     return len(t)
 
-
 # ---------------------------------------------------------------- J 孙子兵法
 
 def crawl_sunzi(refresh=False):
@@ -206,7 +203,6 @@ def crawl_sunzi(refresh=False):
     t = wiki_wikitext("孫子兵法")
     save(os.path.join(out, "bingfa.txt"), t, refresh)
     return len(t)
-
 
 # ---------------------------------------------------------------- K 战国策
 
@@ -274,7 +270,6 @@ def crawl_zhanguoce(refresh=False):
             time.sleep(GITHUB_DELAY)
     return len(vols), n_sel
 
-
 # ---------------------------------------------------------------- 主流程
 
 def main():
@@ -305,7 +300,6 @@ def main():
             print(f"  !! 失败：{type(e).__name__}: {e}")
 
     print("\n爬取结束，原文目录:", RAW)
-
 
 if __name__ == "__main__":
     main()

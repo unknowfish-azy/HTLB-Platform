@@ -161,10 +161,8 @@ GROUPS = [
                          "alibaba/canal", "apache/skywalking", "alibaba/druid"]),
 ]
 
-
 def star(v):
     return v.get("stargazers_count") or 0
-
 
 def lic_shown(fn, v):
     """优先显示逐字解析结果；⚠️ 只保留给真正未确认的项。"""
@@ -175,7 +173,6 @@ def lic_shown(fn, v):
     if real.startswith("待确认"):
         return "⚠️ %s" % real
     return "`%s` ⓘ" % real
-
 
 L = []
 w = L.append

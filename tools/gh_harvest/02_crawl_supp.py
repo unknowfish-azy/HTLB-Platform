@@ -16,14 +16,11 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
 
-
 UA = {"User-Agent": "htlb-harvest", "Accept": "application/vnd.github+json"}
-
 
 def get_json(url, retries=3):
     for attempt in range(retries + 1):
@@ -47,7 +44,6 @@ def get_json(url, retries=3):
             log("  ! EXC %r" % (e,))
             time.sleep(5)
     return None, None
-
 
 # 组织名修正 + 补齐
 QUERIES = [
@@ -108,7 +104,6 @@ def collect(q, page, group):
                   "new": new, "http": st})
     log("   total=%s got=%d new=%d cum=%d"
         % (data.get("total_count"), len(items), new, len(all_items)))
-
 
 log("START %s" % time.strftime("%Y-%m-%d %H:%M:%S"))
 for group, org, ms in QUERIES:

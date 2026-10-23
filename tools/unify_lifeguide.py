@@ -31,7 +31,12 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lifeguide_schema as LS  # noqa: E402
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 DATA = os.path.join(ROOT, "data")
 NORM = os.path.join(ROOT, "datasets", "normalized")
 LAB = r"E:\Projects\HTLB-Lab"
@@ -41,11 +46,9 @@ UPSTREAM_URL = "https://github.com/eternity4719/HowToLiveBetter"
 
 LOG = []
 
-
 def w(s=""):
     LOG.append(str(s))
     print(str(s), flush=True)
-
 
 def git_head(repo):
     try:
@@ -55,7 +58,6 @@ def git_head(repo):
     except Exception:
         return "n/a"
 
-
 def git_time(repo):
     try:
         p = subprocess.run("git log -1 --format=%cI", cwd=repo, capture_output=True,
@@ -63,7 +65,6 @@ def git_time(repo):
         return p.stdout.strip() or "n/a"
     except Exception:
         return "n/a"
-
 
 # --------------------------------------------------------------------------
 def build_canonical():
@@ -82,7 +83,6 @@ def build_canonical():
                                    synced_at=meta.get("synced_at", ""))
     return sections, canonical, meta
 
-
 def write_canonical(sections, entries, meta):
     os.makedirs(DATA, exist_ok=True)
     p = os.path.join(DATA, "htlb_entries.json")
@@ -96,7 +96,6 @@ def write_canonical(sections, entries, meta):
     p = os.path.join(DATA, "sync_meta.json")
     json.dump(meta, io.open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     w("  [OK] %s" % p)
-
 
 def write_normalized(sections, entries):
     """派生视图 2：datasets/normalized/A_lifeguide.json"""
@@ -141,7 +140,6 @@ def write_normalized(sections, entries):
     w("       value_tier(性价比档)=%s" % tier_cnt)
     return A
 
-
 def write_lab_view(entries):
     """派生视图 3：HTLB-Lab/out/entries.json + entries.csv"""
     os.makedirs(LAB_OUT, exist_ok=True)
@@ -172,7 +170,6 @@ def write_lab_view(entries):
     w("  [OK] %s  (%.2f MB)" % (p, os.path.getsize(p) / 1048576.0))
     return views
 
-
 def write_sql(sections, entries):
     """重生成 data/htlb_import.sql（与规范源一致）"""
     import import_book  # noqa: E402
@@ -180,7 +177,6 @@ def write_sql(sections, entries):
     p = os.path.join(DATA, "htlb_import.sql")
     io.open(p, "w", encoding="utf-8", newline="\n").write(sql)
     w("  [OK] %s  (%.2f MB)" % (p, os.path.getsize(p) / 1048576.0))
-
 
 # --------------------------------------------------------------------------
 def main():
@@ -258,7 +254,6 @@ def main():
     io.open(os.path.join(ROOT, "tools", "_unify_lifeguide.log"), "w",
             encoding="utf-8").write("\n".join(LOG))
     return 1 if problems else 0
-
 
 if __name__ == "__main__":
     main()

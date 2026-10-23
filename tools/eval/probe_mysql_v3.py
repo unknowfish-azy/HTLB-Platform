@@ -29,20 +29,23 @@ import time
 import urllib.parse
 import urllib.request
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 BASE = "http://localhost:8088"
 CASES = os.path.join(ROOT, "data", "eval_cases_semantic.json")
 OUT = os.path.join(ROOT, "data", "probe_mysql_v3.json")
 CJK = r"\u4e00-\u9fff"
 _STOP = set("的了是在有和就不也都而要会能对着与及吗呢吧啊哦很太最更")
 
-
 def stdout_utf8():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-
 
 def api_search(q, page_size=10):
     url = BASE + "/api/htlb/search?" + urllib.parse.urlencode(
@@ -52,7 +55,6 @@ def api_search(q, page_size=10):
         "utf-8", "replace"))
     rows = data.get("rows") or []
     return data.get("total") or 0, [r.get("entryKey") for r in rows]
-
 
 def _bigrams(text):
     text = (text or "").lower()
@@ -65,7 +67,6 @@ def _bigrams(text):
     toks.extend(re.findall(r"[a-z0-9]+", text))
     return toks
 
-
 def _filtered(text):
     out = []
     for t in _bigrams(text):
@@ -77,7 +78,6 @@ def _filtered(text):
             out.append(t)
     return out
 
-
 def _syn_text(q):
     """复用 v2 的同义词表；此处只取生活类高频，保持与 v2 一致。"""
     sys.path.insert(0, os.path.join(ROOT, "tools", "eval"))
@@ -88,10 +88,8 @@ def _syn_text(q):
     extra = [v for k, v in _SYN.items() if k in q]
     return (q + " " + " ".join(extra)) if extra else q
 
-
 def build_b(q):
     return " ".join(_filtered(q))
-
 
 def build_e(q):
     """bigram + 原句短语锚点。整句作短语，给予更高相关性权重。"""
@@ -101,11 +99,9 @@ def build_e(q):
     parts = ([head] if head else []) + toks
     return " ".join(parts)
 
-
 def build_f(q):
     seg = " ".join(re.findall("[%s]+" % CJK, q))
     return '"%s"' % seg if seg else ""
-
 
 def build_g(q):
     toks = _filtered(_syn_text(q))
@@ -114,13 +110,11 @@ def build_g(q):
     parts = ([head] if head else []) + toks
     return " ".join(parts)
 
-
 def rank_of(keys, expected):
     for i, k in enumerate(keys, 1):
         if k == expected:
             return i
     return None
-
 
 PLANS = (
     ("B_bigram", build_b),
@@ -128,7 +122,6 @@ PLANS = (
     ("F_phrase_only", build_f),
     ("G_bigram_syn_phrase", build_g),
 )
-
 
 def main():
     stdout_utf8()
@@ -196,7 +189,6 @@ def main():
               % (name, m["zeroResultRate"] * 100, m["recall@5"],
                  m["top1"], m["mrr@10"], m["avgLatencyMs"]))
     print("\n报告已写入: %s" % OUT)
-
 
 if __name__ == "__main__":
     main()

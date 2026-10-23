@@ -23,6 +23,7 @@
 
 注意：后端仅绑定 IPv6 通配地址时，必须用 localhost 而非 127.0.0.1。
 """
+import os
 import argparse
 import io
 import json
@@ -31,16 +32,20 @@ from datetime import datetime
 
 import requests
 
-DEFAULT_BASE = "http://localhost:8088"
-CASES = r"E:\Projects\HTLB-Platform\data\eval_cases_semantic.json"
-OUT = r"E:\Projects\HTLB-Platform\data\eval_report_semantic.json"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+DEFAULT_BASE = "http://localhost:8088"
+CASES = os.path.join(ROOT, "data", "eval_cases_semantic.json")
+OUT = os.path.join(ROOT, "data", "eval_report_semantic.json")
 
 def text_has_number(text, num):
     pattern = "(?<![\\d.])" + str(num).replace(".", r"\.") + "(?![\\d.])"
     import re
     return bool(re.search(pattern, text))
-
 
 def rank_of(rows, expected_key):
     for i, row in enumerate(rows):
@@ -48,14 +53,12 @@ def rank_of(rows, expected_key):
             return i + 1
     return None
 
-
 def do_search(base, query, page_size, expected_key):
     resp = requests.get(base + "/api/htlb/search",
                         params={"q": query, "pageNum": 1, "pageSize": page_size},
                         timeout=20)
     rows = resp.json().get("rows") or []
     return rank_of(rows, expected_key), len(rows)
-
 
 def summarise(rows):
     n = len(rows) or 1
@@ -66,7 +69,6 @@ def summarise(rows):
         "top1": round(sum(1 for r in rows if r.get("rank") == 1) / n, 4),
         "mrr@10": round(sum(1.0 / r["rank"] for r in rows if r.get("rank")) / n, 4),
     }
-
 
 def main():
     parser = argparse.ArgumentParser()
@@ -201,7 +203,6 @@ def main():
         print(f"tokens 口径 Recall@5 未命中 {len(failures)} 条：")
         for item in failures:
             print("  ", item["id"], item["tokens"], "→ rank", item["rank"])
-
 
 if __name__ == "__main__":
     main()

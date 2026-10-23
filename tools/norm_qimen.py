@@ -17,11 +17,15 @@
 """
 import os, re, json, glob
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 AAAI = r"E:\Projects\AAAI_qimen\app\src\main\assets"
 QM_SKILL = os.path.join(ROOT, "datasets", "raw", "chinese-metaphysics-skills", "qimen-pan-skill")
 OUT = os.path.join(ROOT, "datasets", "normalized", "E_qimen.json")
-
 
 def parse_entries(path):
     """解析 #名#正文 格式；同行内嵌的 #xxx# 保留在正文里。"""
@@ -41,7 +45,6 @@ def parse_entries(path):
             cur["body"] = (cur["body"] + "\n" + line).strip()
     return [e for e in out if e["body"]]
 
-
 def parse_md_tables(text):
     """抽取 markdown 表格为 [{header:[...], rows:[[...]]}]"""
     tables, cur = [], []
@@ -58,7 +61,6 @@ def parse_md_tables(text):
         tables.append({"header": cur[0], "rows": cur[2:]})
     return tables
 
-
 def md_sections(text):
     """按 ## 标题切段"""
     secs, cur_name, cur = {}, "", []
@@ -72,7 +74,6 @@ def md_sections(text):
     if cur_name:
         secs[cur_name] = "\n".join(cur).strip()
     return secs
-
 
 # ---------------------------------------------------------------- S1 assets
 geju, gates, spirits, stars = [], [], [], []

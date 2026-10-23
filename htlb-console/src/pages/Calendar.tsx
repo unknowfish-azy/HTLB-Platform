@@ -236,7 +236,7 @@ export default function Calendar() {
                 disabled={!d}
                 onClick={() => date && pickDay(date)}
                 className={cn(
-                  'flex h-[74px] flex-col items-center justify-start rounded-lg border px-1 py-1.5 text-left transition-colors',
+                  'flex h-[58px] flex-col items-center justify-start rounded-lg border px-1 py-1 text-left transition-colors sm:h-[74px] sm:py-1.5',
                   !d && 'border-transparent',
                   d && 'border-border/50 hover:border-primary/40 hover:bg-black/[0.02] dark:hover:bg-white/[0.04]',
                   isPick && 'border-primary/60 bg-primary/10',
@@ -263,10 +263,10 @@ export default function Calendar() {
                         {d.festivals[0]}
                       </span>
                     ) : null}
-                    <span className="mt-1 w-full truncate text-center text-[9px] leading-[12px] text-emerald-600/90 dark:text-emerald-400/80">
+                    <span className="mt-1 hidden w-full truncate text-center text-[9px] leading-[12px] text-emerald-600/90 dark:text-emerald-400/80 sm:block">
                       宜 {(d.yi || []).slice(0, 2).join('·') || '—'}
                     </span>
-                    <span className="w-full truncate text-center text-[9px] leading-[12px] text-red-500/80">
+                    <span className="hidden w-full truncate text-center text-[9px] leading-[12px] text-red-500/80 sm:block">
                       忌 {(d.ji || []).slice(0, 2).join('·') || '—'}
                     </span>
                   </>

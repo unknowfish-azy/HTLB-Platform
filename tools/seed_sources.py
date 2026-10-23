@@ -8,6 +8,7 @@
 数据源：data/htlb_entries.json（上游快照）
 落库：HTLB-Platform 的 htlb_platform 库
 """
+import os
 import argparse
 import hashlib
 import io
@@ -17,9 +18,15 @@ from urllib.parse import urlparse
 
 import pymysql
 
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 DB = dict(host="127.0.0.1", port=3306, user="root", password="password",
           database="htlb_platform", charset="utf8mb4")
-ENTRIES = r"E:\Projects\HTLB-Platform\data\htlb_entries.json"
+ENTRIES = os.path.join(ROOT, "data", "htlb_entries.json")
 
 URL_RE = re.compile(r"https?://[^\s<>\"'）)】]+")
 QUOTE_RE = re.compile(r"[「“](.+?)[」”]", re.S)
@@ -61,7 +68,6 @@ ACADEMIC = ("thelancet.com", "nejm.org", "bmj.com", "jamanetwork.com",
             "nytimes.com", "bbc.com")
 TRAILING = ".,;；，。、）)】]}》>\"'"
 
-
 def classify(host):
     h = host.lower()
     for key, publisher, doc_type, juris, ttl, freq in PUBLISHERS:
@@ -78,15 +84,12 @@ def classify(host):
             return host, "academic", "INTL", 730, 60
     return host, "other", "other", 365, 30
 
-
 def norm_url(u):
     u = u.strip().strip(TRAILING)
     return u
 
-
 def sha256(s):
     return hashlib.sha256(s.encode("utf-8")).hexdigest()
-
 
 def clean_citation(chunk):
     text = URL_RE.sub(" ", chunk)
@@ -95,20 +98,17 @@ def clean_citation(chunk):
     text = text.strip().strip("：:；;，,。. ")
     return text[:2000]
 
-
 def extract_title(chunk):
     text = clean_citation(chunk)
     if not text:
         return ""
     return text[-500:]
 
-
 def extract_quote(chunk):
     m = QUOTE_RE.search(chunk)
     if not m:
         return None
     return re.sub(r"\s+", " ", m.group(1)).strip()[:2000]
-
 
 def main():
     parser = argparse.ArgumentParser()
@@ -224,7 +224,6 @@ def main():
     for r in cur.fetchall():
         print("  #%d %s (%d 条) %s" % (r["id"], r["publisher"], r["entry_count"], r["url"][:100]))
     conn.close()
-
 
 if __name__ == "__main__":
     main()

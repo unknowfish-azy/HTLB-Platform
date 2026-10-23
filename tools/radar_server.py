@@ -47,9 +47,7 @@ except ImportError:  # 模块缺失时静默降级：所有抓取返回 503
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("HTLB_RADAR_PORT", "5105") or 5105)
 
-
 # ------------------------------------------------------------------ 动作实现
-
 
 def _browser_probe():
     """显式连通性自检：拉起浏览器打开 example.com 确认 MCP 活着。"""
@@ -61,7 +59,6 @@ def _browser_probe():
         return {"ok": False, "browser": browser_status(), "reason": str(e)[:200]}
     return {"ok": True, "browser": browser_status(), "sample": text[:160]}
 
-
 def fetch_text(url, max_chars=2000, timeout=45):
     """打开 URL 并返回正文；失败抛 RuntimeError，调用方降级处理。"""
     if not url or not url.startswith("http"):
@@ -72,9 +69,7 @@ def fetch_text(url, max_chars=2000, timeout=45):
         max_chars = 30000
     return BROWSER.fetch_text(url, max_chars=int(max_chars or 2000), timeout=int(timeout or 45))
 
-
 # ------------------------------------------------------------------ HTTP
-
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "HTLB-Radar/1.0"
@@ -124,7 +119,6 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:  # noqa: BLE001
             return self._send(500, {"ok": False, "error": str(e)[:300]})
 
-
 def main():
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
     print("[radar_server] browser MCP connector listening on %s:%d (PID %d)" % (HOST, PORT, os.getpid()),
@@ -135,7 +129,6 @@ def main():
         srv.serve_forever()
     except KeyboardInterrupt:
         print("[radar_server] shutting down", flush=True)
-
 
 if __name__ == "__main__":
     main()

@@ -13,7 +13,12 @@ import os, json
 from datetime import date, timedelta
 from lunar_python import Solar
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 NORM = os.path.join(ROOT, "datasets", "normalized")
 
 # ================================================================ F 星座
@@ -37,7 +42,6 @@ def constellation_range(name, year=2026):
                 # days[:i] 是 1 月段，days[i:] 是 12 月段 → 区间取 12月段起点 ~ 1月段终点
                 return (days[i].strftime("%m-%d"), days[i - 1].strftime("%m-%d"), len(days))
     return (days[0].strftime("%m-%d"), days[-1].strftime("%m-%d"), len(days))
-
 
 XZ = [
     {"name": "水瓶座", "en": "Aquarius", "element": "风象", "mode": "固定", "polar": "阳",
@@ -232,7 +236,6 @@ def _nine_star_name(obj):
     except Exception:
         return ""
 
-
 def day_record(d):
     s = Solar.fromYmd(d.year, d.month, d.day)
     l = s.getLunar()
@@ -280,7 +283,6 @@ def day_record(d):
     }
     return rec
 
-
 def hour_records(l):
     """十二时辰逐辰吉凶。
 
@@ -310,7 +312,6 @@ def hour_records(l):
             "nine_star": _nine_star_name(ns),
         })
     return out
-
 
 # 覆盖三年。只做当年是不够的：日历是「每日走势」模块，跨年后立即失效，
 # 且用户常问「去年那天怎么样」「明年这个时候」。往前留一年、往后留两年。

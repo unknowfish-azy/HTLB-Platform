@@ -126,7 +126,7 @@ export default function Calculators() {
 
   return (
     <div className="max-w-5xl mx-auto px-5 md:px-8 py-8">
-      <div className="flex items-start justify-between gap-4 mb-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-6 sm:gap-4">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">算账</h1>
           <p className="ht-muted mt-1">把法条里的“月数/倍数/上限”拆成可复核的算式。每个结果都带公式、参数来源和免责声明。</p>

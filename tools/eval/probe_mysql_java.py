@@ -22,7 +22,12 @@ import time
 import urllib.parse
 import urllib.request
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 BASE = "http://localhost:8088"
 CASES = os.path.join(ROOT, "data", "eval_cases_semantic.json")
 OUT = os.path.join(ROOT, "data", "probe_mysql_java.json")
@@ -31,13 +36,11 @@ TOK_FILE = os.path.join(ROOT, "tools", "eval", "jtoken", "java_tokens.txt")
 JAVA = r"C:\Users\33908\scoop\apps\openjdk21\current\bin\java.exe"
 CJK = r"\u4e00-\u9fff"
 
-
 def stdout_utf8():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-
 
 def java_tokenize(queries):
     """调用生产代码分词，返回与输入等长的串列表。"""
@@ -49,7 +52,6 @@ def java_tokenize(queries):
         raise RuntimeError("java 失败: %s" % proc.stderr.decode("utf-8", "replace"))
     with io.open(TOK_FILE, encoding="utf-8") as f:
         return [line.rstrip("\n") for line in f]
-
 
 def py_bigram(text):
     """Python 复刻版，用于与 Java 输出比对。"""
@@ -63,7 +65,6 @@ def py_bigram(text):
     toks.extend(re.findall(r"[a-z0-9]+", text))
     return " ".join(toks)
 
-
 def api_search(q, page_size=10):
     url = BASE + "/api/htlb/search?" + urllib.parse.urlencode(
         {"q": q, "pageNum": 1, "pageSize": page_size})
@@ -73,13 +74,11 @@ def api_search(q, page_size=10):
     rows = data.get("rows") or []
     return data.get("total") or 0, [r.get("entryKey") for r in rows]
 
-
 def rank_of(keys, expected):
     for i, k in enumerate(keys, 1):
         if k == expected:
             return i
     return None
-
 
 def metrics(sub, n):
     zero = sum(1 for v in sub if v["total"] == 0)
@@ -95,7 +94,6 @@ def metrics(sub, n):
         "mrr@10": round(mrr, 4),
         "avgLatencyMs": round(sum(lat) / len(lat), 1),
     }
-
 
 def main():
     stdout_utf8()
@@ -152,7 +150,6 @@ def main():
              m["mrr@10"], m["avgLatencyMs"]))
     print("  对照 raw 整句（改造前）：零结果率 87.5%  recall@5 0.083  top1 0.042")
     print("\n报告已写入: %s" % OUT)
-
 
 if __name__ == "__main__":
     main()

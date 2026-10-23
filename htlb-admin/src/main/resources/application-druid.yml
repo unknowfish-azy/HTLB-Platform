@@ -1,47 +1,38 @@
-# 数据源配置
+# 数据源配置（单库；连接信息一律由环境变量注入：本地 .env / 生产 systemd EnvironmentFile）
 spring:
     datasource:
         type: com.alibaba.druid.pool.DruidDataSource
-        driverClassName: com.mysql.cj.jdbc.Driver
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: "${HTLB_DB_URL:jdbc:mysql://localhost:3306/htlb_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8}"
+        username: "${HTLB_DB_USER:root}"
+        password: "${HTLB_DB_PASSWORD:}"
         druid:
-            # 主库数据源：连接信息一律由环境变量注入（本地见 .env / 生产见 systemd EnvironmentFile）
-            master:
-                url: "${HTLB_DB_URL:jdbc:mysql://localhost:3306/htlb_platform?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8}"
-                username: "${HTLB_DB_USER:root}"
-                password: "${HTLB_DB_PASSWORD:}"
-            # 从库数据源
-            slave:
-                # 从数据源开关/默认关闭
-                enabled: false
-                url: 
-                username: 
-                password: 
             # 初始连接数
-            initialSize: 5
+            initial-size: 5
             # 最小连接池数量
-            minIdle: 10
+            min-idle: 10
             # 最大连接池数量
-            maxActive: 20
+            max-active: 20
             # 配置获取连接等待超时的时间
-            maxWait: 60000
+            max-wait: 60000
             # 配置连接超时时间
-            connectTimeout: 30000
+            connect-timeout: 30000
             # 配置网络超时时间
-            socketTimeout: 60000
+            socket-timeout: 60000
             # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
-            timeBetweenEvictionRunsMillis: 60000
+            time-between-eviction-runs-millis: 60000
             # 配置一个连接在池中最小生存的时间，单位是毫秒
-            minEvictableIdleTimeMillis: 300000
+            min-evictable-idle-time-millis: 300000
             # 配置一个连接在池中最大生存的时间，单位是毫秒
-            maxEvictableIdleTimeMillis: 900000
+            max-evictable-idle-time-millis: 900000
             # 配置检测连接是否有效
-            validationQuery: SELECT 1 FROM DUAL
-            testWhileIdle: true
-            testOnBorrow: false
-            testOnReturn: false
-            webStatFilter: 
+            validation-query: SELECT 1 FROM DUAL
+            test-while-idle: true
+            test-on-borrow: false
+            test-on-return: false
+            web-stat-filter:
                 enabled: true
-            statViewServlet:
+            stat-view-servlet:
                 # 生产默认关闭；要开就显式 HTLB_DRUID_ENABLED=true，并同时设白名单与账号密码
                 enabled: "${HTLB_DRUID_ENABLED:false}"
                 # 白名单，不填则允许所有访问

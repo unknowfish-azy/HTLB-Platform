@@ -24,7 +24,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB_PATH = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
 SCHEMA_VERSION = "1"
 
-
 def _sha256_file(path):
     if not os.path.exists(path):
         return ""
@@ -33,7 +32,6 @@ def _sha256_file(path):
         for block in iter(lambda: f.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
-
 
 def _sha256_corpus(con):
     """按 chunk_id 排序哈希「可检索正文」，不把绝对路径/构建时间算进去。"""
@@ -44,7 +42,6 @@ def _sha256_corpus(con):
                                title or "", body or "")) + "\x1e").encode("utf-8"))
     return h.hexdigest()
 
-
 def _git_commit(root):
     try:
         out = subprocess.run(
@@ -54,12 +51,10 @@ def _git_commit(root):
     except (OSError, subprocess.SubprocessError):
         return ""
 
-
 def _table_exists(con, name):
     return con.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (name,)
     ).fetchone() is not None
-
 
 def collect(db_path=DB_PATH, root=ROOT):
     manifest = os.path.join(root, "datasets", "MANIFEST.json")
@@ -98,7 +93,6 @@ def collect(db_path=DB_PATH, root=ROOT):
     finally:
         con.close()
 
-
 def write(db_path=DB_PATH, root=ROOT, verbose=False):
     meta = collect(db_path, root)
     con = sqlite3.connect(db_path, timeout=30)
@@ -114,7 +108,6 @@ def write(db_path=DB_PATH, root=ROOT, verbose=False):
             print(f"{k}: {v}")
     return meta
 
-
 def main(argv=None):
     ap = argparse.ArgumentParser(description="补写 RAG build_meta 溯源信息")
     ap.add_argument("--db", default=DB_PATH)
@@ -127,7 +120,6 @@ def main(argv=None):
         return 1
     write(args.db, args.root, verbose=args.show)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

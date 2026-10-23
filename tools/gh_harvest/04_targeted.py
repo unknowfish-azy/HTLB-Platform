@@ -14,11 +14,9 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
-
 
 with open(os.path.join(RAW, "bigtech_raw.json"), encoding="utf-8") as f:
     raw = json.load(f)
@@ -32,11 +30,9 @@ NOISE = re.compile(
     r"paper|benchmark.*harness|ctf|kaggle|leetcode|book|notes",
     re.I)
 
-
 def hay(r):
     return ("%s %s %s" % (r.get("full_name", ""), r.get("description") or "",
                           " ".join(r.get("topics") or [])))
-
 
 TARGETS = OrderedDict([
     ("T1 中文分词/NLP", ["lac", "分词", "paddlenlp", "word-segmentation",

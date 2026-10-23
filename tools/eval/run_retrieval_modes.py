@@ -44,13 +44,11 @@ DB_PATH = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
 DEFAULT_TODAY = "2026-10-21"
 MODULES = tuple("ABCDEFGHIJK")
 
-
 def _stdout_utf8():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-
 
 def load_cases():
     """读取 A 语义集和跨模块集，统一成同一结构。"""
@@ -90,7 +88,6 @@ def load_cases():
             raise ValueError("用例 %s 缺 query/expected" % item["id"])
     return cases
 
-
 def expected_ids(item):
     """返回所有可接受答案；多义实体（龙/穴/砂/水）用 expectedAny 扩展。"""
     out = [item["expected"]]
@@ -98,7 +95,6 @@ def expected_ids(item):
         if cid not in out:
             out.append(cid)
     return out
-
 
 def validate_expected(cases):
     """确认期望 chunk 存在，且模块与用例一致；防止评测集自己写错。"""
@@ -119,7 +115,6 @@ def validate_expected(cases):
     finally:
         con.close()
 
-
 def fixed_today(day_text):
     """把 rag_search 的 date.today() 固定到评测日，保证「今天/下周五」可复现。"""
     import rag_search
@@ -133,7 +128,6 @@ def fixed_today(day_text):
     rag_search.date = FixedDate
     return day
 
-
 def rank_of(hits, expected, key="chunk_id"):
     targets = set(expected) if isinstance(expected, (list, tuple, set)) else {expected}
     for i, hit in enumerate(hits, 1):
@@ -141,14 +135,12 @@ def rank_of(hits, expected, key="chunk_id"):
             return i
     return None
 
-
 def p95(values):
     if not values:
         return 0.0
     vals = sorted(values)
     idx = max(0, min(len(vals) - 1, int(round(0.95 * (len(vals) - 1)))))
     return vals[idx]
-
 
 def summarize(rows, mode, cutoff):
     """rows 每项必须含 rank 与 latency_ms；rank=None 计为未命中。"""
@@ -175,7 +167,6 @@ def summarize(rows, mode, cutoff):
         "errors": len(errors),
     }
 
-
 def by_module(rows, mode, cutoff):
     out = {}
     for mod in MODULES:
@@ -183,7 +174,6 @@ def by_module(rows, mode, cutoff):
         if subset:
             out[mod] = summarize(subset, mode, cutoff)
     return out
-
 
 def run_channel(fn, query, module, top_k, expected):
     start = time.perf_counter()
@@ -203,7 +193,6 @@ def run_channel(fn, query, module, top_k, expected):
         "error": error,
     }
 
-
 def run_agent(engine, query, expected):
     start = time.perf_counter()
     error = None
@@ -221,7 +210,6 @@ def run_agent(engine, query, expected):
         "top5": [h.get("id") for h in evidence[:5]],
         "error": error,
     }
-
 
 def main():
     _stdout_utf8()
@@ -388,7 +376,6 @@ def main():
         print("  %s: %s" % (mod, " / ".join(vals)))
     print("\n失败明细: %d 条" % len(report["failures"]))
     print("报告已写入: %s" % args.out)
-
 
 if __name__ == "__main__":
     main()

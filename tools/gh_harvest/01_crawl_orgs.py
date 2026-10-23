@@ -17,14 +17,11 @@ RAW = os.path.join(BASE, "raw")
 os.makedirs(RAW, exist_ok=True)
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
 
-
 UA = {"User-Agent": "htlb-harvest", "Accept": "application/vnd.github+json"}
-
 
 def get_json(url, retries=2):
     for attempt in range(retries + 1):
@@ -49,7 +46,6 @@ def get_json(url, retries=2):
             if attempt == retries:
                 return None, None
     return None, None
-
 
 # ---- 大厂组织扫描清单（Tencent 系优先，其余为同级大厂）----
 QUERIES = [

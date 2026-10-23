@@ -19,14 +19,11 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
 
-
 UA = {"User-Agent": "htlb-harvest", "Accept": "application/vnd.github+json"}
-
 
 def api(url, retries=1):
     for i in range(retries + 1):
@@ -39,7 +36,6 @@ def api(url, retries=1):
         except Exception:  # noqa
             time.sleep(3)
     return None, None
-
 
 # 限流自检
 st, rl = api("https://api.github.com/rate_limit")

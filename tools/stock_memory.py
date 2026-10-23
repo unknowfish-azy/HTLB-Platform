@@ -87,7 +87,6 @@ _CJK = "\u4e00-\u9fff"
 _TOKEN_CJK = re.compile("[%s]+" % _CJK)
 _TOKEN_ALNUM = re.compile(r"[a-z0-9]+")
 
-
 def _bigram(text):
     if not text:
         return ""
@@ -101,7 +100,6 @@ def _bigram(text):
     toks.extend(_TOKEN_ALNUM.findall(t))
     return " ".join(toks)
 
-
 # ====================================================================== 连接
 def _connect():
     global _conn
@@ -113,7 +111,6 @@ def _connect():
         conn.execute("PRAGMA synchronous=NORMAL")
         _conn = conn
     return _conn
-
 
 def init_db():
     """建表（幂等）。"""
@@ -196,16 +193,13 @@ def init_db():
             """)
         _inited = True
 
-
 def _ensure():
     if not _inited:
         init_db()
 
-
 def _note(err):
     global last_note
     last_note = str(err)[:200]
-
 
 # ====================================================================== 记忆
 def remember(text, layer="mid", kind="fact", code=None, importance=0.5,
@@ -228,7 +222,6 @@ def remember(text, layer="mid", kind="fact", code=None, importance=0.5,
                      (cur.lastrowid, _bigram(text[:500]), code or ""))
         conn.commit()
         return cur.lastrowid
-
 
 def retrieve(code=None, k=3, query=None):
     """取与个股相关的记忆/反思文本，供 LLM prompt 注入。
@@ -272,7 +265,6 @@ def retrieve(code=None, k=3, query=None):
             out.append(r["statement"])
     return out
 
-
 # ====================================================================== 淘汰
 def prune_memory(max_age_days=90, layer="short"):
     """淘汰过期的短期记忆（默认 short 层 >90 天），同步清 FTS 行。
@@ -300,7 +292,6 @@ def prune_memory(max_age_days=90, layer="short"):
         conn.commit()
     return len(rows)
 
-
 # ====================================================================== 标签阈值
 def _quantile(sorted_vals, q):
     """线性插值分位数（纯标准库）：q ∈ [0,1]，sorted_vals 非空。"""
@@ -313,7 +304,6 @@ def _quantile(sorted_vals, q):
     hi = min(lo + 1, len(sorted_vals) - 1)
     frac = pos - lo
     return sorted_vals[lo] * (1 - frac) + sorted_vals[hi] * frac
-
 
 def label_thresholds():
     """当前生效的 (win_th, loss_th, n, source)。
@@ -334,7 +324,6 @@ def label_thresholds():
     vals.sort()
     return (_quantile(vals, 0.70), _quantile(vals, 0.30), len(vals), "quantile")
 
-
 def _classify(excess, th):
     """按 (win_th, loss_th) 给超额收益打标签。"""
     win_th, loss_th = th[0], th[1]
@@ -345,7 +334,6 @@ def _classify(excess, th):
     if excess < loss_th:
         return LABEL_LOSS
     return LABEL_FLAT
-
 
 # ====================================================================== 决策留痕
 def record_run(result, strategy_ver):
@@ -442,7 +430,6 @@ def record_run(result, strategy_ver):
                      layer="short", kind="event", source_run=run_id)
     return {"recorded": recorded, "skipped": skipped}
 
-
 # ====================================================================== 收益回填
 def _t_plus(rows, t0_date, n):
     """在日 K 序列里定位 T0（date==t0，否则取其前最近一天），返回 T+n 的行。
@@ -462,7 +449,6 @@ def _t_plus(rows, t0_date, n):
     if idx + n >= len(rows):
         return None
     return rows[idx + n], rows[idx]
-
 
 def backfill_outcomes(days_back=BACKFILL_DAYS):
     """回填 T+1/3/5 收益与超额。返回本次回填条数。
@@ -560,7 +546,6 @@ def backfill_outcomes(days_back=BACKFILL_DAYS):
                     break  # 行情源整体故障时停止本批，避免逐条超时
     return filled
 
-
 # ====================================================================== 反思
 def _decay(t0, now):
     """30 天半衰期衰减系数：t0 为 YYYY-MM-DD；解析失败按 1.0 计。"""
@@ -569,7 +554,6 @@ def _decay(t0, now):
     except (ValueError, OverflowError, OSError):
         return 1.0
     return 0.5 ** (age / HALF_LIFE_DAYS)
-
 
 def write_reflections():
     """按 tag 统计胜率 → 反思行 + 幂等重算 tag_weight + prompt 自进化。返回摘要。
@@ -663,9 +647,7 @@ def write_reflections():
             "thresholds": [round(th[0], 4), round(th[1], 4)],
             "rollback": rb}
 
-
 PROMPT_MAX_LEN = 400     # 自进化指令长度上限（保护 8k 上下文与 KV 内存）
-
 
 def _evolve_prompt(conn, nonzero, baseline, th, now):
     """prompt 自进化：把非零 tag 权重转成注入 LLM 的评估指令文本。
@@ -705,7 +687,6 @@ def _evolve_prompt(conn, nonzero, baseline, th, now):
                     ensure_ascii=False),
          now))
 
-
 def active_prompt():
     """当前生效的 prompt 自进化指令（无则 None）。"""
     _ensure()
@@ -716,7 +697,6 @@ def active_prompt():
             "ORDER BY id DESC LIMIT 1").fetchone()
     return dict(r) if r else None
 
-
 def tag_weights():
     """当前 tag 权重表（只有非零项）。"""
     _ensure()
@@ -725,7 +705,6 @@ def tag_weights():
         return {r["tag"]: r["weight"] for r in
                 conn.execute("SELECT tag, weight FROM tag_weight").fetchall()}
 
-
 def reset_weights():
     """一键清零权重回退（strategy_ver 随即回到 v1-base）。"""
     _ensure()
@@ -733,7 +712,6 @@ def reset_weights():
         conn = _connect()
         conn.execute("DELETE FROM tag_weight")
         conn.commit()
-
 
 def strategy_version(weights, guidance=None):
     """v1-base / v1-w<hash8>：权重或 prompt 自进化文本变化则版本变化，decision 表可归因。
@@ -750,7 +728,6 @@ def strategy_version(weights, guidance=None):
     blob = json.dumps({"w": sorted(norm.items()), "p": gver},
                       ensure_ascii=False, separators=(",", ":"))
     return "v1-w" + hashlib.sha256(blob.encode("utf-8")).hexdigest()[:8]
-
 
 # ====================================================================== LLM 自校准
 def llm_reliability():
@@ -784,7 +761,6 @@ def llm_reliability():
     corr = cov / vx / vy if vx > 0 and vy > 0 else 0.0
     return {"n": n, "corr": round(corr, 4),
             "factor": round(max(0.5, min(1.5, 1.0 + corr)), 4)}
-
 
 # ====================================================================== 自动回滚
 def maybe_auto_rollback():
@@ -849,7 +825,6 @@ def maybe_auto_rollback():
         _note(stmt)
         info.update(rolled_back=True, statement=stmt)
         return info
-
 
 # ====================================================================== 状态
 def learning_status():

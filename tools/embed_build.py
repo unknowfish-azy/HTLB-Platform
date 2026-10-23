@@ -22,12 +22,16 @@ import time
 
 import numpy as np
 
-ROOT = r"E:\Projects\HTLB-Platform"
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from embedding_model import BgeEmbedder  # noqa: E402
 
-DB = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+DB = os.path.join(ROOT, "datasets", "rag", "htlb_rag.sqlite")
 
 def rebuild(db_path=DB, batch_size=32, verbose=True):
     """重算全部 chunk 的嵌入并写入 chunk_embedding 表，返回条数。
@@ -46,7 +50,6 @@ def rebuild(db_path=DB, batch_size=32, verbose=True):
                 print("  向量写入被占用（第 %d 次）: %s" % (attempt, e))
             time.sleep(3)
     raise last
-
 
 def _rebuild_once(db_path, batch_size, verbose):
     t0 = time.time()
@@ -91,14 +94,12 @@ def _rebuild_once(db_path, batch_size, verbose):
                  os.path.getsize(db_path) / 1024 / 1024))
     return total
 
-
 def main():
     if not os.path.exists(DB):
         print("索引不存在，先跑 tools/rag_build.py")
         return 1
     rebuild(DB)
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

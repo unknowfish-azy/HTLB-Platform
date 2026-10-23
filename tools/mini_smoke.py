@@ -22,7 +22,6 @@ import mini_agent as M
 
 PASS, FAIL = 0, 0
 
-
 def check(name, cond, detail=""):
     global PASS, FAIL
     if cond:
@@ -31,7 +30,6 @@ def check(name, cond, detail=""):
     else:
         FAIL += 1
         print("  FAIL  %s%s" % (name, ("  — " + detail) if detail else ""))
-
 
 def main():
     print("== 1) 工具注册表 ==")
@@ -109,7 +107,6 @@ def main():
 
     print("\n结果：%d 通过 / %d 失败" % (PASS, FAIL))
     sys.exit(1 if FAIL else 0)
-
 
 if __name__ == "__main__":
     main()

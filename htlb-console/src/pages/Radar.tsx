@@ -261,8 +261,8 @@ export default function Radar() {
             <h2 className="text-[15px] font-semibold">来源</h2>
             <span className="ht-muted">每域名最多 2 个，避免单一站点刷屏</span>
           </div>
-          <div className="overflow-auto max-h-[65vh] ht-scroll">
-            <table className="w-full text-[13px]">
+          <div className="overflow-x-auto overflow-y-auto max-h-[65vh] ht-scroll">
+            <table className="min-w-[420px] w-full text-[13px]">
               <thead>
                 <tr className="text-left text-muted-foreground border-b border-border/50">
                   <th className="py-2 pr-2 font-medium">来源</th>

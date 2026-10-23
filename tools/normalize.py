@@ -8,7 +8,12 @@
 """
 import os, json, ast, hashlib, subprocess, datetime
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RAW = os.path.join(ROOT, "datasets", "raw")
 NORM = os.path.join(ROOT, "datasets", "normalized")
 os.makedirs(NORM, exist_ok=True)
@@ -241,7 +246,6 @@ def literal_consts(py_path, upper_only=False, also_class=False):
                     res[prefix + name] = val
     return res, None
 
-
 C_FILES = {
     "bazi-pan-skill": [
         ("chinese-metaphysics-skills/bazi-pan-skill/scripts/bazi_pan.py", True, True),
@@ -292,7 +296,6 @@ def sanitize(o):
     if isinstance(o, set):
         return sorted(sanitize(x) for x in o)
     return o
-
 
 tables = {}
 table_index = {}

@@ -23,7 +23,6 @@ const EXEMPT = {
   'stock-watch': '自选股/技术面/舆情/爬库是数据来源层级，统一由「股票分析师」覆盖',
   'stock-tech': '同上，数据来源层级',
   'stock-news': '同上，数据来源层级',
-  'stock-agent': '同上，选股结果已注入股票分析师的行情快照',
   'stock-data': '同上，爬库是运维页',
   book: '人生指南与「决策参谋」同源（A 模块），无需重复角色',
   yaoshu: '纯前端阅读页，无独立语料通道',
@@ -32,7 +31,6 @@ const EXEMPT = {
   calendar: '黄历由八字/卦师按需检索 G 模块',
   chat: '智能对话本身不是功能域',
   settings: '系统菜单',
-  logout: '系统菜单',
 }
 
 const read = (p) => readFileSync(p, 'utf8')

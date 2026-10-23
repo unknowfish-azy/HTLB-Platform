@@ -12,6 +12,7 @@
   python -X utf8 tools/eval/run_eval.py --limit 10
 输出：data/eval_report.json
 """
+import os
 import argparse
 import io
 import json
@@ -20,17 +21,21 @@ from datetime import datetime
 
 import requests
 
-BASE = "http://127.0.0.1:8088"
-CASES = r"E:\Projects\HTLB-Platform\data\eval_cases.json"
-OUT = r"E:\Projects\HTLB-Platform\data\eval_report.json"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+BASE = "http://127.0.0.1:8088"
+CASES = os.path.join(ROOT, "data", "eval_cases.json")
+OUT = os.path.join(ROOT, "data", "eval_report.json")
 
 def rank_of(rows, expected_key):
     for i, row in enumerate(rows):
         if row.get("entryKey") == expected_key:
             return i + 1
     return None
-
 
 def main():
     parser = argparse.ArgumentParser()
@@ -115,7 +120,6 @@ def main():
         print(f"Recall@5 未命中 {len(report['failures'])} 条，前 10 条：")
         for item in report["failures"][:10]:
             print(" ", item)
-
 
 if __name__ == "__main__":
     main()

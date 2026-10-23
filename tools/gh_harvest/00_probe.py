@@ -9,19 +9,16 @@ import urllib.request
 LOG = []
 PY = sys.executable
 
-
 def run(cmd):
     p = subprocess.run(cmd, capture_output=True, text=True, shell=True,
                        encoding="utf-8", errors="replace", timeout=180)
     return p.returncode, (p.stdout or "").strip(), (p.stderr or "").strip()
-
 
 def probe(name, cmd):
     rc, out, err = run(cmd)
     LOG.append("### %s\n$ %s\nrc=%s\nSTDOUT:\n%s\nSTDERR:\n%s\n" % (
         name, cmd, rc, out[:2000], err[:2000]))
     return rc, out, err
-
 
 # 1) gh CLI
 probe("gh-where", "where gh")
@@ -39,7 +36,6 @@ def api(url):
     except Exception as e:  # noqa
         LOG.append("API FAIL %s -> %r\n" % (url, e))
         return None, None
-
 
 st, data = api("https://api.github.com/rate_limit")
 if data:

@@ -123,7 +123,6 @@ JI_SHENG = {
     "丁": "辛", "壬": "辛", "戊": "壬", "癸": "壬",
 }
 
-
 # --------------------------------------------------------------------------
 # 基础工具
 # --------------------------------------------------------------------------
@@ -141,12 +140,10 @@ def gan_zhi_index(gan_zhi: str) -> int:
             return n
     return 0
 
-
 def get_fu_tou_zhi(day_ganzhi: str) -> str:
     """符头地支：日柱往前取到最近的甲/己日（五日一元）"""
     n = gan_zhi_index(day_ganzhi)
     return DI_ZHI[(n - (n % 5)) % 12]
-
 
 # --------------------------------------------------------------------------
 # 地盘（dipan.js）
@@ -167,7 +164,6 @@ def get_dipan(yin_yang: str, num: int) -> dict:
             if gong == 0:
                 gong = 9
     return result
-
 
 # --------------------------------------------------------------------------
 # 天盘（qimen.js distributeTianPan）
@@ -205,7 +201,6 @@ def distribute_tianpan(dipan: dict, xun_shou: str, shi_gan: str,
         result[LUO_SHU_ORDER[ti]] = dipan[di_gong]
     result["5"] = dipan["5"]
     return result
-
 
 # --------------------------------------------------------------------------
 # 九星（jiuxing.js distributeJiuXing）
@@ -256,7 +251,6 @@ def distribute_jiuxing(dipan: dict, xun_shou: str, shi_gan: str) -> dict:
     return {"jiuxing": jiu_xing, "zhi_fu_gong": zhi_fu_gong,
             "zhi_fu_luo_gong": luo_gong, "zhi_fu_xing": zhi_fu_xing}
 
-
 # --------------------------------------------------------------------------
 # 八门（bamen.js distributeBaMen）
 # --------------------------------------------------------------------------
@@ -294,7 +288,6 @@ def distribute_bamen(zhi_fu_gong: str, shi_gan_zhi: str,
     return {"ba_men": ba_men, "zhi_shi_gong": zhi_shi_gong,
             "zhi_shi_gong_raw": zhi_shi_gong_raw, "zhi_shi_men": zhi_shi_men}
 
-
 # --------------------------------------------------------------------------
 # 八神（bashen.js distributeBaShen）
 # --------------------------------------------------------------------------
@@ -317,7 +310,6 @@ def distribute_bashen(zhi_fu_gong: str, yin_yang: str = "yang") -> dict:
         for i in range(1, 8):
             ba_shen[gong_order[(gi + i) % 8]] = SHEN_ORDER[i]
     return ba_shen
-
 
 # --------------------------------------------------------------------------
 # 暗干（qimen.js calculateAnGan）
@@ -345,14 +337,12 @@ def calculate_an_gan(shi_gan: str, xun_shou: str, zhi_shi_gong_raw: str,
                 gong = 1
     return an_gan
 
-
 # --------------------------------------------------------------------------
 # 空亡 / 驿马
 # --------------------------------------------------------------------------
 
 def get_kong_wang(xun: str) -> list:
     return XUN_TO_KONG_WANG.get(xun, [])
-
 
 def get_ma_ma(zhi: str) -> str:
     if zhi in ("寅", "午", "戌"):
@@ -364,7 +354,6 @@ def get_ma_ma(zhi: str) -> str:
     if zhi in ("亥", "卯", "未"):
         return "巳"
     return ""
-
 
 # --------------------------------------------------------------------------
 # 主入口
@@ -479,7 +468,6 @@ def qimen_pan(when: dt.datetime, method: str = "时家") -> dict:
         "an_gan": an_gan,
     }
 
-
 def pan_to_gong_list(pan: dict) -> list:
     """盘面 -> 按九宫排序的列表（洛书方位：巽离坤 / 震中兑 / 艮坎乾）"""
     out = []
@@ -494,7 +482,6 @@ def pan_to_gong_list(pan: dict) -> list:
             "shen": pan["ba_shen"].get(g, ""),
         })
     return out
-
 
 def validate_pan(pan: dict) -> list:
     """盘面自校验，返回问题列表（空 = 通过）"""
@@ -519,7 +506,6 @@ def validate_pan(pan: dict) -> list:
         problems.append("天盘三奇六仪不完整：%s" % sorted(tian))
     return problems
 
-
 # --------------------------------------------------------------------------
 # CLI
 # --------------------------------------------------------------------------
@@ -532,7 +518,6 @@ def _parse_when(s: str) -> dt.datetime:
         except ValueError:
             continue
     raise ValueError("无法解析时间：%r（支持 2026-10-20T16:00 等格式）" % s)
-
 
 def main():
     ap = argparse.ArgumentParser(description="HTLB 奇门遁甲排盘")
@@ -577,7 +562,6 @@ def main():
         return 1
     print("\n✅ 校验通过：八门/八神/九星各 8 位唯一，地盘天盘三奇六仪完整")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

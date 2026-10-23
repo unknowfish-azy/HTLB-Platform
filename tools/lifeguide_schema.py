@@ -102,11 +102,9 @@ _LEGACY_ALIASES = {
     "disputed": "is_dispute",
 }
 
-
 def entry_key(section_no, entry_no) -> str:
     """全局稳定键：s{sec:02d}e{no:02d}（节内编号会重复，必须带节号）"""
     return "s%02de%02d" % (int(section_no), int(entry_no))
-
 
 def cost_score(cost_money, cost_time, cost_will) -> int:
     """成本分 0..6：钱 + 时间 + 毅力"""
@@ -114,7 +112,6 @@ def cost_score(cost_money, cost_time, cost_will) -> int:
     return (w["money"].get(cost_money or "", 0)
             + w["time"].get(cost_time or "", 0)
             + w["will"].get(cost_will or "", 0))
-
 
 def value_tier(ratio, score) -> str:
     """性价比档 极高/高/一般（由收益档 + 成本分推导，与上游算法一致）"""
@@ -124,10 +121,8 @@ def value_tier(ratio, score) -> str:
         return "高"
     return "一般"
 
-
 def _blank(v):
     return "" if v is None else v
-
 
 def normalize_entry(raw: dict, section_no=None, section_title=None,
                     commit_hash="", synced_at="") -> dict:
@@ -187,7 +182,6 @@ def normalize_entry(raw: dict, section_no=None, section_title=None,
         e.setdefault(f, "")
     return e
 
-
 def enrich_entries(entries, sections=None, commit_hash="", synced_at="") -> list:
     """把 import_book.parse_book() 的原始条目收敛为规范条目。
 
@@ -212,7 +206,6 @@ def enrich_entries(entries, sections=None, commit_hash="", synced_at="") -> list
         c["todo"] = is_todo(c.get("note"))
         out.append(c)
     return out
-
 
 def derive_view(entry: dict) -> dict:
     """从规范条目派生「旧 Lab 视图」（供 life-scene-cv-advisor skill 检索）。
@@ -245,7 +238,6 @@ def derive_view(entry: dict) -> dict:
         "disputed": bool(e.get("is_dispute")),
     }
 
-
 def validate_entries(entries) -> list:
     """一致性校验，返回问题列表（空列表 = 通过）"""
     problems = []
@@ -273,7 +265,6 @@ def validate_entries(entries) -> list:
             problems.append("%s scope 非法：%r" % (k, s))
     return problems
 
-
 # --------------------------------------------------------------------------
 # 旧 Lab 产物的字段补充项（urls / xrefs / todo / audience）
 # 这些字段在规范源里没有，但 skill 的 --audience 过滤与待核实标记需要
@@ -282,11 +273,9 @@ def validate_entries(entries) -> list:
 URL_RE = re.compile(r"https?://[^\s<>\"'）)】]+")
 XREF_RE = re.compile(r"第\s*(\d+)\s*节第\s*(\d+)\s*条|第\s*(\d+)\s*条")
 
-
 def extract_urls(sources: str) -> list:
     """从来源栏提取 URL 列表"""
     return URL_RE.findall(sources or "")
-
 
 def extract_xrefs(note: str) -> list:
     """从备注栏提取交叉引用「第X节第Y条」"""
@@ -294,7 +283,6 @@ def extract_xrefs(note: str) -> list:
     for a, b, c in XREF_RE.findall(note or ""):
         out.append("%s-%s" % (a, b) if a else "1-%s" % c)
     return out
-
 
 def is_todo(note: str) -> bool:
     """备注含「待核实」/TODO 标记"""

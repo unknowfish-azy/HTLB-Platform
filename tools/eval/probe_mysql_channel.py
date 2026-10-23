@@ -21,19 +21,22 @@ import time
 import urllib.parse
 import urllib.request
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 BASE = "http://localhost:8088"
 CASES = os.path.join(ROOT, "data", "eval_cases_semantic.json")
 OUT = os.path.join(ROOT, "data", "probe_mysql_channel.json")
 CJK = r"\u4e00-\u9fff"
-
 
 def stdout_utf8():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-
 
 def api_search(q, page_size=10):
     url = BASE + "/api/htlb/search?" + urllib.parse.urlencode(
@@ -43,7 +46,6 @@ def api_search(q, page_size=10):
     data = json.loads(raw)
     rows = data.get("rows") or []
     return data.get("total") or 0, [r.get("entryKey") for r in rows]
-
 
 def bigram_of(text):
     """与 RAG 侧保持一致的 bigram 切分，用于模拟修复后的查询串。"""
@@ -57,18 +59,15 @@ def bigram_of(text):
     toks.extend(re.findall(r"[a-z0-9]+", text))
     return " ".join(toks)
 
-
 def unigram_of(text):
     """逐字拆分，作为 bigram 的对照。"""
     return " ".join(re.findall("[%s]" % CJK, text or ""))
-
 
 def rank_of(keys, expected):
     for i, k in enumerate(keys, 1):
         if k == expected:
             return i
     return None
-
 
 def main():
     stdout_utf8()
@@ -139,7 +138,6 @@ def main():
               % (name, m["zeroResultRate"] * 100, m["recall@5"],
                  m["top1"], m["mrr@10"]))
     print("\n报告已写入: %s" % OUT)
-
 
 if __name__ == "__main__":
     main()

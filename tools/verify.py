@@ -10,7 +10,6 @@
 """
 import os, json, sys
 
-ROOT = r"E:\Projects\HTLB-Platform"
 NORM = os.path.join(ROOT, "datasets", "normalized")
 LOG = []
 def w(s=""):
@@ -27,6 +26,12 @@ w("V1  八字排盘实算（lunar-python 寿星天文历）")
 w("=" * 72)
 from lunar_python import Solar
 from lunar_python.util import LunarUtil
+
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 Y, M, D, H, MI = 1995, 8, 20, 14, 30   # 样例：1995-08-20 14:30 北京时间
 gender = 1                               # 1=乾造

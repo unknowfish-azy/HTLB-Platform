@@ -10,7 +10,6 @@ import {
 } from './components/ui/dashboard-sidebar'
 import { MessageDock } from './components/ui/message-dock'
 import { CHAT_ROLES, DOCK_CHARACTERS, useChatRole } from './context/ChatRoleContext'
-import { useAuth } from './context/AuthContext'
 import AgentFab from './components/agent-fab'
 import HanYaoFuBg from './components/HanYaoFuBg'
 
@@ -44,7 +43,6 @@ export default function AppLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const { setRole, setPending } = useChatRole()
-  const { logout } = useAuth()
   const [isOpen, setIsOpen] = useState(true)
   const [paletteOpen, setPaletteOpen] = useState(false)
 
@@ -84,12 +82,6 @@ export default function AppLayout() {
     if (id === 'settings') {
       // 设置暂无独立页面，回首页占位
       return
-    }
-    if (id === 'logout') {
-      // 清 Shiro 登录态回登录页；htlb_anon_id 是数据隔离标识，一并重置
-      logout()
-      localStorage.removeItem('htlb_anon_id')
-      navigate('/login')
     }
   }
 

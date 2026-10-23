@@ -21,7 +21,6 @@ import {
   Newspaper,
   HardDriveDownload,
   Settings,
-  LogOut,
   ChevronDown,
   ChevronRight,
   PanelLeftClose,
@@ -76,7 +75,6 @@ export const htlbNavGroups: NavGroupData[] = [
       { id: 'stock-tech', title: '技术面研判', icon: LineChart },
       { id: 'stock-ai', title: 'AI 智能诊股', icon: Bot },
       { id: 'stock-news', title: '舆情速览', icon: Newspaper },
-      { id: 'stock-agent', title: 'AI 选股 Agent', icon: Sparkles },
       { id: 'stock-data', title: '行情爬库', icon: HardDriveDownload },
     ],
   },
@@ -129,7 +127,6 @@ export const htlbNavGroups: NavGroupData[] = [
 
 export const htlbBottomItems: NavItemData[] = [
   { id: 'settings', title: '设置', icon: Settings },
-  { id: 'logout', title: '退出登录', icon: LogOut },
 ];
 
 export const defaultBrand: BrandData = {
@@ -230,7 +227,7 @@ function NavItem({
   return (
     <div className="flex flex-col w-full">
       <div
-        className={`group flex items-center justify-between px-2.5 py-[7px] rounded-[6px] cursor-pointer transition-all duration-200 select-none
+        className={`group flex items-center justify-between px-2.5 py-[7px] max-lg:py-2.5 rounded-[6px] cursor-pointer transition-all duration-200 select-none
           ${
             isActive
               ? 'bg-primary/10 text-foreground font-medium'

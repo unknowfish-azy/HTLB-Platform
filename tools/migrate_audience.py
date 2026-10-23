@@ -20,7 +20,6 @@ DDL = ("ALTER TABLE htlb_entry "
 
 SQL_UPD = ("UPDATE htlb_entry SET audience=%s WHERE entry_key=%s")
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -76,7 +75,6 @@ def main():
     print("库中 audience 非空：%d 条" % cur.fetchone()[0])
     conn.close()
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

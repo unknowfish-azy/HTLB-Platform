@@ -4,6 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.mybatis.spring.annotation.MapperScan;
 
 /**
  * 启动程序
@@ -11,6 +12,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
  * @author htlb
  */
 @EnableScheduling
+// framework 模块已随若依骨架删除，mapper 扫描登记到主类
+@MapperScan("com.htlb.**.mapper")
 @SpringBootApplication(exclude = { DataSourceAutoConfiguration.class })
 public class HtlbApplication
 {

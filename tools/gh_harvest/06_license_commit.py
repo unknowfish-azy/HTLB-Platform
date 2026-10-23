@@ -16,14 +16,11 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(BASE, "raw")
 LOG = []
 
-
 def log(s):
     LOG.append(s)
     print(s, flush=True)
 
-
 UA = {"User-Agent": "htlb-harvest", "Accept": "application/vnd.github+json"}
-
 
 def api(url):
     try:
@@ -34,7 +31,6 @@ def api(url):
         return e.code, None
     except Exception:  # noqa
         return None, None
-
 
 with open(os.path.join(RAW, "verified.json"), encoding="utf-8") as f:
     V = json.load(f)["picks"]

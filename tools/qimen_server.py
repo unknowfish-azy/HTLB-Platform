@@ -39,7 +39,6 @@ MAX_BODY = 1 << 16  # 64KB
 
 METHODS = ("时家", "日家", "月家", "年家")
 
-
 class Handler(BaseHTTPRequestHandler):
     server_version = "HTLB-Qimen/1.0"
     protocol_version = "HTTP/1.1"
@@ -198,7 +197,6 @@ class Handler(BaseHTTPRequestHandler):
                              "message": str(exc),
                              "trace": traceback.format_exc()[:2000]})
 
-
 def main():
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     auth_note = "（已启用令牌校验）" if TOKEN else "（无令牌）"
@@ -211,7 +209,6 @@ def main():
     finally:
         httpd.server_close()
         print("\nHTLB 奇门遁甲服务已关闭")
-
 
 if __name__ == "__main__":
     main()

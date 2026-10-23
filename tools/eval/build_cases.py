@@ -9,23 +9,27 @@
 用法：python -X utf8 tools/eval/build_cases.py
 输出：data/eval_cases.json
 """
+import os
 import io
 import json
 import re
 from collections import defaultdict
 
-ENTRIES = r"E:\Projects\HTLB-Platform\data\htlb_entries.json"
-OUT = r"E:\Projects\HTLB-Platform\data\eval_cases.json"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+ENTRIES = os.path.join(ROOT, "data", "htlb_entries.json")
+OUT = os.path.join(ROOT, "data", "eval_cases.json")
 
 def clean(text):
     text = re.sub(r"\s+", " ", text or "").strip()
     return text.strip("。；;，, ")
 
-
 def title_query(title):
     return clean(title)
-
 
 def plain_query(plain):
     text = clean(plain)
@@ -35,7 +39,6 @@ def plain_query(plain):
     if len(first) < 10:
         first = text
     return first[:80]
-
 
 def main():
     data = json.load(io.open(ENTRIES, encoding="utf-8"))
@@ -120,7 +123,6 @@ def main():
     print(f"写入 {len(cases)} 条用例 → {OUT}")
     print(f"标题型 {sum(1 for c in cases if c['kind']=='title')} 条，说人话型 {sum(1 for c in cases if c['kind']=='plain')} 条")
     print(f"覆盖小节 {len({c['sectionNo'] for c in cases})} 个")
-
 
 if __name__ == "__main__":
     main()

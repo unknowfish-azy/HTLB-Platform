@@ -14,14 +14,12 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.htlb.common.core.domain.AjaxResult;
 import com.htlb.common.core.domain.AjaxResult.Type;
-import com.htlb.common.core.domain.entity.SysUser;
 import com.htlb.common.core.page.PageDomain;
 import com.htlb.common.core.page.TableDataInfo;
 import com.htlb.common.core.page.TableSupport;
 import com.htlb.common.utils.DateUtils;
 import com.htlb.common.utils.PageUtils;
 import com.htlb.common.utils.ServletUtils;
-import com.htlb.common.utils.ShiroUtils;
 import com.htlb.common.utils.StringUtils;
 import com.htlb.common.utils.sql.SqlUtil;
 
@@ -193,37 +191,5 @@ public class BaseController
     public String redirect(String url)
     {
         return StringUtils.format("redirect:{}", url);
-    }
-
-    /**
-     * 获取用户缓存信息
-     */
-    public SysUser getSysUser()
-    {
-        return ShiroUtils.getSysUser();
-    }
-
-    /**
-     * 设置用户缓存信息
-     */
-    public void setSysUser(SysUser user)
-    {
-        ShiroUtils.setSysUser(user);
-    }
-
-    /**
-     * 获取登录用户id
-     */
-    public Long getUserId()
-    {
-        return getSysUser().getUserId();
-    }
-
-    /**
-     * 获取登录用户名
-     */
-    public String getLoginName()
-    {
-        return getSysUser().getLoginName();
     }
 }

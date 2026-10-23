@@ -2,7 +2,12 @@
 """确认正式副本完好后，清理工作区根目录的重复克隆（tianji/ baipan/）"""
 import os, shutil, json
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 RAW = os.path.join(ROOT, "datasets", "raw")
 out = []
 def w(s=""): out.append(str(s))

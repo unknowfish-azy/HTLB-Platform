@@ -28,7 +28,12 @@ import json
 import os
 import sys
 
-ROOT = r"E:\Projects\HTLB-Platform"
+# ---- 项目根：支持 HTLB_ROOT 覆盖，否则按本文件深度自动上溯 ----
+if "HTLB_ROOT" in os.environ:
+    ROOT = os.environ["HTLB_ROOT"]
+else:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import fortune_api as F  # noqa: E402
@@ -69,11 +74,9 @@ WUXING_HINT = {
     "水": "宜聪慧通达，忌过柔；对应智",
 }
 
-
 def load_d_module():
     with open(D_PATH, encoding="utf-8") as f:
         return json.load(f)
-
 
 def _wuxing_count(si_zhu: dict) -> dict:
     """统计四柱天干地支的五行分布"""
@@ -85,7 +88,6 @@ def _wuxing_count(si_zhu: dict) -> dict:
             cnt[GAN_WUXING.get(g, "")] = cnt.get(GAN_WUXING.get(g, ""), 0) + 1
             cnt[ZHI_WUXING.get(z, "")] = cnt.get(ZHI_WUXING.get(z, ""), 0) + 1
     return cnt
-
 
 def persona_from_paipan(r: dict) -> dict:
     """从**已排好的命盘结果**推导五行人格。
@@ -141,7 +143,6 @@ def persona_from_paipan(r: dict) -> dict:
         "caveat": "五行人格为传统术数的文化参照，非客观心理测评，不可作诊断依据",
     }
 
-
 def wuxing_persona(birth, gender="male", lng=None, city=None) -> dict:
     """五行人格分析（独立入口）。
 
@@ -159,7 +160,6 @@ def wuxing_persona(birth, gender="male", lng=None, city=None) -> dict:
     r = F.paipan(birth, gender=gender, longitude=lng, city=city)
     return persona_from_paipan(r)
 
-
 # --------------------------------------------------------------------------
 def _parse_birth(s):
     for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M:%S",
@@ -169,7 +169,6 @@ def _parse_birth(s):
         except ValueError:
             continue
     raise ValueError("无法解析时间：%r" % s)
-
 
 def main():
     ap = argparse.ArgumentParser(description="五行人格分析")
@@ -207,7 +206,6 @@ def main():
     print("意象：%s" % res["image"])
     print("建议：%s" % res["hint"])
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

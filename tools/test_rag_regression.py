@@ -17,7 +17,6 @@ if _HERE not in sys.path:
 import mini_agent
 import rag_search
 
-
 class RagRegression(unittest.TestCase):
     def test_relative_week_start(self):
         base = date(2026, 10, 21)  # 周三
@@ -176,7 +175,6 @@ class RagRegression(unittest.TestCase):
         ids = {h["id"] for h in evidence}
         self.assertIn("G:DAY:2026-10-21", ids)
         self.assertTrue(any(h["module"] == "E" for h in evidence))
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

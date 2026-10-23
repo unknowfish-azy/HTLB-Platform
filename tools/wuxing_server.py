@@ -36,7 +36,6 @@ PORT = int(os.environ.get("HTLB_WUXING_PORT", "5102"))
 TOKEN = (os.environ.get("HTLB_WUXING_TOKEN", "") or "").strip()
 MAX_BODY = 1 << 16
 
-
 class Handler(BaseHTTPRequestHandler):
     server_version = "HTLB-Wuxing/1.0"
     protocol_version = "HTTP/1.1"
@@ -163,7 +162,6 @@ class Handler(BaseHTTPRequestHandler):
             self._send(500, {"error": "internal", "message": str(exc),
                              "trace": traceback.format_exc()[:2000]})
 
-
 def main():
     httpd = ThreadingHTTPServer((HOST, PORT), Handler)
     auth_note = "（已启用令牌校验）" if TOKEN else "（无令牌）"
@@ -176,7 +174,6 @@ def main():
     finally:
         httpd.server_close()
         print("\nHTLB 五行人格服务已关闭")
-
 
 if __name__ == "__main__":
     main()
