@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port 5177",
     "build": "tsc -b && vite build",
+    "build:divination": "tsc -b && vite build --mode divination",
     "preview": "vite preview --port 5177",
     "typecheck": "tsc -b --noEmit",
     "check:roles": "node scripts/check-role-sync.mjs"

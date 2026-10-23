@@ -12,6 +12,7 @@ import { MessageDock } from './components/ui/message-dock'
 import { CHAT_ROLES, DOCK_CHARACTERS, useChatRole } from './context/ChatRoleContext'
 import AgentFab from './components/agent-fab'
 import HanYaoFuBg from './components/HanYaoFuBg'
+import { IS_DIVINATION_SCOPE } from './console-scope'
 
 // 路由 path → 侧栏导航 id（用于高亮与面包屑）
 function routeToNavId(pathname: string): string {
@@ -132,7 +133,8 @@ export default function AppLayout() {
             </div>
           </div>
 
-          {/* 头部聊天角色切换 dock：绝对定位居中，不参与 flex 布局 */}
+          {/* 头部聊天角色切换 dock：绝对定位居中，不参与 flex 布局；精简构建无对话页，隐藏 */}
+          {!IS_DIVINATION_SCOPE && (
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 scale-[0.9]">
             <div className="pointer-events-auto">
               <MessageDock
@@ -154,8 +156,10 @@ export default function AppLayout() {
               />
             </div>
           </div>
+          )}
 
           <div className="flex items-center gap-3">
+            {!IS_DIVINATION_SCOPE && (
             <button
               onClick={() => setPaletteOpen(true)}
               className="hidden md:flex items-center gap-2 h-8 w-64 px-2.5 rounded-md bg-black/5 dark:bg-white/5 text-[12px] text-muted-foreground hover:text-foreground transition-colors"
@@ -165,6 +169,7 @@ export default function AppLayout() {
                 ⌘K
               </kbd>
             </button>
+            )}
             <div className="w-8 h-8 bg-primary/10 rounded-full border border-primary/20 flex items-center justify-center text-[12px] font-semibold text-primary">
               {defaultBrand.name.charAt(0)}
             </div>
@@ -177,16 +182,18 @@ export default function AppLayout() {
         </main>
       </div>
 
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-        onSubmit={(q) => {
-          setPaletteOpen(false)
-          navigate(q ? `/?q=${encodeURIComponent(q)}` : '/')
-        }}
-      />
+      {!IS_DIVINATION_SCOPE && (
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onSubmit={(q) => {
+            setPaletteOpen(false)
+            navigate(q ? `/?q=${encodeURIComponent(q)}` : '/')
+          }}
+        />
+      )}
 
-      <AgentFab />
+      {!IS_DIVINATION_SCOPE && <AgentFab />}
     </div>
   )
 }

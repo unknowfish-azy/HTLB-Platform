@@ -29,6 +29,7 @@ import {
   X,
   Sparkles,
 } from 'lucide-react';
+import { IS_DIVINATION_SCOPE, DIVINATION_NAV_IDS } from '../../console-scope';
 
 export type NavItemData = {
   id: string;
@@ -59,7 +60,7 @@ export type BrandData = {
 //   ④ 智能体 —— 唯一会调 LLM 的一层，负责把上面三者的结果串成人话
 // 按来源分组，用户才知道「这条结论能不能信、能不能复算」。
 // 命名口径：写功能（人生指南 / 八字排盘），不写雅号（齐民要术）或口语（算卦）。
-export const htlbNavGroups: NavGroupData[] = [
+const allNavGroups: NavGroupData[] = [
   {
     items: [
       { id: 'home', title: '首页检索', icon: Search, shortcut: '⌘K' },
@@ -125,9 +126,22 @@ export const htlbNavGroups: NavGroupData[] = [
   },
 ];
 
-export const htlbBottomItems: NavItemData[] = [
-  { id: 'settings', title: '设置', icon: Settings },
-];
+// 8080 精简构建（VITE_CONSOLE_SCOPE=divination）只保留排盘三件套；
+// 完整构建原样输出，8088 的导航不受影响。
+export const htlbNavGroups: NavGroupData[] = IS_DIVINATION_SCOPE
+  ? [
+      {
+        heading: '排盘问事',
+        items: allNavGroups
+          .reduce<NavItemData[]>((acc, g) => acc.concat(g.items), [])
+          .filter((item) => DIVINATION_NAV_IDS.indexOf(item.id) >= 0),
+      },
+    ]
+  : allNavGroups;
+
+export const htlbBottomItems: NavItemData[] = IS_DIVINATION_SCOPE
+  ? []
+  : [{ id: 'settings', title: '设置', icon: Settings }];
 
 export const defaultBrand: BrandData = {
   name: 'HTLB',

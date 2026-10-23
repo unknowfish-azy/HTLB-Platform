@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import AppLayout from './App'
 import Home from './pages/Home'
 import EntryDetail from './pages/EntryDetail'
@@ -27,6 +27,7 @@ import StockData from './pages/StockData'
 import StockAgent from './pages/StockAgent'
 import Calendar from './pages/Calendar'
 import { ChatRoleProvider } from './context/ChatRoleContext'
+import { IS_DIVINATION_SCOPE, DIVINATION_ENTRY } from './console-scope'
 import './index.css'
 
 // 与 vite base 对齐：dev 为 '/'，构建产物由后端托管在 '/console' 下
@@ -38,6 +39,16 @@ createRoot(document.getElementById('root')!).render(
       <BrowserRouter basename={routerBase}>
         <Routes>
           <Route element={<AppLayout />}>
+            {/* 8080 精简构建：只有排盘三件套，其余路径一律回落到奇门 */}
+            {IS_DIVINATION_SCOPE ? (
+              <>
+                <Route path="/qimen" element={<Qimen />} />
+                <Route path="/bazi" element={<Bazi />} />
+                <Route path="/divination" element={<Divination />} />
+                <Route path="*" element={<Navigate to={DIVINATION_ENTRY} replace />} />
+              </>
+            ) : (
+              <>
             <Route path="/" element={<Home />} />
             <Route path="/entry/:key" element={<EntryDetail />} />
             <Route path="/decisions" element={<Decisions />} />
@@ -63,6 +74,8 @@ createRoot(document.getElementById('root')!).render(
             <Route path="/stock/agent" element={<StockAgent />} />
             <Route path="/calendar" element={<Calendar />} />
             <Route path="*" element={<Home />} />
+              </>
+            )}
           </Route>
         </Routes>
       </BrowserRouter>

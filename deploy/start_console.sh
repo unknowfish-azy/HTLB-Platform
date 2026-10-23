@@ -8,7 +8,12 @@ mkdir -p "$LOGDIR"
 if [ -f "$ROOT/.env" ]; then set -a; . "$ROOT/.env"; set +a; fi
 PY="${HTLB_PYTHON:-python3}"
 PORT="${HTLB_CONSOLE_PORT:-8080}"
-DIST="${HTLB_CONSOLE_DIST:-$ROOT/htlb-console/dist}"
+# 默认优先用精简产物（排盘三件套）；没有就用完整 dist
+if [ -d "$ROOT/htlb-console/dist-divination" ]; then
+  DIST="${HTLB_CONSOLE_DIST:-$ROOT/htlb-console/dist-divination}"
+else
+  DIST="${HTLB_CONSOLE_DIST:-$ROOT/htlb-console/dist}"
+fi
 BACKEND="${HTLB_CONSOLE_BACKEND:-127.0.0.1:8088}"
 
 pkill -f "deploy/console_8080.py" 2>/dev/null || true

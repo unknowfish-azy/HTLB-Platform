@@ -91,20 +91,23 @@ ps -o pid,rss,comm -p $(pgrep -f run_services.py)  # 合并 Python RSS
 
 ### 控制台 8080 独立入口（与 8088 并存）
 
-8088 的 `/console/**` 不动，另外用同一份 `htlb-console/dist` 在 8080 再挂一个入口，
-方便单独预览界面（例如给外部看样式时只开 8080）：
+8088 的 `/console/**` 不动，另外把**精简版控制台**（只有排盘三件套：奇门排盘 / 八字排盘 /
+命理问事）挂在 8080，用于对外只展示算卦相关页面：
 
 ```bash
-bash deploy/start_console.sh        # 拉起；日志 /var/log/htlb/console-8080.log
-pkill -f deploy/console_8080.py     # 停止（只停这个进程）
+cd htlb-console && npm run build:divination   # 产出 dist-divination，不覆盖 dist
+bash deploy/start_console.sh                   # 拉起 8080；日志 /var/log/htlb/console-8080.log
+pkill -f deploy/console_8080.py                # 停止（只停这个进程）
 ```
 
+- 构建模式由 `VITE_CONSOLE_SCOPE=divination`（`htlb-console/.env.divination`）控制：
+  侧栏只留三项、智能对话入口/搜索/悬浮助手隐藏、其余路由一律回落 `/qimen`；
+  完整构建（`npm run build`）不受影响，8088 的导航与页面保持原样。
 - `http://<host>:8080/` 会 302 到 `http://<host>:8080/console/`：dist 的资源前缀和 React Router
-  的 basename 都是构建期写死的 `/console`，直接用根路径渲染会白屏，因此统一补上前缀，
-  不需要为 8080 单独构建。`/console/assets/...` 由进程剥离前缀后从 dist 读取。
+  的 basename 都是构建期写死的 `/console`，直接用根路径渲染会白屏，因此统一补上前缀。
 - 前端请求的 `/api/**` 由该进程反代到 `127.0.0.1:8088`，页面代码零改动。
-- 前端路由刷新（`/bazi`、`/stock/ai` 等）回落到 `index.html`。
-- 可调参数：`HTLB_CONSOLE_PORT`（默认 8080）、`HTLB_CONSOLE_DIST`、`HTLB_CONSOLE_BACKEND`。
+- 可调参数：`HTLB_CONSOLE_PORT`（默认 8080）、`HTLB_CONSOLE_DIST`（默认优先 `dist-divination`，
+  不存在则用 `dist`）、`HTLB_CONSOLE_BACKEND`。
 - 纯标准库实现（兼容服务器上的 Python 3.6），无常驻 node、无第三方依赖。
 
 ## 环境变量（凭据不进仓库）
