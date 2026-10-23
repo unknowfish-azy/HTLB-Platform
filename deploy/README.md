@@ -77,6 +77,7 @@ ps -o pid,rss,comm -p $(pgrep -f run_services.py)  # 合并 Python RSS
 | 端口 | 服务 | 监听 |
 |---|---|---|
 | 8088 | Java 后端 / 控制台 /console/** | 0.0.0.0（对外） |
+| 8080 | 控制台独立入口（静态 dist + /api 反代，可选） | 0.0.0.0（对外） |
 | 5099 | mini（智能体，需 Ollama） | 127.0.0.1 |
 | 5100 | qimen（奇门） | 127.0.0.1 |
 | 5101 | rag（知识库 RAG） | 127.0.0.1 |
@@ -87,6 +88,23 @@ ps -o pid,rss,comm -p $(pgrep -f run_services.py)  # 合并 Python RSS
 | 11434 | Ollama（可选） | 127.0.0.1 |
 
 后端经 Nginx 反代 8088 对外；7 个 Python 微服务只回环，由后端薄代理调用，不直接暴露公网。
+
+### 控制台 8080 独立入口（与 8088 并存）
+
+8088 的 `/console/**` 不动，另外用同一份 `htlb-console/dist` 在 8080 再挂一个入口，
+方便单独预览界面（例如给外部看样式时只开 8080）：
+
+```bash
+bash deploy/start_console.sh        # 拉起；日志 /var/log/htlb/console-8080.log
+pkill -f deploy/console_8080.py     # 停止（只停这个进程）
+```
+
+- `http://<host>:8080/` 与 `http://<host>:8080/console/` 都能打开：dist 里的资源前缀是
+  `/console/assets/...`，进程会把 `/console` 前缀剥掉，因此不需要为 8080 单独构建。
+- 前端请求的 `/api/**` 由该进程反代到 `127.0.0.1:8088`，页面代码零改动。
+- 前端路由刷新（`/bazi`、`/stock/ai` 等）回落到 `index.html`。
+- 可调参数：`HTLB_CONSOLE_PORT`（默认 8080）、`HTLB_CONSOLE_DIST`、`HTLB_CONSOLE_BACKEND`。
+- 纯标准库实现（兼容服务器上的 Python 3.6），无常驻 node、无第三方依赖。
 
 ## 环境变量（凭据不进仓库）
 
