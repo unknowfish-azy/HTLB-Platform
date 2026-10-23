@@ -92,10 +92,22 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------------------------------------------------------------- 静态
     def _static(self, head_only=False):
-        raw = self.path.split("?", 1)[0]
-        raw = urllib.parse.unquote(raw.split("#", 1)[0])
-        if raw == "/console" or raw.startswith("/console/"):
-            raw = raw[len("/console"):] or "/"
+        parsed = urllib.parse.urlsplit(self.path)
+        raw = urllib.parse.unquote(parsed.path)
+        query = ("?" + parsed.query) if parsed.query else ""
+
+        # 前端构建基址是 /console/，React Router 的 basename 也在构建时写死为 /console。
+        # 直接在根路径渲染时路由无法匹配（#root 为空、白屏），所以非 /console 前缀的页面
+        # 统一 302 到 /console/ 下；这样 8080 根地址也能看到界面，且不用为它单独构建。
+        if not (raw == "/console" or raw.startswith("/console/")):
+            self.send_response(302)
+            self.send_header("Location", "/console" + raw + query)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            self._log("302 -> /console%s%s" % (raw, query))
+            return
+
+        raw = raw[len("/console"):] or "/"
         if raw in ("", "/"):
             raw = "/index.html"
 

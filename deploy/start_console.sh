@@ -18,7 +18,7 @@ setsid nohup "$PY" "$ROOT/deploy/console_8080.py" \
   >"$LOGDIR/console-8080.log" 2>&1 </dev/null &
 sleep 2
 
-if curl -s -o /dev/null -w "%{http_code}" --max-time 5 "http://127.0.0.1:${PORT}/" | grep -q 200; then
+if curl -sL -o /dev/null -w "%{http_code}" --max-time 5 "http://127.0.0.1:${PORT}/" | grep -q 200; then
   echo "CONSOLE_${PORT}_OK  root=$DIST  proxy=$BACKEND"
 else
   echo "CONSOLE_${PORT}_FAIL  看 $LOGDIR/console-8080.log"

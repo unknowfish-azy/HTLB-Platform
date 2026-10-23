@@ -99,8 +99,9 @@ bash deploy/start_console.sh        # 拉起；日志 /var/log/htlb/console-8080
 pkill -f deploy/console_8080.py     # 停止（只停这个进程）
 ```
 
-- `http://<host>:8080/` 与 `http://<host>:8080/console/` 都能打开：dist 里的资源前缀是
-  `/console/assets/...`，进程会把 `/console` 前缀剥掉，因此不需要为 8080 单独构建。
+- `http://<host>:8080/` 会 302 到 `http://<host>:8080/console/`：dist 的资源前缀和 React Router
+  的 basename 都是构建期写死的 `/console`，直接用根路径渲染会白屏，因此统一补上前缀，
+  不需要为 8080 单独构建。`/console/assets/...` 由进程剥离前缀后从 dist 读取。
 - 前端请求的 `/api/**` 由该进程反代到 `127.0.0.1:8088`，页面代码零改动。
 - 前端路由刷新（`/bazi`、`/stock/ai` 等）回落到 `index.html`。
 - 可调参数：`HTLB_CONSOLE_PORT`（默认 8080）、`HTLB_CONSOLE_DIST`、`HTLB_CONSOLE_BACKEND`。
