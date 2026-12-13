@@ -112,7 +112,7 @@ export default function Qimen() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-5 md:px-8 py-8">
+    <div className="max-w-4xl mx-auto px-4 py-6 sm:px-5 md:px-8 md:py-8">
       <section className="mb-6">
         <h1 className="text-2xl font-semibold tracking-tight">奇门遁甲排盘</h1>
         <p className="ht-muted mt-1.5">
@@ -122,12 +122,12 @@ export default function Qimen() {
       </section>
 
       <div className="ht-card p-4 mb-5">
-        <div className="flex flex-wrap items-end gap-2">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-2">
           <label className="flex flex-col gap-1">
             <span className="text-[11px] text-muted-foreground">排盘时间（公历）</span>
             <input
               type="datetime-local"
-              className="ht-input !w-auto"
+              className="ht-input !w-full sm:!w-auto"
               value={when}
               onChange={(e) => setWhen(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && load(when, method)}
@@ -136,7 +136,7 @@ export default function Qimen() {
           <label className="flex flex-col gap-1">
             <span className="text-[11px] text-muted-foreground">排盘方法</span>
             <select
-              className="ht-input !w-auto !py-2"
+              className="ht-input !w-full !py-2 sm:!w-auto"
               value={method}
               onChange={(e) => setMethod(e.target.value)}
             >
@@ -147,13 +147,19 @@ export default function Qimen() {
               ))}
             </select>
           </label>
-          <button className="ht-btn ht-btn-primary" onClick={() => load(when, method)} disabled={loading}>
-            {loading ? <RefreshCw size={14} className="animate-spin" /> : <Compass size={14} />}
-            排一盘
-          </button>
-          <button className="ht-btn ht-btn-ghost" onClick={now} disabled={loading}>
-            此刻
-          </button>
+          <div className="flex gap-2">
+            <button
+              className="ht-btn ht-btn-primary flex-1 sm:flex-none"
+              onClick={() => load(when, method)}
+              disabled={loading}
+            >
+              {loading ? <RefreshCw size={14} className="animate-spin" /> : <Compass size={14} />}
+              排一盘
+            </button>
+            <button className="ht-btn ht-btn-ghost" onClick={now} disabled={loading}>
+              此刻
+            </button>
+          </div>
         </div>
       </div>
 

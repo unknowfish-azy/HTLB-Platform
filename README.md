@@ -1,21 +1,77 @@
 # HTLB-Platform
 
-基于《高性价比人生指南》(HowToLiveBetter) 知识库的可检索平台，后端为改造后的若依 v4.8.3
-(Spring Boot 4.1 + **Java 21** + Shiro + MyBatis)。
+基于《高性价比人生指南》(HowToLiveBetter) 知识库的可检索与决策辅助平台：React 控制台 + Spring Boot 薄代理 + 六个本地领域微服务，覆盖检索、证据核验、算账、政策雷达、八字 / 奇门 / 五行排盘与股票分析。
 
-- 主前端：**htlb-console**（React 19 + Vite 8 + TS + Tailwind 4 / shadcn 结构），23 条前端路由
-- 旧前端：htlb-ui（Vue3 + Vite），**已不再是默认入口**，代码保留供对照
+<p align="center">
+  <img src="docs/assets/architecture.svg" alt="HTLB-Platform 全栈架构" width="100%" />
+</p>
 
-- 代码：`E:\Projects\HTLB-Platform`（从 `E:\RuoYi` 复制改名，`com.ruoyi → com.htlb`）
-- 知识库真源（只读）：`E:\Projects\HowToLiveBetter`，34 节 / 765 条 / CC BY 4.0
-- 数据库：MySQL 库 `htlb_platform`（系统表 + 知识库表 + P0 表）
-- 上游快照：commit `5f210ca953b7b538c042ad8515d5c355b766a194`（2026-10-20）
+## 技术核心速览
+
+- **前端**：`htlb-console` — React 19 + Vite 8 + TypeScript 7 + Tailwind CSS 4（shadcn 结构），24 条路由，⌘K 命令面板，手写 SVG 阵盘 / 卦象动效
+- **后端**：`htlb-admin` — Spring Boot 4.1 + Java 21，已精简为纯薄代理：`/api/**` 转发到微服务，`/console/**` 托管前端构建产物并做 SPA fallback
+- **领域服务**：六个本地 Python 服务（mini 5099 / qimen 5100 / rag 5101 / wuxing 5102 / stock 5103 / bazi 5104），云部署时可合并为单进程
+- **数据**：MySQL `htlb_platform`（34 节 / 765 条 + 来源与决策表）；SQLite `htlb_rag.sqlite`（A–L 十二模块）
+- **模型**：mini 智能体固定调用本地 Ollama `qwen3:1.7b`，不使用云模型
+- **交付**：前端构建产物由后端托管，单端口访问；另有一份排盘三件套精简构建
+
+## 前端技术核心
+
+<p align="center">
+  <img src="docs/assets/frontend-core.svg" alt="htlb-console 前端技术核心" width="100%" />
+</p>
+
+### 关键设计
+
+| 主题 | 实现 |
+|---|---|
+| 路由与布局 | `react-router-dom` 7，`BrowserRouter basename` 跟随 `import.meta.env.BASE_URL`；`AppLayout` 统一侧栏、顶栏与内容区，移动端切路由自动收起抽屉 |
+| 双构建形态 | `npm run build` 输出 `dist`（完整控制台，8088）；`npm run build:divination` 输出 `dist-divination`（奇门 / 八字 / 五行 / 排盘，8080），由 `VITE_CONSOLE_SCOPE` 控制 |
+| 接口层 | `src/api.ts` 统一 `fetch` 封装：业务码 0 / 200 兼容、会话失效识别、匿名 `X-Anon-Id`（决策记录按浏览器隔离） |
+| 状态兼容 | `statusApi()` 同时接受后端两种约定：`success(Object)` 的值在 `data`，`success(String)` 的值在 `msg`，避免八字 / 五行页误判离线 |
+| 视觉系统 | Tailwind 4 CSS-first `@theme` + shadcn 风格 `components/ui` + `lucide-react`；`framer-motion` 负责过渡，八卦 / 奇门 / 典籍 / 生肖盘均为手写 SVG |
+| 角色交互 | `ChatRoleContext` + `MessageDock` + 3D 风格角色立绘，切换角色后消息带入 `/chat` |
+
+### 前端角色立绘（仓库内素材，`htlb-console/public/characters3d/`）
+
+<table>
+  <tr>
+    <td align="center"><img src="htlb-console/public/characters3d/advisor.jpg" width="140" alt="顾问"/><br/><b>advisor · 顾问</b></td>
+    <td align="center"><img src="htlb-console/public/characters3d/qimen.jpg" width="140" alt="奇门"/><br/><b>qimen · 奇门</b></td>
+    <td align="center"><img src="htlb-console/public/characters3d/calc.jpg" width="140" alt="算账"/><br/><b>calc · 算账</b></td>
+    <td align="center"><img src="htlb-console/public/characters3d/radar.jpg" width="140" alt="雷达"/><br/><b>radar · 雷达</b></td>
+  </tr>
+</table>
+
+## 目录结构
+
+| 路径 | 说明 |
+|---|---|
+| `htlb-console/` | 主前端（React + Vite + TS）；`src/pages/` 页面、`src/components/` 组件与动效、`public/` 立绘素材 |
+| `htlb-admin/`、`htlb-common/`、`htlb-knowledge/` | 后端三个 Maven 模块：启动与静态托管、公共工具、领域控制器与服务 |
+| `tools/` | Python 微服务与数据构建 / 检索 / 评测脚本 |
+| `datasets/`、`data/` | RAG SQLite、评测集与报告、数据库只读快照（详见各自 README） |
+| `deploy/` | 阿里云部署脚本与内存优化方案（详见 `deploy/README.md`） |
+| `sql/` | 建表与 P0 迁移脚本 |
+| `docs/` | 模块说明与本 README 配图 |
+
+## 快速开始
+
+- 一键启动（Windows）：双击 `start.bat`（后端 8088 + 控制台 5177 + 六个 Python 服务）
+- 单端口：先 `cd htlb-console && npm install && npm run build`，再访问 <http://localhost:8088/console/>
+- 排盘精简入口：`npm run build:divination`，由 `deploy/start_console.sh` 在 8080 提供
+- Linux / 云主机：见 `deploy/README.md`
+
+## 许可与署名
+
+- 内容 CC BY 4.0，代码 MIT；展示时保留出处（节 / 条号）、同步日期与上游快照 commit
 - 上游项目：<https://github.com/eternity4719/HowToLiveBetter>
-- 许可与署名：见 `LICENSE`（RuoYi MIT）与 `NOTICE`（上游内容 CC BY 4.0）
+- 上游快照：`5f210ca953b7b538c042ad8515d5c355b766a194`（2026-10-20）
+- 许可与署名详情：`LICENSE`（RuoYi MIT）与 `NOTICE`（上游内容 CC BY 4.0）
 
 > 本项目是检索与决策辅助工具，不构成医疗、法律或投资建议。数字与法条以原文及官方来源为准。
 
-## 启动
+## 启动（详细）
 
 ### 一键启动（推荐）
 
@@ -61,8 +117,7 @@ npm run build
 
 - 控制台（单端口）：<http://localhost:8088/console/>（需先 `npm run build`）
 - 控制台（开发）：<http://localhost:5177/>
-- 内置管理台：<http://localhost:8088>（默认 `admin / admin123`，首次登录后请改密）
-- 旧 Vue 前端：代码保留在 `htlb-ui`，需手动 `npm run dev`（端口 5176），不再随 `start.bat` 启动
+- 排盘精简入口：<http://localhost:8080/>（需先 `npm run build:divination`，并由 `deploy/start_console.sh` 启动）
 
 单端口托管由 `htlb.web.controller.console.ConsoleViewController` 负责：把
 `htlb.console.dist`（默认 `E:/Projects/HTLB-Platform/htlb-console/dist`，可用环境变量
@@ -298,7 +353,7 @@ python -X utf8 tools/eval/run_retrieval_modes.py --with-agent
 ## 数据流
 
 ```
-E:\Projects\HowToLiveBetter\book\*.md   (唯一数据源，勿手改)
+HowToLiveBetter/book/*.md   (上游只读快照，勿手改)
    │ python tools/import_book.py --load
    ▼
 data/htlb_entries.json + htlb_import.sql
@@ -312,7 +367,7 @@ htlb_source / htlb_entry_source
    ▼
 htlb_source_snapshot / htlb_change_event
    │
-   ├── /api/htlb/* ──→ htlb-ui (5176)
+   ├── /api/htlb/* ──→ htlb-console (5177 / 8088)
    └── htlb_decision_* / htlb_rule_* / htlb_calc_record
 ```
 

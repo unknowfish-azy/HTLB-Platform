@@ -126,7 +126,7 @@ export default function Divination() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-8 md:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-5 md:px-8 md:py-8">
       <section className="mb-6">
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="text-2xl font-semibold tracking-tight">算卦</h1>

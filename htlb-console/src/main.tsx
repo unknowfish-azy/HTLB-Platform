@@ -44,6 +44,7 @@ createRoot(document.getElementById('root')!).render(
               <>
                 <Route path="/qimen" element={<Qimen />} />
                 <Route path="/bazi" element={<Bazi />} />
+                <Route path="/wuxing" element={<Wuxing />} />
                 <Route path="/divination" element={<Divination />} />
                 <Route path="*" element={<Navigate to={DIVINATION_ENTRY} replace />} />
               </>

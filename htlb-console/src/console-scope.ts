@@ -4,8 +4,8 @@ const scope = (import.meta.env as Record<string, string | undefined>).VITE_CONSO
 
 export const IS_DIVINATION_SCOPE = scope === 'divination'
 
-/** 排盘三件套的导航 id（顺序与侧栏一致） */
-export const DIVINATION_NAV_IDS = ['qimen', 'bazi', 'divination']
+/** 精简入口保留的导航 id（顺序即侧栏顺序） */
+export const DIVINATION_NAV_IDS = ['qimen', 'bazi', 'wuxing', 'divination']
 
 /** divination 构建的落地页 */
 export const DIVINATION_ENTRY = '/qimen'

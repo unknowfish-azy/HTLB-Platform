@@ -44,8 +44,15 @@ export default function AppLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const { setRole, setPending } = useChatRole()
-  const [isOpen, setIsOpen] = useState(true)
+  const [isOpen, setIsOpen] = useState(
+    () => typeof window === 'undefined' || window.innerWidth >= 1024,
+  )
   const [paletteOpen, setPaletteOpen] = useState(false)
+
+  // 手机端：切路由后自动收起抽屉，避免遮住内容
+  useEffect(() => {
+    if (window.innerWidth < 1024) setIsOpen(false)
+  }, [location.pathname])
 
   const activeId = routeToNavId(location.pathname)
   const activeItem = flatHtlbNav.find((i) => i.id === activeId)
@@ -99,10 +106,21 @@ export default function AppLayout() {
   }, [])
 
   return (
-    <div className="flex h-screen w-full bg-background text-foreground overflow-hidden">
+    <div className="flex h-dvh w-full bg-background text-foreground overflow-hidden">
+      {/* 手机端侧栏抽屉遮罩：点空白处收起；桌面端始终是常驻栏 */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/40 md:hidden"
+          onClick={() => setIsOpen(false)}
+          aria-hidden="true"
+        />
+      )}
       <div
-        className={`h-full transition-all duration-300 ease-in-out shrink-0 overflow-hidden bg-card/50 border-r border-border/50 ${
-          isOpen ? 'w-[260px] opacity-100' : 'w-0 opacity-0 border-none'
+        className={`h-full shrink-0 overflow-hidden bg-card/50 border-r border-border/50 transition-all duration-300 ease-in-out
+          fixed inset-y-0 left-0 z-40 w-[260px] md:static md:inset-auto md:z-auto ${
+          isOpen
+            ? 'translate-x-0 md:w-[260px] md:opacity-100'
+            : '-translate-x-full md:translate-x-0 md:w-0 md:opacity-0 md:border-none'
         }`}
       >
         <SidebarNav
@@ -113,7 +131,7 @@ export default function AppLayout() {
       </div>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="relative h-14 border-b border-border/50 flex items-center px-4 justify-between bg-card shrink-0">
+        <header className="relative h-14 border-b border-border/50 flex items-center px-3 md:px-4 justify-between bg-card shrink-0">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsOpen(!isOpen)}
@@ -176,7 +194,7 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden pb-[env(safe-area-inset-bottom)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           <HanYaoFuBg />
           <Outlet />
         </main>

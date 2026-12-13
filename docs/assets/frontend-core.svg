@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-label="htlb-console 前端技术核心图">
+  <rect width="1000" height="430" rx="18" fill="#f8fafc"/>
+  <text x="32" y="42" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#0f172a">htlb-console · 前端技术核心</text>
+  <text x="32" y="66" font-family="Arial,sans-serif" font-size="13" fill="#64748b">一条构建链，两种交付形态；路由 / 数据 / 视觉三层解耦</text>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="32" y="86" width="179" height="96" rx="11" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="46" y="112" font-size="14" font-weight="700" fill="#312e81">① 入口与路由</text>
+    <text x="46" y="136" font-size="11" fill="#4338ca">react-router-dom 7</text>
+    <text x="46" y="156" font-size="11" fill="#4338ca">BrowserRouter + basename</text>
+    <text x="46" y="174" font-size="10" fill="#6366f1">24 条路由 / 双 scope</text>
+
+    <rect x="221" y="86" width="179" height="96" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="235" y="112" font-size="14" font-weight="700" fill="#134e4a">② UI 基座</text>
+    <text x="235" y="136" font-size="11" fill="#0f766e">Tailwind 4 CSS-first</text>
+    <text x="235" y="156" font-size="11" fill="#0f766e">shadcn 风格 components/ui</text>
+    <text x="235" y="174" font-size="10" fill="#14b8a6">lucide-react 图标</text>
+
+    <rect x="410" y="86" width="179" height="96" rx="11" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="424" y="112" font-size="14" font-weight="700" fill="#7c2d12">③ 数据接入</text>
+    <text x="424" y="136" font-size="11" fill="#c2410c">原生 fetch 封装</text>
+    <text x="424" y="156" font-size="11" fill="#c2410c">X-Anon-Id 匿名隔离</text>
+    <text x="424" y="174" font-size="10" fill="#ea580c">statusApi 双约定兼容</text>
+
+    <rect x="599" y="86" width="179" height="96" rx="11" fill="#fdf2f8" stroke="#fbcfe8"/>
+    <text x="613" y="112" font-size="14" font-weight="700" fill="#831843">④ 动效与可视化</text>
+    <text x="613" y="136" font-size="11" fill="#be185d">framer-motion 14</text>
+    <text x="613" y="156" font-size="11" fill="#be185d">手写 SVG 阵盘 / 卦象</text>
+    <text x="613" y="174" font-size="10" fill="#db2777">角色立绘 + 氛围背景</text>
+
+    <rect x="788" y="86" width="180" height="96" rx="11" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="802" y="112" font-size="14" font-weight="700" fill="#5b21b6">⑤ 构建与交付</text>
+    <text x="802" y="136" font-size="11" fill="#7c3aed">Vite 8 双 outDir</text>
+    <text x="802" y="156" font-size="11" fill="#7c3aed">base=/console/ 静态托管</text>
+    <text x="802" y="174" font-size="10" fill="#8b5cf6">无常驻 Node 进程</text>
+  </g>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="32" y="206" width="456" height="200" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="32" y="206" width="456" height="34" rx="12" fill="#f1f5f9"/>
+    <text x="48" y="229" font-size="14" font-weight="700" fill="#1e293b">运行时关键实现</text>
+    <text x="48" y="268" font-size="12" fill="#334155">· basename 取 import.meta.env.BASE_URL，dev 为 /，构建后为 /console/</text>
+    <text x="48" y="294" font-size="12" fill="#334155">· AppLayout：侧栏抽屉 + 顶栏角色 dock + ⌘K 面板 + 移动端适配</text>
+    <text x="48" y="320" font-size="12" fill="#334155">· api.ts 统一 parseResponse，兼容业务码 0 / 200 与会话失效</text>
+    <text x="48" y="346" font-size="12" fill="#334155">· statusApi 同时认 success(Object)→data 与 success(String)→msg</text>
+    <text x="48" y="372" font-size="12" fill="#334155">· ChatRoleContext 切换角色，发消息直接跳转 /chat</text>
+    <text x="48" y="394" font-size="10" fill="#94a3b8">源码：src/main.tsx · src/App.tsx · src/api.ts · src/context/</text>
+
+    <rect x="500" y="206" width="468" height="200" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="500" y="206" width="468" height="34" rx="12" fill="#f1f5f9"/>
+    <text x="516" y="229" font-size="14" font-weight="700" fill="#1e293b">视觉与交付</text>
+    <text x="516" y="268" font-size="12" fill="#334155">· Tailwind 4 @theme 设计令牌 + shadcn 风格基础组件</text>
+    <text x="516" y="294" font-size="12" fill="#334155">· BaguaAnim / QimenAnim / ClassicsAnim / ZodiacAnim</text>
+    <text x="516" y="320" font-size="12" fill="#334155">· HanYaoFuBg 全屏氛围层，角色立绘随对话角色切换</text>
+    <text x="516" y="346" font-size="12" fill="#334155">· npm run build → dist → 后端 /console/**（8088 单端口）</text>
+    <text x="516" y="372" font-size="12" fill="#334155">· npm run build:divination → dist-divination → 8080 排盘三件套</text>
+    <text x="516" y="394" font-size="10" fill="#94a3b8">源码：src/components/ · src/pages/ · src/index.css · vite.config.ts</text>
+  </g>
+</svg>

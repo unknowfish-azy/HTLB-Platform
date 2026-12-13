@@ -110,7 +110,7 @@ export default function Wuxing() {
   const pillars = p?.si_zhu ? `${p.si_zhu.year} ${p.si_zhu.month} ${p.si_zhu.day} ${p.si_zhu.hour}` : ''
 
   return (
-    <div className="max-w-4xl mx-auto px-5 md:px-8 py-8">
+    <div className="max-w-4xl mx-auto px-4 py-6 sm:px-5 md:px-8 md:py-8">
       <section className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">五行人格</h1>

@@ -107,7 +107,14 @@ const CSS = `
 @keyframes qm3d-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.qm3d-ring-anim,.qm3d-sweep,.qm3d-star,.qm3d-core::after{animation:none}}
 @media (max-width:640px){.qm3d-scene{height:390px}.qm3d-world{transform:rotateX(52deg) scale(.72)}
-  .qm3d-title-main{font-size:12px;letter-spacing:.18em}}
+  /* 窄屏下顶部 mono 小字与 HUD 读数会折行压到金色标题上，隐藏装饰层只留标题与阶段字幕 */
+  .qm3d-title,.qm3d-hud{display:none}
+  .qm3d-title-main{top:12px;font-size:13px;letter-spacing:.16em}
+  /* 阶段字幕落在盘面顶端徽章上方，加胶囊底避免文字与徽章叠在一起 */
+  .qm3d-cap{top:34px;left:50%;right:auto;transform:translateX(-50%);font-size:9px;letter-spacing:.06em;
+    white-space:nowrap;padding:2px 8px;border-radius:999px;background:rgba(4,10,24,.78);animation:none}
+  .qm3d-foot-tag{font-size:7px;letter-spacing:0;white-space:nowrap}
+  .qm3d-foot-sub{display:none}}
 `
 
 export default function QimenAnim(props: Props) {
@@ -396,9 +403,9 @@ export default function QimenAnim(props: Props) {
             { tag: '地盘六仪 · 旬首', val: props.xunShou, sub: `${props.juFull} · 阴阳顺逆妙机`, color: '#fbbf24' },
           ].map((it) => (
             <div key={it.tag} className="rounded-md border border-cyan-400/25 bg-[#071427]/85 px-2 py-1.5 text-center backdrop-blur-sm">
-              <div className="text-[8px] tracking-[.2em] text-slate-400 qm3d-mono">【{it.tag}】</div>
+              <div className="qm3d-foot-tag text-[8px] tracking-[.2em] text-slate-400 qm3d-mono">【{it.tag}】</div>
               <div className="text-[13px] font-bold qm3d-mono" style={{ color: it.color }}>{it.val}</div>
-              <div className="text-[8px] text-slate-500 qm3d-mono">{it.sub}</div>
+              <div className="qm3d-foot-sub text-[8px] text-slate-500 qm3d-mono">{it.sub}</div>
             </div>
           ))}
         </div>

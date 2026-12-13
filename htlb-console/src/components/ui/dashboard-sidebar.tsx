@@ -126,15 +126,20 @@ const allNavGroups: NavGroupData[] = [
   },
 ];
 
-// 8080 精简构建（VITE_CONSOLE_SCOPE=divination）只保留排盘三件套；
+// 8080 精简构建（VITE_CONSOLE_SCOPE=divination）只保留排盘四件套；
 // 完整构建原样输出，8088 的导航不受影响。
+const navById: Record<string, NavItemData> = {};
+for (const group of allNavGroups) {
+  for (const item of group.items) navById[item.id] = item;
+}
+
 export const htlbNavGroups: NavGroupData[] = IS_DIVINATION_SCOPE
   ? [
       {
         heading: '排盘问事',
-        items: allNavGroups
-          .reduce<NavItemData[]>((acc, g) => acc.concat(g.items), [])
-          .filter((item) => DIVINATION_NAV_IDS.indexOf(item.id) >= 0),
+        items: DIVINATION_NAV_IDS.map((id) => navById[id]).filter(
+          (item): item is NavItemData => Boolean(item),
+        ),
       },
     ]
   : allNavGroups;

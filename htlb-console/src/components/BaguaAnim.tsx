@@ -92,7 +92,11 @@ const CSS = `
 @keyframes bg-fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bg-layer,.bg-star,.bg-taiji svg{animation:none!important}}
 @media (max-width:640px){.bg-scene{height:430px}.bg-world{transform:scale(.78)}
-  .bg-title-main{font-size:12px;letter-spacing:.18em}}
+  /* 窄屏下顶部 mono 小字与 HUD 读数会折行压到金色标题上，隐藏装饰层只留标题与阶段字幕 */
+  .bg-title,.bg-hud{display:none}
+  .bg-title-main{top:12px;font-size:13px;letter-spacing:.16em}
+  .bg-cap{top:34px;left:50%;right:auto;transform:translateX(-50%);font-size:9px;letter-spacing:.06em;
+    white-space:nowrap;padding:2px 8px;border-radius:999px;background:rgba(6,4,16,.8);animation:none}}
 `
 
 /** 卦象三爻（lines[0]=初爻在下）：column-reverse 使上爻在视觉最上（朝外摆放时即朝外） */
