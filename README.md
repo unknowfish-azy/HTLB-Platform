@@ -81,36 +81,38 @@
 「服务离线」。手动单起知识库服务：
 
 ```
-python -X utf8 E:\Projects\HTLB-Platform\tools\rag_server.py      # 5101
+python -X utf8 tools/rag_server.py      # 5101
 ```
 
 ### 分步启动
 
+以下命令均在仓库根目录执行（MySQL 客户端需在 PATH 中）：
+
 ```powershell
 # 0. 首次初始化：系统表 + 知识库 JSON 导入 + P0 迁移/种子
 #    若 htlb_platform 已有系统表与 htlb_entry，可跳过前两步
-& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -uroot -ppassword --default-character-set=utf8mb4 -e "create database if not exists htlb_platform default character set utf8mb4 collate utf8mb4_0900_ai_ci"
-& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -uroot -ppassword --default-character-set=utf8mb4 htlb_platform -e "source E:/Projects/HTLB-Platform/sql/ry_20260319.sql"
-python -X utf8 E:\Projects\HTLB-Platform\tools\import_book.py --load
-& 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -uroot -ppassword --default-character-set=utf8mb4 htlb_platform -e "source E:/Projects/HTLB-Platform/sql/htlb_p0.sql"
-python -X utf8 E:\Projects\HTLB-Platform\tools\seed_sources.py
+mysql -uroot -p<your_password> --default-character-set=utf8mb4 -e "create database if not exists htlb_platform default character set utf8mb4 collate utf8mb4_0900_ai_ci"
+mysql -uroot -p<your_password> --default-character-set=utf8mb4 htlb_platform -e "source sql/ry_20260319.sql"
+python -X utf8 tools/import_book.py --load
+mysql -uroot -p<your_password> --default-character-set=utf8mb4 htlb_platform -e "source sql/htlb_p0.sql"
+python -X utf8 tools/seed_sources.py
 
-# 1. 后端 8088（Spring Boot 4 必须 JDK21；系统默认 java 1.8 不行）
-#    ⚠ 必须显式带 --server.port=8088：环境中存在覆盖 server.port 的变量，
-#      否则后端会去绑 64160（已被其它进程占用）而启动失败
-$env:JAVA_HOME='C:\Users\33908\scoop\apps\openjdk21\current'
+# 1. 后端 8088（Spring Boot 4 必须 JDK 21；系统默认 java 1.8 不行）
+#    ⚠ 必须显式带 --server.port=8088：若环境中有覆盖 server.port 的变量，
+#      后端会绑到别的端口而启动失败
+$env:JAVA_HOME='C:\path\to\jdk21'
 $env:Path="$env:JAVA_HOME\bin;$env:PATH"
 mvn -q -DskipTests package
-& "$env:JAVA_HOME\bin\java.exe" -jar E:\Projects\HTLB-Platform\htlb-admin\target\htlb-admin.jar --server.port=8088
+& "$env:JAVA_HOME\bin\java.exe" -jar htlb-admin\target\htlb-admin.jar --server.port=8088
 
 # 2. React 控制台 —— 开发模式 5177（改代码即时生效）
-cd E:\Projects\HTLB-Platform\htlb-console
+cd htlb-console
 npm install
 npm run dev
 
 # 3. React 控制台 —— 单端口部署（推荐给非开发场景）
 #    构建产物由后端直接托管在 /console/** 下，前端重新 build 无需重打 jar
-cd E:\Projects\HTLB-Platform\htlb-console
+cd htlb-console
 npm run build
 # 之后访问 http://localhost:8088/console/ ，只跑后端一个进程即可
 ```
@@ -120,10 +122,10 @@ npm run build
 - 排盘精简入口：<http://localhost:8080/>（需先 `npm run build:divination`，并由 `deploy/start_console.sh` 启动）
 
 单端口托管由 `htlb.web.controller.console.ConsoleViewController` 负责：把
-`htlb.console.dist`（默认 `E:/Projects/HTLB-Platform/htlb-console/dist`，可用环境变量
-`HTLB_CONSOLE_DIST` 覆盖）挂在 `/console/**` 下，未命中的子路径回落到 `index.html`
-（保证 `/console/bazi` 这类前端路由刷新可用）；Shiro 对 `/console/**` 匿名放行，
-登录由前端自己的 `/login` 页与 `RequireAuth` 守卫承担。
+`htlb.console.dist`（默认 `htlb-console/dist`，可用环境变量 `HTLB_CONSOLE_DIST` 覆盖）
+挂在 `/console/**` 下，未命中的子路径回落到 `index.html`
+（保证 `/console/bazi` 这类前端路由刷新可用）。构建产物由后端直接提供，
+无需常驻 Node 进程；前端重新 `npm run build` 即可，不需要重打 jar。
 - 匿名 API：`/api/htlb/*`；知识读接口匿名，决策写接口按浏览器匿名 ID 隔离，雷达写操作只允许本机或令牌
 
 ### 时效雷达配置
@@ -399,5 +401,5 @@ htlb_source_snapshot / htlb_change_event
 1. 决策链可视化已落地：详情页顶部「决策链」暗盘链条图（建立（信心弧）→ 选定（证据星形分支，点击跳条目详情）→ 复盘（满意度弧、按结果着色））；
 2. 逐字 diff 已全链路落地（快照存分段正文 → `/radar/changes/{id}/diff` 实时计算 → 雷达页事件卡片「逐字对比」懒加载展开：增/删/改统计药丸、未变段折叠、字符级删划线/新增底色）；剩余的是给雷达加订阅通知；
 3. 人工语义评测集已建立：`data/eval_cases_semantic.json`（32 语义改写 + 10 数字一致性 + 6 引用完整性）+ `tools/eval/run_eval_semantic.py`（双口径：tokens vs 用户原样整句）。**中文分词缺口已于 2026-10-21 修复**（`CjkTokenizer` 查询端 bigram 化，raw 口径 Recall@5 0.083 → 0.938）。剩余 3 条未进 top5 是同义词语义问题，下一步转向同义改写 / 向量通道；
-4. 管理台增加来源/TTL/规则参数的编辑页，不再依赖 SQL；
+4. 来源 / TTL / 规则参数的管理界面（当前仍依赖 SQL 与脚本）；
 5. 生产化：登录与多用户、令牌轮换、抓取队列与失败重试、审计日志。
