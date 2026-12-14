@@ -35,8 +35,14 @@ UPLOAD_BASE = "https://uploads.github.com/repos/" + REPO
 README = os.path.join(ROOT, "README.md")
 CTX = ssl.create_default_context()
 
-# 本机 git 会触发 geometric repack 而超时，统一关掉自动 gc
+# 本机 git 会触发 geometric repack 而超时，统一关掉自动 gc。
+# 另外 git config 里的 http.proxy 可能指向已失效的旧代理（本机曾是 127.0.0.1:7890），
+# 这里以环境变量里的当前代理为准覆盖，否则 push/ls-remote 会 SSL 握手失败。
 GIT = ["git", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
+_PROXY = (os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+          or os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy"))
+if _PROXY:
+    GIT += ["-c", "http.proxy=" + _PROXY, "-c", "https.proxy=" + _PROXY]
 
 # README 顶部下载入口（整行替换）
 DL_RE = re.compile(
