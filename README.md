@@ -376,6 +376,25 @@ htlb_source_snapshot / htlb_change_event
    └── htlb_decision_* / htlb_rule_* / htlb_calc_record
 ```
 
+## 维护者：一键发布新版本
+
+```bat
+python tools/release.py                  # 自动 patch 自增（v1.0.0 → v1.0.1）
+python tools/release.py --bump minor     # minor 自增
+python tools/release.py --version v1.2.0 # 指定版本
+python tools/release.py --dry-run        # 演练：只打包，不写 README、不碰 git、不发 Release
+```
+
+一条命令完成：确定版本号 → 打包可运行 zip（自动排除 `.git` / `__pycache__` / `node_modules` / `.env` 等敏感与残留文件，并做关键文件校验）→ 更新本文档顶部「下载可运行包」入口 → 提交并推送 `main` → 打 tag 并推送 → 创建 GitHub Release 并上传资产。
+
+- 版本号以「最新 tag」与「README 下载行」中较大者为基线，`--bump patch|minor|major` 自增；
+- 发布前强制检查构建产物（`htlb-admin.jar`、`htlb-console/dist`、`dist-divination`）与工作区是否干净；
+- tag 本地/远端已存在、新版本不高于当前版本时直接拒绝；Release 与资产已存在则自动复用（可重跑）；
+- `--skip-build` / `--skip-git` / `--skip-release` 可拆分流程，便于分段排查；
+- 凭据取自 `git credential fill`，不落盘、不打印。
+
+发行包产物在 `dist-release/`（已 gitignore），只上传 GitHub Release，不进仓库。
+
 ## 免责与协议（沿用上游硬约束）
 
 - 内容 **CC BY 4.0**，代码 MIT；任何展示必须保留出处（第几节第几条）、同步日期与快照 commit；

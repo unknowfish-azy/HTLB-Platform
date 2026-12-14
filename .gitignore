@@ -18,6 +18,8 @@ nbbuild/
 nbdist/
 dist/
 dist-divination/
+# 发行包产物（tools/release.py 生成，只上传 GitHub Release，不入库）
+dist-release/
 .gradle/
 *.class
 *.jar
