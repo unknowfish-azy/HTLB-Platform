@@ -1,5 +1,8 @@
 # HTLB-Platform
 
+> **下载可运行包**：[v1.0.0 · htlb-platform-v1.0.0-win.zip（76.5 MB）](https://github.com/unknowfish-azy/HTLB-Platform/releases/download/v1.0.0/htlb-platform-v1.0.0-win.zip) · [全部 Releases](https://github.com/unknowfish-azy/HTLB-Platform/releases)
+> 解压后按包内 `START-HERE.md` 配置 MySQL 与 `.env`，双击 `start.bat` 即可运行，无需重新编译。
+
 基于《高性价比人生指南》(HowToLiveBetter) 知识库的可检索与决策辅助平台：React 控制台 + Spring Boot 薄代理 + 六个本地领域微服务，覆盖检索、证据核验、算账、政策雷达、八字 / 奇门 / 五行排盘与股票分析。
 
 <p align="center">
